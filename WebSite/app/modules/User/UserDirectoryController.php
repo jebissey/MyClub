@@ -99,7 +99,18 @@ final class UserDirectoryController extends AbstractController
             return;
         }
 
-        $rows = $this->memberDirectoryDataHelper->getLocatedMembers();
+        // Optional group filter coming from the directory page
+        $selectedGroup = $this->getQueryInt('group');
+
+        // Reuse the directory query so the map shows exactly the members listed for this group
+        $memberIds = $selectedGroup !== null
+            ? array_map(
+                static fn($person): int => $person->id,
+                $this->memberDirectoryDataHelper->getPersonsInGroupForDirectory($selectedGroup)
+            )
+            : null;
+
+        $rows = $this->memberDirectoryDataHelper->getLocatedMembers($memberIds);
         $locationData = $this->memberMapService->getLocationData($rows);
         $person = $this->application->getConnectedUser()->person;
 
