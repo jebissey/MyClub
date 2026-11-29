@@ -15,6 +15,7 @@ use app\modules\Article\valueObjects\ArticleAuthorRow;
 use app\modules\Article\valueObjects\ArticleNewsRow;
 use app\modules\Article\valueObjects\ArticleSitemapRow;
 use app\modules\Article\valueObjects\ArticleSummaryRow;
+use app\modules\Article\valueObjects\ArticleUpdate;
 use app\modules\Common\valueObjects\ArticleRow;
 use app\modules\Common\valueObjects\ArticleRssRow;
 use app\modules\Common\interfaces\NewsProviderInterface;
@@ -423,6 +424,35 @@ final class ArticleDataHelper extends Data implements NewsProviderInterface
             'articleId' => $articleId,
             'spotlightUntil' => $spotlightUntil,
         ], JSON_THROW_ON_ERROR));
+    }
+
+
+    public function setOwner(int $id, int $newOwnerId): bool
+    {
+        return (bool) $this->set('Article', [
+            'CreatedBy'  => $newOwnerId,
+            'LastUpdate' => date('Y-m-d H:i:s'),
+        ], ['Id' => $id]);
+    }
+
+    public function setPublisher(int $id, ?int $publisherId): bool
+    {
+        return (bool) $this->set('Article', [
+            'PublishedBy' => $publisherId,
+            'LastUpdate'  => date('Y-m-d H:i:s'),
+        ], ['Id' => $id]);
+    }
+
+    public function updateContent(int $id, ArticleUpdate $update): bool
+    {
+        return (bool) $this->set('Article', [
+            'Title'          => $update->title,
+            'Content'        => $update->content,
+            'PublishedBy'    => $update->publishedBy,
+            'IdGroup'        => $update->groupId,
+            'OnlyForMembers' => $update->membersOnly,
+            'LastUpdate'     => date('Y-m-d H:i:s'),
+        ], ['Id' => $id]);
     }
 
     #region Private functions

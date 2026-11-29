@@ -10,8 +10,8 @@ use app\exceptions\EmailException;
 use app\exceptions\IntegrityException;
 use app\exceptions\QueryException;
 use app\helpers\Application;
-use app\helpers\Backup;
 use app\helpers\GravatarHandler;
+use app\helpers\To;
 use app\helpers\WebApp;
 use app\models\ArticleDataHelper;
 use app\models\CarouselDataHelper;
@@ -20,6 +20,8 @@ use app\models\MessageDataHelper;
 use app\models\PersonDataHelper;
 use app\modules\Article\services\ArticleAlertService;
 use app\modules\Article\services\ArticleAuthorizationService;
+use app\modules\Article\services\ArticleWriteService;
+use app\modules\Article\valueObjects\ArticleUpdate;
 use app\modules\Article\viewModels\ArticleCarouselViewModel;
 use app\modules\Article\viewModels\ArticleEditViewModel;
 use app\modules\Article\viewModels\ArticleShowViewModel;
@@ -44,13 +46,13 @@ final class ArticleController extends ArticleAccessController
         ArticleAuthorizationService $authorizationService,
         AnonymousAccessService $anonymousAccessService,
         private readonly PersonDataHelper $personDataHelper,
-        private readonly Backup $backup,
         private readonly MessageDataHelper $messageDataHelper,
         private readonly EmailService $emailService,
         private readonly ArticleService $articleService,
         private readonly CarouselDataHelper $carouselDataHelper,
         private readonly ArticleAlertService $articleAlertService,
         private readonly ChatMessageDataHelper $chatMessageDataHelper,
+        private readonly ArticleWriteService $writeService,
     ) {
         parent::__construct(
             $application,
@@ -93,43 +95,17 @@ final class ArticleController extends ArticleAccessController
             $this->respondToDenial(ArticleAccess::NotFound, $id);
             return;
         }
-        if (WebApp::getRequestMethod() === 'POST') {
-            $schema = [
-                'newOwnerId' => FilterInputRule::Int->value,
-            ];
-            $input = WebApp::filterInput($schema, $this->flight->request()->data->getData());
-            $newOwnerId = $input['newOwnerId'] ?? null;
-            if (!$newOwnerId) {
-                $_SESSION['error'] = ($this->t)('article.error.owner_required');
-                $this->redirect('/articles');
-                return;
-            }
-            $result = $this->dataHelper->set('Article', [
-                'CreatedBy'  => $newOwnerId,
-                'LastUpdate' => date('Y-m-d H:i:s')
-            ], ['Id' => $id]);
-            if ($result) {
-                $_SESSION['success'] = ($this->t)('article.success.updated');
-                $this->backup->save();
-            } else {
-                $_SESSION['error'] = ($this->t)('article.error.update_failed');
-            }
-            $this->redirect('/article/' . $id);
-        } elseif (WebApp::getRequestMethod() === 'GET') {
-            $article = $this->articleDataHelper->getWithAuthor($id);
-            if ($article === false) {
-                $this->respondToDenial(ArticleAccess::NotFound, $id);
-                return;
-            }
-            $viewModel = new ChangeOwnerViewModel(
-                article: $article,
-                redactors: $this->personDataHelper->getRedactors(),
-                layoutParams: $this->getAllParams([]),
-            );
-            $this->views->render('Article/views/changeOwner.latte', $viewModel);
-        } else {
-            $this->errors->methodNotAllowed(__FILE__, __LINE__);
+
+        $method = WebApp::getRequestMethod();
+        if ($method === 'POST') {
+            $this->applyOwnerChange($id);
+            return;
         }
+        if ($method === 'GET') {
+            $this->showOwnerForm($id);
+            return;
+        }
+        $this->errors->methodNotAllowed(__FILE__, __LINE__);
     }
 
     public function create(): void
@@ -138,10 +114,7 @@ final class ArticleController extends ArticleAccessController
             return;
         }
 
-        $userId = $this->application->getConnectedUser()->person->id
-            ?? throw new IntegrityException('Fatal error in file ' . __FILE__ . ' at line ' . __LINE__);
-
-        $articleId = $this->articleService->createWithMedia($userId);
+        $articleId = $this->articleService->createWithMedia($this->connectedPersonId());
 
         $this->redirect('/article/edit/' . $articleId);
     }
@@ -279,49 +252,16 @@ final class ArticleController extends ArticleAccessController
             return;
         }
 
-        if (WebApp::getRequestMethod() === 'POST') {
-            $schema = [
-                'isSpotlightActive' => FilterInputRule::Bool->value,
-                'spotlightedUntil' => FilterInputRule::DateTime->value,
-                'published' => FilterInputRule::Int->value,
-            ];
-            $input = WebApp::filterInput($schema, $this->flight->request()->data->getData());
-            $isSpotlightActive = $input['isSpotlightActive'] ?? false;
-            if ($isSpotlightActive) {
-                $spotlightedUntil = $input['spotlightedUntil'] ?? date('Y-m-d H:i:s', strtotime('+1 week'));
-                if (!is_string($spotlightedUntil)) {
-                    $spotlightedUntil = date('Y-m-d H:i:s', strtotime('+1 week'));
-                }
-                $this->articleDataHelper->setSpotlightArticle($id, $spotlightedUntil);
-            }
-            $isPublished = ($input['published'] ?? 0) === 1;
-            $result = $this->dataHelper->set('Article', [
-                'PublishedBy' => $isPublished ? ($this->application->getConnectedUser()->person->id ?? null) : null,
-                'LastUpdate'  => date('Y-m-d H:i:s')
-            ], ['Id' => $id]);
-            if ($result) {
-                $_SESSION['success'] = ($this->t)('article.success.updated');
-                $this->backup->save();
-            } else {
-                $_SESSION['error'] = ($this->t)('article.error.update_failed');
-            }
-            $this->redirect('/article/' . $id);
-        } elseif (WebApp::getRequestMethod() === 'GET') {
-            $articleWithAuthor = $this->articleDataHelper->getWithAuthor($id);
-            if ($articleWithAuthor === false) {
-                $this->respondToDenial(ArticleAccess::NotFound, $id);
-                return;
-            }
-            $viewModel = new PublishViewModel(
-                article: $articleWithAuthor,
-                layoutParams: $this->getAllParams([
-                    'page' => $this->application->getConnectedUser()->getPage(),
-                ]),
-            );
-            $this->views->render('Article/views/publish.latte', $viewModel);
-        } else {
-            $this->errors->methodNotAllowed(__FILE__, __LINE__);
+        $method = WebApp::getRequestMethod();
+        if ($method === 'POST') {
+            $this->applyPublication($id);
+            return;
         }
+        if ($method === 'GET') {
+            $this->showPublishForm($id);
+            return;
+        }
+        $this->errors->methodNotAllowed(__FILE__, __LINE__);
     }
 
     public function show(int $id): void
@@ -432,45 +372,11 @@ final class ArticleController extends ArticleAccessController
             return;
         }
 
-        $schema = [
-            'title' => FilterInputRule::HtmlSafeName->value,
-            'content' => FilterInputRule::Html->value,
-            'published' => FilterInputRule::Int->value,
-            'idGroup' => FilterInputRule::Int->value,
-            'membersOnly' => FilterInputRule::Int->value,
-        ];
-        $input = WebApp::filterInput($schema, $this->flight->request()->data->getData());
-        $title = $input['title'] ?? '';
-        $content = $input['content'] ?? '';
-        if (empty($title) || empty($content)) {
+        $update = $this->readArticleUpdate();
+        if ($update === null) {
             $_SESSION['error'] = ($this->t)('article.error.title_content_required');
-            $this->redirect('/article/' . $id);
-            return;
-        }
-
-        $publishedBy = null;
-        if (($input['published'] ?? 0) === 1) {
-            $publishedBy = $this->application->getConnectedUser()->person->id
-                ?? throw new IntegrityException('Fatal error in file ' . __FILE__ . ' at line ' . __LINE__);
-        }
-
-        $result = $this->dataHelper->set(
-            'Article',
-            [
-                'Title'          => $title,
-                'Content'        => $content,
-                'PublishedBy'    => $publishedBy,
-                'IdGroup'        => $input['idGroup'] ?? null,
-                'OnlyForMembers' => $input['membersOnly'] ?? 0,
-                'LastUpdate'     => date('Y-m-d H:i:s')
-            ],
-            ['Id' => $id]
-        );
-        if ($result) {
-            $_SESSION['success'] = ($this->t)('article.success.updated');
-            $this->backup->save();
         } else {
-            $_SESSION['error'] = ($this->t)('article.error.update_failed');
+            $this->flashSaveResult($this->writeService->update($id, $update));
         }
         $this->redirect('/article/' . $id);
     }
@@ -492,6 +398,126 @@ final class ArticleController extends ArticleAccessController
         }
         /** @var ClosingVisibilityRowShape $row */
         return ClosingVisibilityRow::fromStdClass($row);
+    }
+
+    private function applyOwnerChange(int $id): void
+    {
+        $input = WebApp::filterInput(
+            ['newOwnerId' => FilterInputRule::Int->value],
+            $this->flight->request()->data->getData()
+        );
+        $newOwnerId = $input['newOwnerId'] ?? null;
+        if (!$newOwnerId) {
+            $_SESSION['error'] = ($this->t)('article.error.owner_required');
+            $this->redirect('/articles');
+            return;
+        }
+
+        $this->flashSaveResult($this->writeService->changeOwner($id, To::int($newOwnerId)));
+        $this->redirect('/article/' . $id);
+    }
+
+    private function showOwnerForm(int $id): void
+    {
+        $article = $this->articleDataHelper->getWithAuthor($id);
+        if ($article === false) {
+            $this->respondToDenial(ArticleAccess::NotFound, $id);
+            return;
+        }
+
+        $this->views->render('Article/views/changeOwner.latte', new ChangeOwnerViewModel(
+            article: $article,
+            redactors: $this->personDataHelper->getRedactors(),
+            layoutParams: $this->getAllParams([]),
+        ));
+    }
+
+    private function applyPublication(int $id): void
+    {
+        $input = WebApp::filterInput([
+            'isSpotlightActive' => FilterInputRule::Bool->value,
+            'spotlightedUntil'  => FilterInputRule::DateTime->value,
+            'published'         => FilterInputRule::Int->value,
+        ], $this->flight->request()->data->getData());
+
+        $isPublished = ($input['published'] ?? 0) === 1;
+        $saved = $this->writeService->publish(
+            $id,
+            $isPublished ? $this->connectedPersonId() : null,
+            $this->resolveSpotlightEnd($input),
+        );
+
+        $this->flashSaveResult($saved);
+        $this->redirect('/article/' . $id);
+    }
+
+    private function showPublishForm(int $id): void
+    {
+        $article = $this->articleDataHelper->getWithAuthor($id);
+        if ($article === false) {
+            $this->respondToDenial(ArticleAccess::NotFound, $id);
+            return;
+        }
+
+        $this->views->render('Article/views/publish.latte', new PublishViewModel(
+            article: $article,
+            layoutParams: $this->getAllParams([
+                'page' => $this->application->getConnectedUser()->getPage(),
+            ]),
+        ));
+    }
+
+    /**
+     * @param array<string, mixed> $input
+     */
+    private function resolveSpotlightEnd(array $input): ?string
+    {
+        if (!($input['isSpotlightActive'] ?? false)) {
+            return null;
+        }
+        $until = $input['spotlightedUntil'] ?? null;
+
+        return is_string($until) ? $until : date('Y-m-d H:i:s', strtotime('+1 week'));
+    }
+
+    private function readArticleUpdate(): ?ArticleUpdate
+    {
+        $input = WebApp::filterInput([
+            'title'       => FilterInputRule::HtmlSafeName->value,
+            'content'     => FilterInputRule::Html->value,
+            'published'   => FilterInputRule::Int->value,
+            'idGroup'     => FilterInputRule::Int->value,
+            'membersOnly' => FilterInputRule::Int->value,
+        ], $this->flight->request()->data->getData());
+
+        $title = To::str($input['title'] ?? '');
+        $content = To::str($input['content'] ?? '');
+        if ($title === '' || $content === '') {
+            return null;
+        }
+
+        return new ArticleUpdate(
+            title: $title,
+            content: $content,
+            publishedBy: ($input['published'] ?? 0) === 1 ? $this->connectedPersonId() : null,
+            groupId: isset($input['idGroup']) ? To::int($input['idGroup']) : null,
+            membersOnly: To::int($input['membersOnly'] ?? 0),
+        );
+    }
+
+    private function flashSaveResult(bool $saved): void
+    {
+        if ($saved) {
+            $_SESSION['success'] = ($this->t)('article.success.updated');
+            return;
+        }
+        $_SESSION['error'] = ($this->t)('article.error.update_failed');
+    }
+
+    private function connectedPersonId(): int
+    {
+        return $this->application->getConnectedUser()->person->id
+            ?? throw new IntegrityException('Fatal error in file ' . __FILE__ . ' at line ' . __LINE__);
     }
     #endregion
 }
