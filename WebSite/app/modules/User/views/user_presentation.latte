@@ -26,7 +26,7 @@
         <div class="col-md-3">
             <div class="card">
                 <div class="card-body text-center">                    
-                    {if $person->useGravatar && $person->email}
+                    {if $useGravatar && $person->email}
                     <img src="{$personImg}" class="rounded-circle"
                         alt="{='user.presentation.avatar_alt'|translate}"
                         data-bs-toggle="tooltip" 

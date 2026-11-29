@@ -20,6 +20,7 @@ final readonly class UserPresentationViewModel extends LayoutViewModel
         public Person $loggedPerson,
         public string $presentation,
         public array $navItems,
+        public bool $useGravatar,
         public string $personImg,
         public int $maxZoom,
         array $layoutParams = []

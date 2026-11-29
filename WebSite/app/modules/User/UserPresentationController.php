@@ -98,13 +98,17 @@ final class UserPresentationController extends AbstractController
 
         $person = $this->memberDirectoryDataHelper->getLocatedMember($personId);
 
+        // Member.UseGravatar is stored as 'yes'/'no': convert it once and reuse it
+        $useGravatar = To::bool($person->useGravatar);
+
         $viewModel = new UserPresentationViewModel(
             person: $person,
             presentation: To::str($row->Presentation ?? ''),
             loggedPerson: $this->application->getConnectedUser(true)->person,
             navItems: $this->getNavItems($person->email),
+            useGravatar: $useGravatar,
             personImg: WebApp::getUserImg(
-                To::bool($person->useGravatar),
+                $useGravatar,
                 $person->email,
                 $person->avatar,
                 new GravatarHandler()
