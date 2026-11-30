@@ -47,6 +47,29 @@ final class DownloadResponder
         Flight::stop();
     }
 
+    public function zipFile(string $path, string $fileName): void
+    {
+        ini_set('zlib.output_compression', '0');
+
+        // Drop every output buffer, including Flight's, so readfile() streams
+        // directly instead of loading the whole archive in memory
+        while (ob_get_level() > 0) {
+            ob_end_clean();
+        }
+
+        header('Content-Type: application/zip');
+        header('Content-Disposition: ' . $this->contentDisposition($fileName, 'backup.zip'));
+        header('Content-Length: ' . (string) filesize($path));
+        header('Cache-Control: private, no-store');
+
+        readfile($path);
+        flush();
+
+        // Flight::stop() calls ob_get_clean(): give it a buffer to close
+        ob_start();
+        Flight::stop();
+    }
+
     private function contentDisposition(string $fileName, string $fallbackName): string
     {
         $asciiName = preg_replace('/[^A-Za-z0-9._-]/', '_', $fileName) ?? $fallbackName;

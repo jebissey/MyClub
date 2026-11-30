@@ -59,11 +59,12 @@ function initBackup() {
                 : null;
 
             button.textContent = t('backup.form.submitting');
+            // Set after the save dialog so the wait cursor only shows while the backup is running
+            document.body.style.cursor = 'wait';
 
             const response = await fetch(form.dataset.url, { credentials: 'same-origin' });
             if (!response.ok) {
-                const detail = (await response.text()).slice(0, 200);
-                throw new Error(`HTTP ${response.status}${detail ? ' - ' + detail : ''}`);
+                throw new Error(`HTTP ${response.status}`);
             }
             const blob = await response.blob();
 
@@ -83,6 +84,7 @@ function initBackup() {
                 showStatus(`${t('backup.js.error')} (${error.message})`, 'danger');
             }
         } finally {
+            document.body.style.cursor = '';
             button.disabled = false;
             button.textContent = t('backup.form.submit');
         }

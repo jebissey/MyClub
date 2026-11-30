@@ -18,6 +18,9 @@ use app\modules\Common\AbstractController;
 
 final class BackupController extends AbstractController
 {
+    /** Already compressed formats: stored as-is to save CPU time and gain nothing from deflate. */
+    private const STORED_EXTENSIONS = ['jpg', 'jpeg', 'png', 'gif', 'webp', 'heic', 'mp4', 'webm', 'pdf', 'zip'];
+
     public function __construct(
         Application $application,
         private readonly LogDataHelper $logDataHelper,
@@ -31,18 +34,21 @@ final class BackupController extends AbstractController
             return;
         }
 
-        $zipPath = $this->createDataZip(); // now returns the temp file path
+        // Building a large archive can exceed the default execution time
+        set_time_limit(0);
 
-        try {
-            $this->dataHelper->set('Metadata', ['Backup_lastDate' => gmdate('Y-m-d H:i:s')], ['Id' => 1]);
+        $zipPath = $this->createDataZip();
 
-            header('Content-Type: application/zip');
-            header('Content-Disposition: attachment; filename="MyClub-data.zip"');
-            header('Content-Length: ' . filesize($zipPath));
-            readfile($zipPath); // streamed, constant memory
-        } finally {
-            unlink($zipPath);
-        }
+        // The response ends with exit, which skips finally blocks: use a shutdown function
+        // to guarantee the temporary file is removed, even if the client aborts the download
+        register_shutdown_function(static function () use ($zipPath): void {
+            if (is_file($zipPath)) {
+                unlink($zipPath);
+            }
+        });
+
+        $this->dataHelper->set('Metadata', ['Backup_lastDate' => gmdate('Y-m-d H:i:s')], ['Id' => 1]);
+        $this->downloads->zipFile($zipPath, 'MyClub-data.zip');
     }
 
     public function showBackupForm(): void
@@ -95,6 +101,11 @@ final class BackupController extends AbstractController
         return ($this->t)('backup.default_file_name') . '-' . date('Y-m-d');
     }
 
+    /**
+     * Builds the ZIP archive of the data directory in a temporary file.
+     *
+     * @return string Path of the temporary ZIP file; the caller must delete it.
+     */
     private function createDataZip(): string
     {
         $dataPath = realpath(__DIR__ . '/../../../data');
@@ -139,6 +150,10 @@ final class BackupController extends AbstractController
                 throw new RuntimeException('Unable to add file to ZIP: ' . $relativePath);
             }
 
+            if (in_array(strtolower($file->getExtension()), self::STORED_EXTENSIONS, true)) {
+                $zip->setCompressionName($relativePath, ZipArchive::CM_STORE);
+            }
+
             $fileCount++;
         }
 
@@ -148,15 +163,11 @@ final class BackupController extends AbstractController
             throw new RuntimeException('Data directory is empty, nothing to archive.');
         }
 
-        $zip->close();
-
-        $content = file_get_contents($zipPath);
-        unlink($zipPath);
-
-        if ($content === false) {
-            throw new RuntimeException('Unable to read ZIP archive.');
+        if (!$zip->close()) {
+            unlink($zipPath);
+            throw new RuntimeException('Unable to finalize ZIP archive.');
         }
 
-        return $content;
+        return $zipPath;
     }
 }
