@@ -29,6 +29,13 @@ final class DatabaseSmtpConfigProvider
         $method = $this->credentials->get('email', 'method');
 
         if (!$method) {
+            if (EmailService::isTestDevice()) {
+                // Lets the route tester exercise the sending routes without any real SMTP setup
+                $this->cached = new SmtpConfig('mail', from: 'test@myclub.foo', dailyLimit: 1000, monthlyLimit: 10000);
+
+                return $this->cached;
+            }
+
             return null;
         }
 

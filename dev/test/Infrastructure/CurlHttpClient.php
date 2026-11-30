@@ -4,9 +4,10 @@ declare(strict_types=1);
 
 namespace test\Infrastructure;
 
+use CURLFile;
 use CurlHandle;
 use RuntimeException;
-
+use app\helpers\To;
 use test\Core\ValueObjects\HttpResponse;
 use test\Core\ValueObjects\TestConfiguration;
 use test\Interfaces\HttpClientInterface;
@@ -15,6 +16,9 @@ final class CurlHttpClient implements HttpClientInterface
 {
     /** @var array<string, string> */
     private array $storedCookies = [];
+
+    /** Body of the previous response, so that a test can upload what the previous test downloaded */
+    private string $lastBody = '';
 
     public function __construct(private TestConfiguration $config) {}
 
@@ -37,9 +41,26 @@ final class CurlHttpClient implements HttpClientInterface
         $fullUrl = $this->buildFullUrl($url);
         $curlOptions = $this->buildCurlOptions($method, $fullUrl, $options);
 
+        /** @var list<string> $tempFiles */
+        $tempFiles = [];
         $path = parse_url($url, PHP_URL_PATH);
         if (is_string($path) && str_starts_with($path, '/api/')) {
-            if (isset($options['postfields'])) {
+            if (isset($options['postfields']) && is_array($options['postfields']) && isset($options['postfields']['_files'])) {
+                // File upload: "_files" maps a form field name to a file name; the file content is
+                // the body of the previous response (e.g. an export downloaded by the previous test)
+                $fields = $options['postfields'];
+                $files = is_array($fields['_files']) ? $fields['_files'] : [];
+                unset($fields['_files']);
+                foreach ($files as $field => $fileName) {
+                    $tempFile = tempnam(sys_get_temp_dir(), 'myclub-upload-');
+                    if ($tempFile === false || file_put_contents($tempFile, $this->lastBody) === false) {
+                        throw new RuntimeException('Unable to create the temporary file to upload');
+                    }
+                    $tempFiles[] = $tempFile;
+                    $fields[To::str($field)] = new CURLFile($tempFile, 'application/octet-stream', To::str($fileName));
+                }
+                $curlOptions[CURLOPT_POSTFIELDS] = $fields; // an array makes cURL send multipart/form-data
+            } elseif (isset($options['postfields'])) {
                 $json = json_encode($options['postfields'], JSON_UNESCAPED_UNICODE);
                 $curlOptions[CURLOPT_POSTFIELDS] = $json;
                 $headers = $options['headers'] ?? [];
@@ -58,6 +79,9 @@ final class CurlHttpClient implements HttpClientInterface
         $startTime = microtime(true);
         $response = curl_exec($ch);
         $endTime = microtime(true);
+        foreach ($tempFiles as $tempFile) {
+            unlink($tempFile);
+        }
         if ($response === false) {
             $error = curl_error($ch);
             $errno = curl_errno($ch);
@@ -82,6 +106,7 @@ final class CurlHttpClient implements HttpClientInterface
         $headerSize = curl_getinfo($ch, CURLINFO_HEADER_SIZE);
         $headersRaw = substr($receivedData, 0, $headerSize);
         $body = substr($receivedData, $headerSize);
+        $this->lastBody = $body;
 
         foreach (explode("\r\n", $headersRaw) as $header) {
             if (stripos($header, 'Set-Cookie:') === 0) {

@@ -228,6 +228,16 @@ INSERT INTO "Settings" VALUES
  (11,'Home_LatestArticlesCount',5),
  (12,'Home_FeaturedArticleId',1);
 
+-- Rows owned by user@myclub.foo (Individual Id = 100, created at step 1010 of the simulations).
+-- Only the creator can edit an article or an event, so the simulation user needs its own.
+INSERT INTO "Article" VALUES (3,'Title 3','Content 3',100,'2026-10-01 18:41:29',100,NULL,'2026-10-01 18:41:29',1,'fr_FR');
+INSERT INTO "Event"
+  (Id, Summary, Description, Location, StartTime, Duration,
+   IdEventType, CreatedBy, MaxParticipants, Audience, LastUpdate, Canceled)
+VALUES
+  (3,'Event summary 3','Event description 3','Event location','2026-12-31T09:30:00',3600,
+   1,100,0,'ClubMembersOnly','2026-10-02 08:23:45',0);
+
 SQL);
 
             $pdo->commit();

@@ -155,9 +155,14 @@ final class EventApi extends AbstractApi
     private function sendEventEmails(EventDetailRow $event, string $title, string $body, string $recipients): ApiResponse
     {
         if ($recipients === 'registered') {
-            /** @var list<EventParticipantShape> $rows */
-            $rows = $this->participantDataHelper->getEventParticipants($event->id);
-            $participants = $this->toEmailParticipants($rows);
+            $participants = [];
+            foreach ($this->participantDataHelper->getEventParticipants($event->id) as $row) {
+                if ($row->email === null || $row->email === '') {
+                    continue;
+                }
+                // Contacts have no person id: they keep the 0 used by the 'all' branch
+                $participants[] = new EventParticipant(personId: $row->personId ?? 0, email: $row->email);
+            }
         } elseif ($recipients === 'unregistered') {
             $participants = []; //_TODO_
         } elseif ($recipients === 'all') {

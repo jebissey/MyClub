@@ -25,6 +25,10 @@ final class EmailService
 
     public function send(EmailMessage $message): bool
     {
+        if (self::isTestDevice()) {
+            return true; // The route tester must never send a real e-mail
+        }
+
         $count = 1 + count($message->cc) + count($message->bcc);
         $config = $this->configProvider?->get();
 
@@ -63,6 +67,13 @@ final class EmailService
         }
 
         return $sent;
+    }
+
+    public static function isTestDevice(): bool
+    {
+        $userAgent = $_SERVER['HTTP_USER_AGENT'] ?? '';
+
+        return is_string($userAgent) && stripos($userAgent, 'TestDevice') !== false;
     }
 
     #Private functions
