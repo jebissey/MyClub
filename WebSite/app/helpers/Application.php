@@ -4,11 +4,8 @@ declare(strict_types=1);
 
 namespace app\helpers;
 
-use DateTimeInterface;
 use flight\Engine;
 use Latte\Engine as LatteEngine;
-use Latte\Loaders\FileLoader;
-use Latte\Bridges\Tracy\TracyExtension;
 use BackedEnum;
 use LogicException;
 use PDO;
@@ -20,7 +17,6 @@ use app\exceptions\UnreachableException;
 use app\models\AuthorizationDataHelper;
 use app\models\Database;
 use app\models\DataHelper;
-use app\models\LanguagesDataHelper;
 use app\models\LogCompactDataHelper;
 use app\models\LogWriterDataHelper;
 use app\models\MetadataDataHelper;
@@ -30,7 +26,7 @@ use app\modules\Common\valueObjects\Person;
 
 final class Application
 {
-    public const VERSION = '0.102.7';
+    public const VERSION = '0.102.8';
 
     // @formatter:off
     public const  EMOJI_LIST = [
@@ -70,10 +66,7 @@ final class Application
         self::$root = 'https://' . (is_string($host) ? $host : 'localhost');
         self::$flight = new Engine();
         TranslationManager::setLanguageCookie($this->getRequestInput()->cookie(TranslationManager::COOKIE_NAME));
-        self::$latte = new LatteEngine();
-        self::$latte->setLoader(new FileLoader(dirname(__DIR__, 2) . '/app/modules'));
-        self::$latte->setCacheDirectory(dirname(__DIR__, 2) . '/var/latte/temp');
-        $this->setupLatteFilters();
+        self::$latte = LatteConfigurator::create($this);
 
         try {
             $db = Database::getInstance();
@@ -234,136 +227,5 @@ final class Application
     public function getAuthenticationService(): AuthenticationService
     {
         return $this->authenticationService;
-    }
-
-    #region Private functions
-
-    private function setupLatteFilters(): void
-    {
-        self::$latte->addExtension(new TracyExtension());
-
-        self::$latte->addFilter('json', function (mixed $value): string|false {
-            return json_encode($value, JSON_HEX_APOS | JSON_HEX_QUOT);
-        });
-
-        self::$latte->addFilter('extractFirstElement', function (mixed $html): string {
-            $html = To::str($html);
-
-            if (preg_match('/<p[^>]*>(.*?)<\/p>/s', $html, $matches)) {
-                return $matches[0];
-            }
-
-            if (preg_match('/<img[^>]*>/i', $html, $matches)) {
-                return $matches[0];
-            }
-
-            if (preg_match('/<a[^>]*>.*?<\/a>/i', $html, $matches)) {
-                return $matches[0];
-            }
-
-            $text = strip_tags($html);
-
-            return strlen($text) > 150 ? substr($text, 0, 150) . '...' : $text;
-        });
-
-        self::$latte->addFilter('nl2br', function (mixed $string): string {
-            return nl2br(
-                htmlspecialchars(To::str($string), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8')
-            );
-        });
-
-        self::$latte->addFilter('urlencode', function (mixed $s): string {
-            return urlencode(To::str($s));
-        });
-
-        self::$latte->addFilter('translate', function (mixed $key): string {
-            /** @var LanguagesDataHelper|null $languagesDataHelper */
-            static $languagesDataHelper = null;
-
-            $languagesDataHelper ??= new LanguagesDataHelper(
-                $this,
-                $this->getErrorManager()
-            );
-
-            return $languagesDataHelper->translate(To::str($key));
-        });
-
-        self::$latte->addFilter(
-            'shortDate',
-            fn(DateTimeInterface|string $date) => TranslationManager::getShortDate($date)
-        );
-
-        self::$latte->addFilter(
-            'longDate',
-            fn(DateTimeInterface|string $date) => TranslationManager::getLongDate($date)
-        );
-
-        self::$latte->addFilter(
-            'longDateTime',
-            fn(DateTimeInterface|string $date) => TranslationManager::getLongDateTime($date)
-        );
-
-        self::$latte->addFilter(
-            'shortDateTime',
-            fn(DateTimeInterface|string $date) => TranslationManager::getShortDateTime($date)
-        );
-
-        self::$latte->addFilter(
-            'dayName',
-            fn(DateTimeInterface $date) => TranslationManager::getDayName($date)
-        );
-
-        self::$latte->addFilter('formatFileSize', function (mixed $bytes): string {
-            $size = To::int($bytes);
-
-            if ($size >= 1073741824) {
-                return number_format($size / 1073741824, 2) . ' GB';
-            }
-
-            if ($size >= 1048576) {
-                return number_format($size / 1048576, 2) . ' MB';
-            }
-
-            if ($size >= 1024) {
-                return number_format($size / 1024, 2) . ' KB';
-            }
-
-            return $size . ' bytes';
-        });
-
-        self::$latte->addFilter('version', function (string $path): string {
-            $documentRoot = $_SERVER['DOCUMENT_ROOT'] ?? '';
-
-            if (!is_string($documentRoot)) {
-                return $path;
-            }
-
-            $fullPath = $documentRoot . '/' . ltrim($path, '/');
-
-            if (file_exists($fullPath)) {
-                $mtime = filemtime($fullPath);
-
-                if ($mtime !== false) {
-                    return $path . '?v=' . $mtime;
-                }
-            }
-
-            return $path;
-        });
-
-        self::$latte->addFilter(
-            'readableDuration',
-            fn(mixed $duration) => TranslationManager::getReadableDuration(To::int($duration))
-        );
-
-        self::$latte->addFunction(
-            'buildUrl',
-            function (array $params): string {
-                /** @var array<string, scalar|null> $typedParams */
-                $typedParams = $params;
-
-                return $this->getRequestInput()->buildUrl($typedParams);
-            }
-        );
     }
 }
