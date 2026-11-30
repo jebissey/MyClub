@@ -50,19 +50,20 @@ function initBackup() {
         try {
             const handle = supportsPicker
                 ? await window.showSaveFilePicker({
-                      suggestedName: fileName,
-                      types: [{
-                          description: t('backup.js.file_type'),
-                          accept: { 'application/zip': ['.zip'] },
-                      }],
-                  })
+                    suggestedName: fileName,
+                    types: [{
+                        description: t('backup.js.file_type'),
+                        accept: { 'application/zip': ['.zip'] },
+                    }],
+                })
                 : null;
 
             button.textContent = t('backup.form.submitting');
 
             const response = await fetch(form.dataset.url, { credentials: 'same-origin' });
             if (!response.ok) {
-                throw new Error(`HTTP ${response.status}`);
+                const detail = (await response.text()).slice(0, 200);
+                throw new Error(`HTTP ${response.status}${detail ? ' - ' + detail : ''}`);
             }
             const blob = await response.blob();
 

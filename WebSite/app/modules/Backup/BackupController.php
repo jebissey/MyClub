@@ -24,15 +24,25 @@ final class BackupController extends AbstractController
     ) {
         parent::__construct($application);
     }
+
     public function download(): void
     {
         if (!$this->userIsAllowedAndMethodIsGood('GET', fn($u) => $u->isBackupManager(), __FILE__, __LINE__)) {
             return;
         }
 
-        $content = $this->createDataZip();
-        $this->dataHelper->set('Metadata', ['Backup_lastDate' => gmdate('Y-m-d H:i:s')], ['Id' => 1]);
-        $this->downloads->zip($content, 'MyClub-data.zip');
+        $zipPath = $this->createDataZip(); // now returns the temp file path
+
+        try {
+            $this->dataHelper->set('Metadata', ['Backup_lastDate' => gmdate('Y-m-d H:i:s')], ['Id' => 1]);
+
+            header('Content-Type: application/zip');
+            header('Content-Disposition: attachment; filename="MyClub-data.zip"');
+            header('Content-Length: ' . filesize($zipPath));
+            readfile($zipPath); // streamed, constant memory
+        } finally {
+            unlink($zipPath);
+        }
     }
 
     public function showBackupForm(): void
