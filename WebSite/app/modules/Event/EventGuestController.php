@@ -7,6 +7,7 @@ namespace app\modules\Event;
 use DateTime;
 use Throwable;
 use app\enums\FilterInputRule;
+use app\enums\Navbar;
 use app\helpers\Application;
 use app\helpers\To;
 use app\helpers\WebApp;
@@ -143,7 +144,7 @@ final class EventGuestController extends AbstractController
         $viewModel = new EventGuestViewModel(
             events: $this->eventListDataHelper->getEventsForAllOrGuest(),
             navbarTemplate: '../../Webmaster/views/navbar/eventManager.latte',
-            layout: $this->getLayout('eventManager'),
+            layout: $this->getLayout(Navbar::EventManager),
             message: $message,
             messageType: $type,
             navItems: $this->getNavItems($connectedUser->person?->email),

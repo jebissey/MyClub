@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace app\modules\User;
 
+use app\enums\Navbar;
 use app\helpers\Application;
 use app\helpers\To;
 use app\helpers\TranslationManager;
@@ -43,7 +44,7 @@ final class HomeController extends AbstractController
             return;
         }
 
-        $this->setNavbar('');
+        $this->setNavbar(Navbar::Home);
         $userEmail = is_string($_SESSION['user'] ?? null) ? $_SESSION['user'] : '';
         $lang = TranslationManager::getCurrentLanguage();
         $connectedUser = $this->application->getConnectedUser();

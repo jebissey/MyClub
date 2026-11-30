@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace app\modules\Event;
 
+use app\enums\Navbar;
 use app\enums\Period;
 use app\helpers\Application;
 use app\helpers\To;
@@ -37,7 +38,7 @@ final class EventManagerController extends AbstractController
             return;
         }
 
-        $this->setNavbar('eventManager');
+        $this->setNavbar(Navbar::EventManager);
 
         $viewModel = new EventManagerHomeViewModel(
             content: '',

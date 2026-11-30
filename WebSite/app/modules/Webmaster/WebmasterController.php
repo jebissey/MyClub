@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace app\modules\Webmaster;
 
 use app\enums\FilterInputRule;
+use app\enums\Navbar;
 use app\helpers\Application;
 use app\helpers\ConnectedUser;
 use app\helpers\NotificationSender;
@@ -118,7 +119,7 @@ final class WebmasterController extends TableController
     public function homeWebmaster(): void
     {
         if ($this->userIsAllowedAndMethodIsGood('GET', fn($u) => $u->isWebmaster(), __FILE__, __LINE__)) {
-            $this->setNavbar('webmaster');
+            $this->setNavbar(Navbar::Webmaster);
 
             $viewModel = new WebmasterHomeViewModel(
                 newVersion: $this->versionChecker->getNewVersionMessage(),
@@ -257,7 +258,7 @@ final class WebmasterController extends TableController
     private function redirectToSingleAuthorizationHome(ConnectedUser $user): void
     {
         if ($user->isRedactor()) {
-            $this->setNavbar('redactor');
+            $this->setNavbar(Navbar::Redactor);
             $this->redirect('/articles');
             return;
         }

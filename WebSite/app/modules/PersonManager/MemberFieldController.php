@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace app\modules\PersonManager;
 
 use app\enums\CustomFieldType;
+use app\enums\Navbar;
 use app\helpers\Application;
 use app\helpers\MemberCustomFields;
 use app\modules\Common\AbstractController;
@@ -30,7 +31,7 @@ final class MemberFieldController extends AbstractController
                     static fn(CustomFieldType $t) => ['value' => $t->value, 'labelKey' => $t->translationKey()],
                     CustomFieldType::cases()
                 ),
-                layout: $this->getLayout('personManager'),
+                layout: $this->getLayout(Navbar::PersonManager),
                 layoutParams: $this->getAllParams([
                     'page' => $this->application->getConnectedUser()->getPage(),
                 ]),

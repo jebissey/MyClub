@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace app\modules\PersonManager;
 
 use app\enums\FilterInputRule;
+use app\enums\Navbar;
 use app\helpers\Application;
 use app\helpers\MemberCustomFields;
 use app\helpers\WebApp;
@@ -125,7 +126,7 @@ final class ImportController extends AbstractController
         $viewModel = new UsersImportViewModel(
             importSettings: $this->importSettings,
             results: $results,
-            layout: $this->getLayout('personManager'),
+            layout: $this->getLayout(Navbar::PersonManager),
             customFields: $this->customFieldsForView(),
             layoutParams: $this->getAllParams([
                 'page' => $this->application->getConnectedUser()->getPage(),

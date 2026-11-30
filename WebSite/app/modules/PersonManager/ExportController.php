@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace app\modules\PersonManager;
 
+use app\enums\Navbar;
 use app\helpers\Application;
 use app\helpers\MemberCustomFields;
 use app\helpers\OdsWriter;
@@ -71,7 +72,7 @@ final class ExportController extends AbstractController
 
         $viewModel = new UsersExportViewModel(
             defaultFileName: $this->defaultFileName(),
-            layout: $this->getLayout('personManager'),
+            layout: $this->getLayout(Navbar::PersonManager),
             layoutParams: $this->getAllParams([
                 'page' => $this->application->getConnectedUser()->getPage(),
             ]),

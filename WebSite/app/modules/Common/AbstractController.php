@@ -9,6 +9,7 @@ use flight\Engine;
 use Closure;
 use Latte\Engine as LatteEngine;
 use app\enums\ApplicationError;
+use app\enums\Navbar;
 use app\helpers\Application;
 use app\helpers\ConnectedUser;
 use app\helpers\Params;
@@ -24,6 +25,7 @@ use app\models\MetadataDataHelper;
 use app\modules\Common\services\AuthenticationService;
 use app\modules\Common\services\DownloadResponder;
 use app\modules\Common\services\ErrorRaiser;
+use app\modules\Common\services\NavItemsProvider;
 use app\modules\Common\services\ViewRenderer;
 use app\modules\Common\viewModels\InfoViewModel;
 use app\modules\Common\valueObjects\IdNameRow;
@@ -42,6 +44,7 @@ abstract class AbstractController
     private readonly MetadataDataHelper $metadataDataHelper;
     private readonly ?string $prodSiteUrl;
     private readonly NavbarColors $navbarColors;
+    private readonly NavItemsProvider $navItems;
     protected readonly ErrorRaiser $errors;
     protected readonly ViewRenderer $views;
     protected readonly DownloadResponder $downloads;
@@ -50,7 +53,6 @@ abstract class AbstractController
     protected Closure $t;
 
     protected readonly RequestInput $input;
-
 
     public function __construct(protected Application $application)
     {
@@ -63,6 +65,11 @@ abstract class AbstractController
         $this->metadataDataHelper = new MetadataDataHelper($application);
         $this->prodSiteUrl = $this->metadataDataHelper->isTestSite() ? $this->metadataDataHelper->getProdSiteUrl() : null;
         $this->navbarColors = $this->dataHelper->getNavbarColors();
+        $this->navItems = new NavItemsProvider(
+            $this->menuItemDataHelper,
+            $this->authorizationDataHelper,
+            $this->dataHelper
+        );
         $this->t = fn(string $key): string => $this->languagesDataHelper->translate($key);
         $this->errors = new ErrorRaiser($application->getErrorManager());
         $this->views = new ViewRenderer($this->latte);
@@ -70,7 +77,8 @@ abstract class AbstractController
         $this->input = $application->getRequestInput();
     }
 
-    #region Protected fucntions
+    #region Protected functions
+
     /**
      * @param array<string,mixed> $specificParams
      * @return array<string,mixed>
@@ -81,24 +89,29 @@ abstract class AbstractController
     }
 
     /**
-     * @param string|null $navbar Section whose layout to use; defaults to the one stored in the session
+     * @param Navbar|null $navbar Section whose layout to use; defaults to the one stored in the session
      */
-    protected function getLayout(?string $navbar = null): string
+    protected function getLayout(?Navbar $navbar = null): string
     {
-        $navbar ??= To::str($_SESSION['navbar'] ?? '');
+        $navbar ??= Navbar::tryFrom(To::str($_SESSION['navbar'] ?? ''))
+            ?? Application::unreachable('Fatal error: invalid navbar stored in session');
 
-        return match ($navbar) {
-            'designer'        => '../../Designer/views/designer.latte',
-            'eventManager'    => '../../Event/views/eventManager.latte',
-            'games'           => '../../Games/views/gameManager.latte',
-            'personManager'   => '../../PersonManager/views/personManager.latte',
-            'redactor'        => '../../Article/views/redactor.latte',
-            'user'            => '../../User/views/user.latte',
-            'visitorInsights' => '../../VisitorInsights/views/visitorInsights.latte',
-            'webmaster'       => '../../Webmaster/views/webmaster.latte',
-            ''                => '../../Common/views/home.latte',
-            default => Application::unreachable("Fatal error in file with navbar={$navbar}"),
-        };
+        return $navbar->layout();
+    }
+
+    /**
+     * Navbar section remembered in the session, or null when none is stored (or the value is unknown).
+     */
+    protected function getSessionNavbar(): ?Navbar
+    {
+        $value = To::str($_SESSION['navbar'] ?? '');
+
+        return $value === '' ? null : Navbar::tryFrom($value);
+    }
+
+    protected function setNavbar(Navbar $navbar): void
+    {
+        $_SESSION['navbar'] = $navbar->value;
     }
 
     /**
@@ -106,57 +119,8 @@ abstract class AbstractController
      */
     protected function getNavItems(?string $email, bool $all = false): array
     {
-        $userGroups = [];
-
-        if ($email !== null) {
-            $userGroups = $this->authorizationDataHelper->getUserGroups($email);
-        }
-
-        $navItems = $this->menuItemDataHelper->getMenuItemsWithParent(
-            !$all ? 'navbar' : null
-        );
-
-        $filteredNavItems = [];
-
-        foreach ($navItems as $navItem) {
-            if (
-                ($email === null && $navItem->forAnonymous === 1) ||
-                (
-                    $email !== null &&
-                    $navItem->forMembers === 1 &&
-                    (
-                        $navItem->idGroup === null ||
-                        (
-                            !empty($userGroups) &&
-                            in_array($navItem->idGroup, $userGroups, true)
-                        )
-                    )
-                ) ||
-                $all
-            ) {
-                $filteredNavItems[] = $navItem;
-            }
-        }
-
-        $groups = $this->dataHelper->gets('Group', ['Inactivated' => 0], '*');
-
-        $groupsById = [];
-
-        foreach ($groups as $group) {
-            $groupsById[To::int($group->Id)] = To::str($group->Name);
-        }
-
-        return array_map(
-            fn(MenuItemWithParentRow $navItem): MenuItemWithParentRow => $navItem->withGroupName(
-                $navItem->idGroup !== null && isset($groupsById[$navItem->idGroup])
-                    ? $groupsById[$navItem->idGroup]
-                    : null
-            ),
-            $filteredNavItems
-        );
+        return $this->navItems->get($email, $all);
     }
-
-
 
     /**
      * Retrieve an optional boolean query parameter.
@@ -201,13 +165,13 @@ abstract class AbstractController
         }
 
         $ua = To::str($_SERVER['HTTP_USER_AGENT'] ?? '');
-        if (stripos($ua, 'TestDevice') !== false) {
-            $statusCode = $applicationError->value ?? ApplicationError::Ok->value;
-            Flight::response()->status($statusCode);
-            Flight::response()->write((string)($message ?? ''));
-        } else {
+        if (stripos($ua, 'TestDevice') === false) {
             $this->application->getFlight()->redirect($url);
+            return;
         }
+
+        Flight::response()->status($applicationError->value ?? ApplicationError::Ok->value);
+        Flight::response()->write($message ?? '');
     }
 
     /**
@@ -249,24 +213,10 @@ abstract class AbstractController
         }
 
         $connectedUser = $this->application->getConnectedUser();
-        if ($permissionCheck($connectedUser)) {
+        if ($permissionCheck($connectedUser) || $this->tryAutoSignIn($connectedUser)) {
             return true;
         }
 
-        // Anonymous visitor: try the "remember me" auto sign-in first
-        if ($connectedUser->person === null) {
-            $result = $this->application->getAuthenticationService()->handleRememberMeLogin($this->getRememberMeToken());
-            if ($result && $result->isSuccess()) {
-                $this->redirect(
-                    To::str($_SERVER['REQUEST_URI'] ?? ''),
-                    ApplicationError::Ok,
-                    "Auto sign in succeeded for {$result->getUser()?->email}"
-                );
-                return true;
-            }
-        }
-
-        // Permission check failed and auto sign-in did not help
         $this->errors->forbidden($file, $line);
         return false;
     }
@@ -304,15 +254,8 @@ abstract class AbstractController
             return;
         }
 
-        $lang = TranslationManager::getCurrentLanguage();
-        $helpRow = $this->dataHelper->get('Languages', ['Name' => $helpName], $lang);
-        $value = $helpRow !== false ? ($helpRow->$lang ?? null) : null;
-        $content = is_string($value)
-            ? $value
-            : $this->languagesDataHelper->translate('help_missing');
-
         $viewModel = new InfoViewModel(
-            content: $content,
+            content: $this->getHelpContent($helpName),
             timer: 0,
             previousPage: true,
             layoutParams: $this->getAllParams($viewModelOptions),
@@ -370,9 +313,41 @@ abstract class AbstractController
             'placeholder' => $this->translate('table.value.all'),
         ];
     }
+    #endregion
 
-    protected function setNavbar(string $navbar): void
+    #region Private functions
+
+    /**
+     * Anonymous visitors get a "remember me" auto sign-in attempt.
+     */
+    private function tryAutoSignIn(ConnectedUser $connectedUser): bool
     {
-        $_SESSION['navbar'] = $navbar;
+        if ($connectedUser->person !== null) {
+            return false;
+        }
+
+        $result = $this->application->getAuthenticationService()
+            ->handleRememberMeLogin($this->getRememberMeToken());
+        if (!$result || !$result->isSuccess()) {
+            return false;
+        }
+
+        $this->redirect(
+            To::str($_SERVER['REQUEST_URI'] ?? ''),
+            ApplicationError::Ok,
+            "Auto sign in succeeded for {$result->getUser()?->email}"
+        );
+
+        return true;
     }
+
+    private function getHelpContent(string $helpName): string
+    {
+        $lang = TranslationManager::getCurrentLanguage();
+        $helpRow = $this->dataHelper->get('Languages', ['Name' => $helpName], $lang);
+        $value = $helpRow !== false ? ($helpRow->$lang ?? null) : null;
+
+        return is_string($value) ? $value : $this->languagesDataHelper->translate('help_missing');
+    }
+    #endregion
 }

@@ -6,6 +6,7 @@ namespace app\modules\Article;
 
 use app\enums\ArticleAccess;
 use app\enums\FilterInputRule;
+use app\enums\Navbar;
 use app\exceptions\EmailException;
 use app\exceptions\IntegrityException;
 use app\exceptions\QueryException;
@@ -225,7 +226,7 @@ final class ArticleController extends ArticleAccessController
     public function home(): void
     {
         if ($this->userIsAllowedAndMethodIsGood('GET', fn($u) => $u->isRedactor(), __FILE__, __LINE__)) {
-            $this->setNavbar('redactor');
+            $this->setNavbar(Navbar::Redactor);
             $viewModel = new RedactorHomeViewModel(
                 content: '',
                 layoutParams: $this->getAllParams([

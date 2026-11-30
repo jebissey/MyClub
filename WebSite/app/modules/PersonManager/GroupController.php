@@ -7,6 +7,7 @@ namespace app\modules\PersonManager;
 use stdClass;
 use Throwable;
 use app\enums\FilterInputRule;
+use app\enums\Navbar;
 use app\exceptions\QueryException;
 use app\helpers\Application;
 use app\helpers\ReservedIds;
@@ -42,7 +43,7 @@ final class GroupController extends AbstractController
         if ($this->userIsAllowedAndMethodIsGood('GET', fn($u) => $u->isGroupManager(), __FILE__, __LINE__)) {
             $viewModel = new GroupCreateViewModel(
                 availableAuthorizations: $this->getAssignableAuthorizations(),
-                layout: $this->getLayout('personManager'),
+                layout: $this->getLayout(Navbar::PersonManager),
                 navItems: $this->getNavItems($this->application->getConnectedUser()->person?->email),
                 layoutParams: $this->getAllParams([]),
             );
@@ -66,7 +67,7 @@ final class GroupController extends AbstractController
             if ($name === '???') {
                 $viewModel = new GroupCreateViewModel(
                     availableAuthorizations: $this->getAssignableAuthorizations(),
-                    layout: $this->getLayout('personManager'),
+                    layout: $this->getLayout(Navbar::PersonManager),
                     navItems: $this->getNavItems($this->application->getConnectedUser()->person?->email),
                     error: $this->translate('person_manager.group.name_required'),
                     layoutParams: $this->getAllParams([]),
@@ -122,7 +123,7 @@ final class GroupController extends AbstractController
             group: GroupEditRow::fromStdClass($group),
             availableAuthorizations: $this->getAvailableAuthorizations(),
             currentAuthorizations: $this->getGroupAuthorizationIds($id),
-            layout: $this->getLayout('personManager'),
+            layout: $this->getLayout(Navbar::PersonManager),
             layoutParams: $this->getAllParams([]),
         );
 
@@ -159,7 +160,7 @@ final class GroupController extends AbstractController
                     group: GroupEditRow::fromStdClass($group),
                     availableAuthorizations: $this->getAvailableAuthorizations(),
                     currentAuthorizations: $this->getGroupAuthorizationIds($id),
-                    layout: $this->getLayout('personManager'),
+                    layout: $this->getLayout(Navbar::PersonManager),
                     error: $this->translate('person_manager.group.name_required'),
                     layoutParams: $this->getAllParams([]),
                 );
@@ -179,7 +180,7 @@ final class GroupController extends AbstractController
 
             $viewModel = new GroupIndexViewModel(
                 groups: $this->groupDataHelper->getGroupsWithAuthorizations($connectedUser),
-                layout: $this->getLayout('personManager'),
+                layout: $this->getLayout(Navbar::PersonManager),
                 navItems: $this->getNavItems($connectedUser->person?->email),
                 layoutParams: $this->getAllParams([
                     'page' => $connectedUser->getPage(),

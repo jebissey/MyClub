@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace app\modules\PersonManager;
 
 use app\enums\FilterInputRule;
+use app\enums\Navbar;
 use app\enums\PersonStatus;
 use app\helpers\Application;
 use app\helpers\MemberCustomFields;
@@ -94,7 +95,7 @@ final class PersonController extends TableController
                 useGravatar: '',
                 emojis: [],
                 isSelfEdit: false,
-                layout: $this->getLayout('personManager'),
+                layout: $this->getLayout(Navbar::PersonManager),
                 alert: $member->Alert ?? '',
                 memberInfo: $member->MemberInfo ?? '',
                 customFields: MemberCustomFields::toFormFields(
@@ -248,7 +249,7 @@ final class PersonController extends TableController
     public function home(): void
     {
         if ($this->userIsAllowedAndMethodIsGood('GET', fn($u) => $u->isPersonManager(), __FILE__, __LINE__)) {
-            $this->setNavbar('personManager');
+            $this->setNavbar(Navbar::PersonManager);
 
             $viewModel = new PersonManagerHomeViewModel(
                 content: '',

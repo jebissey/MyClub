@@ -6,6 +6,7 @@ namespace app\modules\Designer;
 
 use ReflectionClass;
 use app\enums\FilterInputRule;
+use app\enums\Navbar;
 use app\modules\Common\TableController;
 use app\modules\Common\valueObjects\Route;
 use app\modules\Common\valueObjects\TableRow;
@@ -25,7 +26,7 @@ final class DesignerController extends TableController
     public function homeDesigner(): void
     {
         if ($this->userIsAllowedAndMethodIsGood('GET', fn($u) => $u->isDesigner(), __FILE__, __LINE__)) {
-            $this->setNavbar('designer');
+            $this->setNavbar(Navbar::Designer);
 
             $viewModel = new DesignerHomeViewModel(
                 content: '',

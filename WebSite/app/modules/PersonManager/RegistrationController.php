@@ -6,6 +6,7 @@ namespace app\modules\PersonManager;
 
 use Throwable;
 use app\enums\FilterInputRule;
+use app\enums\Navbar;
 use app\helpers\Application;
 use app\helpers\To;
 use app\helpers\WebApp;
@@ -108,13 +109,10 @@ final class RegistrationController extends TableController
      */
     private function resolveLayout(): string
     {
-        $navbar = $_SESSION['navbar'] ?? '';
-        if (is_string($navbar) && $navbar !== '') {
-            return $this->getLayout();
-        }
+        $fallback = $this->application->getConnectedUser()->isPersonManager()
+            ? Navbar::PersonManager
+            : Navbar::Webmaster;
 
-        return $this->getLayout(
-            $this->application->getConnectedUser()->isPersonManager() ? 'personManager' : 'webmaster'
-        );
+        return $this->getLayout($this->getSessionNavbar() ?? $fallback);
     }
 }

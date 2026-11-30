@@ -63,4 +63,18 @@ final readonly class MenuItemWithParentRow
             $groupName,
         );
     }
+
+    public function isVisibleToAnonymous(): bool
+    {
+        return $this->forAnonymous === 1;
+    }
+
+    /**
+     * @param list<int> $userGroups
+     */
+    public function isVisibleToMember(array $userGroups): bool
+    {
+        return $this->forMembers === 1
+            && ($this->idGroup === null || in_array($this->idGroup, $userGroups, true));
+    }
 }

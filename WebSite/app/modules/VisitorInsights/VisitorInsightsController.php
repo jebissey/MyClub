@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace app\modules\VisitorInsights;
 
+use app\enums\Navbar;
 use app\enums\Period;
 use app\enums\FilterInputRule;
 use app\helpers\Application;
@@ -155,7 +156,7 @@ final class VisitorInsightsController extends TableController
             return;
         }
 
-        $this->setNavbar('visitorInsights');
+        $this->setNavbar(Navbar::VisitorInsights);
 
         $viewModel = new VisitorInsightsHomeViewModel(
             content: '',

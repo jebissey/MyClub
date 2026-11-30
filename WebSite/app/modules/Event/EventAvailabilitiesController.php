@@ -6,6 +6,7 @@ namespace app\modules\Event;
 
 use DateTimeImmutable;
 use Exception;
+use app\enums\Navbar;
 use app\helpers\Application;
 use app\models\AvailabilityDataHelper;
 use app\modules\Common\AbstractController;
@@ -35,7 +36,7 @@ final class EventAvailabilitiesController extends AbstractController
         if (!$this->userIsAllowedAndMethodIsGood('GET', fn($u) => $u->isEventManager(), __FILE__, __LINE__)) {
             return;
         }
-        $this->setNavbar('eventManager');
+        $this->setNavbar(Navbar::EventManager);
 
         $stats = $this->availabilityDataHelper->getAvailabilityStats();
 
