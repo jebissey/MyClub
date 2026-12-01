@@ -36,6 +36,8 @@ final class ParticipantDataHelper extends Data
     /** @return list<EventParticipantRow> */
     public function getEventParticipants(int $eventId): array
     {
+        // Canceled events keep their participants: they must stay visible
+        // (this is why a canceled event with registrations is not deleted).
         $sql = "
             SELECT
                 i.Email,
@@ -48,9 +50,7 @@ final class ParticipantDataHelper extends Data
             FROM Participant pa
             INNER JOIN Individual i ON pa.IdIndividual = i.Id
             LEFT JOIN Member m ON m.Id = i.Id
-            INNER JOIN Event e ON pa.IdEvent = e.Id
             WHERE pa.IdEvent = :eventId
-                AND e.Canceled = 0
             ORDER BY i.FirstName, i.LastName, i.NickName
         ";
 
