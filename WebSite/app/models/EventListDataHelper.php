@@ -38,7 +38,7 @@ final class EventListDataHelper extends Data
     /** @return list<EventAttributeRow> */
     public function getAttributesForNextWeekEvents(): array
     {
-        $this->getDatesOfThreeWeeks();
+        [$startOfCurrentWeek, $endOfThirdWeek] = $this->getDatesOfThreeWeeks();
         $sql = "
             SELECT DISTINCT
                 a.Id,
@@ -47,14 +47,18 @@ final class EventListDataHelper extends Data
                 a.Color
             FROM Event e
             INNER JOIN EventType et ON e.IdEventType = et.Id
-            LEFT JOIN EventAttribute ea ON e.Id = ea.IdEvent
-            LEFT JOIN Attribute a ON ea.IdAttribute = a.Id
-            WHERE datetime(e.StartTime) >= :startOfWeek
-              AND datetime(e.StartTime) < :endOfWeek
-              AND a.Id IS NOT NULL
-            ORDER BY e.StartTime, a.Id;
+            INNER JOIN EventAttribute ea ON e.Id = ea.IdEvent
+            INNER JOIN Attribute a ON ea.IdAttribute = a.Id
+            WHERE datetime(replace(e.StartTime, 'T', ' ')) >= :startOfWeek
+              AND datetime(replace(e.StartTime, 'T', ' ')) < :endOfWeek
+              AND et.Inactivated = 0
+            ORDER BY a.Id;
         ";
         $stmt = $this->pdo->prepare($sql);
+        $stmt->execute([
+            ':startOfWeek' => $startOfCurrentWeek->format('Y-m-d H:i:s'),
+            ':endOfWeek'   => $endOfThirdWeek->format('Y-m-d H:i:s'),
+        ]);
         /** @var list<stdClass> $rows */
         $rows = $stmt->fetchAll(PDO::FETCH_OBJ);
 
@@ -216,9 +220,16 @@ final class EventListDataHelper extends Data
             ORDER BY datetime(replace(e.StartTime, 'T', ' '))
         ";
         $stmt = $this->pdo->prepare($sql);
+        // Bind the three-week window; no audience or group filter is applied,
+        // so every event of the period is returned, whoever the visitor is
+        $stmt->execute([
+            ':start' => $startOfCurrentWeek->format('Y-m-d H:i:s'),
+            ':end'   => $endOfThirdWeek->format('Y-m-d H:i:s'),
+        ]);
         /** @var list<stdClass> $events */
         $events = $stmt->fetchAll(PDO::FETCH_OBJ);
 
+        // Group events by ISO week, then by ISO day of week (1 = Monday ... 7 = Sunday)
         /** @var array<string, array<int, list<CalendarEventRow>>> $grouped */
         $grouped = [];
         foreach ($events as $event) {
@@ -227,6 +238,7 @@ final class EventListDataHelper extends Data
                 $this->buildCalendarEvent($event, $startTime);
         }
 
+        // Always build three weeks, with empty days where nothing is scheduled
         $weeks = [];
         for ($weekOffset = 0; $weekOffset < 3; $weekOffset++) {
             $weekStart = (clone $startOfCurrentWeek)->modify('+' . ($weekOffset * 7) . ' days');
