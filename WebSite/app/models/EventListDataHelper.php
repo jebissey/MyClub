@@ -215,6 +215,43 @@ final class EventListDataHelper extends Data
         return $days;
     }
 
+    /**
+     * Days of the given month on which the person is registered to at least one event.
+     * Canceled events are ignored, as in getMonthEventDays().
+     *
+     * @return list<string> Dates formatted as Y-m-d
+     */
+    public function getMonthRegisteredDays(?Person $person, DateTimeImmutable $monthStart): array
+    {
+        // An anonymous visitor cannot be registered to anything
+        if ($person === null) {
+            return [];
+        }
+
+        $sql = "
+            SELECT DISTINCT substr(replace(e.StartTime, 'T', ' '), 1, 10) AS Day
+            FROM Event e
+            INNER JOIN EventType et ON e.IdEventType = et.Id
+            INNER JOIN Participant p ON p.IdEvent = e.Id
+            WHERE p.IdIndividual = :personId
+              AND datetime(replace(e.StartTime, 'T', ' ')) >= :start
+              AND datetime(replace(e.StartTime, 'T', ' ')) < :end
+              AND et.Inactivated = 0
+              AND COALESCE(e.Canceled, 0) = 0
+            ORDER BY Day
+        ";
+        $stmt = $this->pdo->prepare($sql);
+        $stmt->execute([
+            ':personId' => $person->id,
+            ':start'    => $monthStart->format('Y-m-d H:i:s'),
+            ':end'      => $monthStart->modify('first day of next month')->format('Y-m-d H:i:s'),
+        ]);
+        /** @var list<stdClass> $rows */
+        $rows = $stmt->fetchAll(PDO::FETCH_OBJ);
+
+        return array_map(static fn(stdClass $row): string => To::str($row->Day), $rows);
+    }
+
     /** @return list<EventListRow> */
     private function getNextEvents(
         ?Person $person,

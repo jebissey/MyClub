@@ -72,6 +72,10 @@ INSERT OR REPLACE INTO Languages (Name, en_US, fr_FR, pl_PL) VALUES
 ('events.calendar.previous_week', 'Previous week', 'Semaine précédente', 'Poprzedni tydzień'),
 ('events.calendar.next_week', 'Next week', 'Semaine suivante', 'Następny tydzień'),
 ('events.calendar.current_week', 'Current week', 'Semaine en cours', 'Bieżący tydzień');
+
+-- Monthly calendar: day on which the visitor is registered to an event
+INSERT OR REPLACE INTO Languages (Name, en_US, fr_FR, pl_PL) VALUES
+('events.month.registered', 'You are registered', 'Vous êtes inscrit(e)', 'Jesteś zapisany(-a)');
 SQL);
 
         return 115;

@@ -1,10 +1,11 @@
 {* Monthly calendar card.
    Parameters:
-     $month         displayed month (Y-m)
-     $previousMonth previous month (Y-m)
-     $nextMonth     next month (Y-m)
-     $currentMonth  current month (Y-m)
-     $eventDays     number of events per day (Y-m-d => int) *}
+     $month          displayed month (Y-m)
+     $previousMonth  previous month (Y-m)
+     $nextMonth      next month (Y-m)
+     $currentMonth   current month (Y-m)
+     $eventDays      number of events per day (Y-m-d => int)
+     $registeredDays days (Y-m-d) on which the visitor is registered to an event *}
 {var $monthStart = new DateTimeImmutable($month . '-01')}
 {var $monthNumber = (int) $monthStart->format('n')}
 {var $daysInMonth = (int) $monthStart->format('t')}
@@ -55,8 +56,17 @@
             {for $day = 1; $day <= $daysInMonth; $day++}
                 {var $dateKey = sprintf('%s-%02d', $month, $day)}
                 {var $dayEventCount = $eventDays[$dateKey] ?? 0}
+                {var $isRegistered = in_array($dateKey, $registeredDays, true)}
                 <td class="p-1{if $dateKey === $today} bg-warning-subtle border border-warning border-2{/if}">
-                    <div class="small">{$day}</div>
+                    <div class="small">
+                        {$day}
+                        {if $isRegistered}
+                            <span data-bs-toggle="tooltip"
+                                  title="{='events.month.registered'|translate}"
+                                  role="img"
+                                  aria-label="{='events.month.registered'|translate}">👤</span>
+                        {/if}
+                    </div>
                     {if $dayEventCount > 0}
                         <span class="d-inline-block p-1 bg-primary rounded-circle"
                               data-bs-toggle="tooltip"

@@ -57,11 +57,12 @@
     {* Calendar: first on narrow screens, right column on large screens *}
     <div class="col-lg-4 order-1 order-lg-2">
         {include 'partials/monthCalendar.latte',
-            month:         $month,
-            previousMonth: $previousMonth,
-            nextMonth:     $nextMonth,
-            currentMonth:  $currentMonth,
-            eventDays:     $eventDays,
+            month:          $month,
+            previousMonth:  $previousMonth,
+            nextMonth:      $nextMonth,
+            currentMonth:   $currentMonth,
+            eventDays:      $eventDays,
+            registeredDays: $registeredDays,
         }
 
         {* Large screens: legend under the calendar *}

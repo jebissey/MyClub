@@ -31,6 +31,7 @@ final class EventMonthController extends AbstractController
         $viewModel = new EventMonthEventsViewModel(
             events: $this->eventListDataHelper->getMonthEvents($connectedUser->person, $monthStart),
             eventDays: $this->eventListDataHelper->getMonthEventDays($monthStart),
+            registeredDays: $this->eventListDataHelper->getMonthRegisteredDays($connectedUser->person, $monthStart),
             person: $connectedUser->person,
             eventTypes: $this->eventLookupDataHelper->getActiveEventTypes(),
             needTypes: $this->eventLookupDataHelper->getNeedTypes(),

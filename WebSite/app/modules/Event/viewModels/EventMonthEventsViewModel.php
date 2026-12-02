@@ -16,6 +16,7 @@ final readonly class EventMonthEventsViewModel extends LayoutViewModel
     /**
      * @param list<EventListRow> $events Events of the displayed month the visitor can register to.
      * @param array<string, int> $eventDays Number of events per day (Y-m-d), all events included.
+     * @param list<string> $registeredDays Days (Y-m-d) on which the visitor is registered to at least one event.
      * @param list<EventTypeRow> $eventTypes
      * @param list<NeedTypeRow> $needTypes
      * @param list<EventAttributeRow> $eventAttributes
@@ -25,6 +26,7 @@ final readonly class EventMonthEventsViewModel extends LayoutViewModel
     public function __construct(
         public array $events,
         public array $eventDays,
+        public array $registeredDays,
         public ?Person $person,
         public array $eventTypes,
         public array $needTypes,
