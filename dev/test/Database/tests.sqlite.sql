@@ -2931,7 +2931,7 @@ where Id = 100','[{"Notepad":"<p>my human resources notes<\/p>"}]'),
  (3726,1,4310,'POST','/user/preferences',NULL,'[]','{"email":"user@myclub.foo","password":"user1234" }','200','SELECT Preferences 
 From Member 
 Where Id = 100','[{"Preferences":"\"\""}]'),
- (3727,1,4330,'GET','/user/presentation/16',NULL,NULL,'{"email":"user@myclub.foo","password":"user1234" }','400',NULL,NULL),
+ (3727,1,4330,'GET','/user/presentation/100',NULL,NULL,'{"email":"user@myclub.foo","password":"user1234" }','200',NULL,NULL),
  (3728,1,4340,'GET','/user/presentation/edit',NULL,NULL,'{"email":"user@myclub.foo","password":"user1234" }','200',NULL,NULL),
  (3729,1,4350,'POST','/user/presentation/edit',NULL,'{"content": "<p>it''s me at Dijon under the gate<\/p>", "location": "47.323270217558374,5.0347450375556955"}','{"email":"user@myclub.foo","password":"user1234" }','200','SELECT Presentation, Location 
 From Member 
@@ -5255,16 +5255,16 @@ WHERE i.Id = 15','[{"FirstName":"first name updated","LastName":"last name updat
  (6313,1,1750,'GET','/api/loan/records',NULL,NULL,'{"email":"user@myclub.foo","password":"user1234" }','403',NULL,NULL),
  (6314,1,1760,'GET','/api/loan/reservation/1',NULL,NULL,'{"email":"user@myclub.foo","password":"user1234" }','400',NULL,NULL),
  (6315,1,1770,'POST','/api/loan/reservation/cancel/1',NULL,'{}','{"email":"user@myclub.foo","password":"user1234" }','400',NULL,NULL),
- (6316,1,1780,'POST','/api/loan/reservation/save',NULL,'{}','{"email":"user@myclub.foo","password":"user1234" }','400',NULL,NULL),
+ (6316,1,1780,'POST','/api/loan/reservation/save',NULL,'{"itemId":1,"reservationDate":"2026-12-15","startTime":"10:00","endTime":"12:00","quantity":1}','{"email":"user@myclub.foo","password":"user1234" }','400',NULL,NULL),
  (6317,1,1790,'GET','/api/loan/reservations',NULL,NULL,'{"email":"user@myclub.foo","password":"user1234" }','403',NULL,NULL),
  (6318,1,1820,'POST','/api/media/editImage',NULL,'{}','{"email":"user@myclub.foo","password":"user1234" }','403',NULL,NULL),
- (6319,1,1890,'POST','/api/message/delete-image',NULL,'{}','{"email":"user@myclub.foo","password":"user1234" }','400',NULL,NULL),
+ (6319,1,1890,'POST','/api/message/delete-image',NULL,'{"messageId":1}','{"email":"user@myclub.foo","password":"user1234" }','400',NULL,NULL),
  (6320,1,2000,'POST','/api/notification/send',NULL,'{}','{"email":"user@myclub.foo","password":"user1234" }','403',NULL,NULL),
  (6322,1,2010,'POST','/api/order/reply',NULL,'{}','{"email":"user@myclub.foo","password":"user1234" }','400',NULL,NULL),
  (6323,1,2020,'GET','/api/order/reply/1',NULL,NULL,'{"email":"user@myclub.foo","password":"user1234" }','400',NULL,NULL),
  (6324,1,2030,'GET','/api/participants/supplies',NULL,NULL,'{"email":"user@myclub.foo","password":"user1234" }','400',NULL,NULL),
- (6325,1,2050,'POST','/api/push-subscription',NULL,'{}','{"email":"user@myclub.foo","password":"user1234" }','400',NULL,NULL),
- (6326,1,2060,'POST','/api/push-subscription/delete',NULL,'{}','{"email":"user@myclub.foo","password":"user1234" }','400',NULL,NULL),
+ (6325,1,2050,'POST','/api/push-subscription',NULL,'{"endpoint":"https://fcm.googleapis.com/fcm/send/example-endpoint","auth":"authKeyExample123","p256dh":"BNcRd8ExampleP256dhKeyForTestingPurposesOnly"}','{"email":"user@myclub.foo","password":"user1234" }','201',NULL,NULL),
+ (6326,1,2060,'POST','/api/push-subscription/delete',NULL,'{"endpoint":"https://fcm.googleapis.com/fcm/send/example-endpoint"}','{"email":"user@myclub.foo","password":"user1234" }','200',NULL,NULL),
  (6327,1,2110,'POST','/api/translator/save',NULL,'{}','{"email":"user@myclub.foo","password":"user1234" }','403',NULL,NULL),
  (6329,1,2120,'GET','/api/visitor-insights/creation-time-distribution',NULL,NULL,'{"email":"user@myclub.foo","password":"user1234" }','400',NULL,NULL),
  (6330,1,2130,'GET','/api/visitor-insights/creation-time-trend',NULL,NULL,'{"email":"user@myclub.foo","password":"user1234" }','400',NULL,NULL),
@@ -5356,7 +5356,6 @@ WHERE i.Id = 15','[{"FirstName":"first name updated","LastName":"last name updat
  (6418,1,4220,'GET','/user/messages',NULL,NULL,'{"email":"user@myclub.foo","password":"user1234" }','200',NULL,NULL),
  (6419,1,4280,'GET','/user/notifications',NULL,NULL,'{"email":"user@myclub.foo","password":"user1234" }','200',NULL,NULL),
  (6420,1,4290,'POST','/user/notifications',NULL,'{}','{"email":"user@myclub.foo","password":"user1234" }','200',NULL,NULL),
- (6421,1,4320,'GET','/user/presentation/1',NULL,NULL,'{"email":"user@myclub.foo","password":"user1234" }','400',NULL,NULL),
  (6422,1,4460,'GET','/visitorsGraf/help',NULL,NULL,'{"email":"user@myclub.foo","password":"user1234" }','200',NULL,NULL),
  (6423,1,NULL,'PUT','/api/event-availabilities/slot-events',NULL,NULL,NULL,'405',NULL,NULL),
  (6424,1,NULL,'GET','/api/event-availabilities/slot-events',NULL,NULL,'{"email":"webmaster@myclub.foo","password":"admin1234" }','403',NULL,NULL),
@@ -5656,7 +5655,6 @@ ORDER BY i.Id','[{"Id":1,"Email":"webmaster@myclub.foo","Password":"e427c26faca9
  (6718,1,NULL,'GET','/emails/article/1',NULL,NULL,NULL,'403',NULL,NULL),
  (6719,1,NULL,'GET','/person/delete/1',NULL,NULL,NULL,'403',NULL,NULL),
  (6720,1,NULL,'GET','/registration/groups/1',NULL,NULL,NULL,'403',NULL,NULL),
- (6721,1,NULL,'GET','/user/presentation/16',NULL,NULL,NULL,'403',NULL,NULL),
  (6722,1,NULL,'POST','/person/edit/99',NULL,'{"email": "foo@myclub.foo", "fake": "Simple", "lastName": "user"}',NULL,'403',NULL,NULL),
  (6723,1,NULL,'GET','/availabilities',NULL,NULL,NULL,'403',NULL,NULL),
  (6724,1,NULL,'GET','/astronomy',NULL,NULL,NULL,'200',NULL,NULL),
@@ -6479,5 +6477,6 @@ ORDER BY i.Id','[{"Id":1,"Email":"webmaster@myclub.foo"},{"Id":2,"Email":"person
  (7531,1,NULL,'GET','/monthEvents/help',NULL,NULL,'{"email":"loanManager@myclub.foo","password":"loanM1234" }','200',NULL,NULL),
  (7532,1,NULL,'GET','/monthEvents/help',NULL,NULL,'{"email":"exerciseDesigner@myclub.foo","password":"exerciseD1234" }','200',NULL,NULL),
  (7533,1,NULL,'GET','/monthEvents/help',NULL,NULL,NULL,'200',NULL,NULL),
- (7534,1,NULL,'GET','/monthEvents/help','','','{"email":"backup@myclub.foo","password":"backup1234"}','200','','');
+ (7534,1,NULL,'GET','/monthEvents/help','','','{"email":"backup@myclub.foo","password":"backup1234"}','200','',''),
+ (7535,1,4329,'POST','/user/presentation/edit',NULL,'{"content": "content","inPresentationDirectory": 1}','{"email":"user@myclub.foo","password":"user1234" }','200',NULL,'[{"Presentation":"<p>it''s me at Dijon under the gate<\/p>","Location":"47.323270217558374,5.0347450375556955"}]');
 COMMIT;
