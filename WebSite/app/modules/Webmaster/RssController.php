@@ -6,6 +6,7 @@ namespace app\modules\Webmaster;
 
 use DateInterval;
 use DateTime;
+use DateTimeImmutable;
 use app\helpers\Application;
 use app\helpers\WebApp;
 use app\models\ArticleDataHelper;
@@ -47,8 +48,10 @@ final class RssController extends AbstractController
         $feedUrl         = $baseUrl . "events-rss.xml";
         $feedDescription = "Calendrier des événements et activités du club";
 
-        $weeklyEvents = $this->eventListDataHelper->getNextWeekEvents();
-        $events       = $this->flattenWeeklyEvents($weeklyEvents);
+        // The feed always covers the three weeks starting with the current one
+        $currentWeekStart = new DateTimeImmutable('monday this week midnight');
+        $weeklyEvents     = $this->eventListDataHelper->getNextWeekEvents($currentWeekStart);
+        $events           = $this->flattenWeeklyEvents($weeklyEvents);
 
         $this->sendRssHeaders();
         echo $this->generateEventsRSS($events, $siteTitle, $siteUrl, $feedUrl, $feedDescription);

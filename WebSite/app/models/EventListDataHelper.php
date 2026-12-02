@@ -6,6 +6,7 @@ namespace app\models;
 
 use DateInterval;
 use DateTime;
+use DateTimeImmutable;
 use PDO;
 use stdClass;
 use app\enums\EventAudience;
@@ -36,9 +37,9 @@ final class EventListDataHelper extends Data
     }
 
     /** @return list<EventAttributeRow> */
-    public function getAttributesForNextWeekEvents(): array
+    public function getAttributesForNextWeekEvents(DateTimeImmutable $firstWeekStart): array
     {
-        [$startOfCurrentWeek, $endOfThirdWeek] = $this->getDatesOfThreeWeeks();
+        [$startOfCurrentWeek, $endOfThirdWeek] = $this->getDatesOfThreeWeeks($firstWeekStart);
         $sql = "
             SELECT DISTINCT
                 a.Id,
@@ -122,6 +123,98 @@ final class EventListDataHelper extends Data
         return array_map(static fn(object $row): GuestEventRow => GuestEventRow::fromStdClass($row), $rows);
     }
 
+    /**
+     * Events of the given month the visitor can register to
+     * (same visibility rules as getNextEvents(), but past events are included).
+     *
+     * @return list<EventListRow>
+     */
+    public function getMonthEvents(?Person $person, DateTimeImmutable $monthStart): array
+    {
+        $params = [
+            ':personId' => $person->id ?? 0,
+            ':start'    => $monthStart->format('Y-m-d H:i:s'),
+            ':end'      => $monthStart->modify('first day of next month')->format('Y-m-d H:i:s'),
+        ];
+
+        $sql = "
+            SELECT
+                e.*,
+                et.Name AS EventTypeName,
+                et.IdGroup AS EventTypeIdGroup,
+                p.Id AS Booked,
+                COUNT(m.Id) AS MessageCount
+            FROM Event e
+            LEFT JOIN EventType et ON e.IdEventType = et.Id
+            LEFT JOIN Participant p
+                ON e.Id = p.IdEvent
+                AND p.IdIndividual = :personId
+            LEFT JOIN Message m
+                ON m.EventId = e.Id
+                AND m.\"From\" = 'User'
+            WHERE datetime(replace(e.StartTime, 'T', ' ')) >= :start
+                AND datetime(replace(e.StartTime, 'T', ' ')) < :end
+                AND et.Inactivated = 0
+        ";
+
+        // Visibility: anonymous visitors only see public events without group
+        if ($person === null) {
+            $sql .= " AND e.Audience = :audience AND et.IdGroup IS NULL";
+            $params[':audience'] = EventAudience::ForAll->value;
+        } else {
+            $sql .= " AND (et.IdGroup IS NULL OR et.IdGroup IN (
+                SELECT IdGroup
+                FROM MemberGroup
+                WHERE IdMember = :personId
+            ))";
+        }
+
+        $sql .= " GROUP BY e.Id ORDER BY datetime(replace(e.StartTime, 'T', ' '))";
+
+        $stmt = $this->pdo->prepare($sql);
+        $stmt->execute($params);
+        /** @var array<int, stdClass> $rows */
+        $rows = $stmt->fetchAll(PDO::FETCH_OBJ);
+
+        return $this->events($rows);
+    }
+
+    /**
+     * Number of events per day for the given month, whatever the audience
+     * (same scope as the weekly calendar). Canceled events are not counted.
+     *
+     * @return array<string, int> Keys are dates formatted as Y-m-d
+     */
+    public function getMonthEventDays(DateTimeImmutable $monthStart): array
+    {
+        $sql = "
+            SELECT
+                substr(replace(e.StartTime, 'T', ' '), 1, 10) AS Day,
+                COUNT(e.Id) AS EventCount
+            FROM Event e
+            INNER JOIN EventType et ON e.IdEventType = et.Id
+            WHERE datetime(replace(e.StartTime, 'T', ' ')) >= :start
+              AND datetime(replace(e.StartTime, 'T', ' ')) < :end
+              AND et.Inactivated = 0
+              AND COALESCE(e.Canceled, 0) = 0
+            GROUP BY Day
+        ";
+        $stmt = $this->pdo->prepare($sql);
+        $stmt->execute([
+            ':start' => $monthStart->format('Y-m-d H:i:s'),
+            ':end'   => $monthStart->modify('first day of next month')->format('Y-m-d H:i:s'),
+        ]);
+        /** @var list<stdClass> $rows */
+        $rows = $stmt->fetchAll(PDO::FETCH_OBJ);
+
+        $days = [];
+        foreach ($rows as $row) {
+            $days[To::str($row->Day)] = To::int($row->EventCount);
+        }
+
+        return $days;
+    }
+
     /** @return list<EventListRow> */
     private function getNextEvents(
         ?Person $person,
@@ -188,9 +281,9 @@ final class EventListDataHelper extends Data
     }
 
     /** @return list<CalendarWeekRow> */
-    public function getNextWeekEvents(): array
+    public function getNextWeekEvents(DateTimeImmutable $firstWeekStart): array
     {
-        [$startOfCurrentWeek, $endOfThirdWeek] = $this->getDatesOfThreeWeeks();
+        [$startOfCurrentWeek, $endOfThirdWeek] = $this->getDatesOfThreeWeeks($firstWeekStart);
         $sep = 'char(31)';
         $sql = "
             SELECT
@@ -260,6 +353,7 @@ final class EventListDataHelper extends Data
 
         return $weeks;
     }
+
 
     /** @return list<EventListRow> */
     private function getPassedEvents(
@@ -416,18 +510,19 @@ final class EventListDataHelper extends Data
         return $totalMinutes . 'min';
     }
 
-    /** @return array{0: DateTime, 1: DateTime} */
-    private function getDatesOfThreeWeeks(): array
+    /**
+     * Bounds of the three displayed weeks, starting at the given Monday.
+     *
+     * @return array{0: DateTime, 1: DateTime}
+     */
+    private function getDatesOfThreeWeeks(DateTimeImmutable $firstWeekStart): array
     {
-        $today = new DateTime();
-        $startOfCurrentWeek = clone $today;
-        $dayOfWeek = (int)$startOfCurrentWeek->format('N'); // 1=Monday, 7=Sunday
-        $startOfCurrentWeek->sub(new DateInterval('P' . ($dayOfWeek - 1) . 'D'));
-        $startOfCurrentWeek->setTime(0, 0, 0);
-        $endOfThirdWeek = clone $startOfCurrentWeek;
-        $endOfThirdWeek->add(new DateInterval('P20D'));
-        $endOfThirdWeek->setTime(23, 59, 59);
-        return [$startOfCurrentWeek, $endOfThirdWeek];
+        $startOfFirstWeek = DateTime::createFromImmutable($firstWeekStart)->setTime(0, 0, 0);
+        $endOfThirdWeek = (clone $startOfFirstWeek)
+            ->add(new DateInterval('P20D'))
+            ->setTime(23, 59, 59);
+
+        return [$startOfFirstWeek, $endOfThirdWeek];
     }
 
     private function getEventMessagesCount(int $eventId, string $from): int|false

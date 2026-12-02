@@ -32,6 +32,7 @@ use app\config\routes\EventEmail;
 use app\config\routes\EventGuest;
 use app\config\routes\EventList;
 use app\config\routes\EventManager;
+use app\config\routes\EventMonth;
 use app\config\routes\EventNeed;
 use app\config\routes\EventNeedApi;
 use app\config\routes\EventNeedTypeApi;
@@ -288,6 +289,7 @@ final class Routes
             new EventGuest($this->controllerFactory),
             new EventList($this->controllerFactory),
             new EventManager($this->controllerFactory),
+            new EventMonth($this->controllerFactory),
             new EventNeed($this->controllerFactory),
             new EventNeedApi($this->apiFactory),
             new EventNeedTypeApi($this->apiFactory),

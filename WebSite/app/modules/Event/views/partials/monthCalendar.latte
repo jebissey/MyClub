@@ -1,0 +1,89 @@
+{* Monthly calendar card.
+   Parameters:
+     $month         displayed month (Y-m)
+     $previousMonth previous month (Y-m)
+     $nextMonth     next month (Y-m)
+     $currentMonth  current month (Y-m)
+     $eventDays     number of events per day (Y-m-d => int) *}
+{var $monthStart = new DateTimeImmutable($month . '-01')}
+{var $monthNumber = (int) $monthStart->format('n')}
+{var $daysInMonth = (int) $monthStart->format('t')}
+{* Number of empty cells before the 1st (Monday first) *}
+{var $firstWeekday = (int) $monthStart->format('N') - 1}
+{var $today = date('Y-m-d')}
+
+<div class="card">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <a href="?month={$previousMonth}" class="btn btn-sm btn-outline-secondary"
+           data-bs-toggle="tooltip" title="{='events.month.previous'|translate}">&lsaquo;</a>
+        <strong>
+            {switch $monthNumber}
+                {case 1}{='events.month.name.1'|translate}
+                {case 2}{='events.month.name.2'|translate}
+                {case 3}{='events.month.name.3'|translate}
+                {case 4}{='events.month.name.4'|translate}
+                {case 5}{='events.month.name.5'|translate}
+                {case 6}{='events.month.name.6'|translate}
+                {case 7}{='events.month.name.7'|translate}
+                {case 8}{='events.month.name.8'|translate}
+                {case 9}{='events.month.name.9'|translate}
+                {case 10}{='events.month.name.10'|translate}
+                {case 11}{='events.month.name.11'|translate}
+                {case 12}{='events.month.name.12'|translate}
+            {/switch}
+            {$monthStart->format('Y')}
+        </strong>
+        <a href="?month={$nextMonth}" class="btn btn-sm btn-outline-secondary"
+           data-bs-toggle="tooltip" title="{='events.month.next'|translate}">&rsaquo;</a>
+    </div>
+
+    <table class="table table-sm table-bordered text-center align-middle mb-0">
+        <thead class="table-light">
+            <tr>
+            {var $startOfWeek = new DateTime('monday this week')}
+            {for $i = 0; $i < 7; $i++}
+                {var $headerDay = (clone $startOfWeek)->modify("+$i days")}
+                <th class="small">{$headerDay|dayName|truncate:3, ''}</th>
+            {/for}
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+            {for $i = 0; $i < $firstWeekday; $i++}
+                <td></td>
+            {/for}
+            {for $day = 1; $day <= $daysInMonth; $day++}
+                {var $dateKey = sprintf('%s-%02d', $month, $day)}
+                {var $dayEventCount = $eventDays[$dateKey] ?? 0}
+                <td class="p-1{if $dateKey === $today} bg-warning-subtle border border-warning border-2{/if}">
+                    <div class="small">{$day}</div>
+                    {if $dayEventCount > 0}
+                        <span class="d-inline-block p-1 bg-primary rounded-circle"
+                              data-bs-toggle="tooltip"
+                              title="{='events.month.has_events'|translate} ({$dayEventCount})">
+                            <span class="visually-hidden">{='events.month.has_events'|translate} ({$dayEventCount})</span>
+                        </span>
+                    {else}
+                        {* Invisible placeholder keeps all cells at the same height *}
+                        <span class="d-inline-block p-1 invisible"></span>
+                    {/if}
+                </td>
+                {if ($firstWeekday + $day) % 7 === 0 && $day < $daysInMonth}
+            </tr>
+            <tr>
+                {/if}
+            {/for}
+            {var $trailingCells = (7 - (($firstWeekday + $daysInMonth) % 7)) % 7}
+            {for $i = 0; $i < $trailingCells; $i++}
+                <td></td>
+            {/for}
+            </tr>
+        </tbody>
+    </table>
+
+    {if $month !== $currentMonth}
+    <div class="card-footer text-center">
+        <a href="?month={$currentMonth}" class="small">{='events.month.current'|translate}</a>
+    </div>
+    {/if}
+</div>

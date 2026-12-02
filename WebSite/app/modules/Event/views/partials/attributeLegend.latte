@@ -1,0 +1,14 @@
+<div class="p-3 bg-light border rounded">
+    <h5>{='attribute_details'|translate}</h5>
+    <ul class="list-group">
+        {foreach $attributes as $attribute}
+            <li class="list-group-item d-flex align-items-center">
+                <span class="me-2 d-inline-block rounded border"
+                      style="width:20px; height:20px; background-color:{$attribute->color|noescape};"></span>
+                <span>
+                    <strong>{$attribute->name}</strong> : {$attribute->detail}
+                </span>
+            </li>
+        {/foreach}
+    </ul>
+</div>

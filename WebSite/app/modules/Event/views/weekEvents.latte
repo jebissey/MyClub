@@ -11,6 +11,22 @@
     <h1 class="mb-4">{='events.calendar.heading'|translate}</h1>
 
     {if count($events) > 0}
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <a href="?week={$previousWeek}" class="btn btn-sm btn-outline-secondary"
+           data-bs-toggle="tooltip" title="{='events.calendar.previous_week'|translate}">&lsaquo;</a>
+        <div class="text-center">
+            <strong>{$events[0]->weekStart} - {$events[count($events) - 1]->weekEnd}</strong>
+            {if $firstWeek !== $currentWeek}
+            <div>
+                <a href="?week={$currentWeek}" class="small">{='events.calendar.current_week'|translate}</a>
+            </div>
+            {/if}
+        </div>
+        <a href="?week={$nextWeek}" class="btn btn-sm btn-outline-secondary"
+           data-bs-toggle="tooltip" title="{='events.calendar.next_week'|translate}">&rsaquo;</a>
+    </div>
+
     <div class="table-responsive">
         <table class="table table-bordered table-sm align-middle">
             <thead class="table-light">

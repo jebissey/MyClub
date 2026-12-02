@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace app\modules\Event;
 
+use DateTimeImmutable;
 use app\enums\EventSearchMode;
 use app\enums\FilterInputRule;
 use app\enums\Period;
@@ -122,11 +123,18 @@ final class EventListController extends AbstractController
             return;
         }
 
+        $query = $this->flight->request()->query->getData();
+        $firstWeekStart = $this->resolveFirstWeekStart($query['week'] ?? null);
+
         $viewModel = new EventWeekEventsViewModel(
-            events: $this->eventListDataHelper->getNextWeekEvents(),
+            events: $this->eventListDataHelper->getNextWeekEvents($firstWeekStart),
             eventTypes: $this->eventLookupDataHelper->getActiveEventTypes(),
             eventAttributes: $this->eventLookupDataHelper->getAllAttributes(),
-            attributes: $this->eventListDataHelper->getAttributesForNextWeekEvents(),
+            attributes: $this->eventListDataHelper->getAttributesForNextWeekEvents($firstWeekStart),
+            firstWeek: $firstWeekStart->format('Y-m-d'),
+            previousWeek: $firstWeekStart->modify('-1 week')->format('Y-m-d'),
+            nextWeek: $firstWeekStart->modify('+1 week')->format('Y-m-d'),
+            currentWeek: $this->currentWeekStart()->format('Y-m-d'),
             layoutParams: $this->getAllParams([]),
         );
 
@@ -147,5 +155,27 @@ final class EventListController extends AbstractController
                 'previousPage' => true,
             ]
         );
+    }
+
+    /**
+     * Returns the Monday (midnight) of the week containing the requested date,
+     * or of the current week when the parameter is missing or invalid.
+     */
+    private function resolveFirstWeekStart(mixed $value): DateTimeImmutable
+    {
+        if (is_string($value) && preg_match('/^\d{4}-\d{2}-\d{2}$/', $value) === 1) {
+            $date = DateTimeImmutable::createFromFormat('!Y-m-d', $value);
+            // Reject impossible dates such as 2026-02-31, which PHP would roll over
+            if ($date !== false && $date->format('Y-m-d') === $value) {
+                return $date->modify('monday this week');
+            }
+        }
+
+        return $this->currentWeekStart();
+    }
+
+    private function currentWeekStart(): DateTimeImmutable
+    {
+        return new DateTimeImmutable('monday this week midnight');
     }
 }

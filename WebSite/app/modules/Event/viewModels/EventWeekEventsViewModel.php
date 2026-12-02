@@ -16,6 +16,10 @@ final readonly class EventWeekEventsViewModel extends LayoutViewModel
      * @param list<EventTypeRow> $eventTypes
      * @param list<EventAttributeRow> $eventAttributes
      * @param list<EventAttributeRow> $attributes
+     * @param string $firstWeek Monday of the first displayed week (Y-m-d).
+     * @param string $previousWeek Monday of the week before the first displayed one (Y-m-d).
+     * @param string $nextWeek Monday of the week after the first displayed one (Y-m-d).
+     * @param string $currentWeek Monday of the current week (Y-m-d).
      * @param array<string, mixed> $layoutParams Full output of Params::getAll().
      */
     public function __construct(
@@ -23,6 +27,10 @@ final readonly class EventWeekEventsViewModel extends LayoutViewModel
         public array $eventTypes,
         public array $eventAttributes,
         public array $attributes,
+        public string $firstWeek,
+        public string $previousWeek,
+        public string $nextWeek,
+        public string $currentWeek,
         array $layoutParams = []
     ) {
         parent::__construct(

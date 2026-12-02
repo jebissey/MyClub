@@ -7,7 +7,6 @@ namespace test\Infrastructure;
 use CURLFile;
 use CurlHandle;
 use RuntimeException;
-use app\helpers\To;
 use test\Core\ValueObjects\HttpResponse;
 use test\Core\ValueObjects\TestConfiguration;
 use test\Interfaces\HttpClientInterface;
@@ -57,7 +56,7 @@ final class CurlHttpClient implements HttpClientInterface
                         throw new RuntimeException('Unable to create the temporary file to upload');
                     }
                     $tempFiles[] = $tempFile;
-                    $fields[To::str($field)] = new CURLFile($tempFile, 'application/octet-stream', To::str($fileName));
+                    $fields[$this->str($field)] = new CURLFile($tempFile, 'application/octet-stream', $this->str($fileName));
                 }
                 $curlOptions[CURLOPT_POSTFIELDS] = $fields; // an array makes cURL send multipart/form-data
             } elseif (isset($options['postfields'])) {
@@ -190,6 +189,11 @@ final class CurlHttpClient implements HttpClientInterface
         }
 
         return $curlOptions;
+    }
+
+    private function str(mixed $value, string $default = ''): string
+    {
+        return is_scalar($value) ? (string) $value : $default;
     }
 
     #endregion
