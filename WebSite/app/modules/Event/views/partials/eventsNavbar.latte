@@ -19,12 +19,12 @@
     'month' => ['href' => '/monthEvents', 'label' => $monthLabel],
 ]}
 
-<div class="container-fluid d-flex align-items-center">
-    <div class="d-flex align-items-center">
+<div class="container-fluid d-flex align-items-center overflow-x-auto">
+    <div class="d-flex align-items-center flex-shrink-0">
         {include '../../../Common/views/navbar/_userLeft.latte'}
     </div>
 
-    <div class="ms-auto d-flex align-items-center gap-2 mt-2">
+    <div class="ms-auto d-flex align-items-center gap-2 mt-2 flex-shrink-0">
         <select class="form-select w-auto"
                 aria-label="{='events.view.select'|translate}"
                 onchange="window.location.href = this.value;">
