@@ -136,6 +136,10 @@ final class EventListController extends AbstractController
             nextWeek: $firstWeekStart->modify('+1 week')->format('Y-m-d'),
             currentWeek: $this->currentWeekStart()->format('Y-m-d'),
             layoutParams: $this->getAllParams([]),
+            needTypes: $this->eventLookupDataHelper->getNeedTypes(),
+            duplicateModeToday: Period::Today->value,
+            duplicateModeTomorrow: Period::Tomorrow->value,
+            duplicateModeNextWeek: Period::NextWeek->value,
         );
 
         $this->views->render('Event/views/weekEvents.latte', $viewModel);

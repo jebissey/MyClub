@@ -1,15 +1,24 @@
 {* Shared navigation bar of the three events views (list, week, month).
    Parameters:
-     $currentView      list | week | month
-     $previousHref     link of the "previous" button
-     $nextHref         link of the "next" button
-     $todayHref        link of the "back to now" button
-     $previousTitle    tooltip of the "previous" button
-     $nextTitle        tooltip of the "next" button
-     $todayTitle       tooltip of the "back to now" button
-     $helpHref         contextual help page of the view
-     $showCreateButton shows the "create event" button
-     $navbarIconColor  color of the help icon *}
+     $currentView     list | week | month
+     $previousHref    link of the "previous" button
+     $nextHref        link of the "next" button
+     $todayHref       link of the "back to now" button
+     $previousTitle   tooltip of the "previous" button
+     $nextTitle       tooltip of the "next" button
+     $todayTitle      tooltip of the "back to now" button
+     $helpHref        contextual help page of the view
+     $isEventManager  shows the "create event" button
+     $navbarIconColor color of the help icon *}
+{capture $listLabel}{='events.view.list'|translate}{/capture}
+{capture $weekLabel}{='events.view.week'|translate}{/capture}
+{capture $monthLabel}{='events.view.month'|translate}{/capture}
+{var $views = [
+    'list'  => ['href' => '/nextEvents',  'label' => $listLabel],
+    'week'  => ['href' => '/weekEvents',  'label' => $weekLabel],
+    'month' => ['href' => '/monthEvents', 'label' => $monthLabel],
+]}
+
 <div class="container-fluid d-flex align-items-center">
     <div class="d-flex align-items-center">
         {include '../../../Common/views/navbar/_userLeft.latte'}
@@ -19,9 +28,9 @@
         <select class="form-select w-auto"
                 aria-label="{='events.view.select'|translate}"
                 onchange="window.location.href = this.value;">
-            <option value="/nextEvents" {if $currentView === 'list'}selected{/if}>{='events.view.list'|translate}</option>
-            <option value="/weekEvents" {if $currentView === 'week'}selected{/if}>{='events.view.week'|translate}</option>
-            <option value="/monthEvents" {if $currentView === 'month'}selected{/if}>{='events.view.month'|translate}</option>
+            {foreach $views as $viewName => $view}
+                <option value="{$view['href']}" {if $viewName === $currentView}selected{/if}>{$view['label']}</option>
+            {/foreach}
         </select>
         <a href="{$previousHref}" class="btn btn-light border border-2 border-white shadow fw-bold fs-5"
            data-bs-toggle="tooltip" title="{$previousTitle}">&lsaquo;</a>
@@ -29,7 +38,7 @@
            data-bs-toggle="tooltip" title="{$nextTitle}">&rsaquo;</a>
         <a href="{$todayHref}" class="btn btn-warning border border-2 border-white shadow fw-bold fs-5"
            data-bs-toggle="tooltip" title="{$todayTitle}">&raquo;</a>
-        {if $showCreateButton}
+        {if $isEventManager}
             <button type="button" class="btn btn-primary border border-2 border-white shadow fs-5" id="createEventBtn">
                 <i class="bi bi-plus-lg"></i>
             </button>

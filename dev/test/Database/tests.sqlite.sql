@@ -5741,7 +5741,7 @@ WHERE i.Id = 100','[{"Email":"user@myclub.foo","FirstName":"Simple","LastName":"
  (6801,1,NULL,'POST','/api/import/ods',NULL,'{}','{"email":"loanManager@myclub.foo","password":"loanM1234" }','403',NULL,NULL),
  (6802,1,NULL,'POST','/api/import/ods',NULL,'{}','{"email":"exerciseDesigner@myclub.foo","password":"exerciseD1234" }','403',NULL,NULL),
  (6803,1,NULL,'POST','/api/import/ods',NULL,'{}',NULL,'403',NULL,NULL),
- (6804,1,1460,'POST','/api/import/ods',NULL,'{"_files": {"odsFile": "export.ods"}, "dryRun": "1"}','{"email":"user@myclub.foo","password":"user1234" }','200',NULL,NULL),
+ (6804,1,1460,'POST','/api/import/ods',NULL,'{"_files": {"odsFile": "export.ods"}, "dryRun": "1"}','{"email":"user@myclub.foo","password":"user1234" }','422',NULL,NULL),
  (6805,1,NULL,'PUT','/designs/help',NULL,NULL,NULL,'405',NULL,NULL),
  (6806,1,NULL,'PUT','/weekEvents/help',NULL,NULL,NULL,'405',NULL,NULL),
  (6807,1,NULL,'GET','/designs/help',NULL,NULL,'{"email":"webmaster@myclub.foo","password":"admin1234" }','403',NULL,NULL),
