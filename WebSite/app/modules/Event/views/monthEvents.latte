@@ -15,25 +15,22 @@
 {/block}
 
 {block navbar}
-<div class="container-fluid d-flex align-items-center">
-    <div class="d-flex align-items-center">
-        {include '../../Common/views/navbar/_userLeft.latte'}
-    </div>
-    {if $isEventManager}
-    <div class="ms-auto d-flex gap-2 mt-2">
-        <button type="button" class="btn btn-primary border border-2 border-white shadow fs-5" id="createEventBtn">
-            <i class="bi bi-plus-lg"></i>
-        </button>
-    </div>
-    {/if}
-    <div class="d-flex align-items-center gap-3 ms-auto">
-        <a href="/monthEvents/help"
-           data-bs-toggle="tooltip"
-           title="{='contextual_help'|translate}">
-            <i class="bi bi-question-circle-fill fs-2" style="color: {$navbarIconColor|noescape};"></i>
-        </a>
-    </div>
-</div>
+{capture $previousTitle}{='events.month.previous'|translate}{/capture}
+{capture $nextTitle}{='events.month.next'|translate}{/capture}
+{capture $todayTitle}{='events.month.current'|translate}{/capture}
+
+{include 'partials/eventsNavbar.latte',
+    currentView:      'month',
+    previousHref:     '?month=' . $previousMonth,
+    nextHref:         '?month=' . $nextMonth,
+    todayHref:        '?month=' . $currentMonth,
+    previousTitle:    $previousTitle,
+    nextTitle:        $nextTitle,
+    todayTitle:       $todayTitle,
+    helpHref:         '/monthEvents/help',
+    showCreateButton: $isEventManager,
+    navbarIconColor:  $navbarIconColor,
+}
 {/block}
 
 {block title}{='events.month.page_title'|translate}{/block}
@@ -58,9 +55,6 @@
     <div class="col-lg-4 order-1 order-lg-2">
         {include 'partials/monthCalendar.latte',
             month:          $month,
-            previousMonth:  $previousMonth,
-            nextMonth:      $nextMonth,
-            currentMonth:   $currentMonth,
             eventDays:      $eventDays,
             registeredDays: $registeredDays,
         }
@@ -148,7 +142,7 @@
                             {if $event->groupName !== ''}({$event->groupName}){/if}
                         </td>
                         <td class="{if $event->canceled}double-strike{/if}">
-                            {=$event->startTime|longDateTime}
+                            {=$event->startTime|shortDateTime}
                         </td>
                         <td>{$event->duration}</td>
                         <td>

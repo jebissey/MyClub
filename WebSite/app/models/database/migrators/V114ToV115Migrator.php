@@ -76,6 +76,16 @@ INSERT OR REPLACE INTO Languages (Name, en_US, fr_FR, pl_PL) VALUES
 -- Monthly calendar: day on which the visitor is registered to an event
 INSERT OR REPLACE INTO Languages (Name, en_US, fr_FR, pl_PL) VALUES
 ('events.month.registered', 'You are registered', 'Vous êtes inscrit(e)', 'Jesteś zapisany(-a)');
+
+-- Shared navigation bar of the events views
+INSERT OR REPLACE INTO Languages (Name, en_US, fr_FR, pl_PL) VALUES
+('events.view.select', 'Display', 'Affichage', 'Widok'),
+('events.view.list', 'List', 'Liste', 'Lista'),
+('events.view.week', 'Week', 'Semaine', 'Tydzień'),
+('events.view.month', 'Month', 'Mois', 'Miesiąc'),
+('events.list.earlier', 'Earlier events', 'Événements précédents', 'Wcześniejsze wydarzenia'),
+('events.list.later', 'Later events', 'Événements suivants', 'Późniejsze wydarzenia'),
+('events.list.upcoming', 'Upcoming events', 'Prochains événements', 'Nadchodzące wydarzenia');
 SQL);
 
         return 115;

@@ -1,9 +1,6 @@
 {* Monthly calendar card.
    Parameters:
      $month          displayed month (Y-m)
-     $previousMonth  previous month (Y-m)
-     $nextMonth      next month (Y-m)
-     $currentMonth   current month (Y-m)
      $eventDays      number of events per day (Y-m-d => int)
      $registeredDays days (Y-m-d) on which the visitor is registered to an event *}
 {var $monthStart = new DateTimeImmutable($month . '-01')}
@@ -14,28 +11,22 @@
 {var $today = date('Y-m-d')}
 
 <div class="card">
-    <div class="card-header d-flex justify-content-between align-items-center">
-        <a href="?month={$previousMonth}" class="btn btn-sm btn-outline-secondary"
-           data-bs-toggle="tooltip" title="{='events.month.previous'|translate}">&lsaquo;</a>
-        <strong>
-            {switch $monthNumber}
-                {case 1}{='events.month.name.1'|translate}
-                {case 2}{='events.month.name.2'|translate}
-                {case 3}{='events.month.name.3'|translate}
-                {case 4}{='events.month.name.4'|translate}
-                {case 5}{='events.month.name.5'|translate}
-                {case 6}{='events.month.name.6'|translate}
-                {case 7}{='events.month.name.7'|translate}
-                {case 8}{='events.month.name.8'|translate}
-                {case 9}{='events.month.name.9'|translate}
-                {case 10}{='events.month.name.10'|translate}
-                {case 11}{='events.month.name.11'|translate}
-                {case 12}{='events.month.name.12'|translate}
-            {/switch}
-            {$monthStart->format('Y')}
-        </strong>
-        <a href="?month={$nextMonth}" class="btn btn-sm btn-outline-secondary"
-           data-bs-toggle="tooltip" title="{='events.month.next'|translate}">&rsaquo;</a>
+    <div class="card-header text-center fw-bold">
+        {switch $monthNumber}
+            {case 1}{='events.month.name.1'|translate}
+            {case 2}{='events.month.name.2'|translate}
+            {case 3}{='events.month.name.3'|translate}
+            {case 4}{='events.month.name.4'|translate}
+            {case 5}{='events.month.name.5'|translate}
+            {case 6}{='events.month.name.6'|translate}
+            {case 7}{='events.month.name.7'|translate}
+            {case 8}{='events.month.name.8'|translate}
+            {case 9}{='events.month.name.9'|translate}
+            {case 10}{='events.month.name.10'|translate}
+            {case 11}{='events.month.name.11'|translate}
+            {case 12}{='events.month.name.12'|translate}
+        {/switch}
+        {$monthStart->format('Y')}
     </div>
 
     <table class="table table-sm table-bordered text-center align-middle mb-0">
@@ -90,10 +81,4 @@
             </tr>
         </tbody>
     </table>
-
-    {if $month !== $currentMonth}
-    <div class="card-footer text-center">
-        <a href="?month={$currentMonth}" class="small">{='events.month.current'|translate}</a>
-    </div>
-    {/if}
 </div>

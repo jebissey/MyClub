@@ -22403,7 +22403,14 @@ Jeśli konto istnieje, ale jest wyłączone, możesz je po prostu
  (2542,'events.calendar.previous_week','Previous week','Semaine précédente','Poprzedni tydzień'),
  (2543,'events.calendar.next_week','Next week','Semaine suivante','Następny tydzień'),
  (2544,'events.calendar.current_week','Current week','Semaine en cours','Bieżący tydzień'),
- (2545,'events.month.registered','You are registered','Vous êtes inscrit(e)','Jesteś zapisany(-a)');
+ (2545,'events.month.registered','You are registered','Vous êtes inscrit(e)','Jesteś zapisany(-a)'),
+ (2546,'events.view.select','Display','Affichage','Widok'),
+ (2547,'events.view.list','List','Liste','Lista'),
+ (2548,'events.view.week','Week','Semaine','Tydzień'),
+ (2549,'events.view.month','Month','Mois','Miesiąc'),
+ (2550,'events.list.earlier','Earlier events','Événements précédents','Wcześniejsze wydarzenia'),
+ (2551,'events.list.later','Later events','Événements suivants','Późniejsze wydarzenia'),
+ (2552,'events.list.upcoming','Upcoming events','Prochains événements','Nadchodzące wydarzenia');
 INSERT INTO "Member" VALUES (1,'e427c26faca947919b18b797bc143a35100e4de48c34b70b26202d3a7d8e51f7',NULL,NULL,'no',NULL,NULL,NULL,0,0,NULL,'2025-01-01',0,NULL,NULL,NULL,NULL,NULL,0,0,'',NULL,NULL,'{}');
 INSERT INTO "MemberGroup" VALUES (1,1,1);
 INSERT INTO "Metadata" VALUES (1,'MyClub',115,0,NULL,10,36,6,1000000,NULL,0,NULL,NULL);

@@ -1,0 +1,46 @@
+{* Shared navigation bar of the three events views (list, week, month).
+   Parameters:
+     $currentView      list | week | month
+     $previousHref     link of the "previous" button
+     $nextHref         link of the "next" button
+     $todayHref        link of the "back to now" button
+     $previousTitle    tooltip of the "previous" button
+     $nextTitle        tooltip of the "next" button
+     $todayTitle       tooltip of the "back to now" button
+     $helpHref         contextual help page of the view
+     $showCreateButton shows the "create event" button
+     $navbarIconColor  color of the help icon *}
+<div class="container-fluid d-flex align-items-center">
+    <div class="d-flex align-items-center">
+        {include '../../../Common/views/navbar/_userLeft.latte'}
+    </div>
+
+    <div class="ms-auto d-flex align-items-center gap-2 mt-2">
+        <select class="form-select w-auto"
+                aria-label="{='events.view.select'|translate}"
+                onchange="window.location.href = this.value;">
+            <option value="/nextEvents" {if $currentView === 'list'}selected{/if}>{='events.view.list'|translate}</option>
+            <option value="/weekEvents" {if $currentView === 'week'}selected{/if}>{='events.view.week'|translate}</option>
+            <option value="/monthEvents" {if $currentView === 'month'}selected{/if}>{='events.view.month'|translate}</option>
+        </select>
+        <a href="{$previousHref}" class="btn btn-light border border-2 border-white shadow fw-bold fs-5"
+           data-bs-toggle="tooltip" title="{$previousTitle}">&lsaquo;</a>
+        <a href="{$nextHref}" class="btn btn-light border border-2 border-white shadow fw-bold fs-5"
+           data-bs-toggle="tooltip" title="{$nextTitle}">&rsaquo;</a>
+        <a href="{$todayHref}" class="btn btn-warning border border-2 border-white shadow fw-bold fs-5"
+           data-bs-toggle="tooltip" title="{$todayTitle}">&raquo;</a>
+        {if $showCreateButton}
+            <button type="button" class="btn btn-primary border border-2 border-white shadow fs-5" id="createEventBtn">
+                <i class="bi bi-plus-lg"></i>
+            </button>
+        {/if}
+    </div>
+
+    <div class="d-flex align-items-center gap-3 ms-auto">
+        <a href="{$helpHref}"
+           data-bs-toggle="tooltip"
+           title="{='contextual_help'|translate}">
+            <i class="bi bi-question-circle-fill fs-2" style="color: {$navbarIconColor|noescape};"></i>
+        </a>
+    </div>
+</div>
