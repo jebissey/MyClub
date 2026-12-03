@@ -238,6 +238,25 @@ VALUES
   (3,'Event summary 3','Event description 3','Event location','2026-12-31T09:30:00',3600,
    1,100,0,'ClubMembersOnly','2026-10-02 08:23:45',0);
 
+-- Loan item for reservation tests (step 1780 /api/loan/reservation/save)
+INSERT INTO "LoanItem" (Id, Name, Description, Type, Quantity, IsActive)
+VALUES (1, 'Test item', 'Item for automated reservation tests', 'both', 100, 1);
+
+INSERT INTO "LoanItem" (Id, Name, Description, Type, Quantity, IsActive)
+VALUES (99, 'Deletable item', 'Item for deletion test', 'both', 1, 1);
+
+-- LoanReservation pour tests GET/cancel (appartient à user@myclub.foo = Individual 100)
+-- recréée en 'active' par le Query de Step 1010 après que loanManager l'ait cancelée
+INSERT INTO "LoanReservation" (Id, ItemId, UserId, ReservationDate, StartTime, EndTime, QuantityReserved, Status)
+VALUES (1, 1, 100, '2026-12-15', '10:00', '12:00', 1, 'active');
+
+-- Order et Survey liés à l'Article 1 (pour /api/order/reply/1 et /api/survey/reply/1)
+INSERT INTO "Order" (Id, Question, Options, IdArticle, ClosingDate, Visibility)
+VALUES (1, 'Question commande', '["option1","option2"]', 1, '2026-12-31', 'all');
+
+INSERT INTO "Survey" (Id, Question, Options, IdArticle, ClosingDate, Visibility)
+VALUES (1, 'Question sondage', '["option1","option2"]', 1, '2026-12-31', 'all');
+
 SQL);
 
             $pdo->commit();
