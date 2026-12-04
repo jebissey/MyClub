@@ -52,7 +52,7 @@ final class EmailService
 
                 throw new EmailException(
                     "Cannot send to {$count} recipient(s): {$which} quota reached "
-                    . "({$config->method}). Already sent today: {$dailySent}, this month: {$monthlySent}."
+                        . "({$config->method}). Already sent today: {$dailySent}, this month: {$monthlySent}."
                 );
             }
         }
@@ -82,9 +82,11 @@ final class EmailService
         $headers = [
             'From' => $message->from,
             'X-Mailer' => 'PHP/' . phpversion(),
+            'MIME-Version' => '1.0',
             'Content-Type' => $message->isHtml
                 ? 'text/html; charset=UTF-8'
                 : 'text/plain; charset=UTF-8',
+            'Content-Transfer-Encoding' => 'base64',
         ];
 
         if ($message->replyTo !== null) {
@@ -105,7 +107,13 @@ final class EmailService
             $headers
         )) . "\r\n";
 
-        return mail($message->to, $message->subject, $message->body, $headerString);
+        // RFC 2047: encode the subject so that non-ASCII characters are valid
+        $subject = mb_encode_mimeheader($message->subject, 'UTF-8', 'B', "\r\n");
+
+        // The body must match the declared Content-Transfer-Encoding (base64, 76 chars per line)
+        $body = chunk_split(base64_encode($message->body));
+
+        return mail($message->to, $subject, $body, $headerString);
     }
 
     private function sendWithPHPMailer(EmailMessage $message, SmtpConfig $config): bool
@@ -161,10 +169,10 @@ final class EmailService
             if ($debugEnabled) {
                 error_log(
                     "[PHPMailer SMTP] Successfully sent email"
-                    . " | Host: {$config->host}"
-                    . " | Port: {$config->port}"
-                    . " | From: {$config->from}"
-                    . " | To: {$message->to}"
+                        . " | Host: {$config->host}"
+                        . " | Port: {$config->port}"
+                        . " | From: {$config->from}"
+                        . " | To: {$message->to}"
                 );
             }
 
@@ -174,13 +182,13 @@ final class EmailService
 
             error_log(
                 "[PHPMailer SMTP] Sending failed"
-                . " | Host: {$config->host}"
-                . " | Port: {$config->port}"
-                . " | Encryption: {$config->encryption}"
-                . " | Username: {$config->username}"
-                . " | From: {$config->from}"
-                . " | To: {$message->to}"
-                . " | Error: {$error}"
+                    . " | Host: {$config->host}"
+                    . " | Port: {$config->port}"
+                    . " | Encryption: {$config->encryption}"
+                    . " | Username: {$config->username}"
+                    . " | From: {$config->from}"
+                    . " | To: {$message->to}"
+                    . " | Error: {$error}"
             );
 
             throw new EmailException(
