@@ -257,6 +257,56 @@ VALUES (1, 'Question commande', '["option1","option2"]', 1, '2026-12-31', 'all')
 INSERT INTO "Survey" (Id, Question, Options, IdArticle, ClosingDate, Visibility)
 VALUES (1, 'Question sondage', '["option1","option2"]', 1, '2026-12-31', 'all');
 
+
+-- Exercise owned by exerciseDesigner (15): GET/delete/save tests
+INSERT INTO "Exercise" (Id, Title, Detail, Content, CreatedBy, LastUpdate, IdGroup, OnlyForMembers)
+VALUES (1,'Exercise title','Exercise detail',
+ '[{"prep":{"title":"Preparation","text":"","image":"","sound":"","duration":0},"exercise":{"duration":60}},{"prep":{"title":"Preparation","text":"","image":"","sound":"","duration":0},"exercise":{"duration":60}}]',
+ 15,'2026-10-01 18:41:29',NULL,1);
+
+-- Kanban owned by kanbanDesigner (10); 99 = deletable
+INSERT INTO "KanbanProject" (Id, Title, Detail, IdPerson) VALUES (1,'Project 1','Detail',10),(99,'Deletable project','Detail',10);
+INSERT INTO "KanbanCardType" (Id, Label, Detail, IdKanbanProject, Color) VALUES (1,'Card type 1','Detail',1,'bg-warning-subtle'),(99,'Deletable card type','Detail',1,'bg-warning-subtle');
+INSERT INTO "KanbanCard" (Id, Title, Detail, IdKanbanCardType) VALUES (1,'Card 1','Detail',1),(99,'Deletable card','Detail',1);
+INSERT INTO "KanbanCardStatus" (Id, IdKanbanCard, What, Remark, LastUpdate) VALUES (1,1,'Created','',CURRENT_TIMESTAMP),(99,99,'Created','',CURRENT_TIMESTAMP);
+
+-- Carousel item on Article 1 (created by redactor, Id 4)
+INSERT INTO "Carousel" (Id, IdArticle, Item) VALUES (1,1,'media.file');
+
+-- Loan: record 1 = return test, 2 = cancel test (borrower/lender are existing individuals)
+INSERT INTO "LoanRecord" (Id, ItemId, BorrowerId, LenderId, LoanDate, DueDate, QuantityLent, Status) VALUES
+ (1,1,2,14,'2030-01-01','2030-12-31',1,'active'),
+ (2,1,2,14,'2030-01-01','2030-12-31',1,'active');
+-- GET test: owner must exist in the route phase (Individual 100 does not yet)
+INSERT INTO "LoanReservation" (Id, ItemId, UserId, ReservationDate, StartTime, EndTime, QuantityReserved, Status)
+VALUES (2,1,2,'2030-01-15','14:00','16:00',1,'active');
+-- cancel tests: one reservation per user, 1000 + Individual.Id
+INSERT INTO "LoanReservation" (Id, ItemId, UserId, ReservationDate, StartTime, EndTime, QuantityReserved, Status)
+SELECT 1000 + Id, 1, Id, '2030-01-16', '10:00', '12:00', 1, 'active' FROM "Individual" WHERE Id BETWEEN 1 AND 16;
+
+-- Participants on event 1 (updateSupply needs a registered user; /event/1/register is idempotent)
+INSERT INTO "Participant" (IdEvent, IdIndividual) SELECT 1, Id FROM "Individual" WHERE Id BETWEEN 1 AND 16;
+
+-- Messages per user: 1000+Id (delete), 2000+Id (delete-image, with image), 3000+Id (update); 1100/2100/3100 for user 100
+INSERT INTO "Message" (Id, EventId, PersonId, Text, "From") SELECT 1000 + Id, 1, Id, 'To delete', 'User' FROM "Individual" WHERE Id BETWEEN 1 AND 16;
+INSERT INTO "Message" (Id, EventId, PersonId, Text, "From", ImagePath) SELECT 2000 + Id, 1, Id, 'With image', 'User', '/data/media/2026/12/message-image-' || Id || '.png' FROM "Individual" WHERE Id BETWEEN 1 AND 16;
+INSERT INTO "Message" (Id, EventId, PersonId, Text, "From") SELECT 3000 + Id, 1, Id, 'To update', 'User' FROM "Individual" WHERE Id BETWEEN 1 AND 16;
+INSERT INTO "Message" (Id, EventId, PersonId, Text, "From", ImagePath) VALUES
+ (1100,1,100,'To delete','User',NULL),
+ (2100,1,100,'With image','User','/data/media/2026/12/message-image-100.png'),
+ (3100,1,100,'To update','User',NULL);
+
+-- Shared file token used by GET /media/sharedFile/1 (member-only = 0)
+INSERT INTO "SharedFile" (Id, Item, IdGroup, OnlyForMembers, Token) VALUES (1,'2026/01/zz',NULL,0,'1');
+
+-- Group membership for the remove tests
+INSERT INTO "MemberGroup" VALUES (18,99,15),(19,99,16);
+
+-- Presentation page and setPassword tokens
+UPDATE "Member" SET InPresentationDirectory = 1 WHERE Id = 1;
+UPDATE "Member" SET Token = lower(printf('%032x', 4096 + Id)), TokenCreatedAt = CURRENT_TIMESTAMP
+ WHERE Id BETWEEN 1 AND 16 OR Id = 99;
+
 SQL);
 
             $pdo->commit();
