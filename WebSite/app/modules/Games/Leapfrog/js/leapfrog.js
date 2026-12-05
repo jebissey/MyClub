@@ -1,3 +1,7 @@
+import ApiClient from '../../../Common/js/ApiClient.js';
+
+const api = new ApiClient();
+
 const leanSheepImage = '/app/images/leanSheep.png';
 const fatSheepImage = '/app/images/fatSheep.png';
 
@@ -132,23 +136,13 @@ function showRestartButton(result) {
     log(`Game over: ${result} after ${moves} moves`);
 }
 
-function log(message) {
-    fetch('/api/leapfrog', {
-        method: 'POST',
-        headers: {
-            'Content-Type': 'application/json'
-        },
-        body: JSON.stringify({ message: `Session ${sessionId}: ${message}` })
-    })
-        .then(response => response.json())
-        .then(result => {
-            if (!result.success) {
-                console.error('Failed to log the move: ' + result.message);
-            }
-        })
-        .catch(error => {
-            console.error('Failed to log the move: ' + error.message);
-        });
+// Fire-and-forget: callers do not await it, and ApiClient never throws
+async function log(message) {
+    const result = await api.post('/api/leapfrog', { message: `Session ${sessionId}: ${message}` });
+
+    if (!result.success) {
+        console.error('Failed to log the move: ' + result.message);
+    }
 }
 
 container.addEventListener('click', (e) => {

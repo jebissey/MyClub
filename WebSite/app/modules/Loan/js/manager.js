@@ -1,13 +1,15 @@
 import { t } from '/app/modules/Common/js/i18n.js';
+import { api } from './loanApi.js';
+
 /**
- * manager.js – gestion des prêts à emporter (LoanManager)
+ * manager.js – take-away loans management (LoanManager)
  */
 
 const modalLoan   = new bootstrap.Modal(document.getElementById('modalLoan'));
 const modalReturn = new bootstrap.Modal(document.getElementById('modalReturn'));
 const alertEl     = document.getElementById('loanAlert');
 
-// ── Utilitaires ────────────────────────────────────────────────────────────
+// ── Helpers ────────────────────────────────────────────────────────────────
 
 function showAlert(msg, type = 'danger') {
     alertEl.textContent = msg;
@@ -15,16 +17,7 @@ function showAlert(msg, type = 'danger') {
     alertEl.innerHTML  += '<button type="button" class="btn-close" data-bs-dismiss="alert"></button>';
 }
 
-async function api(url, method = 'GET', body = null) {
-    const opts = { method, headers: { 'Content-Type': 'application/json' } };
-    if (body) opts.body = JSON.stringify(body);
-    const res  = await fetch(url, opts);
-    const json = await res.json();
-    if (!json.success) throw new Error(json.message ?? t('loan.msg.error'));
-    return json.data;
-}
-
-// ── Vérification disponibilité ─────────────────────────────────────────────
+// ── Availability check ─────────────────────────────────────────────────────
 
 async function checkAvailability() {
     const itemId = document.getElementById('loanItem').value;
@@ -47,7 +40,7 @@ async function checkAvailability() {
     document.getElementById(id).addEventListener('change', checkAvailability)
 );
 
-// ── Modal nouveau prêt ─────────────────────────────────────────────────────
+// ── New loan modal ─────────────────────────────────────────────────────────
 
 function openAddLoan() {
     document.getElementById('modalLoanLabel').textContent = t('loan.record.add');
@@ -82,7 +75,7 @@ async function openEditLoan(id) {
     }
 }
 
-// ── Sauvegarde prêt ────────────────────────────────────────────────────────
+// ── Saving a loan ──────────────────────────────────────────────────────────
 
 document.getElementById('btnSaveLoan').addEventListener('click', async () => {
     const itemId     = document.getElementById('loanItem').value;
@@ -119,7 +112,7 @@ document.getElementById('btnSaveLoan').addEventListener('click', async () => {
     }
 });
 
-// ── Modal retour ───────────────────────────────────────────────────────────
+// ── Return modal ───────────────────────────────────────────────────────────
 
 function openReturn(id) {
     document.getElementById('returnLoanId').value  = id;
@@ -148,7 +141,7 @@ document.getElementById('btnConfirmReturn').addEventListener('click', async () =
     }
 });
 
-// ── Annulation prêt ────────────────────────────────────────────────────────
+// ── Cancelling a loan ──────────────────────────────────────────────────────
 
 async function cancelLoan(id) {
     if (!confirm('Annuler ce prêt ?')) return;
@@ -161,7 +154,7 @@ async function cancelLoan(id) {
     }
 }
 
-// ── Filtre par statut ──────────────────────────────────────────────────────
+// ── Status filter ──────────────────────────────────────────────────────────
 
 document.getElementById('filterStatus').addEventListener('change', function () {
     const filter = this.value;
@@ -170,7 +163,7 @@ document.getElementById('filterStatus').addEventListener('change', function () {
     });
 });
 
-// ── Événements globaux ─────────────────────────────────────────────────────
+// ── Global events ──────────────────────────────────────────────────────────
 
 document.getElementById('btnAddLoan').addEventListener('click', openAddLoan);
 

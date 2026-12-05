@@ -1,3 +1,5 @@
+import ApiClient from '../../Common/js/ApiClient.js';
+
 /**
  * Manages the image and sound media-picker modals.
  * Uploads files via POST /api/media/upload and
@@ -12,6 +14,9 @@ export class MediaPicker {
 
     /** @type {bootstrap.Modal} */
     #modalSound;
+
+    /** @type {ApiClient} */
+    #api = new ApiClient();
 
     /** @type {function(index: number, field: string, path: string, duration: number|null): void} */
     #onPick;
@@ -96,19 +101,12 @@ export class MediaPicker {
         fd.append('file', file);
 
         try {
-            const response = await fetch('/api/media/upload', {
-                method: 'POST',
-                body: fd,
-            });
-
-            if (!response.ok) {
-                throw new Error(`HTTP error ${response.status}`);
-            }
-
-            const json = await response.json();
+            // ApiClient never throws: failures (network, non-JSON, HTTP error)
+            // come back as { success: false, message }
+            const json = await this.#api.postFormData('/api/media/upload', fd);
 
             if (!json.success) {
-                throw new Error(json.message ?? 'Upload failed');
+                throw new Error(json.message || 'Upload failed');
             }
 
             const path = json.data?.path;

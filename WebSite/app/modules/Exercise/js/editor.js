@@ -1,9 +1,11 @@
 import { Toast }         from '../../Common/js/Toast.js';
+import ApiClient         from '../../Common/js/ApiClient.js';
 import { ExerciseState } from './ExerciseState.js';
 import { ExerciseCard }  from './ExerciseCard.js';
 import { MediaPicker }   from './MediaPicker.js';
 
 // ── Singletons ─────────────────────────────────────────────────────────────
+const api         = new ApiClient();
 const toast       = new Toast();
 const state       = new ExerciseState(window.exercises ?? []);
 const cardBuilder = new ExerciseCard();
@@ -76,20 +78,16 @@ document.getElementById('btnAddExercise').addEventListener('click', () => {
 document.getElementById('btnSaveAll').addEventListener('click', async () => {
     const title = document.getElementById('setTitle').value.trim();
 
-    try {
-        const response = await fetch(`/api/exercise/save/${window.articleId}`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ exercises: state.getAll(), title }),
-        });
-        const json = await response.json();
+    // ApiClient never throws: failures come back as { success: false, message }
+    const json = await api.post(`/api/exercise/save/${window.articleId}`, {
+        exercises: state.getAll(),
+        title,
+    });
 
-        if (!json.success) throw new Error(json.message ?? window.t('msg.error'));
-
+    if (json.success) {
         toast.show(window.t('msg.saved'), 'success');
-
-    } catch (e) {
-        toast.show(e.message, 'danger');
+    } else {
+        toast.show(json.message || window.t('msg.error'), 'danger');
     }
 });
 

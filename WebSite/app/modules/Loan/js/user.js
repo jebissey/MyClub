@@ -1,12 +1,14 @@
 import { t } from '/app/modules/Common/js/i18n.js';
+import { api } from './loanApi.js';
+
 /**
- * user.js – réservations sur place (tout utilisateur connecté)
+ * user.js – on-site reservations (any logged-in user)
  */
 
 const modalRes = new bootstrap.Modal(document.getElementById('modalRes'));
 const alertEl  = document.getElementById('resAlert');
 
-// ── Utilitaires ────────────────────────────────────────────────────────────
+// ── Helpers ────────────────────────────────────────────────────────────────
 
 function showAlert(msg, type = 'danger') {
     alertEl.textContent = msg;
@@ -14,16 +16,7 @@ function showAlert(msg, type = 'danger') {
     alertEl.innerHTML  += '<button type="button" class="btn-close" data-bs-dismiss="alert"></button>';
 }
 
-async function api(url, method = 'GET', body = null) {
-    const opts = { method, headers: { 'Content-Type': 'application/json' } };
-    if (body) opts.body = JSON.stringify(body);
-    const res  = await fetch(url, opts);
-    const json = await res.json();
-    if (!json.success) throw new Error(json.message ?? t('loan.msg.error'));
-    return json.data;
-}
-
-// ── Disponibilité ──────────────────────────────────────────────────────────
+// ── Availability ───────────────────────────────────────────────────────────
 
 async function checkResAvailability() {
     const itemId = document.getElementById('resItem').value;
@@ -47,7 +40,7 @@ async function checkResAvailability() {
     document.getElementById(id).addEventListener('change', checkResAvailability)
 );
 
-// ── Ouverture modal ────────────────────────────────────────────────────────
+// ── Opening the modal ──────────────────────────────────────────────────────
 
 function openAdd() {
     document.getElementById('modalResLabel').textContent = t('loan.reservation.add');
@@ -90,7 +83,7 @@ async function openEdit(id) {
     }
 }
 
-// ── Sauvegarde ─────────────────────────────────────────────────────────────
+// ── Saving ─────────────────────────────────────────────────────────────────
 
 document.getElementById('btnSaveRes').addEventListener('click', async () => {
     const itemId = document.getElementById('resItem').value;
@@ -135,7 +128,7 @@ document.getElementById('btnSaveRes').addEventListener('click', async () => {
     }
 });
 
-// ── Annulation ─────────────────────────────────────────────────────────────
+// ── Cancellation ───────────────────────────────────────────────────────────
 
 async function cancelReservation(id) {
     if (!confirm(t('loan.reservation.cancel_confirm'))) return;
@@ -148,7 +141,7 @@ async function cancelReservation(id) {
     }
 }
 
-// ── Événements ─────────────────────────────────────────────────────────────
+// ── Events ─────────────────────────────────────────────────────────────────
 
 document.getElementById('btnAddReservation').addEventListener('click', openAdd);
 

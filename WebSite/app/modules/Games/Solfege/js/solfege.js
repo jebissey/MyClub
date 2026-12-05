@@ -1,7 +1,11 @@
+import ApiClient from '../../../Common/js/ApiClient.js';
+
 /**
  * Solfège learning game: the player presses the piano key that matches the note
  * displayed on the staff. Note names and texts come from window.solfegeConfig.
  */
+const api = new ApiClient();
+
 const config = window.solfegeConfig ?? { noteNames: {}, i18n: {} };
 const i18n = config.i18n;
 
@@ -167,25 +171,15 @@ class SolfegeGame {
         document.getElementById('total-score').textContent = this.totalScore;
     }
 
-    saveScores() {
+    async saveScores() {
         if (this.scores.length === 0) return;
 
-        fetch('/solfege/save-score', {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-            },
-            body: JSON.stringify({ scores: this.scores }),
-        })
-            .then(response => response.json())
-            .then(data => {
-                if (data.success) {
-                    this.showAlert(i18n.scoresSaved, 'success');
-                }
-            })
-            .catch(error => {
-                console.error('Error:', error);
-            });
+        // ApiClient never throws: failures come back as { success: false, message }
+        const data = await api.post('/solfege/save-score', { scores: this.scores });
+
+        if (data.success) {
+            this.showAlert(i18n.scoresSaved, 'success');
+        }
     }
 
     showAlert(message, type) {

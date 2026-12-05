@@ -1,12 +1,14 @@
 import { t } from '/app/modules/Common/js/i18n.js';
+import { api } from './loanApi.js';
+
 /**
- * designer.js – gestion du catalogue matériel (LoanDesigner)
+ * designer.js – equipment catalog management (LoanDesigner)
  */
 
 const modal   = new bootstrap.Modal(document.getElementById('modalItem'));
 const alertEl = document.getElementById('loanAlert');
 
-// ── Utilitaires ────────────────────────────────────────────────────────────
+// ── Helpers ────────────────────────────────────────────────────────────────
 
 function showAlert(msg, type = 'danger') {
     alertEl.textContent = msg;
@@ -14,16 +16,7 @@ function showAlert(msg, type = 'danger') {
     alertEl.innerHTML  += '<button type="button" class="btn-close" data-bs-dismiss="alert"></button>';
 }
 
-async function api(url, method = 'GET', body = null) {
-    const opts = { method, headers: { 'Content-Type': 'application/json' } };
-    if (body) opts.body = JSON.stringify(body);
-    const res  = await fetch(url, opts);
-    const json = await res.json();
-    if (!json.success) throw new Error(json.message ?? t('loan.msg.error'));
-    return json.data;
-}
-
-// ── Ouverture modal ────────────────────────────────────────────────────────
+// ── Opening the modal ──────────────────────────────────────────────────────
 
 function openAdd() {
     document.getElementById('modalItemLabel').textContent = t('loan.item.add');
@@ -52,7 +45,7 @@ async function openEdit(id) {
     }
 }
 
-// ── Sauvegarde ─────────────────────────────────────────────────────────────
+// ── Saving ─────────────────────────────────────────────────────────────────
 
 document.getElementById('btnSaveItem').addEventListener('click', async () => {
     const name = document.getElementById('itemName').value.trim();
@@ -79,7 +72,7 @@ document.getElementById('btnSaveItem').addEventListener('click', async () => {
     }
 });
 
-// ── Suppression ────────────────────────────────────────────────────────────
+// ── Deletion ───────────────────────────────────────────────────────────────
 
 async function deleteItem(id, name) {
     if (!confirm(`${t('loan.item.delete_confirm')}\n« ${name} »`)) return;
@@ -92,7 +85,7 @@ async function deleteItem(id, name) {
     }
 }
 
-// ── Événements globaux ─────────────────────────────────────────────────────
+// ── Global events ──────────────────────────────────────────────────────────
 
 document.getElementById('btnAddItem').addEventListener('click', openAdd);
 
