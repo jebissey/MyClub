@@ -1,3 +1,7 @@
+import ApiClient from '../../Common/js/ApiClient.js';
+
+const api = new ApiClient('/api');
+
 document.addEventListener('DOMContentLoaded', function () {
     const i18n = window.needsI18n;
     const withName = (text, name) => text.replace('{name}', name);
@@ -10,25 +14,17 @@ document.addEventListener('DOMContentLoaded', function () {
     const needForm = document.getElementById('needForm');
     const deleteConfirmModal = new bootstrap.Modal(document.getElementById('deleteConfirmModal'));
 
-    function postJson(url, payload, modalToHide, fallbackError) {
-        fetch(url, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: payload === null ? undefined : JSON.stringify(payload)
-        })
-            .then(response => response.json())
-            .then(data => {
-                if (data.success === true) {
-                    modalToHide.hide();
-                    window.location.reload();
-                } else {
-                    alert(`${i18n.errorPrefix} ${data.message || i18n.genericError}`);
-                }
-            })
-            .catch(error => {
-                console.error('Error:', error);
-                alert(fallbackError);
-            });
+    async function postJson(url, payload, modalToHide, fallbackError) {
+        // ApiClient never throws: failures come back as { success: false, message }
+        // An empty object is sent when there is no payload (delete endpoints read the id from the URL)
+        const data = await api.post(url, payload ?? {});
+
+        if (data.success === true) {
+            modalToHide.hide();
+            window.location.reload();
+        } else {
+            alert(`${i18n.errorPrefix} ${data.message || fallbackError}`);
+        }
     }
 
     document.querySelector('[data-bs-target="#addNeedTypeModal"]').addEventListener('click', function () {

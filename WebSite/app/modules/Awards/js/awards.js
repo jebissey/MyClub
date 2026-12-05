@@ -1,8 +1,9 @@
 import { t } from "/app/modules/Common/js/i18n.js";
+import ApiClient from '../../Common/js/ApiClient.js';
+
+const api = new ApiClient('/api');
 
 document.addEventListener('DOMContentLoaded', function () {
-    const i18n = window.awardsConfig.i18n;
-
     const counterNameSelect = document.getElementById('counterName');
     const newNameContainer = document.getElementById('newNameContainer');
     const newCounterNameInput = document.getElementById('newCounterName');
@@ -32,33 +33,31 @@ document.addEventListener('DOMContentLoaded', function () {
         personSelect.disabled = true;
     };
 
-    groupSelect.addEventListener('change', function () {
+    groupSelect.addEventListener('change', async function () {
         const groupId = this.value;
         if (!groupId) {
             resetPersonSelect();
             return;
         }
-        fetch(`/api/personsInGroup/${groupId}`)
-            .then(response => {
-                if (!response.ok) {
-                    throw new Error(t('awards.js.network_error'));
-                }
-                return response.json();
-            })
-            .then(data => {
-                resetPersonSelect();
-                data.forEach(person => {
-                    const option = document.createElement('option');
-                    option.value = person.Id;
-                    option.textContent = `${person.FirstName} ${person.LastName}`;
-                    personSelect.appendChild(option);
-                });
-                personSelect.disabled = false;
-            })
-            .catch(error => {
-                appendAlert(`${t('awards.js.load_persons_error')} ${error.message}`, 'danger');
-                personSelect.disabled = true;
-            });
+
+        const data = await api.get(`/api/personsInGroup/${groupId}`);
+
+        // ApiClient never throws: failures come back as { success: false, error }
+        if (!Array.isArray(data)) {
+            const reason = data.error ?? data.message ?? '';
+            appendAlert(`${t('awards.js.load_persons_error')} ${reason}`, 'danger');
+            personSelect.disabled = true;
+            return;
+        }
+
+        resetPersonSelect();
+        data.forEach(person => {
+            const option = document.createElement('option');
+            option.value = person.Id;
+            option.textContent = `${person.FirstName} ${person.LastName}`;
+            personSelect.appendChild(option);
+        });
+        personSelect.disabled = false;
     });
 
     const submitButton = document.getElementById('submitCounter');

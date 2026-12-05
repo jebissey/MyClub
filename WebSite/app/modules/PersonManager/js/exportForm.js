@@ -1,5 +1,6 @@
 import DragDropManager from '../../Common/js/DragDropManager.js';
 import ApiClient from '../../Common/js/ApiClient.js';
+import { saveFile, sanitizeFileName, supportsSavePicker } from '../../Common/js/FileSaver.js';
 import { t } from '/app/modules/Common/js/i18n.js';
 
 const apiClient = new ApiClient();
@@ -16,18 +17,9 @@ function initExport() {
     const fileNameInput = document.getElementById('fileName');
     const button = document.getElementById('exportBtn');
     const status = document.getElementById('exportStatus');
-    const supportsPicker = 'showSaveFilePicker' in window;
 
-    if (!supportsPicker) {
+    if (!supportsSavePicker) {
         document.getElementById('exportFallbackNote').style.display = 'block';
-    }
-
-    function buildFileName() {
-        const base = fileNameInput.value
-            .trim()
-            .replace(/\.ods$/i, '')
-            .replace(/[\\/:*?"<>|]/g, '_');
-        return `${base || 'export'}.ods`;
     }
 
     function showStatus(message, kind) {
@@ -35,51 +27,24 @@ function initExport() {
         status.textContent = message;
     }
 
-    function downloadWithAnchor(blob, fileName) {
-        const url = URL.createObjectURL(blob);
-        const link = document.createElement('a');
-        link.href = url;
-        link.download = fileName;
-        document.body.appendChild(link);
-        link.click();
-        link.remove();
-        URL.revokeObjectURL(url);
-    }
-
     form.addEventListener('submit', async (event) => {
         event.preventDefault();
 
-        const fileName = buildFileName();
         status.className = 'mt-3';
         status.textContent = '';
         button.disabled = true;
 
         try {
-            const handle = supportsPicker
-                ? await window.showSaveFilePicker({
-                    suggestedName: fileName,
-                    types: [{
-                        description: t('export.js.file_type'),
-                        accept: { 'application/vnd.oasis.opendocument.spreadsheet': ['.ods'] },
-                    }],
-                })
-                : null;
-
-            button.textContent = t('export.form.submitting');
-
-            const response = await fetch(form.dataset.url, { credentials: 'same-origin' });
-            if (!response.ok) {
-                throw new Error(`HTTP ${response.status}`);
-            }
-            const blob = await response.blob();
-
-            if (handle) {
-                const writable = await handle.createWritable();
-                await writable.write(blob);
-                await writable.close();
-            } else {
-                downloadWithAnchor(blob, fileName);
-            }
+            await saveFile({
+                fileName: sanitizeFileName(fileNameInput.value, 'ods', 'export'),
+                description: t('export.js.file_type'),
+                mimeType: 'application/vnd.oasis.opendocument.spreadsheet',
+                extension: 'ods',
+                onPicked: () => {
+                    button.textContent = t('export.form.submitting');
+                },
+                getBlob: () => apiClient.getBlob(form.dataset.url),
+            });
 
             showStatus(t('export.js.done'), 'success');
         } catch (error) {

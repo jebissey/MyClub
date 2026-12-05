@@ -1,30 +1,24 @@
-document.getElementById('submit-vote').addEventListener('click', function () {
+import ApiClient from '../../../Common/js/ApiClient.js';
+
+const api = new ApiClient('/api');
+
+document.getElementById('submit-vote').addEventListener('click', async function () {
     const designId = this.dataset.designId;
     const voteOption = document.querySelector('input[name="voteOption"]:checked').value;
 
-    fetch('/api/design/vote', {
-        method: 'POST',
-        headers: {
-            'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-            designId: designId,
-            vote: voteOption
-        })
-    })
-        .then(response => response.json())
-        .then(data => {
-            if (data.success) {
-                bootstrap.Modal.getInstance(document.getElementById('voteModal')).hide();
-                alert('Votre vote a été enregistré !');
-                location.reload();
-            } else {
-                alert('Erreur lors de l\'enregistrement du vote : ' + data.message);
-            }
-        })
-        .catch(error => {
-            alert('Une erreur est survenue lors de l\'envoi du vote :' + error.message);
-        });
+    // ApiClient never throws: failures come back as { success: false, message }
+    const data = await api.post('/api/design/vote', {
+        designId: designId,
+        vote: voteOption
+    });
+
+    if (data.success) {
+        bootstrap.Modal.getInstance(document.getElementById('voteModal')).hide();
+        alert('Votre vote a été enregistré !');
+        location.reload();
+    } else {
+        alert('Erreur lors de l\'enregistrement du vote : ' + data.message);
+    }
 });
 
 document.querySelectorAll('.design-row').forEach(row => {

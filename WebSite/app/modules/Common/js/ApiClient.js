@@ -18,6 +18,14 @@ export default class ApiClient {
         }
     }
 
+    async getBlob(endpoint) {
+        const response = await fetch(endpoint, { credentials: 'same-origin' });
+        if (!response.ok) {
+            throw new Error(`HTTP ${response.status}`);
+        }
+        return await response.blob();
+    }
+
     async getHtml(endpoint) {
         try {
             const response = await fetch(endpoint, {

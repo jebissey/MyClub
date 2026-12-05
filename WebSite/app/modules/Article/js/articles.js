@@ -1,3 +1,7 @@
+import ApiClient from '../../Common/js/ApiClient.js';
+
+const api = new ApiClient('');
+
 let publishModal;
 let changeOwnerModal;
 
@@ -6,14 +10,16 @@ document.addEventListener('DOMContentLoaded', function () {
     changeOwnerModal = new bootstrap.Modal(document.getElementById('changeOwnerModal'));
 });
 
-function showPublish(articleId) {
-    fetch(`/publish/article/${articleId}`)
-        .then(response => response.text())
-        .then(html => {
-            document.getElementById('publishContent').innerHTML = html;
-            publishModal.show();
-            initializeModalFeatures();
-        });
+async function showPublish(articleId) {
+    try {
+        // getHtml() throws on HTTP errors, so an error page is never injected into the modal
+        const html = await api.getHtml(`/publish/article/${articleId}`);
+        document.getElementById('publishContent').innerHTML = html;
+        publishModal.show();
+        initializeModalFeatures();
+    } catch (err) {
+        console.error('Unable to load the publish form:', err);
+    }
 }
 
 function initializeModalFeatures() {
@@ -38,11 +44,16 @@ function initializeModalFeatures() {
     }
 }
 
-function changeOwner(articleId) {
-    fetch(`/article/change-owner/${articleId}`)
-        .then(response => response.text())
-        .then(html => {
-            document.getElementById('changeOwnerContent').innerHTML = html;
-            changeOwnerModal.show();
-        });
+async function changeOwner(articleId) {
+    try {
+        const html = await api.getHtml(`/article/change-owner/${articleId}`);
+        document.getElementById('changeOwnerContent').innerHTML = html;
+        changeOwnerModal.show();
+    } catch (err) {
+        console.error('Unable to load the change owner form:', err);
+    }
 }
+
+// Module functions are not global: expose the ones called from inline onclick attributes
+window.showPublish = showPublish;
+window.changeOwner = changeOwner;

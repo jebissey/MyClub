@@ -64,8 +64,8 @@ export async function deleteAttribute(id) {
 
 export async function loadAttributesList() {
     try {
-        const response = await fetch('/api/attributes/list');
-        const html = await response.text();
+        // getHtml() throws on HTTP errors, so the catch below still applies
+        const html = await api.getHtml('/api/attributes/list');
         document.getElementById('attributesList').innerHTML = html;
     } catch (err) {
         alert(`${i18n.loadError} ${err.message}`);

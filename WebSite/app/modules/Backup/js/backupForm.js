@@ -1,4 +1,8 @@
 import { t } from "/app/modules/Common/js/i18n.js";
+import ApiClient from '../../Common/js/ApiClient.js';
+import { saveFile, sanitizeFileName, supportsSavePicker } from '../../Common/js/FileSaver.js';
+
+const api = new ApiClient();
 
 document.addEventListener('DOMContentLoaded', () => {
     initBackup();
@@ -9,18 +13,9 @@ function initBackup() {
     const fileNameInput = document.getElementById('fileName');
     const button = document.getElementById('backupBtn');
     const status = document.getElementById('backupStatus');
-    const supportsPicker = 'showSaveFilePicker' in window;
 
-    if (!supportsPicker) {
+    if (!supportsSavePicker) {
         document.getElementById('backupFallbackNote').style.display = 'block';
-    }
-
-    function buildFileName() {
-        const base = fileNameInput.value
-            .trim()
-            .replace(/\.zip$/i, '')
-            .replace(/[\\/:*?"<>|]/g, '_');
-        return `${base || 'backup'}.zip`;
     }
 
     function showStatus(message, kind) {
@@ -28,53 +23,26 @@ function initBackup() {
         status.textContent = message;
     }
 
-    function downloadWithAnchor(blob, fileName) {
-        const url = URL.createObjectURL(blob);
-        const link = document.createElement('a');
-        link.href = url;
-        link.download = fileName;
-        document.body.appendChild(link);
-        link.click();
-        link.remove();
-        URL.revokeObjectURL(url);
-    }
-
     form.addEventListener('submit', async (event) => {
         event.preventDefault();
 
-        const fileName = buildFileName();
         status.className = 'mt-3';
         status.textContent = '';
         button.disabled = true;
 
         try {
-            const handle = supportsPicker
-                ? await window.showSaveFilePicker({
-                    suggestedName: fileName,
-                    types: [{
-                        description: t('backup.js.file_type'),
-                        accept: { 'application/zip': ['.zip'] },
-                    }],
-                })
-                : null;
-
-            button.textContent = t('backup.form.submitting');
-            // Set after the save dialog so the wait cursor only shows while the backup is running
-            document.body.style.cursor = 'wait';
-
-            const response = await fetch(form.dataset.url, { credentials: 'same-origin' });
-            if (!response.ok) {
-                throw new Error(`HTTP ${response.status}`);
-            }
-            const blob = await response.blob();
-
-            if (handle) {
-                const writable = await handle.createWritable();
-                await writable.write(blob);
-                await writable.close();
-            } else {
-                downloadWithAnchor(blob, fileName);
-            }
+            await saveFile({
+                fileName: sanitizeFileName(fileNameInput.value, 'zip', 'backup'),
+                description: t('backup.js.file_type'),
+                mimeType: 'application/zip',
+                extension: 'zip',
+                onPicked: () => {
+                    button.textContent = t('backup.form.submitting');
+                    // Set after the save dialog so the wait cursor only shows while the backup is running
+                    document.body.style.cursor = 'wait';
+                },
+                getBlob: () => api.getBlob(form.dataset.url),
+            });
 
             showStatus(t('backup.js.done'), 'success');
         } catch (error) {
