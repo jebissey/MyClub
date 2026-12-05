@@ -20,6 +20,9 @@ export default class EventFormManager {
         document.querySelector('[data-bs-target="#eventModal"]')?.addEventListener('click', () => {
             this.openCreateModal();
         });
+
+        document.getElementById('eventTypeInput')
+            ?.addEventListener('change', () => this._syncAudienceVisibility());
     }
 
     openCreateModal() {
@@ -37,6 +40,7 @@ export default class EventFormManager {
 
         document.getElementById('maxParticipantsInput').value = 0;
         document.getElementById('audienceInput').value = 'ClubMembersOnly';
+        this._syncAudienceVisibility();
 
         new bootstrap.Modal(this.modal).show();
     }
@@ -48,6 +52,7 @@ export default class EventFormManager {
         this.eventId.value = event.id;
 
         this.populateFormFields(event);
+        this._syncAudienceVisibility();
         await this.attributeManager.loadForEvent(event.idEventType, attributes);
         await this.needManager.loadForEvent(event.id);
 
@@ -69,7 +74,27 @@ export default class EventFormManager {
         document.getElementById('dateInput').value = this._formatLocalDate(startDate);
         document.getElementById('startTimeInput').value = this._formatLocalTime(startDate);
 
-        document.getElementById('durationInput').value = (event.duration / 3600).toFixed(1);
+        // Duration is stored in seconds; the input is in hours with a 0.25 step.
+        document.getElementById('durationInput').value = event.duration / 3600;
+    }
+
+    /**
+     * Hides the audience field when the selected event type is attached to a group.
+     * In that case the audience is necessarily "ClubMembersOnly": the value is forced
+     * on the select (rather than disabling it) so that it is still submitted.
+     */
+    _syncAudienceVisibility() {
+        const typeSelect = document.getElementById('eventTypeInput');
+        const audienceRow = document.getElementById('audienceRow');
+        const audienceSelect = document.getElementById('audienceInput');
+        if (!typeSelect || !audienceRow || !audienceSelect) return;
+
+        const hasGroup = typeSelect.selectedOptions[0]?.dataset.hasGroup === '1';
+
+        audienceRow.classList.toggle('d-none', hasGroup);
+        if (hasGroup) {
+            audienceSelect.value = 'ClubMembersOnly';
+        }
     }
 
     async handleSubmit(e) {
@@ -90,7 +115,7 @@ export default class EventFormManager {
                 audience: document.getElementById('audienceInput').value,
                 needs: this.needManager.getSelectedNeeds(),
                 startTime: `${dateValue}T${timeValue}:00`,
-                duration: parseInt(document.getElementById('durationInput').value, 10) * 3600
+                duration: Math.round(parseFloat(document.getElementById('durationInput').value) * 3600)
             };
         };
 

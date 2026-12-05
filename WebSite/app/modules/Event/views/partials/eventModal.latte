@@ -33,7 +33,7 @@
                             <div class="col">
                                 <select class="form-select" id="eventTypeInput" name="eventType" required>
                                     {foreach $eventTypes as $eventType}
-                                        <option value="{$eventType->id}">{$eventType->name}</option>
+                                        <option value="{$eventType->id}" data-has-group="{$eventType->idGroup ? '1' : '0'}">{$eventType->name}</option>
                                     {/foreach}
                                 </select>
                             </div>
@@ -114,7 +114,7 @@
                             <small class="form-text text-muted ms-2">{='events.form.unlimited'|translate}</small>
                         </div>
 
-                        <div class="mb-3 row align-items-center">
+                        <div class="mb-3 row align-items-center" id="audienceRow">
                             <label for="audienceInput" class="col-auto col-form-label">{='events.form.audience_label'|translate}</label>
                             <div class="col">
                                 <select class="form-select" id="audienceInput" name="audience" required>
