@@ -15,6 +15,16 @@ final class CurrentWebSite
     private const TEMPLATE_RELATIVE = '/app/models/database/MyClub.sqlite';
     private const LAST_TEST_COPY = 'lastMyClubTest.sqlite';
 
+    /** Folder (relative to the site data directory) holding the uploaded media. */
+    private const MEDIA_RELATIVE = '/media';
+
+    /** Smallest valid PNG (1x1 pixel), used wherever a real image is needed. */
+    private const TINY_PNG_BASE64 =
+    'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==';
+
+    /** Individuals owning a message with an image (see the "Messages per user" seed). */
+    private const MESSAGE_IMAGE_OWNER_IDS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 100];
+
     public static function backup(string $dbWebSitePath): bool
     {
         if (!file_exists($dbWebSitePath)) {
@@ -36,6 +46,8 @@ final class CurrentWebSite
 
     public static function restore(string $dbWebSitePath): bool
     {
+        self::removeMediaFixtures($dbWebSitePath);
+
         if (file_exists($dbWebSitePath)) {
             self::copyTest($dbWebSitePath);
         }
@@ -71,6 +83,7 @@ final class CurrentWebSite
         }
 
         self::seedTestData($dbWebSitePath);
+        self::installMediaFixtures($dbWebSitePath);
     }
 
     // -------------------------------------------------------------------------
@@ -81,6 +94,83 @@ final class CurrentWebSite
     {
         $destination = __DIR__ . '/../Database/' . self::LAST_TEST_COPY;
         return copy($dbWebSitePath, $destination);
+    }
+
+    /**
+     * Files the seeded rows and the route tests rely on. The SQL seed only knows their names
+     * (SharedFile.Item, Message.ImagePath, ...): without the files on disk the handlers answer
+     * "file not found" (400) instead of doing their job.
+     *
+     * @return array<string, string> path relative to the media folder => file content
+     */
+    private static function mediaFixtures(): array
+    {
+        $png = (string) base64_decode(self::TINY_PNG_BASE64, true);
+
+        $fixtures = [
+            // GET /game/karaoke/files/zz
+            'karaoke/zz.mp3' => 'karaoke fixture',
+            // SharedFile row (token 1) and GET /media/2026/01/zz
+            '2026/01/zz' => 'shared file fixture',
+            // POST /api/media/delete/2026/01/deletable
+            '2026/01/deletable' => 'deletable file fixture',
+            // POST /api/media/shareFile, /removeShare and GET /api/media/isShared
+            '2026/01/sharable' => 'sharable file fixture',
+            // POST /api/media/editImage
+            '2026/01/editable.png' => $png,
+        ];
+
+        // Message.ImagePath of the "delete-image" messages (2000 + Individual.Id)
+        foreach (self::MESSAGE_IMAGE_OWNER_IDS as $id) {
+            $fixtures["2026/12/message-image-{$id}.png"] = $png;
+        }
+
+        return $fixtures;
+    }
+
+    private static function mediaDirectory(string $dbWebSitePath): string
+    {
+        return dirname($dbWebSitePath) . self::MEDIA_RELATIVE;
+    }
+
+    private static function installMediaFixtures(string $dbWebSitePath): void
+    {
+        $mediaDirectory = self::mediaDirectory($dbWebSitePath);
+
+        foreach (self::mediaFixtures() as $relativePath => $content) {
+            $path = $mediaDirectory . '/' . $relativePath;
+            $directory = dirname($path);
+            if (!is_dir($directory) && !mkdir($directory, 0775, true) && !is_dir($directory)) {
+                throw new RuntimeException("Cannot create media directory: {$directory}");
+            }
+            if (file_put_contents($path, $content) === false) {
+                throw new RuntimeException("Cannot write media fixture: {$path}");
+            }
+        }
+    }
+
+    /**
+     * Removes the fixtures that are still there (the tests delete some of them) and the folders
+     * left empty, so that a real site that was backed up keeps its own media untouched.
+     */
+    private static function removeMediaFixtures(string $dbWebSitePath): void
+    {
+        $mediaDirectory = self::mediaDirectory($dbWebSitePath);
+
+        foreach (array_keys(self::mediaFixtures()) as $relativePath) {
+            $path = $mediaDirectory . '/' . $relativePath;
+            if (is_file($path)) {
+                unlink($path);
+            }
+            // Only empty folders are removed: rmdir() fails silently on the others
+            $directory = dirname($path);
+            while ($directory !== $mediaDirectory && str_starts_with($directory, $mediaDirectory)) {
+                if (!is_dir($directory) || !@rmdir($directory)) {
+                    break;
+                }
+                $directory = dirname($directory);
+            }
+        }
     }
 
     private static function backupPath(string $dbWebSitePath): string
@@ -203,6 +293,8 @@ INSERT INTO "MemberGroup" VALUES
 
 INSERT INTO "Article" VALUES (1,'Title 1','Content 1',4,'2026-10-01 18:41:29',4,NULL,'2026-10-01 18:41:29',1,'fr_FR');
 INSERT INTO "Article" VALUES (2,'Title 2','Content 2',4,'2026-10-01 18:41:29',4,NULL,'2026-10-01 18:41:29',0,'fr_FR');
+-- Article owned by redactor (Individual 4) that no other test edits: order / survey creation tests
+INSERT INTO "Article" VALUES (10,'Title 10','Content 10',4,'2026-10-01 18:41:29',4,NULL,'2026-10-01 18:41:29',1,'fr_FR');
 INSERT INTO "Attribute" VALUES (1,'Attribute name','Attribute detail','#2d2a2a');
 INSERT INTO "Attribute" VALUES (2,'Attribute deletable','Attribute detail','#2d2a2a');
 INSERT INTO "Design" (Id, IdPerson) VALUES (1,1);
