@@ -31,6 +31,9 @@ final class TestExecutor
     /** @var list<string> Authentication failures (usually bad credentials in test DB). */
     private array $testErrors = [];
 
+    /** @var list<string> Pages offering a link the connected user cannot follow (403): pages to fix. */
+    private array $linkErrors = [];
+
     /**
      * Kind of test currently running, used to label error messages:
      * 'route' = position of the route in the extracted list (Step IS NULL),
@@ -158,6 +161,12 @@ final class TestExecutor
     public function getTestErrors(): array
     {
         return $this->testErrors;
+    }
+
+    /** @return list<string> */
+    public function getLinkErrors(): array
+    {
+        return $this->linkErrors;
     }
 
     // -------------------------------------------------------------------------
@@ -418,12 +427,14 @@ final class TestExecutor
             TestResultStatus::InvalidTestParameters  => 'PARAMS',
             TestResultStatus::ResponseCodeFailure    => 'RESPONSE',
             TestResultStatus::DataFailure            => 'DATA',
+            TestResultStatus::ForbiddenLink          => 'LINK',
             TestResultStatus::Success                => 'OK',
         };
 
-        $path = $result->requestPath !== ''
-            ? $result->requestPath
-            : $result->route->path;
+        // A forbidden link is reported on the page that offers it: that is the page to fix
+        $path = $result->status === TestResultStatus::ForbiddenLink
+            ? $result->sourcePage
+            : ($result->requestPath !== '' ? $result->requestPath : $result->route->path);
 
         $dbIdPart = $result->dbId !== null ? "dbId={$result->dbId}, " : '';
 
@@ -444,6 +455,7 @@ final class TestExecutor
             TestResultStatus::InvalidTestParameters => $this->parameterErrors[] = $message,
             TestResultStatus::ResponseCodeFailure   => $this->responseErrors[] = $message,
             TestResultStatus::DataFailure           => $this->dataErrors[] = $message,
+            TestResultStatus::ForbiddenLink         => $this->linkErrors[] = $message,
             TestResultStatus::Success               => null,
         };
     }
@@ -547,8 +559,9 @@ final class TestExecutor
      * simulation session (already authenticated): the session is NOT
      * cleared, unlike runSingleTest().
      *
-     * A followed link fails on 4xx/5xx (3xx accepted, because
-     * CURLOPT_FOLLOWLOCATION is disabled).
+     * A followed link fails on 4xx/5xx (3xx accepted, because CURLOPT_FOLLOWLOCATION is
+     * disabled). A 403 is a failure of its own kind (ForbiddenLink): a page must only offer
+     * links the connected user can follow, so the report names the page to fix.
      *
      * @return list<TestResult>
      */
@@ -577,9 +590,20 @@ final class TestExecutor
                 $linkedResponse = new HttpResponse(0, '', '', 0.0, false, $e->getMessage());
             }
 
-            $result = $linkedResponse->httpCode >= 200 && $linkedResponse->httpCode < 400
-                ? TestResult::success($mainResult->route, $simulation->number, $linkedResponse, $simulation->dbId, $link)
-                : TestResult::responseCodeFailure($mainResult->route, $simulation->number, $linkedResponse, 200, $simulation->dbId, $link);
+            if ($linkedResponse->httpCode === 403) {
+                $result = TestResult::forbiddenLink(
+                    $mainResult->route,
+                    $simulation->number,
+                    $linkedResponse,
+                    $fromPath,
+                    $link,
+                    $simulation->dbId
+                );
+            } elseif ($linkedResponse->httpCode >= 200 && $linkedResponse->httpCode < 400) {
+                $result = TestResult::success($mainResult->route, $simulation->number, $linkedResponse, $simulation->dbId, $link);
+            } else {
+                $result = TestResult::responseCodeFailure($mainResult->route, $simulation->number, $linkedResponse, 200, $simulation->dbId, $link);
+            }
 
             $results[] = $result;
 

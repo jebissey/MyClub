@@ -12,6 +12,7 @@ final readonly class TestSummary
      * @param list<string>    $responseErrors
      * @param list<string>    $dataErrors
      * @param list<string>    $testErrors
+     * @param list<string>    $linkErrors  pages that offer a link the user cannot follow (403)
      */
     public function __construct(
         public int $totalTests,
@@ -22,6 +23,7 @@ final readonly class TestSummary
         public array $responseErrors = [],
         public array $dataErrors = [],
         public array $testErrors = [],
+        public array $linkErrors = [],
         public bool $hasDatabase = false
     ) {}
 }

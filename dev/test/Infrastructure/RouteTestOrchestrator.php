@@ -97,7 +97,7 @@ final class RouteTestOrchestrator
 
     /**
      * @return bool true when the run produced at least one failure
-     *              (status failures, parameter, response, data, or auth errors).
+     *              (status failures, parameter, response, data, auth or forbidden link errors).
      */
     public function hasFailures(): bool
     {
@@ -109,7 +109,8 @@ final class RouteTestOrchestrator
             || $this->lastSummary->parameterErrors !== []
             || $this->lastSummary->responseErrors !== []
             || $this->lastSummary->dataErrors !== []
-            || $this->lastSummary->testErrors !== [];
+            || $this->lastSummary->testErrors !== []
+            || $this->lastSummary->linkErrors !== [];
     }
 
     // -------------------------------------------------------------------------
@@ -171,6 +172,7 @@ final class RouteTestOrchestrator
             responseErrors: $this->executor->getResponseErrors(),
             dataErrors: $this->executor->getDataErrors(),
             testErrors: $this->executor->getTestErrors(),
+            linkErrors: $this->executor->getLinkErrors(),
             hasDatabase: true
         );
     }

@@ -24,6 +24,12 @@ enum TestResultStatus: string
      */
     case DataFailure = 'data_failure';
 
+    /**
+     * A page offers a link that the connected user cannot follow (the link answers 403).
+     * Always an application issue: the page that offers the link must be fixed.
+     */
+    case ForbiddenLink = 'forbidden_link';
+
     case Success = 'success';
 
     public function isFailure(): bool

@@ -31,6 +31,7 @@ final class ConsoleTestReporter implements TestReporterInterface
             $this->displayErrorSection('RESPONSE ERRORS', $summary->responseErrors);
             $this->displayErrorSection('DATA ERRORS', $summary->dataErrors);
             $this->displayErrorSection('AUTHENTICATION ERRORS', $summary->testErrors);
+            $this->displayErrorSection('FORBIDDEN LINKS (page to fix)', $summary->linkErrors);
         }
     }
 
@@ -159,6 +160,7 @@ final class ConsoleTestReporter implements TestReporterInterface
             $out[] = 'Response errors: ' . count($summary->responseErrors);
             $out[] = 'Data errors: ' . count($summary->dataErrors);
             $out[] = 'Authentication errors: ' . count($summary->testErrors);
+            $out[] = 'Forbidden links (pages to fix): ' . count($summary->linkErrors);
         }
 
         return implode("\n", $out) . "\n";

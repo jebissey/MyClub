@@ -18,6 +18,7 @@ final readonly class TestResult
         public ?string $actual = null,
         public ?int $dbId = null,
         public string $requestPath = '',
+        public string $sourcePage = '',
     ) {}
 
     public static function success(
@@ -134,6 +135,34 @@ final readonly class TestResult
             $actual,
             $dbId,
             $requestPath
+        );
+    }
+
+    /**
+     * A page offers a link that answers 403 to the connected user: the page must not offer it.
+     *
+     * @param string $sourcePage the page to fix (the one that contains the link)
+     * @param string $link       the link that cannot be followed
+     */
+    public static function forbiddenLink(
+        Route $route,
+        int $testId,
+        HttpResponse $response,
+        string $sourcePage,
+        string $link,
+        ?int $dbId = null
+    ): self {
+        return new self(
+            $route,
+            $testId,
+            TestResultStatus::ForbiddenLink,
+            $response,
+            "the page offers the link {$link}, which answers HTTP 403 to this user: the page must only offer links the user can follow",
+            '200',
+            (string) $response->httpCode,
+            $dbId,
+            $link,
+            $sourcePage
         );
     }
 
