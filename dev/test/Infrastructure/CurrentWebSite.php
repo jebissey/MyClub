@@ -20,7 +20,7 @@ final class CurrentWebSite
 
     /** Smallest valid PNG (1x1 pixel), used wherever a real image is needed. */
     private const TINY_PNG_BASE64 =
-    'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==';
+        'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==';
 
     /** Individuals owning a message with an image (see the "Messages per user" seed). */
     private const MESSAGE_IMAGE_OWNER_IDS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 100];
@@ -116,6 +116,8 @@ final class CurrentWebSite
             '2026/01/deletable' => 'deletable file fixture',
             // POST /api/media/shareFile, /removeShare and GET /api/media/isShared
             '2026/01/sharable' => 'sharable file fixture',
+            // POST /api/media/delete/2026/01/simulation-deletable (simulation step)
+            '2026/01/simulation-deletable' => 'deletable file fixture for the simulation',
             // POST /api/media/editImage
             '2026/01/editable.png' => $png,
         ];
@@ -398,6 +400,30 @@ INSERT INTO "MemberGroup" VALUES (18,99,15),(19,99,16);
 UPDATE "Member" SET InPresentationDirectory = 1 WHERE Id = 1;
 UPDATE "Member" SET Token = lower(printf('%032x', 4096 + Id)), TokenCreatedAt = CURRENT_TIMESTAMP
  WHERE Id BETWEEN 1 AND 16 OR Id = 99;
+
+
+-- Resources reserved for the simulation steps (the route phase consumes the ones above before they run)
+-- Deletable draft article (not published) owned by user@myclub.foo (Individual 100)
+INSERT INTO "Article" VALUES (11,'Title 11','Content 11',100,'2026-10-01 18:41:29',NULL,NULL,'2026-10-01 18:41:29',1,'fr_FR');
+
+-- Exercise owned by user@myclub.foo: /exercise/edit/2 and /exercise/save/2
+INSERT INTO "Exercise" (Id, Title, Detail, Content, CreatedBy, LastUpdate, IdGroup, OnlyForMembers)
+VALUES (2,'Exercise title 2','Exercise detail 2',
+ '[{"prep":{"title":"Preparation","text":"","image":"","sound":"","duration":0},"exercise":{"duration":60}},{"prep":{"title":"Preparation","text":"","image":"","sound":"","duration":0},"exercise":{"duration":60}}]',
+ 100,'2026-10-01 18:41:29',NULL,1);
+
+-- Deletable loan item, loan 3 = return test and loan 4 = cancel test
+INSERT INTO "LoanItem" (Id, Name, Description, Type, Quantity, IsActive)
+VALUES (100, 'Simulation deletable item', 'Item for the deletion step', 'both', 1, 1);
+INSERT INTO "LoanRecord" (Id, ItemId, BorrowerId, LenderId, LoanDate, DueDate, QuantityLent, Status) VALUES
+ (3,1,2,14,'2030-01-01','2030-12-31',1,'active'),
+ (4,1,2,14,'2030-01-01','2030-12-31',1,'active');
+
+-- Deletable need type
+INSERT INTO "NeedType" VALUES (3,'NeedType simulation deletable');
+
+-- Person 99 in group 14 (remove step of the simulation)
+INSERT INTO "MemberGroup" VALUES (20,99,14);
 
 SQL);
 

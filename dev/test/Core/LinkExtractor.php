@@ -25,6 +25,19 @@ final class LinkExtractor
         '/user/sign/out',
     ];
 
+    /**
+     * Path fragments of GET links that change data: following them would delete the very
+     * records the next simulation steps rely on (e.g. /person/delete/100 listed on /persons).
+     */
+    private const IGNORED_PATH_FRAGMENTS = [
+        '/delete/',
+    ];
+
+    /** GET links that create a record (/person/create inserts an empty person each time it is loaded). */
+    private const IGNORED_PATHS = [
+        '/person/create',
+    ];
+
     /** Safety net against runaway pages. */
     private const MAX_LINKS_PER_PAGE = 100;
 
@@ -122,6 +135,15 @@ final class LinkExtractor
 
         foreach (self::IGNORED_PATH_PREFIXES as $prefix) {
             if (str_starts_with($path, $prefix)) {
+                return null;
+            }
+        }
+
+        if (in_array($path, self::IGNORED_PATHS, true)) {
+            return null;
+        }
+        foreach (self::IGNORED_PATH_FRAGMENTS as $fragment) {
+            if (str_contains($path, $fragment)) {
                 return null;
             }
         }
