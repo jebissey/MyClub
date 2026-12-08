@@ -68,9 +68,13 @@
 
                             {if in_array('uri', $columns)}
                             <td>
-                                <a href="{$pageData->uri}" class="text-decoration-none">
+                                <button
+                                    type="button"
+                                    class="btn btn-link p-0 text-decoration-none page-link-trigger"
+                                    data-uri="{$pageData->uri}"
+                                >
                                     {$pageData->uri|truncate:80}
-                                </a>
+                                </button>
                             </td>
                             {/if}
 
