@@ -22410,10 +22410,316 @@ Jeśli konto istnieje, ale jest wyłączone, możesz je po prostu
  (2549,'events.view.month','Month','Mois','Miesiąc'),
  (2550,'events.list.earlier','Earlier events','Événements précédents','Wcześniejsze wydarzenia'),
  (2551,'events.list.later','Later events','Événements suivants','Późniejsze wydarzenia'),
- (2552,'events.list.upcoming','Upcoming events','Prochains événements','Nadchodzące wydarzenia');
+ (2552,'events.list.upcoming','Upcoming events','Prochains événements','Nadchodzące wydarzenia'),
+ (2555,'Help_ArticleCrosstab','<div class="container mt-4" style="max-width: 720px;">
+  <div class="card shadow-sm border-0">
+    <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
+      <i class="bi bi-info-circle fs-4"></i>
+      <span class="fw-semibold">Editors vs audience</span>
+    </div>
+    <div class="card-body">
+      <p>This table counts the published articles of the selected period, by editor and by audience.</p>
+      <dl class="mb-0">
+        <dt>Period</dt>
+        <dd>Day, week, month (default), quarter or year. The dates of the selected period are shown above the table.
+            An article is counted according to its last update date.</dd>
+        <dt>Columns</dt>
+        <dd>One column per editor (name and nickname).</dd>
+        <dt>Rows</dt>
+        <dd>The audience of the articles: the group an article is restricted to, otherwise all visitors or only the club members.</dd>
+        <dt>Cells</dt>
+        <dd>Number of published articles. A dash means that there is none. Drafts are not counted.</dd>
+        <dt>Totals</dt>
+        <dd>The last column adds up each audience, the last row adds up each editor, and the bottom right figure is the total number of articles.</dd>
+      </dl>
+    </div>
+  </div>
+</div>','<div class="container mt-4" style="max-width: 720px;">
+  <div class="card shadow-sm border-0">
+    <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
+      <i class="bi bi-info-circle fs-4"></i>
+      <span class="fw-semibold">Rédacteurs vs audience</span>
+    </div>
+    <div class="card-body">
+      <p>Ce tableau compte les articles publiés de la période choisie, par rédacteur et par audience.</p>
+      <dl class="mb-0">
+        <dt>Période</dt>
+        <dd>Jour, semaine, mois (par défaut), trimestre ou an. Les dates de la période choisie sont affichées au-dessus du tableau.
+            Un article est compté selon sa date de dernière modification.</dd>
+        <dt>Colonnes</dt>
+        <dd>Une colonne par rédacteur (nom et pseudo).</dd>
+        <dt>Lignes</dt>
+        <dd>L''audience des articles : le groupe auquel un article est réservé, sinon tous les visiteurs ou seulement les membres du club.</dd>
+        <dt>Cellules</dt>
+        <dd>Nombre d''articles publiés. Un tiret signifie qu''il n''y en a aucun. Les brouillons ne sont pas comptés.</dd>
+        <dt>Totaux</dt>
+        <dd>La dernière colonne additionne chaque audience, la dernière ligne additionne chaque rédacteur, et le chiffre en bas à droite est le nombre total d''articles.</dd>
+      </dl>
+    </div>
+  </div>
+</div>','<div class="container mt-4" style="max-width: 720px;">
+  <div class="card shadow-sm border-0">
+    <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
+      <i class="bi bi-info-circle fs-4"></i>
+      <span class="fw-semibold">Redaktorzy a odbiorcy</span>
+    </div>
+    <div class="card-body">
+      <p>Ta tabela zlicza artykuły opublikowane w wybranym okresie, według redaktora i odbiorców.</p>
+      <dl class="mb-0">
+        <dt>Okres</dt>
+        <dd>Dzień, tydzień, miesiąc (domyślnie), kwartał lub rok. Daty wybranego okresu są wyświetlane nad tabelą.
+            Artykuł jest liczony według daty ostatniej modyfikacji.</dd>
+        <dt>Kolumny</dt>
+        <dd>Jedna kolumna na redaktora (imię, nazwisko i pseudonim).</dd>
+        <dt>Wiersze</dt>
+        <dd>Odbiorcy artykułów: grupa, do której artykuł jest ograniczony, w przeciwnym razie wszyscy odwiedzający lub tylko członkowie klubu.</dd>
+        <dt>Komórki</dt>
+        <dd>Liczba opublikowanych artykułów. Kreska oznacza brak artykułów. Wersje robocze nie są liczone.</dd>
+        <dt>Sumy</dt>
+        <dd>Ostatnia kolumna sumuje każdą grupę odbiorców, ostatni wiersz sumuje każdego redaktora, a liczba w prawym dolnym rogu to łączna liczba artykułów.</dd>
+      </dl>
+    </div>
+  </div>
+</div>'),
+ (2556,'designer.routes.help.ArticleStatisticsController.help','<div class="container mt-4" style="max-width: 720px;">
+  <div class="card shadow-sm border-0">
+    <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
+      <i class="bi bi-info-circle fs-4"></i>
+      <span class="fw-semibold">Route help</span>
+    </div>
+    <div class="card-body">
+      <div class="d-flex flex-wrap gap-2 mb-3">
+        <span class="badge bg-info text-dark">HTML</span>
+        <span class="badge bg-secondary">Designer (isDesigner)</span>
+        <span class="badge bg-success">read-only</span>
+      </div>
+      <h6 class="text-muted text-uppercase small mb-2">Description</h6>
+      <p class="mb-0">Contextual help of the editors vs audience page (/articles/crosstab).
+        Reads the help text Help_ArticleCrosstab.</p>
+    </div>
+  </div>
+</div>','<div class="container mt-4" style="max-width: 720px;">
+  <div class="card shadow-sm border-0">
+    <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
+      <i class="bi bi-info-circle fs-4"></i>
+      <span class="fw-semibold">Aide de la route</span>
+    </div>
+    <div class="card-body">
+      <div class="d-flex flex-wrap gap-2 mb-3">
+        <span class="badge bg-info text-dark">HTML</span>
+        <span class="badge bg-secondary">Designer (isDesigner)</span>
+        <span class="badge bg-success">lecture seule</span>
+      </div>
+      <h6 class="text-muted text-uppercase small mb-2">Description</h6>
+      <p class="mb-0">Aide contextuelle de la page rédacteurs vs audience (/articles/crosstab).
+        Lit le texte d''aide Help_ArticleCrosstab.</p>
+    </div>
+  </div>
+</div>','<div class="container mt-4" style="max-width: 720px;">
+  <div class="card shadow-sm border-0">
+    <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
+      <i class="bi bi-info-circle fs-4"></i>
+      <span class="fw-semibold">Pomoc trasy</span>
+    </div>
+    <div class="card-body">
+      <div class="d-flex flex-wrap gap-2 mb-3">
+        <span class="badge bg-info text-dark">HTML</span>
+        <span class="badge bg-secondary">Designer (isDesigner)</span>
+        <span class="badge bg-success">tylko odczyt</span>
+      </div>
+      <h6 class="text-muted text-uppercase small mb-2">Opis</h6>
+      <p class="mb-0">Pomoc kontekstowa strony redaktorzy a odbiorcy (/articles/crosstab).
+        Odczytuje tekst pomocy Help_ArticleCrosstab.</p>
+    </div>
+  </div>
+</div>'),
+ (2557,'Help_Availabilies','<div class="container mt-4" style="max-width: 720px;">
+  <div class="card shadow-sm border-0">
+    <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
+      <i class="bi bi-info-circle fs-4"></i>
+      <span class="fw-semibold">Availability statistics</span>
+    </div>
+    <div class="card-body">
+      <p>This page shows when the members are available and when they actually take part in events.</p>
+      <dl class="mb-0">
+        <dt>Response rate</dt>
+        <dd>Number of members who have entered their availability, out of the total number of members.</dd>
+        <dt>Breakdown by time slot</dt>
+        <dd>For each day of the week, the percentage of members who declared themselves available in the morning, in the afternoon and in the evening.</dd>
+        <dt>Actual participation by time slot</dt>
+        <dd>Participants registered in the events of the chosen period, for each day of the week and time slot.
+            Choose the start date and the period (1 week, 5 weeks, 3, 6 or 9 months, 1 year), then click Apply.
+            Without a start date, the period ends today.</dd>
+        <dt>Average / Total</dt>
+        <dd>Total is the number of participants. Average is the number of participants per event held in that slot.
+            Each bar shows the total, with the average in brackets.</dd>
+      </dl>
+    </div>
+  </div>
+</div>','<div class="container mt-4" style="max-width: 720px;">
+  <div class="card shadow-sm border-0">
+    <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
+      <i class="bi bi-info-circle fs-4"></i>
+      <span class="fw-semibold">Statistiques de disponibilité</span>
+    </div>
+    <div class="card-body">
+      <p>Cette page montre quand les membres sont disponibles et quand ils participent réellement aux événements.</p>
+      <dl class="mb-0">
+        <dt>Taux de réponses</dt>
+        <dd>Nombre de membres ayant renseigné leurs disponibilités, sur le nombre total de membres.</dd>
+        <dt>Répartition par créneau</dt>
+        <dd>Pour chaque jour de la semaine, le pourcentage de membres qui se déclarent disponibles le matin, l''après-midi et le soir.</dd>
+        <dt>Participation effective par créneau</dt>
+        <dd>Participants inscrits aux événements de la période choisie, pour chaque jour de la semaine et chaque créneau.
+            Choisissez la date de début et la période (1 semaine, 5 semaines, 3, 6 ou 9 mois, 1 an), puis cliquez sur Appliquer.
+            Sans date de début, la période se termine aujourd''hui.</dd>
+        <dt>Moyenne / Total</dt>
+        <dd>Total est le nombre de participants. Moyenne est le nombre de participants par événement organisé sur ce créneau.
+            Chaque barre affiche le total, avec la moyenne entre parenthèses.</dd>
+      </dl>
+    </div>
+  </div>
+</div>','<div class="container mt-4" style="max-width: 720px;">
+  <div class="card shadow-sm border-0">
+    <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
+      <i class="bi bi-info-circle fs-4"></i>
+      <span class="fw-semibold">Statystyki dostępności</span>
+    </div>
+    <div class="card-body">
+      <p>Ta strona pokazuje, kiedy członkowie są dostępni i kiedy faktycznie uczestniczą w wydarzeniach.</p>
+      <dl class="mb-0">
+        <dt>Wskaźnik odpowiedzi</dt>
+        <dd>Liczba członków, którzy podali swoją dostępność, w stosunku do łącznej liczby członków.</dd>
+        <dt>Rozkład według przedziałów czasowych</dt>
+        <dd>Dla każdego dnia tygodnia: odsetek członków, którzy zadeklarowali dostępność rano, po południu i wieczorem.</dd>
+        <dt>Faktyczny udział według przedziałów czasowych</dt>
+        <dd>Uczestnicy zapisani na wydarzenia z wybranego okresu, dla każdego dnia tygodnia i przedziału czasowego.
+            Wybierz datę początkową i okres (1 tydzień, 5 tygodni, 3, 6 lub 9 miesięcy, 1 rok), a następnie kliknij Zastosuj.
+            Bez daty początkowej okres kończy się dzisiaj.</dd>
+        <dt>Średnia / Suma</dt>
+        <dd>Suma to liczba uczestników. Średnia to liczba uczestników na wydarzenie zorganizowane w danym przedziale.
+            Każdy słupek pokazuje sumę, a średnią w nawiasie.</dd>
+      </dl>
+    </div>
+  </div>
+</div>'),
+ (2558,'designer.routes.help.EventAvailabilitiesController.help','<div class="container mt-4" style="max-width: 720px;">
+  <div class="card shadow-sm border-0">
+    <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
+      <i class="bi bi-info-circle fs-4"></i>
+      <span class="fw-semibold">Route help</span>
+    </div>
+    <div class="card-body">
+      <div class="d-flex flex-wrap gap-2 mb-3">
+        <span class="badge bg-info text-dark">HTML</span>
+        <span class="badge bg-secondary">EventManager (isEventManager)</span>
+        <span class="badge bg-success">read-only</span>
+      </div>
+      <h6 class="text-muted text-uppercase small mb-2">Description</h6>
+      <p class="mb-0">Contextual help of the availability statistics page (/availabilities).
+        Reads the help text Help_Availabilies.</p>
+    </div>
+  </div>
+</div>','<div class="container mt-4" style="max-width: 720px;">
+  <div class="card shadow-sm border-0">
+    <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
+      <i class="bi bi-info-circle fs-4"></i>
+      <span class="fw-semibold">Aide de la route</span>
+    </div>
+    <div class="card-body">
+      <div class="d-flex flex-wrap gap-2 mb-3">
+        <span class="badge bg-info text-dark">HTML</span>
+        <span class="badge bg-secondary">EventManager (isEventManager)</span>
+        <span class="badge bg-success">lecture seule</span>
+      </div>
+      <h6 class="text-muted text-uppercase small mb-2">Description</h6>
+      <p class="mb-0">Aide contextuelle de la page des statistiques de disponibilité (/availabilities).
+        Lit le texte d''aide Help_Availabilies.</p>
+    </div>
+  </div>
+</div>','<div class="container mt-4" style="max-width: 720px;">
+  <div class="card shadow-sm border-0">
+    <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
+      <i class="bi bi-info-circle fs-4"></i>
+      <span class="fw-semibold">Pomoc trasy</span>
+    </div>
+    <div class="card-body">
+      <div class="d-flex flex-wrap gap-2 mb-3">
+        <span class="badge bg-info text-dark">HTML</span>
+        <span class="badge bg-secondary">EventManager (isEventManager)</span>
+        <span class="badge bg-success">tylko odczyt</span>
+      </div>
+      <h6 class="text-muted text-uppercase small mb-2">Opis</h6>
+      <p class="mb-0">Pomoc kontekstowa strony statystyk dostępności (/availabilities).
+        Odczytuje tekst pomocy Help_Availabilies.</p>
+    </div>
+  </div>
+</div>'),
+ (2559,'common.access_gate.denied_title','Access denied','Accès refusé','Odmowa dostępu'),
+ (2560,'common.access_gate.denied_message','You are not allowed to open this page.','Vous n''avez pas l''autorisation d''ouvrir cette page.','Nie masz uprawnień do otwarcia tej strony.'),
+ (2561,'common.access_gate.back','Back','Retour','Wróć'),
+ (2562,'designer.routes.help.AccessGateController.go','<div class="container mt-4" style="max-width: 720px;">
+  <div class="card shadow-sm border-0">
+    <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
+      <i class="bi bi-info-circle fs-4"></i>
+      <span class="fw-semibold">Route help</span>
+    </div>
+    <div class="card-body">
+      <div class="d-flex flex-wrap gap-2 mb-3">
+        <span class="badge bg-info text-dark">HTML</span>
+        <span class="badge bg-secondary">none (isAnybody)</span>
+        <span class="badge bg-success">read-only</span>
+      </div>
+      <h6 class="text-muted text-uppercase small mb-2">Description</h6>
+      <p class="mb-0">Intermediate page behind the links of the pages that list URIs (top pages, top articles). Parameter uri: a path of this site.
+        Tests whether the connected user may open the page, without running it: when allowed the user is redirected to the page,
+        otherwise a dialog box tells that the access is refused.</p>
+    </div>
+  </div>
+</div>','<div class="container mt-4" style="max-width: 720px;">
+  <div class="card shadow-sm border-0">
+    <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
+      <i class="bi bi-info-circle fs-4"></i>
+      <span class="fw-semibold">Aide de la route</span>
+    </div>
+    <div class="card-body">
+      <div class="d-flex flex-wrap gap-2 mb-3">
+        <span class="badge bg-info text-dark">HTML</span>
+        <span class="badge bg-secondary">aucune (isAnybody)</span>
+        <span class="badge bg-success">lecture seule</span>
+      </div>
+      <h6 class="text-muted text-uppercase small mb-2">Description</h6>
+      <p class="mb-0">Page intermédiaire derrière les liens des pages qui listent des URI (top des pages, top des articles). Paramètre uri : un chemin de ce site.
+        Teste si l''utilisateur connecté peut ouvrir la page, sans l''exécuter : si l''accès est possible l''utilisateur est redirigé vers la page,
+        sinon une boîte de dialogue indique que l''accès est refusé.</p>
+    </div>
+  </div>
+</div>','<div class="container mt-4" style="max-width: 720px;">
+  <div class="card shadow-sm border-0">
+    <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
+      <i class="bi bi-info-circle fs-4"></i>
+      <span class="fw-semibold">Pomoc trasy</span>
+    </div>
+    <div class="card-body">
+      <div class="d-flex flex-wrap gap-2 mb-3">
+        <span class="badge bg-info text-dark">HTML</span>
+        <span class="badge bg-secondary">brak (isAnybody)</span>
+        <span class="badge bg-success">tylko odczyt</span>
+      </div>
+      <h6 class="text-muted text-uppercase small mb-2">Opis</h6>
+      <p class="mb-0">Strona pośrednia za odnośnikami stron wyświetlających listy adresów URI (najczęściej odwiedzane strony i artykuły). Parametr uri: ścieżka tej witryny.
+        Sprawdza, czy zalogowany użytkownik może otworzyć stronę, bez jej wykonywania: gdy dostęp jest możliwy, użytkownik jest przekierowywany na stronę,
+        w przeciwnym razie okno dialogowe informuje o odmowie dostępu.</p>
+    </div>
+  </div>
+</div>'),
+ (2563,'common.link_modal.title','Link to the page','Lien vers la page','Link do strony'),
+ (2564,'common.link_modal.warning_403','This link may lead to a 403 error if you do not have access rights to this page.','Ce lien peut conduire à une erreur 403 si vous n''avez pas les droits d''accès à cette page.','Ten link może prowadzić do błędu 403, jeśli nie masz uprawnień dostępu do tej strony.'),
+ (2565,'common.link_modal.open','Open the link','Ouvrir le lien','Otwórz link'),
+ (2566,'common.link_modal.close','Close','Fermer','Zamknij');
 INSERT INTO "Member" VALUES (1,'e427c26faca947919b18b797bc143a35100e4de48c34b70b26202d3a7d8e51f7',NULL,NULL,'no',NULL,NULL,NULL,0,0,NULL,'2025-01-01',0,NULL,NULL,NULL,NULL,NULL,0,0,'',NULL,NULL,'{}');
 INSERT INTO "MemberGroup" VALUES (1,1,1);
-INSERT INTO "Metadata" VALUES (1,'MyClub',115,0,NULL,10,36,6,1000000,NULL,0,NULL,NULL);
+INSERT INTO "Metadata" VALUES (1,'MyClub',116,0,NULL,10,36,6,1000000,NULL,0,NULL,NULL);
 INSERT INTO "Settings" VALUES (1,'Title','title'),
  (2,'LegalNotices','LegalNotices'),
  (3,'SpotlightArticle',''),

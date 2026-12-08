@@ -1,0 +1,26 @@
+{* Modal showing a page link, with a warning that access may be denied (403). *}
+<div class="modal fade" id="pageLinkModal" tabindex="-1" aria-labelledby="pageLinkModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="pageLinkModalLabel">{='common.link_modal.title'|translate}</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"
+                        aria-label="{='common.link_modal.close'|translate}"></button>
+            </div>
+            <div class="modal-body">
+                <p class="text-break"><code id="pageLinkModalUri"></code></p>
+                <div class="alert alert-warning mb-0">
+                    {='common.link_modal.warning_403'|translate}
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                    {='common.link_modal.close'|translate}
+                </button>
+                <a id="pageLinkModalOpen" class="btn btn-primary" href="#">
+                    {='common.link_modal.open'|translate}
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
