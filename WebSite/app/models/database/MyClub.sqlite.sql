@@ -24620,10 +24620,18 @@ Jeśli konto istnieje, ale jest wyłączone, możesz je po prostu
         Odczytuje tekst pomocy Help_Survey.</p>
     </div>
   </div>
-</div>');
+</div>'),
+ (2603,'user.sign_in.title','Sign in','Connexion','Logowanie'),
+ (2604,'user.sign_in.email','Email','Email','E-mail'),
+ (2605,'user.sign_in.email.invalid','Please enter a valid email','Veuillez entrer un email valide','Podaj prawidłowy adres e-mail'),
+ (2606,'user.sign_in.password','Password','Mot de passe','Hasło'),
+ (2607,'user.sign_in.password.invalid','The password must contain at least 6 characters','Le mot de passe doit contenir au moins 6 caractères','Hasło musi zawierać co najmniej 6 znaków'),
+ (2608,'user.sign_in.remember_me','Remember me','Se souvenir de moi','Zapamiętaj mnie'),
+ (2609,'user.sign_in.forgot_password','Create/change my password','Créer/modifier mon mot de passe','Utwórz/zmień moje hasło'),
+ (2610,'user.sign_in.submit','Sign in','Se connecter','Zaloguj się');
 INSERT INTO "Member" VALUES (1,'e427c26faca947919b18b797bc143a35100e4de48c34b70b26202d3a7d8e51f7',NULL,NULL,'no',NULL,NULL,NULL,0,0,NULL,'2025-01-01',0,NULL,NULL,NULL,NULL,NULL,0,0,'',NULL,NULL,'{}');
 INSERT INTO "MemberGroup" VALUES (1,1,1);
-INSERT INTO "Metadata" VALUES (1,'MyClub',116,0,NULL,10,36,6,1000000,NULL,0,NULL,NULL);
+INSERT INTO "Metadata" VALUES (1,'MyClub',117,0,NULL,10,36,6,1000000,NULL,0,NULL,NULL);
 INSERT INTO "Settings" VALUES (1,'Title','title'),
  (2,'LegalNotices','LegalNotices'),
  (3,'SpotlightArticle',''),

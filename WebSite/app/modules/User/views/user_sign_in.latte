@@ -4,45 +4,45 @@
     {include '../../Common/views/navbar/_userLeft.latte'}
 {/block}
 
-{block title}Sign In{/block}
+{block title}{='user.sign_in.title'|translate}{/block}
 
 {block content}
     <div class="modal fade" id="loginModal" tabindex="-1">
         <div class="modal-dialog">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title">Connexion</h5>
+                    <h5 class="modal-title">{='login'|translate}</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                 </div>
                 <form id="loginForm" method="POST" action="/user/sign/in?redirect={$redirect|noescape}">
                     <div class="modal-body">
                         <div class="mb-3">
-                            <label for="email" class="form-label">Email</label>
+                            <label for="email" class="form-label">{='user.sign_in.email'|translate}</label>
                             <input type="email" class="form-control" id="email" name="email">
-                            <div class="invalid-feedback">Veuillez entrer un email valide</div>
+                            <div class="invalid-feedback">{='user.sign_in.email.invalid'|translate}</div>
                         </div>
                         <div class="mb-3">
-                            <label for="password" class="form-label">Mot de passe</label>
+                            <label for="password" class="form-label">{='user.sign_in.password'|translate}</label>
                             <div class="input-group">
                                 <input type="password" class="form-control" id="password" name="password">
                                 <button class="btn btn-outline-secondary" type="button" id="togglePassword">
                                     <i class="bi bi-eye"></i>
                                 </button>
                             </div>
-                            <div class="invalid-feedback">Le mot de passe doit contenir au moins 6 caractères</div>
+                            <div class="invalid-feedback">{='user.sign_in.password.invalid'|translate}</div>
                         </div>
                         <div class="d-flex justify-content-between align-items-center mb-3">
                             <div class="form-check">
                                 <input type="checkbox" class="form-check-input" id="rememberMe" name="rememberMe">
-                                <label class="form-check-label" for="rememberMe">Se souvenir de moi</label>
+                                <label class="form-check-label" for="rememberMe">{='user.sign_in.remember_me'|translate}</label>
                             </div>
-                            <button type="button" id="forgotPasswordBtn" class="btn btn-link" disabled style="color: #6c757d; text-decoration: none;">
-                                Créer/modifier mon mot de passe
+                            <button type="button" id="forgotPasswordBtn" class="btn btn-link text-decoration-none" disabled>
+                                {='user.sign_in.forgot_password'|translate}
                             </button>
                         </div>
                     </div>
                     <div class="modal-footer">
-                        <button type="submit" class="btn btn-primary">Se connecter</button>
+                        <button type="submit" class="btn btn-primary">{='user.sign_in.submit'|translate}</button>
                     </div>
                 </form>
             </div>

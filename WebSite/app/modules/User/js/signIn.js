@@ -23,17 +23,14 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     emailInput.addEventListener('input', function () {
-        if (isValidEmail(this.value)) {
+        const valid = isValidEmail(this.value);
+        if (valid) {
             hideError(this);
-            forgotPasswordBtn.disabled = false;
-            forgotPasswordBtn.style.color = '#0d6efd';
-            forgotPasswordBtn.style.cursor = 'pointer';
         } else {
             showError(this);
-            forgotPasswordBtn.disabled = true;
-            forgotPasswordBtn.style.color = '#6c757d';
-            forgotPasswordBtn.style.cursor = 'not-allowed';
         }
+        // Bootstrap styles the disabled state of .btn-link by itself
+        forgotPasswordBtn.disabled = !valid;
     });
 
     passwordInput.addEventListener('input', function () {
@@ -70,7 +67,6 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 
     document.getElementById("togglePassword").addEventListener("click", function () {
-        const passwordInput = document.getElementById("password");
         const icon = this.querySelector("i");
 
         if (passwordInput.type === "password") {
