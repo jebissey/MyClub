@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace tests\modules\Common\services;
 
 use DateTime;
+use DateTimeZone;
 use PDO;
 use PHPUnit\Framework\TestCase;
 use app\exceptions\EmailException;
@@ -51,6 +52,18 @@ final class AuthenticationServiceTest extends TestCase
                 TokenCreatedAt TEXT,
                 LastSignIn TEXT,
                 LastSignOut TEXT
+            );
+            CREATE TABLE Contact (
+                Id INTEGER PRIMARY KEY,
+                Token TEXT,
+                TokenCreatedAt TEXT
+            );
+            CREATE TABLE RememberToken (
+                Id INTEGER PRIMARY KEY,
+                IdIndividual INTEGER NOT NULL,
+                TokenHash TEXT NOT NULL UNIQUE,
+                CreatedAt TEXT NOT NULL DEFAULT current_timestamp,
+                ExpiresAt TEXT NOT NULL
             );
         ');
     }
@@ -111,6 +124,37 @@ final class AuthenticationServiceTest extends TestCase
         $this->pdo->prepare(
             'INSERT INTO Individual (Id, Email, FirstName, LastName) VALUES (?, ?, ?, ?)'
         )->execute([$id, $email, 'Jean', 'Dupont']);
+    }
+
+    /**
+     * An Individual with a Contact row and no Member row.
+     */
+    private function givenContact(int $id = 77, string $email = 'contact@example.com'): void
+    {
+        $this->givenIndividualWithoutMember($id, $email);
+        $this->pdo->prepare('INSERT INTO Contact (Id) VALUES (?)')->execute([$id]);
+    }
+
+    /**
+     * Registers a remember-me token for an individual: only the hash is stored, as the service does.
+     */
+    private function givenRememberToken(int $individualId, string $token, string $expiresAt = '+30 days'): void
+    {
+        $this->pdo->prepare(
+            'INSERT INTO RememberToken (IdIndividual, TokenHash, ExpiresAt) VALUES (?, ?, ?)'
+        )->execute([
+            $individualId,
+            hash('sha256', $token),
+            (new DateTime($expiresAt, new DateTimeZone('UTC')))->format('Y-m-d H:i:s'),
+        ]);
+    }
+
+    private function rememberTokenCount(int $individualId): int
+    {
+        $statement = $this->pdo->prepare('SELECT COUNT(*) FROM RememberToken WHERE IdIndividual = ?');
+        $statement->execute([$individualId]);
+
+        return (int) $statement->fetchColumn();
     }
 
     private function memberColumn(int $id, string $column): mixed
@@ -214,7 +258,7 @@ final class AuthenticationServiceTest extends TestCase
 
     public function testHandleRememberMeLoginReturnsNullWhenTokenEmpty(): void
     {
-        $this->givenMember(id: 42, token: '');
+        $this->givenMember(id: 42);
 
         $this->assertNull($this->makeService()->handleRememberMeLogin(''));
         $this->assertArrayNotHasKey('user', $_SESSION);
@@ -222,7 +266,8 @@ final class AuthenticationServiceTest extends TestCase
 
     public function testHandleRememberMeLoginSuccess(): void
     {
-        $this->givenMember(id: 42, token: 'valid-token');
+        $this->givenMember(id: 42);
+        $this->givenRememberToken(42, 'valid-token');
 
         $result = $this->makeService()->handleRememberMeLogin('valid-token');
 
@@ -232,9 +277,70 @@ final class AuthenticationServiceTest extends TestCase
         $this->assertNotNull($this->memberColumn(42, 'LastSignIn'));
     }
 
+    public function testHandleRememberMeLoginAcceptsSeveralTokensOfTheSameMember(): void
+    {
+        // One token per browser or device: signing in on a second device must not invalidate the first
+        $this->givenMember(id: 42);
+        $this->givenRememberToken(42, 'laptop-token');
+        $this->givenRememberToken(42, 'phone-token');
+
+        $this->assertNotNull($this->makeService()->handleRememberMeLogin('laptop-token'));
+        $this->assertNotNull($this->makeService()->handleRememberMeLogin('phone-token'));
+    }
+
+    public function testHandleRememberMeLoginReturnsNullWhenTokenExpired(): void
+    {
+        $this->givenMember(id: 42);
+        $this->givenRememberToken(42, 'old-token', '-1 day');
+
+        $this->assertNull($this->makeService()->handleRememberMeLogin('old-token'));
+        $this->assertArrayNotHasKey('user', $_SESSION);
+    }
+
+    public function testHandleRememberMeLoginIgnoresResetTokenStoredOnMember(): void
+    {
+        // Member.Token now only holds password reset tokens: it must not sign anybody in
+        $this->givenMember(id: 42, token: 'reset-token', tokenCreatedAt: gmdate('Y-m-d H:i:s'));
+
+        $this->assertNull($this->makeService()->handleRememberMeLogin('reset-token'));
+        $this->assertArrayNotHasKey('user', $_SESSION);
+    }
+
+    public function testHandleRememberMeLoginIgnoresContactByDefault(): void
+    {
+        $this->givenContact(id: 77);
+        $this->givenRememberToken(77, 'contact-token');
+
+        $this->assertNull($this->makeService()->handleRememberMeLogin('contact-token'));
+        $this->assertArrayNotHasKey('user', $_SESSION);
+    }
+
+    public function testHandleRememberMeLoginRecognizesContactWhenAllowed(): void
+    {
+        $this->givenContact(id: 77, email: 'contact@example.com');
+        $this->givenRememberToken(77, 'contact-token');
+
+        $result = $this->makeService()->handleRememberMeLogin('contact-token', allowContact: true);
+
+        $this->assertNotNull($result);
+        $this->assertTrue($result->isSuccess());
+        $this->assertSame('contact@example.com', $_SESSION['user']);
+    }
+
+    public function testSignInContactStoresTheHashOfANewToken(): void
+    {
+        $this->givenContact(id: 77, email: 'contact@example.com');
+
+        $this->makeService()->signInContact(77, 'contact@example.com');
+
+        $this->assertSame('contact@example.com', $_SESSION['user']);
+        $this->assertSame(1, $this->rememberTokenCount(77));
+    }
+
     public function testHandleRememberMeLoginReturnsNullWhenTokenInvalid(): void
     {
-        $this->givenMember(id: 42, token: 'another-token');
+        $this->givenMember(id: 42);
+        $this->givenRememberToken(42, 'another-token');
 
         $this->assertNull($this->makeService()->handleRememberMeLogin('invalid-token'));
         $this->assertNull($this->memberColumn(42, 'LastSignIn'));
@@ -242,7 +348,8 @@ final class AuthenticationServiceTest extends TestCase
 
     public function testHandleRememberMeLoginReturnsNullWhenMemberInactivated(): void
     {
-        $this->givenMember(id: 42, inactivated: true, token: 'valid-token');
+        $this->givenMember(id: 42, inactivated: true);
+        $this->givenRememberToken(42, 'valid-token');
 
         $this->assertNull($this->makeService()->handleRememberMeLogin('valid-token'));
         $this->assertArrayNotHasKey('user', $_SESSION);
@@ -262,6 +369,20 @@ final class AuthenticationServiceTest extends TestCase
         $this->assertArrayNotHasKey('user', $_SESSION);
         $this->assertSame('', $_SESSION['navbar']);
         $this->assertNotNull($this->memberColumn(42, 'LastSignOut'));
+    }
+
+    public function testSignOutForgetsOnlyTheCurrentDevice(): void
+    {
+        $_SESSION['user'] = 'user@example.com';
+        $this->givenMember(id: 42);
+        $this->givenRememberToken(42, 'laptop-token');
+        $this->givenRememberToken(42, 'phone-token');
+
+        $this->makeService()->signOut('laptop-token');
+
+        $this->assertSame(1, $this->rememberTokenCount(42));
+        $this->assertNull($this->makeService()->handleRememberMeLogin('laptop-token'));
+        $this->assertNotNull($this->makeService()->handleRememberMeLogin('phone-token'));
     }
 
     // -------------------------------------------------------------------------
@@ -297,11 +418,15 @@ final class AuthenticationServiceTest extends TestCase
             token: 'valid-token',
             tokenCreatedAt: (new DateTime())->format('Y-m-d H:i:s'),
         );
+        $this->givenRememberToken(42, 'laptop-token');
         $passwordBefore = $this->memberColumn(42, 'Password');
 
         $this->assertTrue(
             $this->makeService()->resetPassword('valid-token', 'newpassword123')
         );
+
+        // A new password signs the member out of every remembered browser and device
+        $this->assertSame(0, $this->rememberTokenCount(42));
 
         $passwordAfter = $this->memberColumn(42, 'Password');
         $this->assertIsString($passwordAfter);

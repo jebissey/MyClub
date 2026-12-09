@@ -39,6 +39,8 @@ final class ContactController extends AbstractController
 
     public function contact(?int $eventId = null): void
     {
+        $this->recognizeRememberedVisitor();
+
         $method = WebApp::getRequestMethod();
 
         if ($method === 'POST') {
@@ -89,9 +91,17 @@ final class ContactController extends AbstractController
      */
     private function getConnectedIdentity(): ?array
     {
-        $person = $this->application->getConnectedUser()->person;
+        $connectedUser = $this->application->getConnectedUser();
+        $person = $connectedUser->person;
         if ($person === null) {
-            return null;
+            $contact = $connectedUser->contact;
+            if ($contact === null) {
+                return null;
+            }
+            return [
+                'name'  => WebApp::sanitizeInput($contact->name),
+                'email' => filter_var($contact->email, FILTER_VALIDATE_EMAIL) ?: '',
+            ];
         }
         return [
             'name'  => trim(
@@ -149,6 +159,12 @@ final class ContactController extends AbstractController
         if ($identity !== null) {
             $name  = $identity['name'];
             $email = $identity['email'];
+        }
+
+        // A recognized contact registers directly to a public event: no email is sent
+        if ($this->application->getConnectedUser()->contact !== null && $eventId !== null) {
+            $this->redirect('/event/' . $eventId . '/register');
+            return;
         }
 
         $errors = [];

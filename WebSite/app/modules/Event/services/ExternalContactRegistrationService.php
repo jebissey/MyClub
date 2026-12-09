@@ -48,11 +48,21 @@ final class ExternalContactRegistrationService
 
         if (!$set) {
             $this->eventParticipationDataHelper->removeParticipantByIndividual($contactId, $eventId);
-            return new ContactRegistrationResult(ContactRegistrationOutcome::Unregistered);
+            return new ContactRegistrationResult(
+                ContactRegistrationOutcome::Unregistered,
+                $contactId,
+                $invitation->email,
+                $invitation->nickName,
+            );
         }
 
         if ($this->eventParticipationDataHelper->isAlreadyRegistered($contactId, $eventId)) {
-            return new ContactRegistrationResult(ContactRegistrationOutcome::AlreadyRegistered);
+            return new ContactRegistrationResult(
+                ContactRegistrationOutcome::AlreadyRegistered,
+                $contactId,
+                $invitation->email,
+                $invitation->nickName,
+            );
         }
 
         $this->eventParticipationDataHelper->addConfirmedParticipant(

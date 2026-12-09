@@ -19,6 +19,8 @@ use app\modules\Common\valueObjects\Person;
 final readonly class AuthenticationService
 {
     public const REMEMBER_ME_COOKIE = 'rememberMe';
+    private const REMEMBER_ME_LIFETIME = 30 * 24 * 60 * 60;
+    private const MAX_REMEMBER_TOKENS_PER_INDIVIDUAL = 10;
 
     public function __construct(
         private MemberDataHelper $memberDataHelper,
@@ -51,13 +53,16 @@ final readonly class AuthenticationService
         );
     }
 
-    public function handleRememberMeLogin(?string $rememberToken): ?AuthResult
+    /**
+     * @param bool $allowContact false (default) for pages reserved to members: a contact cookie is then ignored
+     */
+    public function handleRememberMeLogin(?string $rememberToken, bool $allowContact = false): ?AuthResult
     {
         if ($rememberToken === null || $rememberToken === '') {
             return null;
         }
 
-        $row = $this->memberDataHelper->findByRememberToken($rememberToken);
+        $row = $this->memberDataHelper->findByRememberTokenHash($this->hashRememberToken($rememberToken));
         if ($row === false) {
             $this->clearRememberMeCookie();
             return null;
@@ -65,12 +70,30 @@ final readonly class AuthenticationService
 
         $person = $row->toPerson();
 
-        $this->memberDataHelper->recordSignIn($person->id);
+        if ($this->memberDataHelper->isContact($person->id)) {
+            if (!$allowContact) {
+                return null;
+            }
+        } else {
+            $this->memberDataHelper->recordSignIn($person->id);
+        }
 
         $_SESSION['user']   = $person->email;
         $_SESSION['navbar'] = '';
 
         return AuthResult::success($person);
+    }
+
+    /**
+     * Signs in a contact (an Individual without Member row) and remembers the browser.
+     * The caller must have checked that the person controls the email address (e.g. a valid emailed link).
+     */
+    public function signInContact(int $contactId, string $email): void
+    {
+        $_SESSION['user']   = $email;
+        $_SESSION['navbar'] = '';
+
+        $this->setRememberMeToken($contactId);
     }
 
     /** @param array<string, mixed> $requestData */
@@ -114,12 +137,18 @@ final readonly class AuthenticationService
         return true;
     }
 
-    public function signOut(): void
+    public function signOut(?string $rememberToken = null): void
     {
         $userEmail = To::str($_SESSION['user'] ?? '');
 
         if ($userEmail !== '') {
             $this->memberDataHelper->recordSignOutByEmail($userEmail);
+        }
+
+        // Only the current device is forgotten: the tokens of the other devices stay valid
+        if ($rememberToken !== null && $rememberToken !== '') {
+            $this->memberDataHelper->deleteRememberTokenByHash($this->hashRememberToken($rememberToken));
+            $this->clearRememberMeCookie();
         }
 
         unset($_SESSION['user']);
@@ -177,12 +206,35 @@ final readonly class AuthenticationService
         return AuthResult::success($person);
     }
 
+    /**
+     * Each sign-in with "remember me" creates its own token, so that several
+     * browsers and devices of the same individual can stay signed in at the same time.
+     * Only the hash of the token is stored: the clear value lives in the cookie only.
+     */
     private function setRememberMeToken(int $personId): void
     {
         $token = $this->generateRememberMeToken();
+        $expiresAt = time() + self::REMEMBER_ME_LIFETIME;
 
-        $this->memberDataHelper->setRememberToken($personId, $token);
+        $this->memberDataHelper->addRememberToken(
+            $personId,
+            $this->hashRememberToken($token),
+            gmdate('Y-m-d H:i:s', $expiresAt),
+            self::MAX_REMEMBER_TOKENS_PER_INDIVIDUAL
+        );
 
-        setcookie(self::REMEMBER_ME_COOKIE, $token, time() + (30 * 24 * 60 * 60), '/');
+        setcookie(self::REMEMBER_ME_COOKIE, $token, [
+            'expires'  => $expiresAt,
+            'path'     => '/',
+            'secure'   => !empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off',
+            'httponly' => true,
+            'samesite' => 'Lax',
+        ]);
+    }
+
+    /** The token is 256 random bits, so a fast hash is enough to protect it at rest. */
+    private function hashRememberToken(string $token): string
+    {
+        return hash('sha256', $token);
     }
 }

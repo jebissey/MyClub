@@ -63,20 +63,31 @@ final class MemberDataHelper extends Data
     }
 
     /**
-     * Identity row of an active member, looked up from a remember-me token.
+     * Identity row of an active member or of a contact, looked up from the hash of a remember-me token.
+     * An individual can own several tokens (one per browser or device).
+     * Active members and contacts (an Individual with a Contact row and no Member row) are found.
      */
-    public function findByRememberToken(string $token): IdentityRow|false
+    public function findByRememberTokenHash(string $tokenHash): IdentityRow|false
     {
-        /** @var object{Id: int, Inactivated: mixed}|false $member */
-        $member = $this->get('Member', ['Token' => $token], 'Id, Inactivated');
-        if ($member === false || (bool) $member->Inactivated) {
+        /** @var object{IdIndividual: int, ExpiresAt: string}|false $remember */
+        $remember = $this->get('RememberToken', ['TokenHash' => $tokenHash], 'IdIndividual, ExpiresAt');
+        if ($remember === false || $remember->ExpiresAt < gmdate('Y-m-d H:i:s')) {
+            return false;
+        }
+
+        /** @var object{Inactivated: mixed}|false $member */
+        $member = $this->get('Member', ['Id' => $remember->IdIndividual], 'Inactivated');
+        if ($member !== false && (bool) $member->Inactivated) {
+            return false;
+        }
+        if ($member === false && $this->get('Contact', ['Id' => $remember->IdIndividual], 'Id') === false) {
             return false;
         }
 
         /** @var IndividualShape|false $individual */
         $individual = $this->get(
             'Individual',
-            ['Id' => $member->Id],
+            ['Id' => $remember->IdIndividual],
             'Id, Email, FirstName, LastName, NickName, Avatar'
         );
 
@@ -196,9 +207,36 @@ final class MemberDataHelper extends Data
         return true;
     }
 
-    public function setRememberToken(int $id, string $token): void
+    /**
+     * Registers a remember-me token for an individual (member or contact), after removing the
+     * expired tokens and keeping at most $maxPerIndividual tokens for this individual (the oldest are dropped).
+     */
+    public function addRememberToken(int $individualId, string $tokenHash, string $expiresAt, int $maxPerIndividual): void
     {
-        $this->set('Member', ['Token' => $token], ['Id' => $id]);
+        $this->set('RememberToken', [
+            'IdIndividual' => $individualId,
+            'TokenHash' => $tokenHash,
+            'ExpiresAt' => $expiresAt,
+        ]);
+        $this->query('DELETE FROM "RememberToken" WHERE "ExpiresAt" < :now', [':now' => gmdate('Y-m-d H:i:s')]);
+        $this->query(
+            'DELETE FROM "RememberToken" WHERE "IdIndividual" = :individual AND "Id" NOT IN '
+            . '(SELECT "Id" FROM "RememberToken" WHERE "IdIndividual" = :individual2 ORDER BY "Id" DESC LIMIT '
+            . max(1, $maxPerIndividual) . ')',
+            [':individual' => $individualId, ':individual2' => $individualId]
+        );
+    }
+
+    /** A contact has a Contact row and no Member row. */
+    public function isContact(int $individualId): bool
+    {
+        return $this->get('Member', ['Id' => $individualId], 'Id') === false
+            && $this->get('Contact', ['Id' => $individualId], 'Id') !== false;
+    }
+
+    public function deleteRememberTokenByHash(string $tokenHash): void
+    {
+        $this->delete('RememberToken', ['TokenHash' => $tokenHash]);
     }
 
     public function setResetToken(int $id, string $token): void
@@ -224,5 +262,7 @@ final class MemberDataHelper extends Data
             ],
             ['Id' => $id]
         );
+        // A new password signs the member out of every remembered browser and device
+        $this->delete('RememberToken', ['IdIndividual' => $id]);
     }
 }

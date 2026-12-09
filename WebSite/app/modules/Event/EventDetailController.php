@@ -50,7 +50,9 @@ final class EventDetailController extends AbstractController
             $this->errors->badRequest("Event {$eventId} doesn't exist", __FILE__, __LINE__);
             return;
         }
+        $this->recognizeRememberedVisitor();
         $person = $this->application->getConnectedUser()->person ?? false;
+        $contact = $this->application->getConnectedUser()->contact;
         $rawToken = WebApp::getFiltered('t', FilterInputRule::Token->value, $this->flight->request()->query->getData()) ?? false;
         $token = is_string($rawToken) ? $rawToken : false;
         $event = $this->eventDataHelper->getEvent($eventId);
@@ -69,7 +71,7 @@ final class EventDetailController extends AbstractController
             $this->redirect('/user/sign/in?redirect=' . urlencode(To::str($_SERVER['REQUEST_URI'])));
         }
 
-        $userEmail = $person->email ?? '';
+        $userEmail = $person->email ?? $contact->email ?? '';
         $participants = $this->participantDataHelper->getEventParticipants($eventId);
         $isRegistered = $this->eventParticipationDataHelper->isUserRegistered($eventId, $userEmail);
 
@@ -111,7 +113,7 @@ final class EventDetailController extends AbstractController
             carpoolMaxZoom: 12,
             message: $message,
             messageType: $messageType,
-            layoutParams: $this->getAllParams([]),
+            layoutParams: $this->getAllParams($contact !== null ? ['userEmail' => $contact->email] : []),
         );
 
         $this->views->render('Event/views/event_detail.latte', $viewModel);

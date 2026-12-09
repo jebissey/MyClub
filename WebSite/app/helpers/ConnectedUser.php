@@ -12,6 +12,7 @@ use app\helpers\TranslationManager;
 use app\models\AuthorizationDataHelper;
 use app\models\DataHelper;
 use app\models\MetadataDataHelper;
+use app\modules\Common\valueObjects\ConnectedContact;
 use app\modules\Common\valueObjects\ConnectedUser as ConnectedUserVO;
 use app\modules\Common\valueObjects\IndividualBasicRow;
 use app\modules\Common\valueObjects\Person;
@@ -23,6 +24,7 @@ final class ConnectedUser
 {
     public ?ConnectedUserVO $user = null;
     public ?Person $person = null;
+    public ?ConnectedContact $contact = null;
 
     public function __construct(
         private readonly ErrorManager $errorManager,
@@ -37,6 +39,7 @@ final class ConnectedUser
     {
         $this->user = null;
         $this->person = null;
+        $this->contact = null;
 
         $sessionUser = $_SESSION['user'] ?? '';
         $userEmail = is_string($sessionUser) ? $sessionUser : '';
@@ -59,6 +62,18 @@ final class ConnectedUser
                 ['Id' => $individual->Id],
                 'Alert, UseGravatar'
             );
+        }
+
+        if ($individual !== false && $member === false) {
+            // Not a member: a contact is recognized by its Contact row (same Id as the Individual)
+            $contactRow = $this->dataHelper->get('Contact', ['Id' => $individual->Id], 'Id');
+            if ($contactRow !== false) {
+                $name = To::str($individual->NickName ?? '') !== ''
+                    ? To::str($individual->NickName)
+                    : To::str($individual->FirstName ?? '');
+                $this->contact = new ConnectedContact(To::int($individual->Id), To::str($individual->Email), $name);
+                return;
+            }
         }
 
         if ($individual === false || $member === false) {
@@ -211,6 +226,11 @@ final class ConnectedUser
     public function isConnected(): bool
     {
         return $this->user !== null;
+    }
+
+    public function isContact(): bool
+    {
+        return $this->contact !== null;
     }
 
     public function isAdministrator(): bool

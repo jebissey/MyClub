@@ -49,6 +49,11 @@ final class HomeController extends AbstractController
         $lang = TranslationManager::getCurrentLanguage();
         $connectedUser = $this->application->getConnectedUser();
 
+        if ($connectedUser->isContact()) {
+            // A contact is not a member: the home page is displayed as for a visitor
+            $userEmail = '';
+        }
+
         if ($userEmail !== '') {
             if ($connectedUser->person === null) {
                 unset($_SESSION['user']);

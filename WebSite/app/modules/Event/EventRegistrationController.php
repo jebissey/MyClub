@@ -55,7 +55,9 @@ final class EventRegistrationController extends AbstractController
                 $rawToken = WebApp::getFiltered('t', FilterInputRule::Token->value, $this->flight->request()->query->getData());
                 $token = is_string($rawToken) ? $rawToken : null;
             }
+            $this->recognizeRememberedVisitor();
             $person = $this->application->getConnectedUser()->person;
+            $contact = $this->application->getConnectedUser()->contact;
             if ($person !== null) {
                 // Logged-in member: direct (un)registration, without going through an Invitation.
                 $userId = $person->id;
@@ -66,6 +68,20 @@ final class EventRegistrationController extends AbstractController
                 } else {
                     $this->eventParticipationDataHelper->removeParticipantByIndividual($userId, $eventId);
                 }
+            } elseif ($contact !== null) {
+                // Recognized contact: direct (un)registration to a public event, no email needed.
+                $audience = $this->eventDataHelper->findAudience($eventId);
+                if ($audience === null || $audience->audience !== EventAudience::ForAll) {
+                    $this->errors->forbidden(__FILE__, __LINE__);
+                    return;
+                }
+                if ($set) {
+                    if (!$this->eventParticipationDataHelper->isAlreadyRegistered($contact->id, $eventId)) {
+                        $this->eventParticipationDataHelper->addConfirmedParticipant($contact->id, $eventId);
+                    }
+                } else {
+                    $this->eventParticipationDataHelper->removeParticipantByIndividual($contact->id, $eventId);
+                }
             } elseif ($token !== null) {
                 // External contact using an invitation link.
                 $result = $this->contactRegistration->handle($eventId, $token, $set);
@@ -73,6 +89,12 @@ final class EventRegistrationController extends AbstractController
                 if ($result->outcome->isError()) {
                     $this->eventDetailController->show($eventId, $this->translate($result->outcome->translationKey()), 'error');
                     return;
+                }
+
+                if ($result->contactId !== null && $result->contactEmail !== null) {
+                    // The emailed link proves control of the address: the contact is recognized from now on
+                    $this->application->getAuthenticationService()->signInContact($result->contactId, $result->contactEmail);
+                    $this->application->getConnectedUser()->get();
                 }
 
                 if ($result->outcome === ContactRegistrationOutcome::Registered) {

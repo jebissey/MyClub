@@ -113,13 +113,13 @@ final class UserController extends AbstractController
 
     public function signOut(): void
     {
-        if (!$this->userIsAllowedAndMethodIsGood('GET', fn($u) => $u->isConnected(), __FILE__, __LINE__)) {
+        if (!$this->userIsAllowedAndMethodIsGood('GET', fn($u) => $u->isConnected() || $u->isContact(), __FILE__, __LINE__)) {
             return;
         }
 
         $userEmailRaw = $_SESSION['user'] ?? '';
         $userEmail = is_string($userEmailRaw) ? $userEmailRaw : '';
-        $this->authService->signOut();
+        $this->authService->signOut($this->getRememberMeToken());
         $this->application->getConnectedUser()->get();
         $this->redirect('/', ApplicationError::Ok, "Sign out succeeded for {$userEmail}");
     }

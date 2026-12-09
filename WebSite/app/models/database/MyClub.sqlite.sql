@@ -460,6 +460,15 @@ CREATE TABLE IF NOT EXISTS "PushSubscription" (
 	PRIMARY KEY("Id"),
 	FOREIGN KEY("IdPerson") REFERENCES "Member"("Id")
 );
+CREATE TABLE IF NOT EXISTS "RememberToken" (
+	"Id"	INTEGER,
+	"IdIndividual"	INTEGER NOT NULL,
+	"TokenHash"	TEXT NOT NULL UNIQUE,
+	"CreatedAt"	TEXT NOT NULL DEFAULT current_timestamp,
+	"ExpiresAt"	TEXT NOT NULL,
+	PRIMARY KEY("Id"),
+	FOREIGN KEY("IdIndividual") REFERENCES "Individual"("Id") ON DELETE CASCADE
+);
 CREATE TABLE IF NOT EXISTS "Reply" (
 	"Id"	INTEGER,
 	"IdPerson"	INTEGER NOT NULL,
@@ -24631,7 +24640,7 @@ Jeśli konto istnieje, ale jest wyłączone, możesz je po prostu
  (2610,'user.sign_in.submit','Sign in','Se connecter','Zaloguj się');
 INSERT INTO "Member" VALUES (1,'e427c26faca947919b18b797bc143a35100e4de48c34b70b26202d3a7d8e51f7',NULL,NULL,'no',NULL,NULL,NULL,0,0,NULL,'2025-01-01',0,NULL,NULL,NULL,NULL,NULL,0,0,'',NULL,NULL,'{}');
 INSERT INTO "MemberGroup" VALUES (1,1,1);
-INSERT INTO "Metadata" VALUES (1,'MyClub',117,0,NULL,10,36,6,1000000,NULL,0,NULL,NULL);
+INSERT INTO "Metadata" VALUES (1,'MyClub',118,0,NULL,10,36,6,1000000,NULL,0,NULL,NULL);
 INSERT INTO "Settings" VALUES (1,'Title','title'),
  (2,'LegalNotices','LegalNotices'),
  (3,'SpotlightArticle',''),
@@ -24781,5 +24790,8 @@ CREATE VIEW public_article_list_view AS
     ORDER BY LastUpdate DESC;
 CREATE UNIQUE INDEX IF NOT EXISTS "UX_Languages_Name" ON "Languages" (
 	"Name"
+);
+CREATE INDEX IF NOT EXISTS "idx_RememberToken_IdIndividual" ON "RememberToken" (
+	"IdIndividual"
 );
 COMMIT;

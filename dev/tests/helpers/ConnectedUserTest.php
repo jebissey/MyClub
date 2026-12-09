@@ -32,5 +32,10 @@ class ConnectedUserTest extends DataHelperTestCase
             'LastSignIn',
             'LastSignOut',
         ]);
+
+        // get(): $this->get('Contact', ['Id' => ...], 'Id') recognizes a contact (no Member row)
+        $this->assertColumnsExist($pdo, 'Contact', [
+            'Id',
+        ]);
     }
 }

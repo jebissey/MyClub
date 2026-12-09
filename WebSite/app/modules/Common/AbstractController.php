@@ -281,6 +281,24 @@ abstract class AbstractController
     }
 
     /**
+     * On pages open to everybody, recognizes a visitor holding a valid "remember me" cookie
+     * (member or contact) and refreshes the connected user, without any redirection.
+     */
+    protected function recognizeRememberedVisitor(): void
+    {
+        $connectedUser = $this->application->getConnectedUser();
+        if ($connectedUser->person !== null || $connectedUser->contact !== null) {
+            return;
+        }
+
+        $result = $this->application->getAuthenticationService()
+            ->handleRememberMeLogin($this->getRememberMeToken(), allowContact: true);
+        if ($result !== null && $result->isSuccess()) {
+            $connectedUser->get();
+        }
+    }
+
+    /**
      * Active groups, ordered by name.
      *
      * @return list<IdNameRow>

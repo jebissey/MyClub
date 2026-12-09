@@ -12,7 +12,7 @@ class MemberDataHelperTest extends DataHelperTestCase
     {
         $pdo = $this->openDatabaseCopyOrSkip();
 
-        // Individual columns read/filtered on in findForSignIn(), findByRememberToken(),
+        // Individual columns read/filtered on in findForSignIn(), findByRememberTokenHash(),
         // findBasicByEmail(), recordSignOutByEmail(), getActiveMemberEmails(),
         // getActiveMembersBasicInfo()
         $this->assertColumnsExist($pdo, 'Individual', [
@@ -24,9 +24,9 @@ class MemberDataHelperTest extends DataHelperTestCase
             'Avatar',
         ]);
 
-        // Member columns read/written across all methods (findForSignIn, findByRememberToken,
+        // Member columns read/written across all methods (findForSignIn, findByRememberTokenHash,
         // findBasicByEmail, findByResetToken, recordSignIn, recordSignOutByEmail,
-        // setRememberToken, setResetToken, finalizeReset, getActiveMemberEmails,
+        // setResetToken, finalizeReset, isContact, getActiveMemberEmails,
         // getActiveMembersBasicInfo)
         $this->assertColumnsExist($pdo, 'Member', [
             'Id',
@@ -39,6 +39,32 @@ class MemberDataHelperTest extends DataHelperTestCase
             'LastSignIn',
             'LastSignOut',
         ]);
+
+        // Contact: findByRememberTokenHash() and isContact() tell a contact from a member
+        $this->assertColumnsExist($pdo, 'Contact', [
+            'Id',
+        ]);
+
+        // RememberToken: findByRememberTokenHash(), addRememberToken(), deleteRememberTokenByHash(),
+        // finalizeReset() (one row per browser or device of an individual)
+        $this->assertColumnsExist($pdo, 'RememberToken', [
+            'Id',
+            'IdIndividual',
+            'TokenHash',
+            'ExpiresAt',
+        ]);
+    }
+
+    public function testAddRememberTokenSqlIsValidAgainstTemplateSchema(): void
+    {
+        $pdo = $this->openDatabaseCopyOrSkip();
+
+        $purgeExpired = 'DELETE FROM "RememberToken" WHERE "ExpiresAt" < :now';
+        $keepNewest = 'DELETE FROM "RememberToken" WHERE "IdIndividual" = :individual AND "Id" NOT IN '
+            . '(SELECT "Id" FROM "RememberToken" WHERE "IdIndividual" = :individual2 ORDER BY "Id" DESC LIMIT 10)';
+
+        $this->assertInstanceOf(PDOStatement::class, $pdo->prepare($purgeExpired));
+        $this->assertInstanceOf(PDOStatement::class, $pdo->prepare($keepNewest));
     }
 
     public function testGetActiveMemberEmailsSqlIsValidAgainstTemplateSchema(): void
