@@ -29,6 +29,7 @@ final class Registration implements RouteInterface
 
         $this->routes[] = new Route('GET /registration', $registrationController, 'index');
         $this->routes[] = new Route('GET /registration/groups/@id:[0-9]+', $registrationController, 'getPersonGroups');
+        $this->routes[] = new Route('GET /registration/help', $registrationController, 'help');
 
         return $this->routes;
     }

@@ -81,6 +81,11 @@ final class ExportController extends AbstractController
         $this->views->render('PersonManager/views/users_export.latte', $viewModel);
     }
 
+    public function showExportFormHelp(): void
+    {
+        $this->renderHelp('Help_ShowExportForm', fn($u) => $u->isPersonManager(), __FILE__, __LINE__);
+    }
+
     #region Private functions
     private function defaultFileName(): string
     {

@@ -259,7 +259,7 @@ final class WebmasterController extends TableController
     {
         if ($user->isRedactor()) {
             $this->setNavbar(Navbar::Redactor);
-            $this->redirect('/articles');
+            $this->redirect('/redactor');
             return;
         }
 

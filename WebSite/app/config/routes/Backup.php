@@ -29,6 +29,7 @@ final class Backup implements RouteInterface
 
         $this->routes[] = new Route('GET /backupAll', $backupController, 'showBackupForm');
         $this->routes[] = new Route('GET /backupAll/download', $backupController, 'download');
+        $this->routes[] = new Route('GET /backupAll/help', $backupController, 'showBackupFormHelp');
 
         return $this->routes;
     }

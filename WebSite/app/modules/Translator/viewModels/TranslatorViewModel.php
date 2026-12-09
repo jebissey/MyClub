@@ -25,12 +25,13 @@ final readonly class TranslatorViewModel extends LayoutViewModel
         public int $missingOnly,
         public int $missingCount,
         public array $languages,
-        array $layoutParams = []
+        string $btnParent,
+        array $layoutParams = [],
     ) {
         parent::__construct(
             ...self::baseArgsFrom($layoutParams),
             btnHistoryBack: true,
-            btnParent: '/designer',
+            btnParent: $btnParent,
             btnPlus: false,
         );
     }

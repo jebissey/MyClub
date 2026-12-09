@@ -226,6 +226,21 @@ final class GroupController extends AbstractController
         $this->views->render('Common/views/chat.latte', $viewModel);
     }
 
+    public function showGroupsHelp(): void
+    {
+        $this->renderHelp('Help_ShowGroups', fn($u) => $u->isPersonManager(), __FILE__, __LINE__);
+    }
+
+    public function showGroupCreateHelp(): void
+    {
+        $this->renderHelp('Help_ShowGroupCreate', fn($u) => $u->isPersonManager(), __FILE__, __LINE__);
+    }
+
+    public function showGroupEditHelp(): void
+    {
+        $this->renderHelp('Help_ShowGroupEdit', fn($u) => $u->isPersonManager(), __FILE__, __LINE__);
+    }
+
     #region Privates functions
     /**
      * Authorizations a group can be given, sorted by name.

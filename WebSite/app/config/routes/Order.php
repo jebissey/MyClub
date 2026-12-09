@@ -28,6 +28,8 @@ final class Order implements RouteInterface
         $orderController = fn() => $this->controllerFactory->make(OrderController::class);
 
         $this->routes[] = new Route('GET  /order/add/@id:[0-9]+', $orderController, 'add');
+        $this->routes[] = new Route('GET  /order/add/help', $orderController, 'help');
+
         $this->routes[] = new Route('POST /order/create', $orderController, 'createOrUpdate');
         $this->routes[] = new Route('GET  /order/results/@id:[0-9]+', $orderController, 'viewResults');
 

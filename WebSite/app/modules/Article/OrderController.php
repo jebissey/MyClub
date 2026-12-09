@@ -30,6 +30,11 @@ final class OrderController extends ClosableFormController
         parent::__construct($application, $articleDataHelper, $articleAuthorizationService);
     }
 
+    public function help(): void
+    {
+        $this->renderHelp('Help_OrderAdd', fn($u) => $u->isRedactor(), __FILE__, __LINE__);
+    }
+
     protected function formName(): string
     {
         return 'order';

@@ -197,6 +197,11 @@ final class MediaController extends AbstractController
         }
     }
 
+    public function showUploadFormHelp(): void
+    {
+        $this->renderHelp('Help_ShowUploadForm', fn($u) => $u->isRedactor(), __FILE__, __LINE__);
+    }
+
     public function showUsesInArticles(): void
     {
         if ($this->userIsAllowedAndMethodIsGood('GET', fn($u) => $u->isRedactor(), __FILE__, __LINE__)) {
@@ -212,6 +217,11 @@ final class MediaController extends AbstractController
             );
             $this->views->render('Article/views/media_uses_articles.latte', $viewModel);
         }
+    }
+
+    public function showUsesInArticlesHelp(): void
+    {
+        $this->renderHelp('Help_ShowUsesInArticles', fn($u) => $u->isRedactor(), __FILE__, __LINE__);
     }
 
     public function showUsesInMessages(): void
@@ -236,6 +246,12 @@ final class MediaController extends AbstractController
             $this->views->render('Article/views/media_uses_messages.latte', $viewModel);
         }
     }
+
+    public function showUsesInMessagesHelp(): void
+    {
+        $this->renderHelp('Help_ShowUsesInMessages', fn($u) => $u->isRedactor(), __FILE__, __LINE__);
+    }
+
 
     public function viewFileForRedactor(string $year, string $month, string $filename): void
     {

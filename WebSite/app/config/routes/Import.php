@@ -29,6 +29,7 @@ final class Import implements RouteInterface
 
         $this->routes[] = new Route('GET  /import', $importController, 'showImportForm');
         $this->routes[] = new Route('POST /import', $importController, 'processImport');
+        $this->routes[] = new Route('GET  /import/help', $importController, 'showImportFormHelp');
 
         return $this->routes;
     }

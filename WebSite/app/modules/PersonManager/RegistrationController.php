@@ -102,6 +102,12 @@ final class RegistrationController extends TableController
         }
     }
 
+    public function help(): void
+    {
+        $this->renderHelp('Help_Registration', fn($u) => $u->isGroupManager(), __FILE__, __LINE__);
+    }
+
+
     /**
      * The page is reachable from the webmaster menu and from the person manager menu.
      * When the session remembers the menu the user came from, it is kept; on a direct access

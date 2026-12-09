@@ -28,6 +28,7 @@ final class EventNeed implements RouteInterface
         $eventNeedController = fn() => $this->controllerFactory->make(EventNeedController::class);
 
         $this->routes[] = new Route('GET /needs', $eventNeedController, 'needs');
+        $this->routes[] = new Route('GET /needs/help', $eventNeedController, 'help');
 
         return $this->routes;
     }

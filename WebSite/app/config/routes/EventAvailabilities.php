@@ -28,6 +28,7 @@ final class EventAvailabilities implements RouteInterface
         $eventAvailabilityController = fn() => $this->controllerFactory->make(EventAvailabilitiesController::class);
 
         $this->routes[] = new Route('GET  /availabilities', $eventAvailabilityController, 'showAvailabilityStats');
+        $this->routes[] = new Route('GET  /availabilities/help', $eventAvailabilityController, 'help');
 
         return $this->routes;
     }

@@ -133,6 +133,16 @@ final class EventTypeController extends TableController
         $this->views->render('Event/views/eventTypes_index.latte', $viewModel);
     }
 
+    public function showEventTypesHelp(): void
+    {
+        $this->renderHelp('Help_ShowEventTypes', fn($u) => $u->isEventDesigner(), __FILE__, __LINE__);
+    }
+
+    public function showEventTypeEditHelp(): void
+    {
+        $this->renderHelp('Help_ShowEventTypeEdit', fn($u) => $u->isEventDesigner(), __FILE__, __LINE__);
+    }
+
     public function update(int $id): void
     {
         if (

@@ -20,6 +20,12 @@ final class EventNeedController extends AbstractController
         parent::__construct($application);
     }
 
+
+    public function help(): void
+    {
+        $this->renderHelp('Help_Needs', fn($u) => $u->isEventDesigner(), __FILE__, __LINE__);
+    }
+
     public function needs(): void
     {
         $connectedUser = $this->application->getConnectedUser();

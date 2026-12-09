@@ -27,8 +27,9 @@ final class MemberFields implements RouteInterface
     {
         $memberFieldController = fn() => $this->controllerFactory->make(MemberFieldController::class);
 
-        $this->routes[] = new Route('GET /memberFields-settings', $memberFieldController, 'edit');
+        $this->routes[] = new Route('GET  /memberFields-settings', $memberFieldController, 'edit');
         $this->routes[] = new Route('POST /memberFields-settings', $memberFieldController, 'save');
+        $this->routes[] = new Route('GET  /memberFields-settings/help', $memberFieldController, 'help');
 
         return $this->routes;
     }

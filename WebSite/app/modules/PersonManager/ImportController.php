@@ -47,6 +47,11 @@ final class ImportController extends AbstractController
         }
     }
 
+    public function showImportFormHelp(): void
+    {
+        $this->renderHelp('Help_ShowImportForm', fn($u) => $u->isPersonManager(), __FILE__, __LINE__);
+    }
+
     public function processImport(): void
     {
         if (!$this->userIsAllowedAndMethodIsGood('POST', fn($u) => $u->isPersonManager(), __FILE__, __LINE__)) {

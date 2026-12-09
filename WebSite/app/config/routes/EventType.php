@@ -28,9 +28,14 @@ final class EventType implements RouteInterface
         $eventTypeController = fn() => $this->controllerFactory->make(EventTypeController::class);
 
         $this->routes[] = new Route('GET  /eventTypes', $eventTypeController, 'index');
+        $this->routes[] = new Route('GET  /eventTypes/help', $eventTypeController, 'showEventTypesHelp');
+
         $this->routes[] = new Route('GET  /eventType/create', $eventTypeController, 'create');
+
         $this->routes[] = new Route('GET  /eventType/edit/@id:[0-9]+', $eventTypeController, 'edit');
         $this->routes[] = new Route('POST /eventType/edit/@id:[0-9]+', $eventTypeController, 'update');
+        $this->routes[] = new Route('GET  /eventType/edit/help', $eventTypeController, 'showEventTypeEditHelp');
+
         $this->routes[] = new Route('GET  /eventType/delete/@id:[0-9]+', $eventTypeController, 'delete');
 
         return $this->routes;

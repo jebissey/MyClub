@@ -29,6 +29,11 @@ final class ArticleStatisticsController extends TableController
         parent::__construct($application);
     }
 
+    public function help(): void
+    {
+        $this->renderHelp('Help_ArticleCrosstab', fn($u) => $u->isRedactor(), __FILE__, __LINE__);
+    }
+
     public function showArticleCrosstab(): void
     {
         if (!$this->userIsAllowedAndMethodIsGood('GET', fn($u) => $u->isRedactor(), __FILE__, __LINE__)) {

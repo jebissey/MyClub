@@ -28,7 +28,10 @@ final class ArticleStatistics implements RouteInterface
         $articleStatisticsController = fn() => $this->controllerFactory->make(ArticleStatisticsController::class);
 
         $this->routes[] = new Route('GET  /articles/crosstab', $articleStatisticsController, 'showArticleCrosstab');
+        $this->routes[] = new Route('GET  /articles/crosstab/help', $articleStatisticsController, 'help');
+
         $this->routes[] = new Route('GET  /topArticles', $articleStatisticsController, 'topArticlesByPeriod');
+        $this->routes[] = new Route('GET  /topArticles/help', $articleStatisticsController, 'help');
 
         return $this->routes;
     }

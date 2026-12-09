@@ -42,7 +42,7 @@ final readonly class RegistrationIndexViewModel extends LayoutViewModel
         parent::__construct(
             ...self::baseArgsFrom($layoutParams),
             btnHistoryBack: true,
-            btnParent: '/webmaster',
+            btnParent: '/admin',
             btnPlus: false,
         );
     }

@@ -359,6 +359,11 @@ final class PersonController extends TableController
         }
     }
 
+    public function membershipSettingsHelp(): void
+    {
+        $this->renderHelp('Help_MembershipSettings', fn($u) => $u->isPersonManager(), __FILE__, __LINE__);
+    }
+
     public function membershipSettingsSave(): void
     {
         if ($this->userIsAllowedAndMethodIsGood('POST', fn($u) => $u->isPersonManager(), __FILE__, __LINE__)) {

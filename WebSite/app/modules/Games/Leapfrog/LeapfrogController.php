@@ -105,7 +105,7 @@ final class LeapfrogController extends TableController
             extraParams: [],
             filters: $filterConfig,
             columns: $columns,
-            resetUrl: '/games/leapfrog/statistics',
+            resetUrl: '/game/leapfrog/statistics',
             title: $this->translate('leapfrog.statistics_title'),
             category: 'leapfrog',
             layoutParams: $this->getAllParams([

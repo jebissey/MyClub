@@ -24,7 +24,7 @@ final readonly class GroupIndexViewModel extends LayoutViewModel
         parent::__construct(
             ...self::baseArgsFrom($layoutParams),
             btnHistoryBack: true,
-            btnParent: '/webmaster',
+            btnParent: '/admin',
             btnPlus: false,
         );
     }

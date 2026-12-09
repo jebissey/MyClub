@@ -29,6 +29,7 @@ final class Export implements RouteInterface
 
         $this->routes[] = new Route('GET /export', $exportController, 'showExportForm');
         $this->routes[] = new Route('GET /export/download', $exportController, 'download');
+        $this->routes[] = new Route('GET /export/help', $exportController, 'showExportFormHelp');
 
         return $this->routes;
     }

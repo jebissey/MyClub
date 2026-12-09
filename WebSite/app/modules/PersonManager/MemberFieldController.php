@@ -41,6 +41,11 @@ final class MemberFieldController extends AbstractController
         }
     }
 
+    public function help(): void
+    {
+        $this->renderHelp('Help_MemberFields', fn($u) => $u->isPersonManager(), __FILE__, __LINE__);
+    }
+
     public function save(): void
     {
         if ($this->userIsAllowedAndMethodIsGood('POST', fn($u) => $u->isPersonManager(), __FILE__, __LINE__)) {

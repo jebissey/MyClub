@@ -62,6 +62,7 @@ final class TranslatorController extends AbstractController
             missingOnly: $missingOnly,
             missingCount: $this->languagesDataHelper->countMissingTranslations($targetLang),
             languages: $languages,
+            btnParent: $user->isDesigner() ? '/designer' : '/',
             layoutParams: $this->getAllParams([]),
         );
 

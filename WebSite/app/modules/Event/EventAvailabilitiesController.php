@@ -31,6 +31,11 @@ final class EventAvailabilitiesController extends AbstractController
         parent::__construct($application);
     }
 
+    public function help(): void
+    {
+        $this->renderHelp('Help_Availabilies', fn($u) => $u->isEventManager(), __FILE__, __LINE__);
+    }
+
     public function showAvailabilityStats(): void
     {
         if (!$this->userIsAllowedAndMethodIsGood('GET', fn($u) => $u->isEventManager(), __FILE__, __LINE__)) {

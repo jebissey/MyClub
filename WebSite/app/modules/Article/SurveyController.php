@@ -26,6 +26,11 @@ final class SurveyController extends ClosableFormController
         parent::__construct($application, $articleDataHelper, $authorizationService);
     }
 
+    public function help(): void
+    {
+        $this->renderHelp('Help_SurveyAdd', fn($u) => $u->isRedactor(), __FILE__, __LINE__);
+    }
+
     protected function formName(): string
     {
         return 'survey';

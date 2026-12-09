@@ -27,7 +27,7 @@ final readonly class EventTypeEditViewModel extends LayoutViewModel
         parent::__construct(
             ...self::baseArgsFrom($layoutParams),
             btnHistoryBack: true,
-            btnParent: "/eventManager",
+            btnParent: "/designer",
             btnPlus: false,
         );
     }

@@ -77,6 +77,11 @@ final class BackupController extends AbstractController
         }
     }
 
+    public function showBackupFormHelp(): void
+    {
+        $this->renderHelp('Help_ShowBackupForm', fn($u) => $u->isBackupManager(), __FILE__, __LINE__);
+    }
+
     #private functions
     private function getLastBackupDate(): ?string
     {

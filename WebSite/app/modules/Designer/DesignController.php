@@ -94,4 +94,9 @@ final class DesignController extends AbstractController
     {
         $this->renderHelp('Help_Designer', fn($u) => $u->isDesigner(), __FILE__, __LINE__);
     }
+
+    public function showCreateHelp(): void
+    {
+        $this->renderHelp('Help_ShowCreate', fn($u) => $u->isHomeDesigner(), __FILE__, __LINE__);
+    }
 }

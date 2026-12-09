@@ -28,6 +28,8 @@ final class Survey implements RouteInterface
         $surveyController = fn() => $this->controllerFactory->make(SurveyController::class);
 
         $this->routes[] = new Route('GET  /survey/add/@id:[0-9]+', $surveyController, 'add');
+        $this->routes[] = new Route('GET  /survey/add/help', $surveyController, 'help');
+
         $this->routes[] = new Route('POST /survey/create', $surveyController, 'createOrUpdate');
         $this->routes[] = new Route('GET  /survey/results/@id:[0-9]+', $surveyController, 'viewResults');
 
