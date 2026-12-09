@@ -30,7 +30,7 @@
                     {/if}
 
                     <a class="nav-link p-0" href="{$href}">
-                      {if strlen($userImg) < 10}
+                      {if !str_starts_with($userImg, 'http') && !str_starts_with($userImg, '/')}
                         <span data-bs-toggle="tooltip"
                               data-bs-placement="bottom"
                               title="{if $userEmail != ''}{='my_data'|translate}{else}{='login'|translate}{/if}"
