@@ -2,19 +2,28 @@ export default class ApiClient {
 
     async get(endpoint) {
         try {
-            const response = await fetch(endpoint);
+            const response = await fetch(endpoint, {
+                headers: { "Accept": "application/json" },
+                credentials: "same-origin"
+            });
+
+            if (!response.ok) {
+                const text = await response.text();
+                console.error(`HTTP ${response.status}`, text);
+                return { success: false, message: `HTTP ${response.status}` };
+            }
 
             const contentType = response.headers.get("content-type");
             if (!contentType || !contentType.includes("application/json")) {
                 const text = await response.text();
                 console.error("Non-JSON response:", text);
-                throw new Error("Réponse serveur non JSON");
+                return { success: false, message: "Server response is not JSON" };
             }
 
             return await response.json();
         } catch (err) {
             console.error("GET error:", err);
-            return { success: false, error: err.message };
+            return { success: false, message: err.message };
         }
     }
 

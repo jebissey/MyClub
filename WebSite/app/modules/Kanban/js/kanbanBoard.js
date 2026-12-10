@@ -62,7 +62,7 @@ export default class KanbanBoard {
 
     update(cards, cardTypes = []) {
         this.cardTypesMap = Object.fromEntries(
-            cardTypes.map(t => [String(t.Id), t])
+            cardTypes.map(t => [String(t.id), t])
         );
 
         document.querySelectorAll('.kanban-cards').forEach(column => {
@@ -71,7 +71,7 @@ export default class KanbanBoard {
 
         const counts = {};
         cards.forEach(card => {
-            const status = card.CurrentStatus;
+            const status = card.currentStatus;
             counts[status] = (counts[status] || 0) + 1;
 
             const column = document.querySelector(
@@ -98,13 +98,13 @@ export default class KanbanBoard {
     }
 
     createCardElement(card) {
-        const type = this.cardTypesMap[String(card.IdKanbanCardType)];
-        const color = type?.Color || 'bg-warning-subtle';
+        const type = this.cardTypesMap[String(card.idKanbanCardType)];
+        const color = type?.color || 'bg-warning-subtle';
 
         const cardDiv = document.createElement('div');
         cardDiv.className = `kanban-card card p-2 mb-2 ${color}`;
-        cardDiv.dataset.id = card.Id;
-        cardDiv.dataset.status = card.CurrentStatus;
+        cardDiv.dataset.id = card.id;
+        cardDiv.dataset.status = card.currentStatus;
         cardDiv.dataset.color = color;
 
         const titleDiv = document.createElement('div');
@@ -112,20 +112,20 @@ export default class KanbanBoard {
 
         const labelSpan = document.createElement('span');
         labelSpan.className = 'kanban-card-type';
-        labelSpan.textContent = card.Label;
+        labelSpan.textContent = card.label;
 
         const titleSpan = document.createElement('span');
         titleSpan.className = 'kanban-title-text';
-        titleSpan.textContent = card.Title;
+        titleSpan.textContent = card.title;
 
         titleDiv.appendChild(labelSpan);
         titleDiv.appendChild(titleSpan);
         cardDiv.appendChild(titleDiv);
 
-        if (card.Detail) {
+        if (card.detail) {
             const detailDiv = document.createElement('div');
             detailDiv.className = 'kanban-card-detail';
-            detailDiv.textContent = card.Detail;
+            detailDiv.textContent = card.detail;
             cardDiv.appendChild(detailDiv);
         }
 
@@ -133,14 +133,14 @@ export default class KanbanBoard {
         actionsDiv.className = 'mt-2 d-flex gap-1';
 
         const viewBtn = `
-            <button class="btn btn-sm btn-success view-card" data-id="${card.Id}" title="Voir l'historique">
+            <button class="btn btn-sm btn-success view-card" data-id="${card.id}" title="Voir l'historique">
                 <i class="bi bi-eye"></i>
             </button>`;
         const ownerBtns = this.isOwner ? `
-            <button class="btn btn-sm btn-warning edit-card" data-id="${card.Id}" title="Éditer">
+            <button class="btn btn-sm btn-warning edit-card" data-id="${card.id}" title="Éditer">
                 <i class="bi bi-pencil"></i>
             </button>
-            <button class="btn btn-sm btn-danger delete-card" data-id="${card.Id}" title="Supprimer">
+            <button class="btn btn-sm btn-danger delete-card" data-id="${card.id}" title="Supprimer">
                 <i class="bi bi-trash"></i>
             </button>` : '';
         actionsDiv.innerHTML = viewBtn + ownerBtns;

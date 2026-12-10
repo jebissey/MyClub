@@ -140,12 +140,12 @@ export default class KanbanModule {
             this.handleError("Projet invalide", response);
             return;
         }
-        const { Id, Title, Detail } = response.data.project;
-        this.dom.editProjectId.value = Id;
-        this.dom.editProjectTitle.value = Title;
-        this.dom.editProjectDescription.value = Detail;
+        const { id, title, detail } = response.data.project;
+        this.dom.editProjectId.value = id;
+        this.dom.editProjectTitle.value = title;
+        this.dom.editProjectDescription.value = detail;
 
-        await this.reloadCardTypes(Id);
+        await this.reloadCardTypes(id);
         this.dom.editProjectModal.classList.remove("d-none");
     }
 
@@ -237,7 +237,7 @@ export default class KanbanModule {
         const projectId = this.dom.projectSelect.value;
         if (!projectId) return alert("Sélectionnez un projet");
 
-        const cardType = this.cardTypes.find(t => t.Id === cardTypeId);
+        const cardType = this.cardTypes.find(t => t.id === cardTypeId);
         if (!cardType) {
             this.handleError("Type de carte introuvable");
             return;
@@ -245,10 +245,10 @@ export default class KanbanModule {
 
         this.editingCardTypeId = cardTypeId;
 
-        this.dom.newCardTypeLabel.value = cardType.Label ?? "";
-        this.dom.newCardTypeDetail.value = cardType.Detail ?? "";
+        this.dom.newCardTypeLabel.value = cardType.label ?? "";
+        this.dom.newCardTypeDetail.value = cardType.detail ?? "";
 
-        const color = cardType.Color ?? "bg-warning-subtle";
+        const color = cardType.color ?? "bg-warning-subtle";
         const radio = this.dom.newCardTypeForm
             .querySelector(`input[name="newCardTypeColor"][value="${color}"]`);
         if (radio) radio.checked = true;
@@ -287,19 +287,19 @@ export default class KanbanModule {
             info.className = "d-flex align-items-center gap-2 flex-grow-1";
 
             const swatch = document.createElement("span");
-            swatch.className = `border rounded ${type.Color || 'bg-warning-subtle'}`;
+            swatch.className = `border rounded ${type.color || 'bg-warning-subtle'}`;
             swatch.style.cssText = "display:inline-block; width:1.2rem; height:1.2rem; flex-shrink:0;";
             info.appendChild(swatch);
 
             const label = document.createElement("span");
             label.className = "fw-bold";
-            label.textContent = type.Label;
+            label.textContent = type.label;
             info.appendChild(label);
 
-            if (type.Detail) {
+            if (type.detail) {
                 const detail = document.createElement("span");
                 detail.className = "text-muted small ms-1";
-                detail.textContent = type.Detail;
+                detail.textContent = type.detail;
                 info.appendChild(detail);
             }
 
@@ -309,12 +309,12 @@ export default class KanbanModule {
             const editBtn = document.createElement("button");
             editBtn.className = "btn btn-sm btn-warning";
             editBtn.innerHTML = '<i class="bi bi-pencil"></i>';
-            editBtn.addEventListener("click", () => this.editCardType(type.Id));
+            editBtn.addEventListener("click", () => this.editCardType(type.id));
 
             const deleteBtn = document.createElement("button");
             deleteBtn.className = "btn btn-sm btn-danger";
             deleteBtn.innerHTML = '<i class="bi bi-trash"></i>';
-            deleteBtn.addEventListener("click", () => this.deleteCardType(type.Id));
+            deleteBtn.addEventListener("click", () => this.deleteCardType(type.id));
 
             actions.appendChild(editBtn);
             actions.appendChild(deleteBtn);
@@ -336,8 +336,8 @@ export default class KanbanModule {
             select.innerHTML = '<option value="">Choisir un type</option>';
             cardTypes.forEach(type => {
                 const option = document.createElement("option");
-                option.value = type.Id;
-                option.textContent = type.Label;
+                option.value = type.id;
+                option.textContent = type.label;
                 select.appendChild(option);
             });
         });

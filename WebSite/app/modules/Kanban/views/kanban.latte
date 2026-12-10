@@ -67,8 +67,8 @@
                 <select name="ct" class="form-select form-select-sm" style="width: auto;">
                     <option value="">Type</option>
                 {foreach $cardTypes as $type}
-                    <option value="{$type->Id}"{if ($filters['ct'] ?? null) == $type->Id}selected{/if}>
-                        {$type->Label}
+                    <option value="{$type->id}"{if ($filters['ct'] ?? null) == $type->id}selected{/if}>
+                        {$type->label}
                     </option>
                 {/foreach}
                 </select>

@@ -5,18 +5,16 @@ declare(strict_types=1);
 namespace app\modules\Kanban\viewModels;
 
 use app\modules\Common\viewModels\LayoutViewModel;
+use app\modules\Kanban\valueObjects\KanbanCardTypeRow;
 
 final readonly class KanbanBoardViewModel extends LayoutViewModel
 {
     /**
-     * @param int $personId
      * @param list<object{Id: int, Title: string, Detail: string}> $projects
      * @param list<array{icon: string, label: string}> $columns
-     * @param int|null $selectedProjectId
-     * @param list<object{Id: int, Label: string, Detail: string, Color: string}> $cardTypes
+     * @param list<KanbanCardTypeRow> $cardTypes
      * @param array<string, mixed> $filters
-     * @param bool|null $isOwner
-     * @param array<string, mixed> $layoutParams Full output of Params::getAll().
+     * @param array<string, mixed> $layoutParams
      */
     public function __construct(
         public int $personId,

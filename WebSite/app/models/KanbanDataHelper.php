@@ -9,9 +9,11 @@ use Throwable;
 use app\enums\KanbanStatusChange;
 use app\helpers\Application;
 use app\modules\Kanban\valueObjects\KanbanProjectCardRow;
+use app\modules\Kanban\valueObjects\KanbanCardTypeRow;
 
 /**
  * @phpstan-import-type KanbanProjectCardRowShape from KanbanProjectCardRow
+ * @phpstan-import-type KanbanCardTypeRowShape from KanbanCardTypeRow
  */
 final class KanbanDataHelper extends Data
 {
@@ -355,8 +357,10 @@ final class KanbanDataHelper extends Data
         return $stmt->execute([':id' => $id]);
     }
 
+
+
     /**
-     * @return list<object{Id: int, Label: string, Detail: string, Color: string}>
+     * @return list<KanbanCardTypeRow>
      */
     public function getProjectCardTypes(?int $idProject): array
     {
@@ -364,22 +368,18 @@ final class KanbanDataHelper extends Data
             return [];
         }
         $sql = "
-            SELECT 
-                Id,
-                Label,
-                Detail,
-                Color
-            FROM KanbanCardType
-            WHERE IdKanbanProject = :idProject
-            ORDER BY Detail 
-        ";
+        SELECT Id, Label, Detail, Color
+        FROM KanbanCardType
+        WHERE IdKanbanProject = :idProject
+        ORDER BY Detail
+    ";
         $stmt = $this->pdo->prepare($sql);
         $stmt->execute([':idProject' => $idProject]);
 
-        /** @var list<object{Id: int, Label: string, Detail: string, Color: string}> $rows */
+        /** @var list<KanbanCardTypeRowShape> $rows */
         $rows = $stmt->fetchAll(PDO::FETCH_OBJ);
 
-        return $rows;
+        return array_map(KanbanCardTypeRow::fromStdClass(...), $rows);
     }
 
     public function updateKanbanCardType(int $idKanbanCardType, string $label, string $detail, string $color): int
