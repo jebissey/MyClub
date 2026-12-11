@@ -11,10 +11,12 @@ use app\helpers\Application;
 use app\helpers\MemberCustomFields;
 use app\helpers\MyClubDateTime;
 use app\helpers\ReservedIds;
+use app\helpers\VirtualEmail;
 use app\helpers\WebApp;
 use app\models\PersonDataHelper;
 use app\models\TableControllerDataHelper;
 use app\modules\Common\TableController;
+use app\modules\Common\services\AuthenticationService;
 use app\modules\Common\viewModels\InfoViewModel;
 use app\modules\PersonManager\viewModels\MembershipSettingsViewModel;
 use app\modules\PersonManager\viewModels\PersonManagerHomeViewModel;
@@ -27,6 +29,7 @@ final class PersonController extends TableController
         Application $application,
         private readonly TableControllerDataHelper $tableControllerDataHelper,
         private readonly PersonDataHelper $personDataHelper,
+        private readonly AuthenticationService $authService,
     ) {
         parent::__construct($application);
     }
@@ -102,11 +105,44 @@ final class PersonController extends TableController
                     $definitions,
                     MemberCustomFields::decodeValues($member->CustomFields)
                 ),
+                passwordPersonId: $this->canSetPassword($id, $individual->Email) ? $id : null,
                 layoutParams: $this->getAllParams([]),
             );
 
             $this->views->render('User/views/user_account.latte', $viewModel);
         }
+    }
+
+    /**
+     * A person manager chooses a password for a member who has a virtual address (no mailbox),
+     * then gives it to the member, who can change it from his account.
+     */
+    public function setPassword(int $id): void
+    {
+        if (!$this->userIsAllowedAndMethodIsGood('POST', fn($u) => $u->isPersonManager(), __FILE__, __LINE__)) {
+            return;
+        }
+
+        $individual = $this->dataHelper->get('Individual', ['Id' => $id], 'Email');
+        $member = $this->dataHelper->get('Member', ['Id' => $id], 'Id');
+        if ($individual === false || $member === false) {
+            $this->errors->badRequest("Unknown person {$id}", __FILE__, __LINE__);
+            return;
+        }
+        /** @var object{Email: string} $individual */
+        if (!$this->canSetPassword($id, $individual->Email)) {
+            $this->errors->badRequest("Password cannot be set for person {$id}", __FILE__, __LINE__);
+            return;
+        }
+
+        $password = WebApp::getFiltered('password', FilterInputRule::Password->value, $this->flight->request()->data->getData());
+        if (!is_string($password) || $password === '') {
+            $this->errors->badRequest('Invalid password format', __FILE__, __LINE__);
+            return;
+        }
+
+        $this->authService->setPassword($id, $password);
+        $this->renderInfo(($this->t)('account.password.manager.done'), 5000);
     }
 
     public function editSave(int $id): void
@@ -385,5 +421,11 @@ final class PersonController extends TableController
 
             $this->redirect('/personManager');
         }
+    }
+
+    /** The first member (webmaster) is excluded: its virtual address comes with the template database and is public. */
+    private function canSetPassword(int $personId, string $email): bool
+    {
+        return $personId !== ReservedIds::WEBMASTER_PERSON && VirtualEmail::isVirtual($email);
     }
 }

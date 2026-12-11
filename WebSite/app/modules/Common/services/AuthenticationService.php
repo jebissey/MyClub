@@ -137,6 +137,31 @@ final readonly class AuthenticationService
         return true;
     }
 
+    /**
+     * Password change by a signed-in member, who has to know the current password.
+     * Every remembered browser and device is signed out.
+     */
+    public function changePassword(string $email, string $currentPassword, string $newPassword): bool
+    {
+        $row = $this->memberDataHelper->findForSignIn($email);
+        if ($row === false || $row->inactivated || !Password::verifyPassword($currentPassword, $row->password ?? '')) {
+            return false;
+        }
+
+        $this->memberDataHelper->finalizeReset($row->id, Password::signPassword($newPassword));
+
+        return true;
+    }
+
+    /**
+     * Password set by a person manager for a member who has no mailbox (virtual address).
+     * The caller is responsible for the authorization checks.
+     */
+    public function setPassword(int $personId, string $newPassword): void
+    {
+        $this->memberDataHelper->finalizeReset($personId, Password::signPassword($newPassword));
+    }
+
     public function signOut(?string $rememberToken = null): void
     {
         $userEmail = To::str($_SESSION['user'] ?? '');

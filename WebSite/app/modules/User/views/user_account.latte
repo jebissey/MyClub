@@ -109,9 +109,61 @@
 
                 <button type="button" class="btn btn-secondary" onclick="history.back()">{='account.form.cancel'|translate}</button>
                 <button type="submit" class="btn btn-primary">{='account.form.submit'|translate}</button>
+                {if $isSelfEdit}
+                <button type="button" class="btn btn-outline-secondary" data-bs-toggle="modal" data-bs-target="#changePasswordModal">
+                    <i class="bi bi-key"></i> {='account.password.change_button'|translate}
+                </button>
+                {/if}
             </div>
         </div>
     </form>
+
+    {if $isSelfEdit}
+    <div class="modal fade" id="changePasswordModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <form method="POST" action="/user/account/password">
+                    <div class="modal-header">
+                        <h5 class="modal-title">{='account.password.change_button'|translate}</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{='common.close'|translate}"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="mb-3">
+                            <label for="currentPassword" class="form-label">{='account.password.current'|translate}</label>
+                            <input type="password" class="form-control" id="currentPassword" name="currentPassword" autocomplete="current-password" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="newPassword" class="form-label">{='account.password.new'|translate}</label>
+                            <input type="password" class="form-control" id="newPassword" name="password" autocomplete="new-password" minlength="6" maxlength="99" required>
+                            <div class="form-text">{='account.password.invalid'|translate}</div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">{='account.form.cancel'|translate}</button>
+                        <button type="submit" class="btn btn-primary">{='account.password.submit'|translate}</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    {/if}
+
+    {if $passwordPersonId !== null}
+    <div class="row justify-content-center mt-4">
+        <div class="col-12 col-md-6 col-lg-4">
+            <form method="POST" action="/person/password/{$passwordPersonId}" class="border rounded p-3">
+                <h5>{='account.password.manager.title'|translate}</h5>
+                <p class="text-muted small">{='account.password.manager.note'|translate}</p>
+                <div class="mb-3">
+                    <label for="managerPassword" class="form-label">{='account.password.new'|translate}</label>
+                    <input type="text" class="form-control" id="managerPassword" name="password" autocomplete="off" minlength="6" maxlength="99" required>
+                    <div class="form-text">{='account.password.invalid'|translate}</div>
+                </div>
+                <button type="submit" class="btn btn-primary">{='account.password.manager.submit'|translate}</button>
+            </form>
+        </div>
+    </div>
+    {/if}
 {/block}
 
 {block scripts}

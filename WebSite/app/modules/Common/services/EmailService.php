@@ -6,6 +6,7 @@ namespace app\modules\Common\services;
 
 use PHPMailer\PHPMailer\PHPMailer;
 use PHPMailer\PHPMailer\Exception as PHPMailerException;
+use app\helpers\VirtualEmail;
 use app\modules\Common\valueObjects\EmailMessage;
 use app\modules\Common\valueObjects\SmtpConfig;
 use app\exceptions\EmailException;
@@ -27,6 +28,11 @@ final class EmailService
     {
         if (self::isTestDevice()) {
             return true; // The route tester must never send a real e-mail
+        }
+
+        $message = $this->withoutVirtualRecipients($message);
+        if ($message === null) {
+            return true; // Only virtual addresses: there is nobody to write to, which is not a failure
         }
 
         $count = 1 + count($message->cc) + count($message->bcc);
@@ -77,6 +83,31 @@ final class EmailService
     }
 
     #Private functions
+    /**
+     * Virtual addresses have no mailbox: they are removed from every recipient list.
+     * Returns null when no real recipient remains.
+     */
+    private function withoutVirtualRecipients(EmailMessage $message): ?EmailMessage
+    {
+        $cc = VirtualEmail::removeVirtual($message->cc);
+        $bcc = VirtualEmail::removeVirtual($message->bcc);
+        $to = $message->to;
+
+        if (VirtualEmail::isVirtual($to)) {
+            // "To" is mandatory: the sender stands in for it, so that the Cc and Bcc recipients are still reached
+            $to = $message->from ?? $this->configProvider?->get()->from ?? '';
+            if ($to === '' || VirtualEmail::isVirtual($to) || ($cc === [] && $bcc === [])) {
+                return null;
+            }
+        }
+
+        if ($to === $message->to && $cc === $message->cc && $bcc === $message->bcc) {
+            return $message;
+        }
+
+        return new EmailMessage($message->from, $to, $message->subject, $message->body, $message->isHtml, $cc, $bcc, $message->replyTo);
+    }
+
     private function sendWithNativeMail(EmailMessage $message): bool
     {
         $headers = [

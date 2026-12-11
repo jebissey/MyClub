@@ -30,6 +30,7 @@ final readonly class UserAccountViewModel extends LayoutViewModel
         public ?string $alert = null,
         public ?string $memberInfo = null,
         public array $customFields = [],
+        public ?int $passwordPersonId = null,
         array $layoutParams = [],
     ) {
         $baseArgs = self::baseArgsFrom($layoutParams);

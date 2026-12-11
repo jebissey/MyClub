@@ -9,12 +9,15 @@ use app\enums\YesNo;
 use app\helpers\Application;
 use app\helpers\WebApp;
 use app\modules\Common\AbstractController;
+use app\modules\Common\services\AuthenticationService;
 use app\modules\User\viewModels\UserAccountViewModel;
 
 final class UserAccountController extends AbstractController
 {
-    public function __construct(Application $application)
-    {
+    public function __construct(
+        Application $application,
+        private readonly AuthenticationService $authService
+    ) {
         parent::__construct($application);
     }
 
@@ -85,6 +88,29 @@ final class UserAccountController extends AbstractController
             $_SESSION['user'] = $email;
         }
         $this->redirect('/user');
+    }
+
+    public function changePassword(): void
+    {
+        if (!$this->userIsAllowedAndMethodIsGood('POST', fn($u) => $u->isConnected(), __FILE__, __LINE__)) {
+            return;
+        }
+
+        $data = $this->flight->request()->data->getData();
+        $currentPassword = is_string($data['currentPassword'] ?? null) ? $data['currentPassword'] : '';
+        $newPassword = WebApp::getFiltered('password', FilterInputRule::Password->value, $data);
+        if (!is_string($newPassword) || $newPassword === '') {
+            $this->errors->badRequest('Invalid password format', __FILE__, __LINE__);
+            return;
+        }
+
+        $person = $this->application->getConnectedUser(true)->person;
+        if (!$this->authService->changePassword($person->email, $currentPassword, $newPassword)) {
+            $this->errors->badRequest('Wrong current password', __FILE__, __LINE__);
+            return;
+        }
+
+        $this->renderInfo(($this->t)('account.password.changed'), 5000);
     }
 
     public function help(): void

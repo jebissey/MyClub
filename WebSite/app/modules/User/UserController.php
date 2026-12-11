@@ -10,6 +10,7 @@ use app\enums\ApplicationError;
 use app\enums\FilterInputRule;
 use app\exceptions\EmailException;
 use app\helpers\Application;
+use app\helpers\VirtualEmail;
 use app\helpers\WebApp;
 use app\modules\Common\AbstractController;
 use app\modules\Common\services\AuthenticationService;
@@ -35,6 +36,14 @@ final class UserController extends AbstractController
 
         $email   = urldecode($encodedEmail);
         $success = false;
+
+        if (VirtualEmail::isVirtual($email)) {
+            // No mailbox: nothing is sent, and the password is never reset without proof of identity
+            Flight::set('message', "Password reset refused for virtual address {$email}");
+            Flight::set('code', ApplicationError::BadRequest->value);
+            $this->renderInfo(($this->t)('message_password_reset_virtual'), 15000);
+            return;
+        }
 
         try {
             $success = $this->emailService->send(
