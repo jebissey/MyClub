@@ -232,6 +232,7 @@ export default class KanbanModule {
         await this.reloadCardTypes(this.dom.editProjectId.value);
     }
 
+    // @phpContract cardType, t: KanbanCardTypeRow
     async editCardType(cardTypeId) {
 
         const projectId = this.dom.projectSelect.value;
@@ -267,6 +268,7 @@ export default class KanbanModule {
         this.populateCardTypeSelects(this.cardTypes);
     }
 
+    // @phpContract type: KanbanCardTypeRow
     displayCardTypes(cardTypes) {
         const container = this.dom.cardTypesList;
         container.innerHTML = "";
@@ -325,6 +327,7 @@ export default class KanbanModule {
         });
     }
 
+    // @phpContract type: KanbanCardTypeRow
     populateCardTypeSelects(cardTypes) {
         const selects = [
             document.getElementById("cardType"),

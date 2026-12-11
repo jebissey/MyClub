@@ -84,4 +84,33 @@ final readonly class SourcePaths
 
         return $files;
     }
+
+    public function relFile(string $path): string
+    {
+        return ltrim(substr($path, strlen($this->appDir)), '/');
+    }
+
+    /**
+     * JavaScript files of the app directory.
+     *
+     * @return list<string> absolute paths
+     */
+    public function jsFiles(): array
+    {
+        $files = [];
+
+        $iterator = new \RecursiveIteratorIterator(
+            new \RecursiveDirectoryIterator($this->appDir, \FilesystemIterator::SKIP_DOTS)
+        );
+
+        foreach ($iterator as $file) {
+            if ($file instanceof \SplFileInfo && $file->getExtension() === 'js') {
+                $files[] = $file->getPathname();
+            }
+        }
+
+        sort($files);
+
+        return $files;
+    }
 }

@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace test\CodingStandards;
 
+use test\CodingStandards\Analysis\JsonShapeAnalyzer;
+use test\CodingStandards\Analysis\JsSourceScanner;
 use test\CodingStandards\Analysis\MethodSignatureAnalyzer;
 use test\CodingStandards\Analysis\PropertyAnalyzer;
 use test\CodingStandards\Analysis\TerminalCallAnalyzer;
@@ -15,6 +17,7 @@ use test\CodingStandards\Rules\DatabaseAccessRule;
 use test\CodingStandards\Rules\FinalClassesRule;
 use test\CodingStandards\Rules\FinalReadonlyRule;
 use test\CodingStandards\Rules\ImportsRule;
+use test\CodingStandards\Rules\JsJsonContractRule;
 use test\CodingStandards\Rules\MethodParametersRule;
 use test\CodingStandards\Rules\ObjectShapeDocblockRule;
 use test\CodingStandards\Rules\ReadonlyPropertiesRule;
@@ -53,6 +56,7 @@ final readonly class CodingStandardsChecker
                 new ValueObjectModuleBoundaryRule($paths, $valueObjectReferences),
                 new CommonValueObjectUsageRule($paths, $valueObjectReferences),
                 new ImportsRule($paths),
+                new JsJsonContractRule($paths, new JsSourceScanner(), new JsonShapeAnalyzer()),
                 new UnusedPublicMembersRule($paths),
                 new MethodParametersRule($paths, new MethodSignatureAnalyzer(), new PropertyAnalyzer()),
             ],

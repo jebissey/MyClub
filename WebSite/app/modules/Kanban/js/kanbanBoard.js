@@ -60,6 +60,7 @@ export default class KanbanBoard {
         if (viewBtn) this.openViewModal(viewBtn.dataset.id);
     }
 
+    // @phpContract t: KanbanCardTypeRow
     update(cards, cardTypes = []) {
         this.cardTypesMap = Object.fromEntries(
             cardTypes.map(t => [String(t.id), t])
@@ -70,6 +71,7 @@ export default class KanbanBoard {
         });
 
         const counts = {};
+        // @phpContract card: KanbanProjectCardRow
         cards.forEach(card => {
             const status = card.currentStatus;
             counts[status] = (counts[status] || 0) + 1;
@@ -97,6 +99,8 @@ export default class KanbanBoard {
         }
     }
 
+    // @phpContract card: KanbanProjectCardRow
+    // @phpContract type: KanbanCardTypeRow
     createCardElement(card) {
         const type = this.cardTypesMap[String(card.idKanbanCardType)];
         const color = type?.color || 'bg-warning-subtle';
