@@ -29,22 +29,22 @@ final class Article implements RouteInterface
 
         $this->routes[] = new Route('GET  /article/carousel/@id:[0-9]+', $articleController, 'carousel');
         $this->routes[] = new Route('GET  /article/chat/@id:[0-9]+', $articleController, 'showArticleChat');
-        
+
         $this->routes[] = new Route('GET  /article/change-owner/@id:[0-9]+', $articleController, 'changeOwner');
         $this->routes[] = new Route('POST /article/change-owner/@id:[0-9]+', $articleController, 'changeOwner');
-        
+
         $this->routes[] = new Route('GET  /article/create', $articleController, 'create');
-        
+
         $this->routes[] = new Route('GET  /article/edit/@id:[0-9]+', $articleController, 'edit');
         $this->routes[] = new Route('POST /article/edit/@id:[0-9]+', $articleController, 'update');
-        
+
         $this->routes[] = new Route('POST /article/delete/@id:[0-9]+', $articleController, 'delete');
         $this->routes[] = new Route('GET  /article/@id:[0-9]+', $articleController, 'show');
         $this->routes[] = new Route('GET  /emails/article/@id:[0-9]+', $articleController, 'fetchEmailsForArticle');
-        
+
         $this->routes[] = new Route('GET  /publish/article/@id:[0-9]+', $articleController, 'publish');
         $this->routes[] = new Route('POST /publish/article/@id:[0-9]+', $articleController, 'publish');
-        
+
         $this->routes[] = new Route('GET  /redactor', $articleController, 'home');
         $this->routes[] = new Route('GET  /redactor/help', $articleController, 'help');
 
