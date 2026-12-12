@@ -48,8 +48,8 @@ INSERT OR REPLACE INTO Languages (Name, en_US, fr_FR, pl_PL) VALUES
 ('account.password.manager.submit',
     'Set the password', 'Définir le mot de passe', 'Ustaw hasło'),
 ('account.password.manager.done',
-    'The password has been set. Give it to the member.', 
-    'Le mot de passe est défini. Communiquez-le à l''adhérent.', 
+    'The password has been set. Give it to the member.',
+    'Le mot de passe est défini. Communiquez-le à l''adhérent.',
     'Hasło zostało ustawione. Przekaż je członkowi.');
 
 -- Route help texts of the two new routes, copied from the routes of the same kind (update actions)
@@ -72,6 +72,82 @@ SELECT
     REPLACE(pl_PL, 'accountSave', 'changePassword')
 FROM Languages
 WHERE Name = 'designer.routes.help.UserAccountController.accountSave';
+
+-- Volunteer hours page (PersonManager menu button + page labels)
+INSERT OR REPLACE INTO Languages (Name, en_US, fr_FR, pl_PL) VALUES
+('navbar.person_manager.volunteerHours',
+    'Volunteer hours', 'Heures de bénévolat', 'Godziny wolontariatu'),
+('volunteer_hours.title',
+    'Volunteer hours', 'Heures de bénévolat', 'Godziny wolontariatu'),
+('volunteer_hours.from',
+    'From', 'Du', 'Od'),
+('volunteer_hours.to',
+    'To', 'Au', 'Do'),
+('volunteer_hours.filter',
+    'Show', 'Afficher', 'Pokaż'),
+('volunteer_hours.last_name',
+    'Last name', 'Nom', 'Nazwisko'),
+('volunteer_hours.first_name',
+    'First name', 'Prénom', 'Imię'),
+('volunteer_hours.events',
+    'Events', 'Événements', 'Wydarzenia'),
+('volunteer_hours.hours',
+    'Hours', 'Heures', 'Godziny'),
+('volunteer_hours.grand_total',
+    'Grand total', 'Grand total', 'Suma całkowita'),
+('volunteer_hours.empty',
+    'No volunteer hours for this period.',
+    'Aucune heure de bénévolat sur cette période.',
+    'Brak godzin wolontariatu w tym okresie.');
+
+-- Volunteer hours detail page for the signed-in member (User menu)
+INSERT OR REPLACE INTO Languages (Name, en_US, fr_FR, pl_PL) VALUES
+('user_volunteer_hours.title',
+    'My volunteer hours', 'Mes heures de bénévolat', 'Moje godziny wolontariatu'),
+('user_volunteer_hours.from',
+    'From', 'Du', 'Od'),
+('user_volunteer_hours.to',
+    'To', 'Au', 'Do'),
+('user_volunteer_hours.filter',
+    'Show', 'Afficher', 'Pokaż'),
+('user_volunteer_hours.empty',
+    'No volunteer hours for this period.',
+    'Aucune heure de bénévolat sur cette période.',
+    'Brak godzin wolontariatu w tym okresie.'),
+('user_volunteer_hours.date',
+    'Date', 'Date', 'Data'),
+('user_volunteer_hours.event_title',
+    'Event', 'Événement', 'Wydarzenie'),
+('user_volunteer_hours.location',
+    'Location', 'Lieu', 'Miejsce'),
+('user_volunteer_hours.duration',
+    'Duration', 'Durée', 'Czas trwania'),
+('user_volunteer_hours.grand_total',
+    'Grand total', 'Grand total', 'Suma całkowita');
+
+-- Route help texts for the two volunteer hours pages
+INSERT OR REPLACE INTO Languages (Name, en_US, fr_FR, pl_PL) VALUES
+('designer.routes.help.VolunteerHoursController.index',
+    'Display volunteer hours aggregated by event manager, for a chosen period.',
+    'Affiche les heures de bénévolat agrégées par gestionnaire d''événements, sur une période choisie.',
+    'Wyświetla godziny wolontariatu zsumowane według menedżera wydarzeń dla wybranego okresu.'),
+('designer.routes.help.UserVolunteerHoursController.index',
+    'Display the signed-in member''s volunteer hours, sorted by date, for a chosen period.',
+    'Affiche les heures de bénévolat du membre connecté sur une période choisie, classées par date.',
+    'Wyświetla godziny wolontariatu zalogowanego członka z wybranego okresu, posortowane według daty.');
+
+INSERT OR REPLACE INTO Languages (Name, en_US, fr_FR, pl_PL) VALUES
+('Help_AllVolunteerHours',
+ '<div class="container mt-4" style="max-width: 720px;"><p>TODO</p></div>',
+ '<div class="container mt-4" style="max-width: 720px;"><p>TODO</p></div>',
+ '<div class="container mt-4" style="max-width: 720px;"><p>TODO</p></div>');
+
+ -- Route help text of the volunteer hours help page
+INSERT OR REPLACE INTO Languages (Name, en_US, fr_FR, pl_PL) VALUES
+('designer.routes.help.VolunteerHoursController.help',
+    'Displays the help of the volunteer hours page.',
+    'Affiche l''aide de la page des heures de bénévolat.',
+    'Wyświetla pomoc strony godzin wolontariatu.');
 SQL);
 
         return 119;

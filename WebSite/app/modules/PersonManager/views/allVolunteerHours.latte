@@ -1,0 +1,51 @@
+{extends '../../PersonManager/views/personManager.latte'}
+
+{block content}
+    <h1>{='volunteer_hours.title'|translate}</h1>
+
+    <form method="get" action="/all/volunteerHours" class="row g-2 mb-3">
+        <div class="col-auto">
+            <label for="from" class="form-label">{='volunteer_hours.from'|translate}</label>
+            <input type="date" id="from" name="from" class="form-control" value="{$fromDate}">
+        </div>
+        <div class="col-auto">
+            <label for="to" class="form-label">{='volunteer_hours.to'|translate}</label>
+            <input type="date" id="to" name="to" class="form-control" value="{$toDate}">
+        </div>
+        <div class="col-auto align-self-end">
+            <button type="submit" class="btn btn-primary">{='volunteer_hours.filter'|translate}</button>
+        </div>
+    </form>
+
+    {if count($rows) === 0}
+        <p>{='volunteer_hours.empty'|translate}</p>
+    {else}
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>{='volunteer_hours.last_name'|translate}</th>
+                    <th>{='volunteer_hours.first_name'|translate}</th>
+                    <th class="text-end">{='volunteer_hours.events'|translate}</th>
+                    <th class="text-end">{='volunteer_hours.hours'|translate}</th>
+                </tr>
+            </thead>
+            <tbody>
+                {foreach $rows as $row}
+                    <tr>
+                        <td>{$row->lastName}</td>
+                        <td>{$row->firstName}</td>
+                        <td class="text-end">{$row->eventCount}</td>
+                        <td class="text-end">{$row->hours|number:2,',',' '}</td>
+                    </tr>
+                {/foreach}
+            </tbody>
+            <tfoot>
+                <tr class="fw-bold">
+                    <td colspan="2">{='volunteer_hours.grand_total'|translate}</td>
+                    <td class="text-end">{=array_sum(array_map(fn($r) => $r->eventCount, $rows))}</td>
+                    <td class="text-end">{$grandTotal|number:2,',',' '}</td>
+                </tr>
+            </tfoot>
+        </table>
+    {/if}
+{/block}

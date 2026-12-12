@@ -24752,7 +24752,32 @@ Jeśli konto istnieje, ale jest wyłączone, możesz je po prostu
       <p class="mb-0">Action « changePassword » of controller UserAccountController.</p>
     </div>
   </div>
-</div>');
+</div>'),
+ (2635,'navbar.person_manager.volunteerHours','Volunteer hours','Heures de bénévolat','Godziny wolontariatu'),
+ (2636,'volunteer_hours.title','Volunteer hours','Heures de bénévolat','Godziny wolontariatu'),
+ (2637,'volunteer_hours.from','From','Du','Od'),
+ (2638,'volunteer_hours.to','To','Au','Do'),
+ (2639,'volunteer_hours.filter','Show','Afficher','Pokaż'),
+ (2640,'volunteer_hours.last_name','Last name','Nom','Nazwisko'),
+ (2641,'volunteer_hours.first_name','First name','Prénom','Imię'),
+ (2642,'volunteer_hours.events','Events','Événements','Wydarzenia'),
+ (2643,'volunteer_hours.hours','Hours','Heures','Godziny'),
+ (2644,'volunteer_hours.grand_total','Grand total','Grand total','Suma całkowita'),
+ (2645,'volunteer_hours.empty','No volunteer hours for this period.','Aucune heure de bénévolat sur cette période.','Brak godzin wolontariatu w tym okresie.'),
+ (2646,'user_volunteer_hours.title','My volunteer hours','Mes heures de bénévolat','Moje godziny wolontariatu'),
+ (2647,'user_volunteer_hours.from','From','Du','Od'),
+ (2648,'user_volunteer_hours.to','To','Au','Do'),
+ (2649,'user_volunteer_hours.filter','Show','Afficher','Pokaż'),
+ (2650,'user_volunteer_hours.empty','No volunteer hours for this period.','Aucune heure de bénévolat sur cette période.','Brak godzin wolontariatu w tym okresie.'),
+ (2651,'user_volunteer_hours.date','Date','Date','Data'),
+ (2652,'user_volunteer_hours.event_title','Event','Événement','Wydarzenie'),
+ (2653,'user_volunteer_hours.location','Location','Lieu','Miejsce'),
+ (2654,'user_volunteer_hours.duration','Duration','Durée','Czas trwania'),
+ (2655,'user_volunteer_hours.grand_total','Grand total','Grand total','Suma całkowita'),
+ (2656,'designer.routes.help.VolunteerHoursController.index','Display volunteer hours aggregated by event manager, for a chosen period.','Affiche les heures de bénévolat agrégées par gestionnaire d''événements, sur une période choisie.','Wyświetla godziny wolontariatu zsumowane według menedżera wydarzeń dla wybranego okresu.'),
+ (2657,'designer.routes.help.UserVolunteerHoursController.index','Display the signed-in member''s volunteer hours, sorted by date, for a chosen period.','Affiche les heures de bénévolat du membre connecté sur une période choisie, classées par date.','Wyświetla godziny wolontariatu zalogowanego członka z wybranego okresu, posortowane według daty.'),
+ (2658,'Help_AllVolunteerHours','<div class="container mt-4" style="max-width: 720px;"><p>TODO</p></div>','<div class="container mt-4" style="max-width: 720px;"><p>TODO</p></div>','<div class="container mt-4" style="max-width: 720px;"><p>TODO</p></div>'),
+ (2659,'designer.routes.help.VolunteerHoursController.help','Displays the help of the volunteer hours page.','Affiche l''aide de la page des heures de bénévolat.','Wyświetla pomoc strony godzin wolontariatu.');
 INSERT INTO "Member" VALUES (1,'e427c26faca947919b18b797bc143a35100e4de48c34b70b26202d3a7d8e51f7',NULL,NULL,'no',NULL,NULL,NULL,0,0,NULL,'2025-01-01',0,NULL,NULL,NULL,NULL,NULL,0,0,'',NULL,NULL,'{}');
 INSERT INTO "MemberGroup" VALUES (1,1,1);
 INSERT INTO "Metadata" VALUES (1,'MyClub',119,0,NULL,10,36,6,1000000,NULL,0,NULL,NULL);

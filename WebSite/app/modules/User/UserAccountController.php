@@ -93,6 +93,7 @@ final class UserAccountController extends AbstractController
     public function changePassword(): void
     {
         if (!$this->userIsAllowedAndMethodIsGood('POST', fn($u) => $u->isConnected(), __FILE__, __LINE__)) {
+            $this->errors->forbidden(__FILE__, __LINE__);
             return;
         }
 

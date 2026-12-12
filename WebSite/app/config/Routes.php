@@ -92,8 +92,10 @@ use app\config\routes\UserNotifications;
 use app\config\routes\UserPreferences;
 use app\config\routes\UserPresentation;
 use app\config\routes\UserStatistics;
+use app\config\routes\UserVolunteerHours;
 use app\config\routes\VisitorInsights;
 use app\config\routes\VisitorInsightsApi;
+use app\config\routes\VolunteerHours;
 use app\config\routes\WebappSettings;
 use app\config\routes\Webmaster;
 use app\config\routes\WebmasterApi;
@@ -349,8 +351,10 @@ final class Routes
             new UserPreferences($this->controllerFactory),
             new UserPresentation($this->controllerFactory),
             new UserStatistics($this->controllerFactory),
+            new UserVolunteerHours($this->controllerFactory),
             new VisitorInsights($this->controllerFactory),
             new VisitorInsightsApi($this->apiFactory),
+            new VolunteerHours($this->controllerFactory),
             new WebappSettings($this->controllerFactory),
             new Webmaster($this->controllerFactory),
             new WebmasterApi($this->apiFactory),

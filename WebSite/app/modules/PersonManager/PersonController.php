@@ -120,6 +120,7 @@ final class PersonController extends TableController
     public function setPassword(int $id): void
     {
         if (!$this->userIsAllowedAndMethodIsGood('POST', fn($u) => $u->isPersonManager(), __FILE__, __LINE__)) {
+            $this->errors->forbidden(__FILE__, __LINE__);
             return;
         }
 

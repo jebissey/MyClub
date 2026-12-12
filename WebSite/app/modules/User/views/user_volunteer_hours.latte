@@ -1,0 +1,50 @@
+{extends "user.latte"}
+
+{block content}
+    <h1>{='user_volunteer_hours.title'|translate}</h1>
+
+    <form method="get" action="/user/volunteerHours" class="row g-2 mb-3">
+        <div class="col-auto">
+            <label for="from" class="form-label">{='user_volunteer_hours.from'|translate}</label>
+            <input type="date" id="from" name="from" class="form-control" value="{$fromDate}">
+        </div>
+        <div class="col-auto">
+            <label for="to" class="form-label">{='user_volunteer_hours.to'|translate}</label>
+            <input type="date" id="to" name="to" class="form-control" value="{$toDate}">
+        </div>
+        <div class="col-auto align-self-end">
+            <button type="submit" class="btn btn-primary">{='user_volunteer_hours.filter'|translate}</button>
+        </div>
+    </form>
+
+    {if count($rows) === 0}
+        <p>{='user_volunteer_hours.empty'|translate}</p>
+    {else}
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>{='user_volunteer_hours.date'|translate}</th>
+                    <th>{='user_volunteer_hours.event_title'|translate}</th>
+                    <th>{='user_volunteer_hours.location'|translate}</th>
+                    <th class="text-end">{='user_volunteer_hours.duration'|translate}</th>
+                </tr>
+            </thead>
+            <tbody>
+                {foreach $rows as $row}
+                    <tr>
+                        <td>{$row->date}</td>
+                        <td>{$row->eventTitle}</td>
+                        <td>{$row->location}</td>
+                        <td class="text-end">{$row->duration|number:2,',',' '}</td>
+                    </tr>
+                {/foreach}
+            </tbody>
+            <tfoot>
+                <tr class="fw-bold">
+                    <td colspan="3">{='user_volunteer_hours.grand_total'|translate}</td>
+                    <td class="text-end">{$grandTotal|number:2,',',' '}</td>
+                </tr>
+            </tfoot>
+        </table>
+    {/if}
+{/block}
