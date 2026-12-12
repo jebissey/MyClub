@@ -220,7 +220,7 @@ final class ArticleController extends ArticleAccessController
 
     public function help(): void
     {
-        $this->renderHelp('Help_Redactor', fn($u) => $u->isRedactor(), __FILE__, __LINE__);
+        $this->renderContextualHelp(fn($u) => $u->isRedactor(), __FILE__, __LINE__);
     }
 
     public function home(): void
