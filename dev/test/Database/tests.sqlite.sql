@@ -7108,7 +7108,7 @@ ORDER BY i.Id','[{"Id":1,"Email":"webmaster@myclub.foo"},{"Id":2,"Email":"person
  (8163,1,NULL,'GET','/all/volunteerHours',NULL,NULL,NULL,'403',NULL,NULL),
  (8164,1,NULL,'GET','/all/volunteerHours','','','{"email":"backup@myclub.foo","password":"backup1234"}','403','',''),
  (8165,1,1124,'POST','/api/registration/add/100/2',NULL,NULL,'{"email":"webmaster@myclub.foo","password":"admin1234" }','200',NULL,NULL),
- (8166,1,1126,'POST','/api/registration/remove/100/2',NULL,NULL,'{"email":"webmaster@myclub.foo","password":"admin1234" }','200',NULL,NULL),
+ (8166,1,1129,'POST','/api/registration/remove/100/2',NULL,NULL,'{"email":"webmaster@myclub.foo","password":"admin1234" }','200',NULL,NULL),
  (8167,1,NULL,'PUT','/all/volunteerHours/help',NULL,NULL,NULL,'405',NULL,NULL),
  (8168,1,NULL,'GET','/all/volunteerHours/help',NULL,NULL,'{"email":"webmaster@myclub.foo","password":"admin1234" }','403',NULL,NULL),
  (8169,1,NULL,'GET','/all/volunteerHours/help',NULL,NULL,'{"email":"personManager@myclub.foo","password":"HumanRessources1234" }','200',NULL,NULL),
