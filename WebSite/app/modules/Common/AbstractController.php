@@ -12,6 +12,7 @@ use app\enums\ApplicationError;
 use app\enums\Navbar;
 use app\helpers\Application;
 use app\helpers\ConnectedUser;
+use app\helpers\ContextualHelp;
 use app\helpers\Params;
 use app\helpers\RequestInput;
 use app\helpers\To;
@@ -237,6 +238,25 @@ abstract class AbstractController
     {
         $value = $context[$key] ?? null;
         return is_string($value) ? $value : null;
+    }
+
+
+
+/**
+ * Renders the contextual help of the page whose URL is the current URL without its "/help" suffix.
+ *
+ * @param callable(ConnectedUser): bool $isAllowed
+ */
+    protected function renderContextualHelp(callable $isAllowed, string $file, int $line): void
+    {
+        $path = parse_url(To::str($_SERVER['REQUEST_URI'] ?? ''), PHP_URL_PATH);
+
+        $this->renderHelp(
+            ContextualHelp::keyFromHelpPath(is_string($path) ? $path : ''),
+            $isAllowed,
+            $file,
+            $line
+        );
     }
 
     /**
