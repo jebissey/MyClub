@@ -28,7 +28,10 @@ final class ArticleList implements RouteInterface
         $articleListController = fn() => $this->controllerFactory->make(ArticleListController::class);
 
         $this->routes[] = new Route('GET  /articles', $articleListController, 'index');
+        $this->routes[] = new Route('GET  /articles/help', $articleListController, 'indexHelp');
+
         $this->routes[] = new Route('GET  /articles/public', $articleListController, 'publicIndex');
+        $this->routes[] = new Route('GET  /articles/public/help', $articleListController, 'publicIndexHelp');
 
         return $this->routes;
     }

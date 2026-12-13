@@ -109,6 +109,16 @@ final class ArticleListController extends TableController
         $this->views->render('Article/views/publicArticles_index.latte', $viewModel);
     }
 
+    public function indexHelp(): void
+    {
+        $this->renderContextualHelp(fn($u) => $u->isAnybody(), __FILE__, __LINE__);
+    }
+
+    public function publicIndexHelp(): void
+    {
+        $this->renderContextualHelp(fn($u) => $u->isEditor(), __FILE__, __LINE__);
+    }
+
     /**
      * @return array{name: string, label: string}
      */

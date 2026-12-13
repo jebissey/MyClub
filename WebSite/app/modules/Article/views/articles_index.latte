@@ -2,6 +2,9 @@
 
 {block navbar}
     {include '../../Common/views/navbar/_userLeft.latte'}
+    <div class="d-flex align-items-center ms-auto">
+        {include '../../Common/views/navbar/_contextualHelp.latte'}
+    </div>
 {/block}
 
 {block title}{='article.index.title'|translate}{/block}

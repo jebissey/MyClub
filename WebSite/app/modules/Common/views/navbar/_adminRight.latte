@@ -1,11 +1,6 @@
         </ul>
         <div class="d-flex align-items-center ms-auto">
-            <a class="navbar-brand" href="{=preg_replace('#/\d+(?=/|$)#', '', rtrim($currentPath, '/'))}/help"
-               data-bs-toggle="tooltip"
-               data-bs-placement="bottom"
-               title="{='contextual_help'|translate}">
-                <i class="bi bi-question-circle-fill fs-2" style="color: {$navbarIconColor|noescape};"></i>
-            </a>
+            {include '_contextualHelp.latte'}
         </div>      
 
         {if $isAdmin}

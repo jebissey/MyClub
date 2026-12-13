@@ -2,8 +2,11 @@
 
 {block navbar}
     {include '../../Common/views/navbar/_userLeft.latte'}
-    <div class="text-center w-100" style="color: var(--navbar-ink);">
+    <div class="text-center flex-grow-1" style="color: var(--navbar-ink);">
         {='redactor.public_articles.page_title'|translate|noescape}
+    </div>
+    <div class="d-flex align-items-center">
+        {include '../../Common/views/navbar/_contextualHelp.latte'}
     </div>
 {/block}
 

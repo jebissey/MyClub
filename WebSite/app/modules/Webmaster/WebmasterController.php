@@ -267,6 +267,7 @@ final class WebmasterController extends TableController
             $user->isDesigner()        => '/designer',
             $user->isEventManager()    => '/eventManager',
             $user->isPersonManager()   => '/personManager',
+            $user->isTranslator()      => '/translator',
             $user->isVisitorInsights() => '/visitorInsights',
             $user->isWebmaster()       => '/webmaster',
             default                    => null,

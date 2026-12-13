@@ -1,0 +1,7 @@
+{* Contextual help of the current page: the help of /xxx is served by /xxx/help (numeric segments of the path are dropped) *}
+<a class="navbar-brand" href="{=preg_replace('#/\d+(?=/|$)#', '', rtrim($currentPath, '/'))}/help"
+   data-bs-toggle="tooltip"
+   data-bs-placement="bottom"
+   title="{='contextual_help'|translate}">
+    <i class="bi bi-question-circle-fill fs-2" style="color: {$navbarIconColor|noescape};"></i>
+</a>

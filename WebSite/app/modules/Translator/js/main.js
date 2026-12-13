@@ -1,3 +1,4 @@
+import { t } from "/app/modules/Common/js/i18n.js";
 import ApiClient from '../../Common/js/ApiClient.js';
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -27,11 +28,27 @@ class TranslatorController {
         const count = document.getElementById('translation-search-count');
         if (!input) return;
 
-        const rows = [...document.querySelectorAll('tbody tr')];
+        const rows = [...document.querySelectorAll('#translation-rows tr')];
+        const body = document.getElementById('translation-rows');
+        const hint = document.getElementById('translation-filter-hint');
+        const missing = document.querySelector('input[name="missing"]');
+
+        // The typed text is kept in the address (?q=...), so it survives a change of language
+        input.value = new URLSearchParams(window.location.search).get('q') ?? '';
 
         const filter = () => {
             const q = input.value.trim().toLowerCase();
             clear.style.display = q ? '' : 'none';
+
+            // Without any filter (no text, "missing only" unchecked) no row is shown, only the hint
+            const isFiltering = q !== '' || missing?.checked === true;
+            body.hidden = !isFiltering;
+            hint.hidden = isFiltering;
+            if (!isFiltering) {
+                count.textContent = '🔍';
+                return;
+            }
+
             let visible = 0;
 
             rows.forEach(row => {
@@ -56,7 +73,8 @@ class TranslatorController {
 
         input.addEventListener('input', filter);
 
-        clear.style.display = 'none';
+        filter();
+        input.focus();
         clear.addEventListener('click', () => {
             input.value = '';
             filter();
@@ -107,7 +125,7 @@ class TranslatorController {
         ta.select();
         const ok = document.execCommand('copy');
         document.body.removeChild(ta);
-        if (!ok) throw new Error('execCommand échoué');
+        if (!ok) throw new Error('execCommand copy failed');
     }
 
     #flashCell(cell, state) {
@@ -180,9 +198,9 @@ class TranslatorController {
 
     #setStatus(el, state, message = '') {
         const states = {
-            saving: { text: '⏳ Saving…', cls: 'text-secondary' },
-            saved: { text: '✅ Saved', cls: 'text-success' },
-            error: { text: '❌ Error', cls: 'text-danger' },
+            saving: { text: `⏳ ${t('translator.js.saving')}`, cls: 'text-secondary' },
+            saved: { text: `✅ ${t('translator.js.saved')}`, cls: 'text-success' },
+            error: { text: `❌ ${t('translator.js.error')}`, cls: 'text-danger' },
         };
 
         const { text, cls } = states[state];

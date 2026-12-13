@@ -1,5 +1,7 @@
 {layout '../../Common/views/layout.latte'}
 
+{block title}{='translator.title'|translate}{/block}
+
 {block head}
 <style>
     .translation-td {
@@ -36,8 +38,10 @@
             <span class="input-group-text" id="translation-search-count">🔍</span>
             <input type="text"
                 id="translation-search"
+                name="q"
+                form="translator-form"
                 class="form-control"
-                placeholder="Filtrer les traductions…"
+                placeholder="{='translator.search.placeholder'|translate}"
                 autocomplete="off">
             <button class="btn btn-outline-secondary" id="translation-search-clear" type="button">✕</button>
         </div>        
@@ -49,11 +53,11 @@
                     {if $missingOnly}checked{/if}
                     form="translator-form"
                     onchange="document.getElementById('translator-form').submit()">
-            <label class="form-check-label">Manquantes uniquement</label>
+            <label class="form-check-label">{='translator.filter.missing_only'|translate}</label>
         </div>
 
         <div class="badge bg-warning text-dark">
-            {$missingCount} traductions manquantes
+            {$missingCount} {='translator.missing_count'|translate}
         </div>
     </div>
 {/block}
@@ -62,7 +66,12 @@
 <div class="container-fluid mt-3">
 
     <div class="d-flex justify-content-between align-items-center mb-3">
-        <h1 class="fs-4 m-0">🌍 Translation Manager</h1>
+        <h1 class="fs-4 m-0">🌍 {='translator.heading'|translate}</h1>
+    </div>
+
+    {* No row is shown until a filter is active: the typed text, or the "missing only" checkbox *}
+    <div id="translation-filter-hint" class="alert alert-info" {if $missingOnly}hidden{/if}>
+        {='translator.filter.hint'|translate}
     </div>
 
     <form id="translator-form" method="get">
@@ -71,7 +80,7 @@
 
             <thead class="table-light">
                 <tr>
-                    <th class="col-2">Clé</th>
+                    <th class="col-2">{='translator.table.key'|translate}</th>
 
                     <th class="col-4">
                         <select name="ref" class="form-select form-select-sm">
@@ -97,7 +106,7 @@
                 </tr>
             </thead>
 
-            <tbody>
+            <tbody id="translation-rows" {if !$missingOnly}hidden{/if}>
             {foreach $i18n as $row}
 
             {var $targetHasHtml = str_contains($row->target_value ?? '', '<')}
@@ -105,7 +114,7 @@
             <tr>
                 <td>{$row->Name}</td>
 
-                <td class="text-muted ref-value" title="Cliquer pour copier" data-raw="{$row->ref_value}">
+                <td class="text-muted ref-value" title="{='translator.table.copy_hint'|translate}" data-raw="{$row->ref_value}">
                     {$row->ref_value|noescape}
                 </td>
 
@@ -114,10 +123,10 @@
                     <div class="tab-edit-wrap">
                         <ul class="nav nav-tabs mb-1 flex-shrink-0">
                             <li class="nav-item">
-                                <a class="nav-link active" href="#" data-tab="edit">Éditer</a>
+                                <a class="nav-link active" href="#" data-tab="edit">{='translator.tab.edit'|translate}</a>
                             </li>
                             <li class="nav-item">
-                                <a class="nav-link" href="#" data-tab="preview">Aperçu</a>
+                                <a class="nav-link" href="#" data-tab="preview">{='translator.tab.preview'|translate}</a>
                             </li>
                         </ul>
                         <div data-content="edit" class="tab-edit-body">
@@ -154,6 +163,12 @@
 {/block}
 
 {block scripts}
+    <script>
+        window.i18n ??= {};
+        window.i18n['translator.js.saving'] = {='translator.js.saving'|translate};
+        window.i18n['translator.js.saved'] = {='translator.js.saved'|translate};
+        window.i18n['translator.js.error'] = {='translator.js.error'|translate};
+    </script>
     <script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js"></script>
     <script type="module" src="{='/app/modules/Translator/js/main.js'|version}"></script>
 {/block}
