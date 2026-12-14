@@ -49,8 +49,8 @@ class ArticleCrosstabDataHelperTest extends DataHelperTestCase
         $this->assertStringContainsString('countForCrosstab', $sql);
         $this->assertStringContainsString('BETWEEN :start AND :end', $sql);
         $this->assertStringContainsString('a.PublishedBy IS NOT NULL', $sql);
-        $this->assertStringContainsString('Tous (les visiteurs)', $sql);
-        $this->assertStringContainsString('Club (membres)', $sql);
+        $this->assertStringContainsString(':everyoneLabel', $sql);
+        $this->assertStringContainsString(':membersOnlyLabel', $sql);
         $this->assertStringContainsString('ORDER BY i.LastName, i.FirstName', $sql);
     }
 
@@ -69,8 +69,8 @@ class ArticleCrosstabDataHelperTest extends DataHelperTestCase
                 END AS columnForCrosstab,
                 CASE 
                     WHEN g.Name IS NOT NULL THEN g.Name
-                    WHEN a.OnlyForMembers = 0 THEN 'Tous (les visiteurs)'
-                    WHEN a.OnlyForMembers = 1 THEN 'Club (membres)'
+                    WHEN a.OnlyForMembers = 0 THEN :everyoneLabel
+                    WHEN a.OnlyForMembers = 1 THEN :membersOnlyLabel
                 END AS rowForCrosstab,
                 1 AS countForCrosstab
             FROM Individual i

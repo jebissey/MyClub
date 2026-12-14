@@ -23,10 +23,19 @@ final class ArticleCrosstabDataHelper extends Data
 
     /**
      * @param array{start: string, end: string} $dateRange
+     * @param string $rowsTitle Translated title of the rows (the audiences)
+     * @param string $columnsTitle Translated title of the columns (the redactors)
+     * @param string $everyoneLabel Translated audience of the articles open to all the visitors
+     * @param string $membersOnlyLabel Translated audience of the articles reserved to the members of the club
      * @return CrosstabResult
      */
-    public function getItems(array $dateRange): array
-    {
+    public function getItems(
+        array $dateRange,
+        string $rowsTitle,
+        string $columnsTitle,
+        string $everyoneLabel,
+        string $membersOnlyLabel
+    ): array {
         $sql = "
             SELECT 
                 i.FirstName || ' ' || i.LastName || 
@@ -36,8 +45,8 @@ final class ArticleCrosstabDataHelper extends Data
                 END AS columnForCrosstab,
                 CASE 
                     WHEN g.Name IS NOT NULL THEN g.Name
-                    WHEN a.OnlyForMembers = 0 THEN 'Tous (les visiteurs)'
-                    WHEN a.OnlyForMembers = 1 THEN 'Club (membres)'
+                    WHEN a.OnlyForMembers = 0 THEN :everyoneLabel
+                    WHEN a.OnlyForMembers = 1 THEN :membersOnlyLabel
                 END AS rowForCrosstab,
                 1 AS countForCrosstab
             FROM Individual i
@@ -49,9 +58,14 @@ final class ArticleCrosstabDataHelper extends Data
 ";
         return $this->crosstabDataHelper->generateCrosstab(
             $sql,
-            [':start' => $dateRange['start'], ':end' => $dateRange['end']],
-            'Audience',
-            'Rédacteurs',
+            [
+                ':start' => $dateRange['start'],
+                ':end' => $dateRange['end'],
+                ':everyoneLabel' => $everyoneLabel,
+                ':membersOnlyLabel' => $membersOnlyLabel,
+            ],
+            $rowsTitle,
+            $columnsTitle,
         );
     }
 }

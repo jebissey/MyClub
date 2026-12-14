@@ -29,9 +29,14 @@ final class ArticleStatisticsController extends TableController
         parent::__construct($application);
     }
 
-    public function help(): void
+    public function showArticleCrosstabHelp(): void
     {
-        $this->renderHelp('Help_ArticleCrosstab', fn($u) => $u->isRedactor(), __FILE__, __LINE__);
+        $this->renderContextualHelp(fn($u) => $u->isRedactor(), __FILE__, __LINE__);
+    }
+
+    public function topArticlesByPeriodHelp(): void
+    {
+        $this->renderContextualHelp(fn($u) => $u->isRedactor(), __FILE__, __LINE__);
     }
 
     public function showArticleCrosstab(): void
@@ -42,7 +47,13 @@ final class ArticleStatisticsController extends TableController
 
         $period = Period::tryFrom(To::str($this->flight->request()->query->period ?? 'month')) ?? Period::Month;
         $dateRange = $period->dateRange();
-        $crosstabData = $this->articleCrosstabDataHelper->getItems($dateRange);
+        $crosstabData = $this->articleCrosstabDataHelper->getItems(
+            $dateRange,
+            ($this->t)('article.crosstab.rows_title'),
+            ($this->t)('article.crosstab.columns_title'),
+            ($this->t)('article.crosstab.audience.everyone'),
+            ($this->t)('article.crosstab.audience.members_only'),
+        );
         $viewModel = new CrosstabViewModel(
             crosstabData: $crosstabData,
             period: $period->value,
