@@ -98,7 +98,7 @@ Security is based on **groups**. There are three types:
 ## 🧪 Automated Route Testing  
 
 - **370+ routes** are automatically discovered.
-- **7900+ routes** are simuled to test each route with each authorization.
+- **8000+ routes** are simuled to test each route with each authorization.
 - All routes must have a row in the test database.  
 - For **POST** routes, the **JsonPostParameters** column must be filled.  
 - **Authentication** can be simulated via the **JsonConnectedUser** column.  

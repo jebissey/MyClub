@@ -28,6 +28,7 @@ final class MakeTheTarget implements RouteInterface
         $makeTheTargetController = fn() => $this->controllerFactory->make(MakeTheTargetController::class);
 
         $this->routes[] = new Route('GET /game/makethetarget', $makeTheTargetController, 'play');
+        $this->routes[] = new Route('GET /game/makethetarget/help', $makeTheTargetController, 'playHelp');
 
         $this->routes[] = new Route('GET /game/makethetarget/statistics', $makeTheTargetController, 'statistics');
         $this->routes[] = new Route('GET /game/makethetarget/statistics/help', $makeTheTargetController, 'statisticsHelp');

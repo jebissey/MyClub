@@ -23,6 +23,7 @@ final readonly class MakeTheTargetViewModel extends LayoutViewModel
             btnPlus: false,
             btnHistoryBack: true,
             btnParent: '/',
+            contextualHelp: true,
         );
     }
 }

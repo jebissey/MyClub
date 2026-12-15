@@ -41,6 +41,11 @@ final class MakeTheTargetController extends TableController
         $this->views->render('Games/MakeTheTarget/views/makethetarget.latte', $viewModel);
     }
 
+    public function playHelp(): void
+    {
+        $this->renderContextualHelp(fn($u) => $u->isAnybody(), __FILE__, __LINE__);
+    }
+
     public function statistics(): void
     {
         if (!$this->userIsAllowedAndMethodIsGood('GET', fn($u) => $u->isAnybody(), __FILE__, __LINE__)) {
@@ -61,19 +66,19 @@ final class MakeTheTargetController extends TableController
         );
 
         $filterConfig = [
-            ['name' => 'date',           'label' => $this->translate('makethetarget.filter.date')],
-            ['name' => 'who',            'label' => $this->translate('makethetarget.filter.who')],
-            ['name' => 'sessionId',      'label' => $this->translate('makethetarget.filter.game')],
-            ['name' => 'operationCount', 'label' => $this->translate('makethetarget.filter.operations')],
-            ['name' => 'gameResult',     'label' => $this->translate('makethetarget.filter.result')],
+            ['name' => 'date',           'label' => ($this->t)('makethetarget.filter.date')],
+            ['name' => 'who',            'label' => ($this->t)('makethetarget.filter.who')],
+            ['name' => 'sessionId',      'label' => ($this->t)('makethetarget.filter.game')],
+            ['name' => 'operationCount', 'label' => ($this->t)('makethetarget.filter.operations')],
+            ['name' => 'gameResult',     'label' => ($this->t)('makethetarget.filter.result')],
         ];
 
         $columns = [
-            ['field' => 'Date',           'label' => $this->translate('makethetarget.column.date')],
-            ['field' => 'Who',            'label' => $this->translate('makethetarget.column.who')],
-            ['field' => 'SessionId',      'label' => $this->translate('makethetarget.column.game')],
-            ['field' => 'OperationCount', 'label' => $this->translate('makethetarget.column.operations')],
-            ['field' => 'GameResult',     'label' => $this->translate('makethetarget.column.result')],
+            ['field' => 'Date',           'label' => ($this->t)('makethetarget.column.date')],
+            ['field' => 'Who',            'label' => ($this->t)('makethetarget.column.who')],
+            ['field' => 'SessionId',      'label' => ($this->t)('makethetarget.column.game')],
+            ['field' => 'OperationCount', 'label' => ($this->t)('makethetarget.column.operations')],
+            ['field' => 'GameResult',     'label' => ($this->t)('makethetarget.column.result')],
         ];
 
         $data = $this->prepareTableData(
@@ -90,8 +95,8 @@ final class MakeTheTargetController extends TableController
             extraParams: [],
             filters: $filterConfig,
             columns: $columns,
-            resetUrl: '/game/makethetarget',
-            title: $this->translate('makethetarget.statistics_title'),
+            resetUrl: '/game/makethetarget/statistics',
+            title: ($this->t)('makethetarget.statistics_title'),
             category: 'makeTheTarget',
             layoutParams: $this->getAllParams([
                 'page' => $this->application->getConnectedUser()->getPage(),
