@@ -1,6 +1,6 @@
 {layout '../../../Common/views/layout.latte'}
 
-{block title}{$i18n['title']}{/block}
+{block title}{='leapfrog.title'|translate}{/block}
 
 {block head}
     <style>
@@ -46,26 +46,35 @@
 {/block}
 
 {block content}
-<h1>🐑 {$i18n['title']|upper} 🐑</h1>
+<h1>🐑 {='leapfrog.title'|translate|upper} 🐑</h1>
 <div class="bg-light rounded">
-    <h3>{$i18n['goal']}</h3>
-    <h4>{$i18n['clickHint']}</h4>
-    <h5>{$i18n['rulesTitle']}</h5>
+    <h3>{='leapfrog.goal'|translate}</h3>
+    <h4>{='leapfrog.click_hint'|translate}</h4>
+    <h5>{='leapfrog.rules_title'|translate}</h5>
     <ul>
-        <li>{$i18n['rule1']}</li>
-        <li>{$i18n['rule2']}</li>
-        <li>{$i18n['rule3']}</li>
-        <li>{$i18n['rule4']}</li>
+        <li>{='leapfrog.rule1'|translate}</li>
+        <li>{='leapfrog.rule2'|translate}</li>
+        <li>{='leapfrog.rule3'|translate}</li>
+        <li>{='leapfrog.rule4'|translate}</li>
     </ul>
 </div>
 <div id="sheep-container"></div>
 <div id="gameboard-container">
-    <h2>{$i18n['movesOne']|replace:'{count}','0'}</h2>
+    <h2>{='leapfrog.moves_one'|translate|replace:'{count}','0'}</h2>
 </div>
 {/block}
 
 {block scripts}
 <script>window.sessionId = {$sessionId};</script>
-<script>window.leapfrogI18n = {$i18n};</script>
+<script>
+    window.i18n ??= {};
+    window.i18n['leapfrog.lean_sheep'] = {='leapfrog.lean_sheep'|translate};
+    window.i18n['leapfrog.fat_sheep'] = {='leapfrog.fat_sheep'|translate};
+    window.i18n['leapfrog.won'] = {='leapfrog.won'|translate};
+    window.i18n['leapfrog.lost'] = {='leapfrog.lost'|translate};
+    window.i18n['leapfrog.replay'] = {='leapfrog.replay'|translate};
+    window.i18n['leapfrog.moves_one'] = {='leapfrog.moves_one'|translate};
+    window.i18n['leapfrog.moves_other'] = {='leapfrog.moves_other'|translate};
+</script>
 <script type="module" src="{='/app/modules/Games/Leapfrog/js/leapfrog.js'|version}"></script>
 {/block}

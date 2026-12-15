@@ -211,4 +211,9 @@ final class ExerciseController extends TableController
 
         return is_array($decoded) ? $decoded : [];
     }
+
+    public function indexHelp(): void
+    {
+        $this->renderContextualHelp(fn($u) => $u->isAnybody(), __FILE__, __LINE__);
+    }
 }

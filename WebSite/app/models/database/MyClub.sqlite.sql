@@ -6649,10 +6649,6 @@ Jeśli konto istnieje, ale jest wyłączone, możesz je po prostu
  (1131,'astronomy.longitude','Longitude','Longitude','Długość geograficzna'),
  (1132,'astronomy.save','Save','Enregistrer','Zapisz'),
  (1133,'astronomy.use_geolocation','Use my location','Utiliser ma position','Użyj mojej lokalizacji'),
- (1134,'astronomy.sunrise','Sunrise','Lever du soleil','Wschód słońca'),
- (1135,'astronomy.sunset','Sunset','Coucher du soleil','Zachód słońca'),
- (1136,'astronomy.moonrise','Moonrise','Lever de la Lune','Wschód Księżyca'),
- (1137,'astronomy.moonset','Moonset','Coucher de la Lune','Zachód Księżyca'),
  (1138,'astronomy.planet','Planet','Planète','Planeta'),
  (1139,'astronomy.body','Body','Corps','Ciało niebieskie'),
  (1140,'astronomy.sun','Sun','Soleil','Słońce'),
@@ -6671,7 +6667,6 @@ Jeśli konto istnieje, ale jest wyłączone, możesz je po prostu
  (1153,'astronomy.south','South','Sud','Południe'),
  (1154,'astronomy.east','East','Est','Wschód'),
  (1155,'astronomy.west','West','Ouest','Zachód'),
- (1156,'astronomy.horizon','Horizon','Horizon','Horyzont'),
  (1157,'astronomy.naked_eye','Visible to the naked eye','Visible à l’œil nu','Widoczne gołym okiem'),
  (1158,'astronomy.magnitude','Magnitude','Magnitude','Jasność'),
  (1159,'astronomy.illumination','Illumination','Illumination','Oświetlenie'),
@@ -6681,11 +6676,9 @@ Jeśli konto istnieje, ale jest wyłączone, możesz je po prostu
  (1163,'astronomy.location_saved','Location saved.','Localisation enregistrée.','Lokalizacja została zapisana.'),
  (1164,'astronomy.geolocation_not_supported','Geolocation is not supported.','La géolocalisation n’est pas prise en charge.','Geolokalizacja nie jest obsługiwana.'),
  (1165,'astronomy.searching_position','Searching for your position…','Recherche de la position…','Wyszukiwanie pozycji…'),
- (1166,'astronomy.position_saved','GPS position saved.','Position GPS enregistrée.','Pozycja GPS została zapisana.'),
  (1167,'astronomy.position_unavailable','Unable to get your position.','Impossible d’obtenir la position.','Nie można uzyskać pozycji.'),
  (1168,'astronomy.my_position','My position','Ma position','Moja pozycja'),
  (1169,'astronomy.invalid_coordinates','Invalid coordinates','Coordonnées invalides','Nieprawidłowe współrzędne'),
- (1170,'astronomy.cookie_save_failed','Unable to save location cookie','Impossible d’enregistrer le cookie de localisation','Nie można zapisać ciasteczka lokalizacji'),
  (1172,'custom_fields.title','Custom member fields','Champs personnalisés des membres','Pola niestandardowe członków'),
  (1173,'custom_fields.help','Define the additional fields you want to fill in for each member of the association.','Définissez les champs supplémentaires que vous souhaitez renseigner pour chaque membre de l''association.','Zdefiniuj dodatkowe pola, które chcesz wypełniać dla każdego członka stowarzyszenia.'),
  (1174,'custom_fields.label','Field name','Nom du champ','Nazwa pola'),
@@ -7826,104 +7819,6 @@ Jeśli konto istnieje, ale jest wyłączone, możesz je po prostu
       </div>
       <h6 class="text-muted text-uppercase small mb-2">Description</h6>
       <p class="mb-0">Action « seeArwards » of controller ArwardsController.</p>
-    </div>
-  </div>
-</div>'),
- (2019,'designer.routes.help.AstronomyController.show','<div class="container mt-4" style="max-width: 720px;">
-  <div class="card shadow-sm border-0">
-    <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
-      <i class="bi bi-info-circle fs-4"></i>
-      <span class="fw-semibold">Route help</span>
-    </div>
-    <div class="card-body">
-      <div class="d-flex flex-wrap gap-2 mb-3">
-        <span class="badge bg-info text-dark">HTML</span>
-        <span class="badge bg-secondary">depends on the connected user</span>
-        <span class="badge bg-success">read-only</span>
-      </div>
-      <h6 class="text-muted text-uppercase small mb-2">Description</h6>
-      <p class="mb-0">Displays or returns data related to « show ».</p>
-    </div>
-  </div>
-</div>','<div class="container mt-4" style="max-width: 720px;">
-  <div class="card shadow-sm border-0">
-    <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
-      <i class="bi bi-info-circle fs-4"></i>
-      <span class="fw-semibold">Aide de la route</span>
-    </div>
-    <div class="card-body">
-      <div class="d-flex flex-wrap gap-2 mb-3">
-        <span class="badge bg-info text-dark">HTML</span>
-        <span class="badge bg-secondary">dépend de l''utilisateur connecté</span>
-        <span class="badge bg-success">lecture seule</span>
-      </div>
-      <h6 class="text-muted text-uppercase small mb-2">Description</h6>
-      <p class="mb-0">Affiche ou retourne les données liées à « show ».</p>
-    </div>
-  </div>
-</div>','<div class="container mt-4" style="max-width: 720px;">
-  <div class="card shadow-sm border-0">
-    <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
-      <i class="bi bi-info-circle fs-4"></i>
-      <span class="fw-semibold">Pomoc trasy</span>
-    </div>
-    <div class="card-body">
-      <div class="d-flex flex-wrap gap-2 mb-3">
-        <span class="badge bg-info text-dark">HTML</span>
-        <span class="badge bg-secondary">zależy od zalogowanego użytkownika</span>
-        <span class="badge bg-success">tylko odczyt</span>
-      </div>
-      <h6 class="text-muted text-uppercase small mb-2">Description</h6>
-      <p class="mb-0">Displays or returns data related to « show ».</p>
-    </div>
-  </div>
-</div>'),
- (2020,'designer.routes.help.AstronomyController.saveLocation','<div class="container mt-4" style="max-width: 720px;">
-  <div class="card shadow-sm border-0">
-    <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
-      <i class="bi bi-info-circle fs-4"></i>
-      <span class="fw-semibold">Route help</span>
-    </div>
-    <div class="card-body">
-      <div class="d-flex flex-wrap gap-2 mb-3">
-        <span class="badge bg-info text-dark">HTML</span>
-        <span class="badge bg-secondary">depends on the connected user</span>
-        <span class="badge bg-success">update</span>
-      </div>
-      <h6 class="text-muted text-uppercase small mb-2">Description</h6>
-      <p class="mb-0">Updates a resource (saveLocation).</p>
-    </div>
-  </div>
-</div>','<div class="container mt-4" style="max-width: 720px;">
-  <div class="card shadow-sm border-0">
-    <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
-      <i class="bi bi-info-circle fs-4"></i>
-      <span class="fw-semibold">Aide de la route</span>
-    </div>
-    <div class="card-body">
-      <div class="d-flex flex-wrap gap-2 mb-3">
-        <span class="badge bg-info text-dark">HTML</span>
-        <span class="badge bg-secondary">dépend de l''utilisateur connecté</span>
-        <span class="badge bg-success">mise à jour</span>
-      </div>
-      <h6 class="text-muted text-uppercase small mb-2">Description</h6>
-      <p class="mb-0">Met à jour une ressource (saveLocation).</p>
-    </div>
-  </div>
-</div>','<div class="container mt-4" style="max-width: 720px;">
-  <div class="card shadow-sm border-0">
-    <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
-      <i class="bi bi-info-circle fs-4"></i>
-      <span class="fw-semibold">Pomoc trasy</span>
-    </div>
-    <div class="card-body">
-      <div class="d-flex flex-wrap gap-2 mb-3">
-        <span class="badge bg-info text-dark">HTML</span>
-        <span class="badge bg-secondary">zależy od zalogowanego użytkownika</span>
-        <span class="badge bg-success">aktualizacja</span>
-      </div>
-      <h6 class="text-muted text-uppercase small mb-2">Description</h6>
-      <p class="mb-0">Updates a resource (saveLocation).</p>
     </div>
   </div>
 </div>'),
@@ -9691,104 +9586,6 @@ Jeśli konto istnieje, ale jest wyłączone, możesz je po prostu
     </div>
   </div>
 </div>'),
- (2069,'designer.routes.help.LeapfrogController.play','<div class="container mt-4" style="max-width: 720px;">
-  <div class="card shadow-sm border-0">
-    <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
-      <i class="bi bi-info-circle fs-4"></i>
-      <span class="fw-semibold">Route help</span>
-    </div>
-    <div class="card-body">
-      <div class="d-flex flex-wrap gap-2 mb-3">
-        <span class="badge bg-info text-dark">HTML</span>
-        <span class="badge bg-secondary">depends on the connected user</span>
-        <span class="badge bg-success">read-only</span>
-      </div>
-      <h6 class="text-muted text-uppercase small mb-2">Description</h6>
-      <p class="mb-0">Action « play » of controller LeapfrogController.</p>
-    </div>
-  </div>
-</div>','<div class="container mt-4" style="max-width: 720px;">
-  <div class="card shadow-sm border-0">
-    <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
-      <i class="bi bi-info-circle fs-4"></i>
-      <span class="fw-semibold">Aide de la route</span>
-    </div>
-    <div class="card-body">
-      <div class="d-flex flex-wrap gap-2 mb-3">
-        <span class="badge bg-info text-dark">HTML</span>
-        <span class="badge bg-secondary">dépend de l''utilisateur connecté</span>
-        <span class="badge bg-success">lecture seule</span>
-      </div>
-      <h6 class="text-muted text-uppercase small mb-2">Description</h6>
-      <p class="mb-0">Action « play » du contrôleur LeapfrogController.</p>
-    </div>
-  </div>
-</div>','<div class="container mt-4" style="max-width: 720px;">
-  <div class="card shadow-sm border-0">
-    <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
-      <i class="bi bi-info-circle fs-4"></i>
-      <span class="fw-semibold">Pomoc trasy</span>
-    </div>
-    <div class="card-body">
-      <div class="d-flex flex-wrap gap-2 mb-3">
-        <span class="badge bg-info text-dark">HTML</span>
-        <span class="badge bg-secondary">zależy od zalogowanego użytkownika</span>
-        <span class="badge bg-success">tylko odczyt</span>
-      </div>
-      <h6 class="text-muted text-uppercase small mb-2">Description</h6>
-      <p class="mb-0">Action « play » of controller LeapfrogController.</p>
-    </div>
-  </div>
-</div>'),
- (2070,'designer.routes.help.LeapfrogController.statistics','<div class="container mt-4" style="max-width: 720px;">
-  <div class="card shadow-sm border-0">
-    <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
-      <i class="bi bi-info-circle fs-4"></i>
-      <span class="fw-semibold">Route help</span>
-    </div>
-    <div class="card-body">
-      <div class="d-flex flex-wrap gap-2 mb-3">
-        <span class="badge bg-info text-dark">HTML</span>
-        <span class="badge bg-secondary">depends on the connected user</span>
-        <span class="badge bg-success">read-only</span>
-      </div>
-      <h6 class="text-muted text-uppercase small mb-2">Description</h6>
-      <p class="mb-0">Action « statistics » of controller LeapfrogController.</p>
-    </div>
-  </div>
-</div>','<div class="container mt-4" style="max-width: 720px;">
-  <div class="card shadow-sm border-0">
-    <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
-      <i class="bi bi-info-circle fs-4"></i>
-      <span class="fw-semibold">Aide de la route</span>
-    </div>
-    <div class="card-body">
-      <div class="d-flex flex-wrap gap-2 mb-3">
-        <span class="badge bg-info text-dark">HTML</span>
-        <span class="badge bg-secondary">dépend de l''utilisateur connecté</span>
-        <span class="badge bg-success">lecture seule</span>
-      </div>
-      <h6 class="text-muted text-uppercase small mb-2">Description</h6>
-      <p class="mb-0">Action « statistics » du contrôleur LeapfrogController.</p>
-    </div>
-  </div>
-</div>','<div class="container mt-4" style="max-width: 720px;">
-  <div class="card shadow-sm border-0">
-    <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
-      <i class="bi bi-info-circle fs-4"></i>
-      <span class="fw-semibold">Pomoc trasy</span>
-    </div>
-    <div class="card-body">
-      <div class="d-flex flex-wrap gap-2 mb-3">
-        <span class="badge bg-info text-dark">HTML</span>
-        <span class="badge bg-secondary">zależy od zalogowanego użytkownika</span>
-        <span class="badge bg-success">tylko odczyt</span>
-      </div>
-      <h6 class="text-muted text-uppercase small mb-2">Description</h6>
-      <p class="mb-0">Action « statistics » of controller LeapfrogController.</p>
-    </div>
-  </div>
-</div>'),
  (2071,'designer.routes.help.MakeTheTargetController.play','<div class="container mt-4" style="max-width: 720px;">
   <div class="card shadow-sm border-0">
     <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
@@ -9884,104 +9681,6 @@ Jeśli konto istnieje, ale jest wyłączone, możesz je po prostu
       </div>
       <h6 class="text-muted text-uppercase small mb-2">Description</h6>
       <p class="mb-0">Action « statistics » of controller MakeTheTargetController.</p>
-    </div>
-  </div>
-</div>'),
- (2073,'designer.routes.help.GameManagerController.games','<div class="container mt-4" style="max-width: 720px;">
-  <div class="card shadow-sm border-0">
-    <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
-      <i class="bi bi-info-circle fs-4"></i>
-      <span class="fw-semibold">Route help</span>
-    </div>
-    <div class="card-body">
-      <div class="d-flex flex-wrap gap-2 mb-3">
-        <span class="badge bg-info text-dark">HTML</span>
-        <span class="badge bg-secondary">depends on the connected user</span>
-        <span class="badge bg-success">read-only</span>
-      </div>
-      <h6 class="text-muted text-uppercase small mb-2">Description</h6>
-      <p class="mb-0">Action « games » of controller GameManagerController.</p>
-    </div>
-  </div>
-</div>','<div class="container mt-4" style="max-width: 720px;">
-  <div class="card shadow-sm border-0">
-    <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
-      <i class="bi bi-info-circle fs-4"></i>
-      <span class="fw-semibold">Aide de la route</span>
-    </div>
-    <div class="card-body">
-      <div class="d-flex flex-wrap gap-2 mb-3">
-        <span class="badge bg-info text-dark">HTML</span>
-        <span class="badge bg-secondary">dépend de l''utilisateur connecté</span>
-        <span class="badge bg-success">lecture seule</span>
-      </div>
-      <h6 class="text-muted text-uppercase small mb-2">Description</h6>
-      <p class="mb-0">Action « games » du contrôleur GameManagerController.</p>
-    </div>
-  </div>
-</div>','<div class="container mt-4" style="max-width: 720px;">
-  <div class="card shadow-sm border-0">
-    <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
-      <i class="bi bi-info-circle fs-4"></i>
-      <span class="fw-semibold">Pomoc trasy</span>
-    </div>
-    <div class="card-body">
-      <div class="d-flex flex-wrap gap-2 mb-3">
-        <span class="badge bg-info text-dark">HTML</span>
-        <span class="badge bg-secondary">zależy od zalogowanego użytkownika</span>
-        <span class="badge bg-success">tylko odczyt</span>
-      </div>
-      <h6 class="text-muted text-uppercase small mb-2">Description</h6>
-      <p class="mb-0">Action « games » of controller GameManagerController.</p>
-    </div>
-  </div>
-</div>'),
- (2074,'designer.routes.help.GameManagerController.help','<div class="container mt-4" style="max-width: 720px;">
-  <div class="card shadow-sm border-0">
-    <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
-      <i class="bi bi-info-circle fs-4"></i>
-      <span class="fw-semibold">Route help</span>
-    </div>
-    <div class="card-body">
-      <div class="d-flex flex-wrap gap-2 mb-3">
-        <span class="badge bg-info text-dark">HTML</span>
-        <span class="badge bg-secondary">according to the module</span>
-        <span class="badge bg-success">read-only</span>
-      </div>
-      <h6 class="text-muted text-uppercase small mb-2">Description</h6>
-      <p class="mb-0">Contextual help page for the module.</p>
-    </div>
-  </div>
-</div>','<div class="container mt-4" style="max-width: 720px;">
-  <div class="card shadow-sm border-0">
-    <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
-      <i class="bi bi-info-circle fs-4"></i>
-      <span class="fw-semibold">Aide de la route</span>
-    </div>
-    <div class="card-body">
-      <div class="d-flex flex-wrap gap-2 mb-3">
-        <span class="badge bg-info text-dark">HTML</span>
-        <span class="badge bg-secondary">selon le module</span>
-        <span class="badge bg-success">lecture seule</span>
-      </div>
-      <h6 class="text-muted text-uppercase small mb-2">Description</h6>
-      <p class="mb-0">Page d''aide contextuelle du module.</p>
-    </div>
-  </div>
-</div>','<div class="container mt-4" style="max-width: 720px;">
-  <div class="card shadow-sm border-0">
-    <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
-      <i class="bi bi-info-circle fs-4"></i>
-      <span class="fw-semibold">Pomoc trasy</span>
-    </div>
-    <div class="card-body">
-      <div class="d-flex flex-wrap gap-2 mb-3">
-        <span class="badge bg-info text-dark">HTML</span>
-        <span class="badge bg-secondary">zgodnie z modułem</span>
-        <span class="badge bg-success">tylko odczyt</span>
-      </div>
-      <h6 class="text-muted text-uppercase small mb-2">Description</h6>
-      <p class="mb-0">Contextual help page for the module.</p>
     </div>
   </div>
 </div>'),
@@ -18562,55 +18261,6 @@ Jeśli konto istnieje, ale jest wyłączone, możesz je po prostu
     </div>
   </div>
 </div>'),
- (2364,'designer.routes.help.LeapfrogApi.logMovement','<div class="container mt-4" style="max-width: 720px;">
-  <div class="card shadow-sm border-0">
-    <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
-      <i class="bi bi-info-circle fs-4"></i>
-      <span class="fw-semibold">Route help</span>
-    </div>
-    <div class="card-body">
-      <div class="d-flex flex-wrap gap-2 mb-3">
-        <span class="badge bg-info text-dark">JSON</span>
-        <span class="badge bg-secondary">depends on the endpoint (business role)</span>
-        <span class="badge bg-success">update</span>
-      </div>
-      <h6 class="text-muted text-uppercase small mb-2">Description</h6>
-      <p class="mb-0">Action « logMovement » of controller LeapfrogApi.</p>
-    </div>
-  </div>
-</div>','<div class="container mt-4" style="max-width: 720px;">
-  <div class="card shadow-sm border-0">
-    <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
-      <i class="bi bi-info-circle fs-4"></i>
-      <span class="fw-semibold">Aide de la route</span>
-    </div>
-    <div class="card-body">
-      <div class="d-flex flex-wrap gap-2 mb-3">
-        <span class="badge bg-info text-dark">JSON</span>
-        <span class="badge bg-secondary">selon l''endpoint (rôle métier)</span>
-        <span class="badge bg-success">mise à jour</span>
-      </div>
-      <h6 class="text-muted text-uppercase small mb-2">Description</h6>
-      <p class="mb-0">Action « logMovement » du contrôleur LeapfrogApi.</p>
-    </div>
-  </div>
-</div>','<div class="container mt-4" style="max-width: 720px;">
-  <div class="card shadow-sm border-0">
-    <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
-      <i class="bi bi-info-circle fs-4"></i>
-      <span class="fw-semibold">Pomoc trasy</span>
-    </div>
-    <div class="card-body">
-      <div class="d-flex flex-wrap gap-2 mb-3">
-        <span class="badge bg-info text-dark">JSON</span>
-        <span class="badge bg-secondary">zależy od endpointu (rola biznesowa)</span>
-        <span class="badge bg-success">aktualizacja</span>
-      </div>
-      <h6 class="text-muted text-uppercase small mb-2">Description</h6>
-      <p class="mb-0">Action « logMovement » of controller LeapfrogApi.</p>
-    </div>
-  </div>
-</div>'),
  (2365,'designer.routes.help.LoanApi.getAvailability','<div class="container mt-4" style="max-width: 720px;">
   <div class="card shadow-sm border-0">
     <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
@@ -26886,10 +26536,2014 @@ Jeśli konto istnieje, ale jest wyłączone, możesz je po prostu
  (2707,'article.crosstab.rows_title','Audience','Audience','Odbiorcy'),
  (2708,'article.crosstab.columns_title','Redactors','Rédacteurs','Redaktorzy'),
  (2709,'article.crosstab.audience.everyone','Everybody (visitors)','Tous (les visiteurs)','Wszyscy (odwiedzający)'),
- (2710,'article.crosstab.audience.members_only','Club (members)','Club (membres)','Klub (członkowie)');
+ (2710,'article.crosstab.audience.members_only','Club (members)','Club (membres)','Klub (członkowie)'),
+ (2711,'Help_/astronomy','<div class="mt-4">
+  <div class="card shadow-sm border-0">
+    <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
+      <i class="bi bi-info-circle fs-4"></i>
+      <span class="fw-semibold">Astronomy</span>
+    </div>
+    <div class="card-body">
+      <p>This page gives the rise and set times of the Sun, the Moon and the planets visible to the naked eye for your location,
+        and shows where they are in the sky.</p>
+      <dl class="mb-0">
+        <dt>Location</dt>
+        <dd>Type a name, a latitude and a longitude, then press <strong>Save</strong>, or press <strong>Use my location</strong>
+          to let your browser find where you are (it asks your permission, and your place is then named &ldquo;My
+          position&rdquo;). Latitude goes from -90 to 90 and longitude from -180 to 180; otherwise &ldquo;Invalid
+          coordinates&rdquo; is shown and the previous location is kept. Without a saved location, the page uses Paris.</dd>
+        <dt>Where it is kept</dt>
+        <dd>The location is stored in a cookie of this browser for one year. Nothing is stored on the server, and another
+          browser or another device starts again with Paris.</dd>
+        <dt>Day</dt>
+        <dd>The badge in the title of the rise and set table shows the day. Click it to choose another day: the page reloads
+          with the day in its address, so it can be bookmarked. Saving a location brings you back to today.</dd>
+        <dt>Rise and set</dt>
+        <dd>One row per body, with its rise time, its set time and whether it is above the horizon right now. A dash replaces a
+          time when there is none within the 24 hours that follow midnight of the chosen day, for example near the poles. Times
+          are in the time zone of your browser.</dd>
+        <dt>Position in the sky</dt>
+        <dd>The sky is seen looking south: East on the left, West on the right, the horizon at the bottom. Move the
+          <strong>Time</strong> slider to see the bodies move during the day; it starts at the current time. The height of a body
+          is its altitude and its horizontal position its azimuth, counted from the South (0&deg;) towards the West. Hover a body
+          to read both values; the bodies more than 5&deg; below the horizon are hidden.</dd>
+        <dt>Visible to the naked eye</dt>
+        <dd>For the time of the slider: the altitude and the azimuth of each body, its magnitude (the lower the number, the
+          brighter the body) and its illumination, the part of its disc that is lit (not given for the Sun).</dd>
+      </dl>
+    </div>
+  </div>
+</div>','<div class="mt-4">
+  <div class="card shadow-sm border-0">
+    <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
+      <i class="bi bi-info-circle fs-4"></i>
+      <span class="fw-semibold">Astronomie</span>
+    </div>
+    <div class="card-body">
+      <p>Cette page donne les heures de lever et de coucher du Soleil, de la Lune et des planètes visibles à l’œil nu pour votre
+        localisation, et montre où ils sont dans le ciel.</p>
+      <dl class="mb-0">
+        <dt>Localisation</dt>
+        <dd>Saisissez un nom, une latitude et une longitude, puis appuyez sur <strong>Enregistrer</strong>, ou appuyez sur
+          <strong>Utiliser ma position</strong> pour que votre navigateur trouve où vous êtes (il demande votre autorisation, et
+          votre lieu s’appelle alors « Ma position »). La latitude va de -90 à 90 et la longitude de -180 à 180 ; sinon
+          « Coordonnées invalides » s’affiche et la localisation précédente est conservée. Sans localisation enregistrée, la page
+          utilise Paris.</dd>
+        <dt>Où elle est conservée</dt>
+        <dd>La localisation est stockée dans un cookie de ce navigateur pendant un an. Rien n’est enregistré sur le serveur, et
+          un autre navigateur ou un autre appareil repart de Paris.</dd>
+        <dt>Jour</dt>
+        <dd>Le badge dans le titre du tableau des lever et coucher indique le jour. Cliquez dessus pour en choisir un autre : la
+          page se recharge avec le jour dans son adresse, ce qui permet de la mettre en favori. Enregistrer une localisation vous
+          ramène à aujourd’hui.</dd>
+        <dt>Lever et coucher</dt>
+        <dd>Une ligne par astre, avec son heure de lever, son heure de coucher et s’il est au-dessus de l’horizon en ce moment.
+          Un tiret remplace une heure quand il n’y en a pas dans les 24 heures qui suivent minuit du jour choisi, par exemple près
+          des pôles. Les heures sont celles du fuseau horaire de votre navigateur.</dd>
+        <dt>Position dans le ciel</dt>
+        <dd>Le ciel est vu en regardant vers le sud : l’Est à gauche, l’Ouest à droite, l’horizon en bas. Déplacez le curseur
+          <strong>Heure</strong> pour voir les astres bouger dans la journée ; il démarre à l’heure actuelle. La hauteur d’un
+          astre est son altitude et sa position horizontale son azimut, compté depuis le Sud (0&deg;) vers l’Ouest. Survolez un
+          astre pour lire les deux valeurs ; les astres à plus de 5&deg; sous l’horizon sont masqués.</dd>
+        <dt>Visible à l’œil nu</dt>
+        <dd>Pour l’heure du curseur : l’altitude et l’azimut de chaque astre, sa magnitude (plus le nombre est petit, plus
+          l’astre est brillant) et son illumination, la part de son disque qui est éclairée (non donnée pour le Soleil).</dd>
+      </dl>
+    </div>
+  </div>
+</div>','<div class="mt-4">
+  <div class="card shadow-sm border-0">
+    <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
+      <i class="bi bi-info-circle fs-4"></i>
+      <span class="fw-semibold">Astronomia</span>
+    </div>
+    <div class="card-body">
+      <p>Ta strona podaje godziny wschodu i zachodu Słońca, Księżyca i planet widocznych gołym okiem dla Twojej lokalizacji oraz
+        pokazuje, gdzie znajdują się na niebie.</p>
+      <dl class="mb-0">
+        <dt>Lokalizacja</dt>
+        <dd>Wpisz nazwę, szerokość i długość geograficzną, a potem naciśnij <strong>Zapisz</strong>, albo naciśnij <strong>Użyj
+          mojej lokalizacji</strong>, aby przeglądarka ustali, gdzie jesteś (poprosi o zgodę, a Twoje miejsce otrzyma nazwę „Moja
+          pozycja”). Szerokość mieści się w zakresie od -90 do 90, a długość od -180 do 180; w przeciwnym razie wyświetlane jest
+          „Nieprawidłowe współrzędne”, a poprzednia lokalizacja zostaje zachowana. Bez zapisanej lokalizacji strona używa
+          Paryża.</dd>
+        <dt>Gdzie jest przechowywana</dt>
+        <dd>Lokalizacja jest zapisywana w pliku cookie tej przeglądarki na rok. Nic nie jest zapisywane na serwerze, a inna
+          przeglądarka lub inne urządzenie zaczyna od Paryża.</dd>
+        <dt>Dzień</dt>
+        <dd>Plakietka w tytule tabeli wschodów i zachodów pokazuje dzień. Kliknij ją, aby wybrać inny: strona przeładowuje się z
+          dniem w adresie, więc można ją dodać do zakładek. Zapisanie lokalizacji wraca do dzisiaj.</dd>
+        <dt>Wschód i zachód</dt>
+        <dd>Jeden wiersz na ciało, z godziną wschodu, godziną zachodu i informacją, czy jest teraz nad horyzontem. Myślnik
+          zastępuje godzinę, gdy nie ma jej w ciągu 24 godzin od północy wybranego dnia, na przykład w pobliżu biegunów. Godziny
+          podane są w strefie czasowej Twojej przeglądarki.</dd>
+        <dt>Pozycja na niebie</dt>
+        <dd>Niebo jest widziane z patrzeniem na południe: wschód po lewej, zachód po prawej, horyzont na dole. Przesuń suwak
+          <strong>Czas</strong>, aby zobaczyć, jak ciała poruszają się w ciągu dnia; zaczyna od bieżącej godziny. Wysokość ciała
+          to jego wysokość nad horyzontem, a położenie poziome to azymut liczony od południa (0&deg;) w kierunku zachodu. Najedź
+          na ciało, aby odczytać obie wartości; ciała położone ponad 5&deg; poniżej horyzontu są ukryte.</dd>
+        <dt>Widoczne gołym okiem</dt>
+        <dd>Dla godziny z suwaka: wysokość i azymut każdego ciała, jego jasność (im mniejsza liczba, tym jajaśniejsze ciało)
+          oraz oświetlenie, czyli część jego tarczy, która jest oświetlona (nie podawane dla Słońca).</dd>
+      </dl>
+    </div>
+  </div>
+</div>'),
+ (2712,'designer.routes.help.AstronomyController.show','<div class="mt-4">
+  <div class="card shadow-sm border-0">
+    <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
+      <i class="bi bi-info-circle fs-4"></i>
+      <span class="fw-semibold">Route help</span>
+    </div>
+    <div class="card-body">
+      <div class="d-flex flex-wrap gap-2 mb-3">
+        <span class="badge bg-info text-dark">HTML</span>
+        <span class="badge bg-secondary">none (isAnybody)</span>
+        <span class="badge bg-success">read-only</span>
+      </div>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Description</h6>
+      <p class="mb-0">Page that gives the rise and set times of the Sun, the Moon and the naked-eye planets for a location and a
+        day, and shows where they are in the sky.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Who can use it</h6>
+      <p class="mb-0">Everybody, including a visitor who is not signed in: no authorization is required (GET only, otherwise
+        <em>405 Method Not Allowed</em>).</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Parameters</h6>
+      <ul class="mb-0"><li>Query string <code>date</code> (optional): the day, written <code>YYYY-MM-DD</code>. A missing or
+        badly written value is replaced by today.</li><li>Query string <code>saved</code> (optional): <code>1</code> or
+        <code>0</code>, added by the redirection that follows the saving of the location, to show a success or an error
+        banner.</li><li>The location is not a parameter: it is read from the <code>astro_location</code> cookie of the browser
+        (latitude, longitude and name).</li></ul>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Result and behavior</h6>
+      <ul class="mb-0"><li>An HTML page in the games layout, entry &ldquo;Astronomy&rdquo; of the sidebar. The server only
+        supplies the location, the day and the translated texts; the positions are computed in the browser with the Astronomy
+        Engine library, loaded from a content delivery network.</li><li>Four blocks: the location form, the rise and set table of
+        the day, the animated sky with a time slider, and the details of the naked-eye planets (altitude, azimuth, magnitude,
+        illumination).</li><li>Times are displayed in the time zone of the browser, not in the one of the chosen
+        location.</li></ul>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Special cases and errors</h6>
+      <ul class="mb-0"><li>Without a valid cookie, the location is Paris (latitude 48.8566, longitude 2.3522).</li><li>A dash
+        replaces a rise or a set time when the body does not rise or set within the 24 hours that follow midnight of the chosen
+        day (for example near the poles).</li><li>The column &ldquo;Visible&rdquo; tells whether the body is above the horizon at
+        the moment the page is opened, whatever the chosen day.</li><li>The page needs JavaScript and access to the library:
+        without them the tables stay empty.</li></ul>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">See also</h6>
+      <ul class="mb-0"><li><a href="/routes/help/AstronomyController::showHelp">Help of the astronomy page
+        (/astronomy/help)</a></li><li><a href="/routes/help/AstronomyController::saveLocation">Save the location (POST
+        /astronomy/save)</a></li></ul>
+    </div>
+  </div>
+</div>','<div class="mt-4">
+  <div class="card shadow-sm border-0">
+    <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
+      <i class="bi bi-info-circle fs-4"></i>
+      <span class="fw-semibold">Aide de la route</span>
+    </div>
+    <div class="card-body">
+      <div class="d-flex flex-wrap gap-2 mb-3">
+        <span class="badge bg-info text-dark">HTML</span>
+        <span class="badge bg-secondary">aucune (isAnybody)</span>
+        <span class="badge bg-success">lecture seule</span>
+      </div>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Description</h6>
+      <p class="mb-0">Page qui donne les heures de lever et de coucher du Soleil, de la Lune et des planètes visibles à l’œil nu
+        pour une localisation et un jour, et montre où ils sont dans le ciel.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Qui peut l’utiliser</h6>
+      <p class="mb-0">Tout le monde, y compris un visiteur non connecté : aucune autorisation n’est requise (GET uniquement,
+        sinon <em>405 Méthode non autorisée</em>).</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Paramètres</h6>
+      <ul class="mb-0"><li>Chaîne de requête <code>date</code> (facultatif) : le jour, écrit <code>AAAA-MM-JJ</code>. Une valeur
+        absente ou mal écrite est remplacée par aujourd’hui.</li><li>Chaîne de requête <code>saved</code> (facultatif) :
+        <code>1</code> ou <code>0</code>, ajouté par la redirection qui suit l’enregistrement de la localisation, pour afficher un
+        bandeau de succès ou d’erreur.</li><li>La localisation n’est pas un paramètre : elle est lue dans le cookie
+        <code>astro_location</code> du navigateur (latitude, longitude et nom).</li></ul>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Résultat et comportement</h6>
+      <ul class="mb-0"><li>Une page HTML dans la mise en page des jeux, entrée « Astronomie » du menu latéral. Le serveur
+        fournit seulement la localisation, le jour et les textes traduits ; les positions sont calculées dans le navigateur avec
+        la bibliothèque Astronomy Engine, chargée depuis un réseau de diffusion de contenu.</li><li>Quatre blocs : le formulaire
+        de localisation, le tableau des lever et coucher du jour, le ciel animé avec un curseur d’heure, et le détail des planètes
+        visibles à l’œil nu (altitude, azimut, magnitude, illumination).</li><li>Les heures sont affichées dans le fuseau horaire
+        du navigateur, pas dans celui de la localisation choisie.</li></ul>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Cas particuliers et erreurs</h6>
+      <ul class="mb-0"><li>Sans cookie valide, la localisation est Paris (latitude 48,8566, longitude 2,3522).</li><li>Un tiret
+        remplace une heure de lever ou de coucher quand l’astre ne se lève pas ou ne se couche pas dans les 24 heures qui suivent
+        minuit du jour choisi (par exemple près des pôles).</li><li>La colonne « Visible » indique si l’astre est au-dessus de
+        l’horizon au moment où la page est ouverte, quel que soit le jour choisi.</li><li>La page a besoin de JavaScript et de
+        l’accès à la bibliothèque : sans eux, les tableaux restent vides.</li></ul>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Voir aussi</h6>
+      <ul class="mb-0"><li><a href="/routes/help/AstronomyController::showHelp">Aide de la page d’astronomie
+        (/astronomy/help)</a></li><li><a href="/routes/help/AstronomyController::saveLocation">Enregistrer la localisation (POST
+        /astronomy/save)</a></li></ul>
+    </div>
+  </div>
+</div>','<div class="mt-4">
+  <div class="card shadow-sm border-0">
+    <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
+      <i class="bi bi-info-circle fs-4"></i>
+      <span class="fw-semibold">Pomoc trasy</span>
+    </div>
+    <div class="card-body">
+      <div class="d-flex flex-wrap gap-2 mb-3">
+        <span class="badge bg-info text-dark">HTML</span>
+        <span class="badge bg-secondary">brak (isAnybody)</span>
+        <span class="badge bg-success">tylko odczyt</span>
+      </div>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Opis</h6>
+      <p class="mb-0">Strona podająca godziny wschodu i zachodu Słońca, Księżyca i planet widocznych gołym okiem dla wybranej
+        lokalizacji i dnia oraz pokazująca, gdzie znajdują się na niebie.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Kto może z tego korzystać</h6>
+      <p class="mb-0">Wszyscy, również niezalogowany odwiedzający: nie jest wymagane żadne uprawnienie (tylko GET, w przeciwnym
+        razie <em>405 Method Not Allowed</em>).</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Parametry</h6>
+      <ul class="mb-0"><li>Parametr zapytania <code>date</code> (opcjonalny): dzień w formacie <code>RRRR-MM-DD</code>.
+        Brakująca lub błędnie zapisana wartość jest zastępowana dzisiejszą datą.</li><li>Parametr zapytania <code>saved</code>
+        (opcjonalny): <code>1</code> lub <code>0</code>, dodawany przez przekierowanie po zapisaniu lokalizacji, aby pokazać pasek
+        powodzenia lub błędu.</li><li>Lokalizacja nie jest parametrem: jest odczytywana z pliku cookie <code>astro_location</code>
+        przeglądarki (szerokość, długość geograficzna i nazwa).</li></ul>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Wynik i działanie</h6>
+      <ul class="mb-0"><li>Strona HTML w układzie gier, pozycja „Astronomia” w menu bocznym. Serwer dostarcza tylko lokalizację,
+        dzień i przetłumaczone teksty; pozycje są obliczane w przeglądarce za pomocą biblioteki Astronomy Engine, ładowanej z
+        sieci dostarczania treści.</li><li>Cztery bloki: formularz lokalizacji, tabela wschodów i zachodów dnia, animowane niebo z
+        suwakiem godziny oraz szczegóły planet widocznych gołym okiem (wysokość, azymut, jasność, oświetlenie).</li><li>Godziny są
+        wyświetlane w strefie czasowej przeglądarki, a nie w strefie wybranej lokalizacji.</li></ul>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Przypadki szczególne i błędy</h6>
+      <ul class="mb-0"><li>Bez prawidłowego pliku cookie lokalizacją jest Paryż (szerokość 48,8566, długość
+        2,3522).</li><li>Myślnik zastępuje godzinę wschodu lub zachodu, gdy ciało nie wschodzi lub nie zachodzi w ciągu 24 godzin
+        od północy wybranego dnia (na przykład w pobliżu biegunów).</li><li>Kolumna „Widoczny” pokazuje, czy ciało jest nad
+        horyzontem w chwili otwarcia strony, niezależnie od wybranego dnia.</li><li>Strona wymaga JavaScriptu i dostępu do
+        biblioteki: bez nich tabele pozostają puste.</li></ul>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Zobacz też</h6>
+      <ul class="mb-0"><li><a href="/routes/help/AstronomyController::showHelp">Pomoc strony astronomii
+        (/astronomy/help)</a></li><li><a href="/routes/help/AstronomyController::saveLocation">Zapisz lokalizację (POST
+        /astronomy/save)</a></li></ul>
+    </div>
+  </div>
+</div>'),
+ (2713,'designer.routes.help.AstronomyController.saveLocation','<div class="mt-4">
+  <div class="card shadow-sm border-0">
+    <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
+      <i class="bi bi-info-circle fs-4"></i>
+      <span class="fw-semibold">Route help</span>
+    </div>
+    <div class="card-body">
+      <div class="d-flex flex-wrap gap-2 mb-3">
+        <span class="badge bg-info text-dark">redirect</span>
+        <span class="badge bg-secondary">none (isAnybody)</span>
+        <span class="badge bg-success">update</span>
+      </div>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Description</h6>
+      <p class="mb-0">Saves the location chosen on the astronomy page in a cookie of the browser, then returns to the page.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Who can use it</h6>
+      <p class="mb-0">Everybody, including a visitor who is not signed in: the route checks no authorization, only the method
+        (POST only, otherwise <em>405 Method Not Allowed</em>).</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Parameters</h6>
+      <ul class="mb-0"><li>Form field <code>lat</code>: latitude, a number from -90 to 90 (required).</li><li>Form field
+        <code>lng</code>: longitude, a number from -180 to 180 (required).</li><li>Form field <code>name</code>: name of the
+        place, cleaned by the name filter of the application and cut to 100 characters (optional).</li></ul>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Result and behavior</h6>
+      <ul class="mb-0"><li>When both coordinates are valid, the cookie <code>astro_location</code> is written with the latitude
+        and the longitude rounded to 5 decimals and the name. It lasts one year, is sent only over HTTPS, is limited to the same
+        site and can be read by the JavaScript of the page. Nothing is stored on the server.</li><li>The browser is then
+        redirected to <code>/astronomy?saved=1</code>, which shows &ldquo;Location saved.&rdquo;.</li></ul>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Special cases and errors</h6>
+      <ul class="mb-0"><li>If a coordinate is missing, not a number or out of range, the cookie is left as it is and the browser
+        is redirected to <code>/astronomy?saved=0</code>, which shows &ldquo;Invalid coordinates&rdquo;.</li><li>The day chosen on
+        the page is not kept: the redirection goes back to today.</li><li>On a site served over plain HTTP the browser may refuse
+        the cookie, because it is marked as secure; the page then keeps showing the previous location.</li></ul>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">See also</h6>
+      <ul class="mb-0"><li><a href="/routes/help/AstronomyController::show">Astronomy page (/astronomy)</a></li></ul>
+    </div>
+  </div>
+</div>','<div class="mt-4">
+  <div class="card shadow-sm border-0">
+    <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
+      <i class="bi bi-info-circle fs-4"></i>
+      <span class="fw-semibold">Aide de la route</span>
+    </div>
+    <div class="card-body">
+      <div class="d-flex flex-wrap gap-2 mb-3">
+        <span class="badge bg-info text-dark">redirection</span>
+        <span class="badge bg-secondary">aucune (isAnybody)</span>
+        <span class="badge bg-success">mise à jour</span>
+      </div>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Description</h6>
+      <p class="mb-0">Enregistre dans un cookie du navigateur la localisation choisie sur la page d’astronomie, puis revient à
+        la page.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Qui peut l’utiliser</h6>
+      <p class="mb-0">Tout le monde, y compris un visiteur non connecté : la route ne vérifie aucune autorisation, seulement la
+        méthode (POST uniquement, sinon <em>405 Méthode non autorisée</em>).</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Paramètres</h6>
+      <ul class="mb-0"><li>Champ de formulaire <code>lat</code> : latitude, un nombre de -90 à 90 (obligatoire).</li><li>Champ
+        de formulaire <code>lng</code> : longitude, un nombre de -180 à 180 (obligatoire).</li><li>Champ de formulaire
+        <code>name</code> : nom du lieu, nettoyé par le filtre de noms de l’application et coupé à 100 caractères
+        (facultatif).</li></ul>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Résultat et comportement</h6>
+      <ul class="mb-0"><li>Quand les deux coordonnées sont valides, le cookie <code>astro_location</code> est écrit avec la
+        latitude et la longitude arrondies à 5 décimales et le nom. Il dure un an, n’est envoyé qu’en HTTPS, est limité au même
+        site et peut être lu par le JavaScript de la page. Rien n’est enregistré sur le serveur.</li><li>Le navigateur est ensuite
+        redirigé vers <code>/astronomy?saved=1</code>, qui affiche « Localisation enregistrée. ».</li></ul>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Cas particuliers et erreurs</h6>
+      <ul class="mb-0"><li>Si une coordonnée est absente, n’est pas un nombre ou est hors limites, le cookie reste tel quel et
+        le navigateur est redirigé vers <code>/astronomy?saved=0</code>, qui affiche « Coordonnées invalides ».</li><li>Le jour
+        choisi sur la page n’est pas conservé : la redirection revient à aujourd’hui.</li><li>Sur un site servi en HTTP simple, le
+        navigateur peut refuser le cookie, car il est marqué comme sécurisé ; la page continue alors d’afficher la localisation
+        précédente.</li></ul>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Voir aussi</h6>
+      <ul class="mb-0"><li><a href="/routes/help/AstronomyController::show">Page d’astronomie (/astronomy)</a></li></ul>
+    </div>
+  </div>
+</div>','<div class="mt-4">
+  <div class="card shadow-sm border-0">
+    <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
+      <i class="bi bi-info-circle fs-4"></i>
+      <span class="fw-semibold">Pomoc trasy</span>
+    </div>
+    <div class="card-body">
+      <div class="d-flex flex-wrap gap-2 mb-3">
+        <span class="badge bg-info text-dark">przekierowanie</span>
+        <span class="badge bg-secondary">brak (isAnybody)</span>
+        <span class="badge bg-success">aktualizacja</span>
+      </div>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Opis</h6>
+      <p class="mb-0">Zapisuje w pliku cookie przeglądarki lokalizację wybraną na stronie astronomii, a następnie wraca do
+        strony.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Kto może z tego korzystać</h6>
+      <p class="mb-0">Wszyscy, również niezalogowany odwiedzający: trasa nie sprawdza żadnych uprawnień, tylko metodę (tylko
+        POST, w przeciwnym razie <em>405 Method Not Allowed</em>).</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Parametry</h6>
+      <ul class="mb-0"><li>Pole formularza <code>lat</code>: szerokość geograficzna, liczba od -90 do 90
+        (wymagane).</li><li>Pole formularza <code>lng</code>: długość geograficzna, liczba od -180 do 180 (wymagane).</li><li>Pole
+        formularza <code>name</code>: nazwa miejsca, oczyszczona filtrem nazw aplikacji i skrócona do 100 znaków
+        (opcjonalne).</li></ul>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Wynik i działanie</h6>
+      <ul class="mb-0"><li>Gdy obie współrzędne są prawidłowe, zapisywany jest plik cookie <code>astro_location</code> z
+        szerokością i długością zaokrąglonymi do 5 miejsc po przecinku oraz nazwą. Trwa rok, jest wysyłany tylko przez HTTPS,
+        ogranicza się do tej samej witryny i może być odczytany przez JavaScript strony. Nic nie jest zapisywane na
+        serwerze.</li><li>Przeglądarka jest następnie przekierowywana do <code>/astronomy?saved=1</code>, co wyświetla
+        „Lokalizacja została zapisana.”.</li></ul>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Przypadki szczególne i błędy</h6>
+      <ul class="mb-0"><li>Jeśli współrzędna jest brakująca, nie jest liczbą lub wykracza poza zakres, plik cookie pozostaje bez
+        zmian, a przeglądarka jest przekierowywana do <code>/astronomy?saved=0</code>, co wyświetla „Nieprawidłowe
+        współrzędne”.</li><li>Dzień wybrany na stronie nie jest zachowywany: przekierowanie wraca do dzisiaj.</li><li>W witrynie
+        udostępnianej przez zwykły HTTP przeglądarka może odrzucić plik cookie, ponieważ jest oznaczony jako bezpieczny; strona
+        nadal pokazuje wtedy poprzednią lokalizację.</li></ul>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Zobacz też</h6>
+      <ul class="mb-0"><li><a href="/routes/help/AstronomyController::show">Strona astronomii (/astronomy)</a></li></ul>
+    </div>
+  </div>
+</div>'),
+ (2714,'designer.routes.help.AstronomyController.showHelp','<div class="mt-4">
+  <div class="card shadow-sm border-0">
+    <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
+      <i class="bi bi-info-circle fs-4"></i>
+      <span class="fw-semibold">Route help</span>
+    </div>
+    <div class="card-body">
+      <div class="d-flex flex-wrap gap-2 mb-3">
+        <span class="badge bg-info text-dark">HTML</span>
+        <span class="badge bg-secondary">none (isAnybody)</span>
+        <span class="badge bg-success">read-only</span>
+      </div>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Description</h6>
+      <p class="mb-0">Shows the contextual help article of the page <code>/astronomy</code>, in the language of the current
+        user.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Who can use it</h6>
+      <p class="mb-0">Everybody, including a visitor who is not signed in: no authorization is required (GET only, otherwise
+        <em>405 Method Not Allowed</em>).</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Parameters</h6>
+      <p class="mb-0">None: no URL parameter, no query string, no form field is read by the server.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Result and behavior</h6>
+      <p class="mb-0">An information page with the text of the translation <code>Help_/astronomy</code> and a back button that
+        returns to the previous page. Nothing is written.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Special cases and errors</h6>
+      <p class="mb-0">If the article does not exist in the current language, the message &ldquo;Help article not found&rdquo; is
+        shown instead.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">See also</h6>
+      <ul class="mb-0"><li><a href="/routes/help/AstronomyController::show">Astronomy page (/astronomy)</a></li></ul>
+    </div>
+  </div>
+</div>','<div class="mt-4">
+  <div class="card shadow-sm border-0">
+    <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
+      <i class="bi bi-info-circle fs-4"></i>
+      <span class="fw-semibold">Aide de la route</span>
+    </div>
+    <div class="card-body">
+      <div class="d-flex flex-wrap gap-2 mb-3">
+        <span class="badge bg-info text-dark">HTML</span>
+        <span class="badge bg-secondary">aucune (isAnybody)</span>
+        <span class="badge bg-success">lecture seule</span>
+      </div>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Description</h6>
+      <p class="mb-0">Affiche l’article d’aide contextuelle de la page <code>/astronomy</code>, dans la langue de l’utilisateur
+        courant.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Qui peut l’utiliser</h6>
+      <p class="mb-0">Tout le monde, y compris un visiteur non connecté : aucune autorisation n’est requise (GET uniquement,
+        sinon <em>405 Méthode non autorisée</em>).</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Paramètres</h6>
+      <p class="mb-0">Aucun : le serveur ne lit ni paramètre d’URL, ni chaîne de requête, ni champ de formulaire.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Résultat et comportement</h6>
+      <p class="mb-0">Une page d’information avec le texte de la traduction <code>Help_/astronomy</code> et un bouton de retour
+        vers la page précédente. Rien n’est écrit.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Cas particuliers et erreurs</h6>
+      <p class="mb-0">Si l’article n’existe pas dans la langue courante, le message « Article d’aide introuvable » est affiché à
+        la place.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Voir aussi</h6>
+      <ul class="mb-0"><li><a href="/routes/help/AstronomyController::show">Page d’astronomie (/astronomy)</a></li></ul>
+    </div>
+  </div>
+</div>','<div class="mt-4">
+  <div class="card shadow-sm border-0">
+    <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
+      <i class="bi bi-info-circle fs-4"></i>
+      <span class="fw-semibold">Pomoc trasy</span>
+    </div>
+    <div class="card-body">
+      <div class="d-flex flex-wrap gap-2 mb-3">
+        <span class="badge bg-info text-dark">HTML</span>
+        <span class="badge bg-secondary">brak (isAnybody)</span>
+        <span class="badge bg-success">tylko odczyt</span>
+      </div>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Opis</h6>
+      <p class="mb-0">Wyświetla artykuł pomocy kontekstowej strony <code>/astronomy</code> w języku bieżącego użytkownika.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Kto może z tego korzystać</h6>
+      <p class="mb-0">Wszyscy, również niezalogowany odwiedzający: nie jest wymagane żadne uprawnienie (tylko GET, w przeciwnym
+        razie <em>405 Method Not Allowed</em>).</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Parametry</h6>
+      <p class="mb-0">Brak: serwer nie odczytuje żadnego parametru URL, żadnych parametrów zapytania ani pól formularza.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Wynik i działanie</h6>
+      <p class="mb-0">Strona informacyjna z tekstem tłumaczenia <code>Help_/astronomy</code> i przyciskiem powrotu do
+        poprzedniej strony. Nic nie jest zapisywane.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Przypadki szczególne i błędy</h6>
+      <p class="mb-0">Jeśli artykuł nie istnieje w bieżącym języku, wyświetlany jest komunikat „Nie znaleziono artykułu
+        pomocy”.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Zobacz też</h6>
+      <ul class="mb-0"><li><a href="/routes/help/AstronomyController::show">Strona astronomii (/astronomy)</a></li></ul>
+    </div>
+  </div>
+</div>'),
+ (2715,'Help_/games','<div class="mt-4">
+  <div class="card shadow-sm border-0">
+    <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
+      <i class="bi bi-info-circle fs-4"></i>
+      <span class="fw-semibold">Games</span>
+    </div>
+    <div class="card-body">
+      <p>This page is the entrance of the games and activities of the site.</p>
+      <dl class="mb-0">
+        <dt>Menu</dt>
+        <dd>The side menu lists the games, grouped by kind. Click one to open it.</dd>
+        <dt>Help</dt>
+        <dd>Each game page has its own help, reached with the question mark icon of the navbar: the rules, the buttons and what
+          is recorded.</dd>
+        <dt>Access</dt>
+        <dd>The page is open to everybody; some games ask you to sign in or to have an authorization.</dd>
+      </dl>
+    </div>
+  </div>
+</div>','<div class="mt-4">
+  <div class="card shadow-sm border-0">
+    <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
+      <i class="bi bi-info-circle fs-4"></i>
+      <span class="fw-semibold">Jeux</span>
+    </div>
+    <div class="card-body">
+      <p>Cette page est l’entrée des jeux et des activités du site.</p>
+      <dl class="mb-0">
+        <dt>Menu</dt>
+        <dd>Le menu latéral liste les jeux, regroupés par genre. Cliquez sur l’un d’eux pour l’ouvrir.</dd>
+        <dt>Aide</dt>
+        <dd>Chaque page de jeu a sa propre aide, accessible par l’icône point d’interrogation de la barre de navigation : les
+          règles, les boutons et ce qui est enregistré.</dd>
+        <dt>Accès</dt>
+        <dd>La page est ouverte à tout le monde ; certains jeux demandent d’être connecté ou d’avoir une autorisation.</dd>
+      </dl>
+    </div>
+  </div>
+</div>','<div class="mt-4">
+  <div class="card shadow-sm border-0">
+    <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
+      <i class="bi bi-info-circle fs-4"></i>
+      <span class="fw-semibold">Gry</span>
+    </div>
+    <div class="card-body">
+      <p>Ta strona jest wejściem do gier i aktywności witryny.</p>
+      <dl class="mb-0">
+        <dt>Menu</dt>
+        <dd>Menu boczne wyświetla gry pogrupowane według rodzaju. Kliknij jedną, aby ją otworzyć.</dd>
+        <dt>Pomoc</dt>
+        <dd>Każda strona gry ma własną pomoc, dostępną przez ikonę znaku zapytania na pasku nawigacji: zasady, przyciski i to,
+          co jest zapisywane.</dd>
+        <dt>Dostęp</dt>
+        <dd>Strona jest otwarta dla wszystkich; niektóre gry wymagają zalogowania lub uprawnienia.</dd>
+      </dl>
+    </div>
+  </div>
+</div>'),
+ (2716,'Help_/game/leapfrog/statistics','<div class="mt-4">
+  <div class="card shadow-sm border-0">
+    <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
+      <i class="bi bi-info-circle fs-4"></i>
+      <span class="fw-semibold">Leapfrog statistics</span>
+    </div>
+    <div class="card-body">
+      <p>Administrators only. This page lists the games of Leapfrog played on the site.</p>
+      <dl class="mb-0">
+        <dt>Rows</dt>
+        <dd>One row per game played on the site, built from the log of the application.</dd>
+        <dt>Columns</dt>
+        <dd>Date; who played; the game (identifier of the game session); the number of movements of the sheep; and the
+          result.</dd>
+        <dt>Filters</dt>
+        <dd>Open the <strong>Filters</strong> panel to search. A filter keeps the rows that contain the typed text, whatever the
+          case; when several filters are filled in, a row must match all of them. The filters are part of the address of the page,
+          so a filtered list can be bookmarked.</dd>
+        <dt>Result</dt>
+        <dd>The result is &ldquo;won&rdquo; or &ldquo;lost&rdquo; when the game is over, and empty when the game was not
+          finished.</dd>
+      </dl>
+    </div>
+  </div>
+</div>','<div class="mt-4">
+  <div class="card shadow-sm border-0">
+    <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
+      <i class="bi bi-info-circle fs-4"></i>
+      <span class="fw-semibold">Statistiques du saute-mouton</span>
+    </div>
+    <div class="card-body">
+      <p>Réservé aux administrateurs. Cette page liste les parties de saute-mouton jouées sur le site.</p>
+      <dl class="mb-0">
+        <dt>Lignes</dt>
+        <dd>Une ligne par partie jouée sur le site, construite à partir du journal de l’application.</dd>
+        <dt>Colonnes</dt>
+        <dd>Date ; qui a joué ; la partie (identifiant de la session de jeu) ; le nombre de déplacements des moutons ; et le
+          résultat.</dd>
+        <dt>Filtres</dt>
+        <dd>Ouvrez le panneau <strong>Filtres</strong> pour chercher. Un filtre conserve les lignes qui contiennent le texte
+          saisi, sans tenir compte de la casse ; si plusieurs filtres sont renseignés, une ligne doit tous les respecter. Les
+          filtres font partie de l’adresse de la page : une liste filtrée peut donc être mise en favori.</dd>
+        <dt>Résultat</dt>
+        <dd>Le résultat est « won » ou « lost » quand la partie est terminée, et vide quand elle n’a pas été terminée.</dd>
+      </dl>
+    </div>
+  </div>
+</div>','<div class="mt-4">
+  <div class="card shadow-sm border-0">
+    <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
+      <i class="bi bi-info-circle fs-4"></i>
+      <span class="fw-semibold">Statystyki skoku przez owce</span>
+    </div>
+    <div class="card-body">
+      <p>Tylko dla administratorów. Ta strona wyświetla gry w skok przez owce rozegrane w witrynie.</p>
+      <dl class="mb-0">
+        <dt>Wiersze</dt>
+        <dd>Jeden wiersz na grę rozegraną w witrynie, zbudowany na podstawie dziennika aplikacji.</dd>
+        <dt>Kolumny</dt>
+        <dd>Data; kto grał; gra (identyfikator sesji gry); liczba ruchów owiec; oraz wynik.</dd>
+        <dt>Filtry</dt>
+        <dd>Otwórz panel <strong>Filtry</strong>, aby szukać. Filtr zachowuje wiersze zawierające wpisany tekst, bez względu na
+          wielkość liter; gdy wypełnionych jest kilka filtrów, wiersz musi spełniać wszystkie. Filtry są częścią adresu strony,
+          więc przefiltrowaną listę można dodać do zakładek.</dd>
+        <dt>Wynik</dt>
+        <dd>Wynik to „won” lub „lost” po zakończeniu gry i puste, gdy gra nie została dokończona.</dd>
+      </dl>
+    </div>
+  </div>
+</div>'),
+ (2717,'Help_/game/makethetarget/statistics','<div class="mt-4">
+  <div class="card shadow-sm border-0">
+    <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
+      <i class="bi bi-info-circle fs-4"></i>
+      <span class="fw-semibold">Make the Target statistics</span>
+    </div>
+    <div class="card-body">
+      <p>This page lists the games of Make the Target played on the site.</p>
+      <dl class="mb-0">
+        <dt>Rows</dt>
+        <dd>One row per game played on the site, built from the log of the application.</dd>
+        <dt>Columns</dt>
+        <dd>Date; who played; the game (identifier of the game session); the number of operations made; and the result.</dd>
+        <dt>Filters</dt>
+        <dd>Open the <strong>Filters</strong> panel to search. A filter keeps the rows that contain the typed text, whatever the
+          case; when several filters are filled in, a row must match all of them. The filters are part of the address of the page,
+          so a filtered list can be bookmarked.</dd>
+      </dl>
+    </div>
+  </div>
+</div>','<div class="mt-4">
+  <div class="card shadow-sm border-0">
+    <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
+      <i class="bi bi-info-circle fs-4"></i>
+      <span class="fw-semibold">Statistiques du Compte est bon</span>
+    </div>
+    <div class="card-body">
+      <p>Cette page liste les parties du Compte est bon jouées sur le site.</p>
+      <dl class="mb-0">
+        <dt>Lignes</dt>
+        <dd>Une ligne par partie jouée sur le site, construite à partir du journal de l’application.</dd>
+        <dt>Colonnes</dt>
+        <dd>Date ; qui a joué ; la partie (identifiant de la session de jeu) ; le nombre d’opérations effectuées ; et le
+          résultat.</dd>
+        <dt>Filtres</dt>
+        <dd>Ouvrez le panneau <strong>Filtres</strong> pour chercher. Un filtre conserve les lignes qui contiennent le texte
+          saisi, sans tenir compte de la casse ; si plusieurs filtres sont renseignés, une ligne doit tous les respecter. Les
+          filtres font partie de l’adresse de la page : une liste filtrée peut donc être mise en favori.</dd>
+      </dl>
+    </div>
+  </div>
+</div>','<div class="mt-4">
+  <div class="card shadow-sm border-0">
+    <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
+      <i class="bi bi-info-circle fs-4"></i>
+      <span class="fw-semibold">Statystyki Make the Target</span>
+    </div>
+    <div class="card-body">
+      <p>Ta strona wyświetla gry Make the Target rozegrane w witrynie.</p>
+      <dl class="mb-0">
+        <dt>Wiersze</dt>
+        <dd>Jeden wiersz na grę rozegraną w witrynie, zbudowany na podstawie dziennika aplikacji.</dd>
+        <dt>Kolumny</dt>
+        <dd>Data; kto grał; gra (identyfikator sesji gry); liczba wykonanych operacji; oraz wynik.</dd>
+        <dt>Filtry</dt>
+        <dd>Otwórz panel <strong>Filtry</strong>, aby szukać. Filtr zachowuje wiersze zawierające wpisany tekst, bez względu na
+          wielkość liter; gdy wypełnionych jest kilka filtrów, wiersz musi spełniać wszystkie. Filtry są częścią adresu strony,
+          więc przefiltrowaną listę można dodać do zakładek.</dd>
+      </dl>
+    </div>
+  </div>
+</div>'),
+ (2718,'Help_/game/solfege/learn','<div class="mt-4">
+  <div class="card shadow-sm border-0">
+    <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
+      <i class="bi bi-info-circle fs-4"></i>
+      <span class="fw-semibold">Solfège learning</span>
+    </div>
+    <div class="card-body">
+      <p>This game teaches you to recognize the notes on a staff. It is reserved to signed-in members.</p>
+      <dl class="mb-0">
+        <dt>Playing</dt>
+        <dd>A note is shown on the staff. Press the matching key of the piano. The names of the notes are the solfège syllables
+          of your language, and a # marks the black keys.</dd>
+        <dt>Attempts and time</dt>
+        <dd>Each wrong key counts as an attempt, and the timer runs until you find the right one.</dd>
+        <dt>Score</dt>
+        <dd>The score of a note is 100, minus 10 for each extra attempt, minus 1 for each second, with a minimum of 10. The
+          total score adds up your notes.</dd>
+        <dt>Buttons</dt>
+        <dd><strong>Next note</strong> becomes available once the note is found; <strong>Restart</strong> sets the attempts, the
+          timer and the score back to zero.</dd>
+      </dl>
+    </div>
+  </div>
+</div>','<div class="mt-4">
+  <div class="card shadow-sm border-0">
+    <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
+      <i class="bi bi-info-circle fs-4"></i>
+      <span class="fw-semibold">Apprentissage du solfège</span>
+    </div>
+    <div class="card-body">
+      <p>Ce jeu vous apprend à reconnaître les notes sur une portée. Il est réservé aux membres connectés.</p>
+      <dl class="mb-0">
+        <dt>Jouer</dt>
+        <dd>Une note est affichée sur la portée. Appuyez sur la touche correspondante du piano. Les noms des notes sont les
+          syllabes du solfège de votre langue, et un # marque les touches noires.</dd>
+        <dt>Essais et temps</dt>
+        <dd>Chaque mauvaise touche compte comme un essai, et le chronomètre tourne jusqu’à ce que vous trouviez la bonne.</dd>
+        <dt>Score</dt>
+        <dd>Le score d’une note est de 100, moins 10 par essai supplémentaire, moins 1 par seconde, avec un minimum de 10. Le
+          score total additionne vos notes.</dd>
+        <dt>Boutons</dt>
+        <dd><strong>Note suivante</strong> devient disponible une fois la note trouvée ; <strong>Recommencer</strong> remet à
+          zéro les essais, le chronomètre et le score.</dd>
+      </dl>
+    </div>
+  </div>
+</div>','<div class="mt-4">
+  <div class="card shadow-sm border-0">
+    <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
+      <i class="bi bi-info-circle fs-4"></i>
+      <span class="fw-semibold">Nauka solfeżu</span>
+    </div>
+    <div class="card-body">
+      <p>Ta gra uczy rozpoznawania nut na pięcioliniach. Jest zarezerwowana dla zalogowanych członków.</p>
+      <dl class="mb-0">
+        <dt>Gra</dt>
+        <dd>Na pięcioliniach wyświetlana jest nuta. Naciśnij odpowiednią klawisz pianina. Nazwy nut to sylaby solfeżu w Twoim
+          języku, a # oznacza czarne klawisze.</dd>
+        <dt>Próby i czas</dt>
+        <dd>Każdy błędny klawisz liczy się jako próba, a stoper działa, aż znajdziesz właściwy.</dd>
+        <dt>Wynik</dt>
+        <dd>Wynik za nutę to 100, minus 10 za każdą dodatkową próbę, minus 1 za każdą sekundę, z minimum 10. Wynik całkowity
+          sumuje Twoje nuty.</dd>
+        <dt>Przyciski</dt>
+        <dd><strong>Następna nuta</strong> staje się dostępna po znalezieniu nuty; <strong>Zacznij od nowa</strong> zeruje
+          próby, stoper i wynik.</dd>
+      </dl>
+    </div>
+  </div>
+</div>'),
+ (2719,'Help_/exercises','<div class="mt-4">
+  <div class="card shadow-sm border-0">
+    <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
+      <i class="bi bi-info-circle fs-4"></i>
+      <span class="fw-semibold">Exercises</span>
+    </div>
+    <div class="card-body">
+      <p>This page lists the exercises you are allowed to see. What you can do depends on your authorizations.</p>
+      <dl class="mb-0">
+        <dt>Columns</dt>
+        <dd>Creator, title, detail, last update, group and &ldquo;club&rdquo; (the exercise is reserved to the members of the
+          club).</dd>
+        <dt>Filters</dt>
+        <dd>Open the <strong>Filters</strong> panel to search. A filter keeps the rows that contain the typed text, whatever the
+          case; when several filters are filled in, a row must match all of them. The filters are part of the address of the page,
+          so a filtered list can be bookmarked.</dd>
+        <dt>Buttons of a row</dt>
+        <dd><i class="bi bi-eye"></i> plays the exercise. Redactors also get <i class="bi bi-pencil"></i> to edit it. Editors
+          get <i class="bi bi-arrow-left-right"></i> to change the owner and <i class="bi bi-globe"></i> to publish it, both in a
+          window.</dd>
+        <dt>New exercise</dt>
+        <dd>The <strong>+</strong> button creates an exercise; it is offered to redactors and to editors who are exercise
+          designers.</dd>
+      </dl>
+    </div>
+  </div>
+</div>','<div class="mt-4">
+  <div class="card shadow-sm border-0">
+    <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
+      <i class="bi bi-info-circle fs-4"></i>
+      <span class="fw-semibold">Exercices</span>
+    </div>
+    <div class="card-body">
+      <p>Cette page liste les exercices que vous avez le droit de voir. Ce que vous pouvez faire dépend de vos autorisations.</p>
+      <dl class="mb-0">
+        <dt>Colonnes</dt>
+        <dd>Créateur, titre, détail, dernière mise à jour, groupe et « club » (l’exercice est réservé aux membres du club).</dd>
+        <dt>Filtres</dt>
+        <dd>Ouvrez le panneau <strong>Filtres</strong> pour chercher. Un filtre conserve les lignes qui contiennent le texte
+          saisi, sans tenir compte de la casse ; si plusieurs filtres sont renseignés, une ligne doit tous les respecter. Les
+          filtres font partie de l’adresse de la page : une liste filtrée peut donc être mise en favori.</dd>
+        <dt>Boutons d’une ligne</dt>
+        <dd><i class="bi bi-eye"></i> joue l’exercice. Les rédacteurs ont aussi <i class="bi bi-pencil"></i> pour le modifier.
+          Les éditeurs ont <i class="bi bi-arrow-left-right"></i> pour changer le propriétaire et <i class="bi bi-globe"></i> pour
+          le publier, tous deux dans une fenêtre.</dd>
+        <dt>Nouvel exercice</dt>
+        <dd>Le bouton <strong>+</strong> crée un exercice ; il est proposé aux rédacteurs et aux éditeurs concepteurs
+          d’exercices.</dd>
+      </dl>
+    </div>
+  </div>
+</div>','<div class="mt-4">
+  <div class="card shadow-sm border-0">
+    <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
+      <i class="bi bi-info-circle fs-4"></i>
+      <span class="fw-semibold">Ćwiczenia</span>
+    </div>
+    <div class="card-body">
+      <p>Ta strona wyświetla ćwiczenia, które możesz zobaczyć. To, co możesz robić, zależy od Twoich uprawnień.</p>
+      <dl class="mb-0">
+        <dt>Kolumny</dt>
+        <dd>Twórca, tytuł, szczegóły, ostatnia aktualizacja, grupa i „klub” (ćwiczenie jest zarezerwowane dla członków
+          klubu).</dd>
+        <dt>Filtry</dt>
+        <dd>Otwórz panel <strong>Filtry</strong>, aby szukać. Filtr zachowuje wiersze zawierające wpisany tekst, bez względu na
+          wielkość liter; gdy wypełnionych jest kilka filtrów, wiersz musi spełniać wszystkie. Filtry są częścią adresu strony,
+          więc przefiltrowaną listę można dodać do zakładek.</dd>
+        <dt>Przyciski wiersza</dt>
+        <dd><i class="bi bi-eye"></i> odtwarza ćwiczenie. Redaktorzy mają też <i class="bi bi-pencil"></i>, aby je edytować.
+          Redaktorzy naczelni mają <i class="bi bi-arrow-left-right"></i>, aby zmienić właściciela, i <i class="bi bi-globe"></i>,
+          aby je opublikować, oba w oknie.</dd>
+        <dt>Nowe ćwiczenie</dt>
+        <dd>Przycisk <strong>+</strong> tworzy ćwiczenie; jest oferowany redaktorom i redaktorom naczelnym, którzy są
+          projektantami ćwiczeń.</dd>
+      </dl>
+    </div>
+  </div>
+</div>'),
+ (2720,'Help_/awards','<div class="mt-4">
+  <div class="card shadow-sm border-0">
+    <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
+      <i class="bi bi-info-circle fs-4"></i>
+      <span class="fw-semibold">Counters per person</span>
+    </div>
+    <div class="card-body">
+      <p>This page shows the counters earned by each person. It is reserved to the Home Designers.</p>
+      <dl class="mb-0">
+        <dt>Table</dt>
+        <dd>One row per person, one column per counter, and a total. Click a column title to sort the table.</dd>
+        <dt>Points</dt>
+        <dd>The legend under the table gives the value of each kind of counter: video call 1, action 1, bug 2, suggestion 3,
+          bonus 5, content 10.</dd>
+        <dt>Adding a counter</dt>
+        <dd>The <strong>+</strong> button (webmasters) opens a window: choose an existing counter name or a new one, add a
+          detail, the value, the group and the person, then save.</dd>
+      </dl>
+    </div>
+  </div>
+</div>','<div class="mt-4">
+  <div class="card shadow-sm border-0">
+    <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
+      <i class="bi bi-info-circle fs-4"></i>
+      <span class="fw-semibold">Compteurs par personne</span>
+    </div>
+    <div class="card-body">
+      <p>Cette page montre les compteurs gagnés par chaque personne. Elle est réservée aux concepteurs de l’accueil.</p>
+      <dl class="mb-0">
+        <dt>Tableau</dt>
+        <dd>Une ligne par personne, une colonne par compteur, et un total. Cliquez sur le titre d’une colonne pour trier le
+          tableau.</dd>
+        <dt>Points</dt>
+        <dd>La légende sous le tableau donne la valeur de chaque sorte de compteur : visio 1, action 1, bug 2, suggestion 3,
+          bonus 5, contenu 10.</dd>
+        <dt>Ajouter un compteur</dt>
+        <dd>Le bouton <strong>+</strong> (webmasters) ouvre une fenêtre : choisissez un nom de compteur existant ou nouveau,
+          ajoutez un détail, la valeur, le groupe et la personne, puis enregistrez.</dd>
+      </dl>
+    </div>
+  </div>
+</div>','<div class="mt-4">
+  <div class="card shadow-sm border-0">
+    <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
+      <i class="bi bi-info-circle fs-4"></i>
+      <span class="fw-semibold">Liczniki według osób</span>
+    </div>
+    <div class="card-body">
+      <p>Ta strona pokazuje liczniki zdobyte przez każdą osobę. Jest zarezerwowana dla projektantów strony głównej.</p>
+      <dl class="mb-0">
+        <dt>Tabela</dt>
+        <dd>Jeden wiersz na osobę, jedna kolumna na licznik i suma. Kliknij tytuł kolumny, aby posortować tabelę.</dd>
+        <dt>Punkty</dt>
+        <dd>Legenda pod tabelą podaje wartość każdego rodzaju licznika: wideorozmowa 1, działanie 1, błąd 2, sugestia 3, bonus
+          5, treść 10.</dd>
+        <dt>Dodawanie licznika</dt>
+        <dd>Przycisk <strong>+</strong> (webmasterzy) otwiera okno: wybierz istniejącą nazwę licznika lub nową, dodaj szczegół,
+          wartość, grupę i osobę, a następnie zapisz.</dd>
+      </dl>
+    </div>
+  </div>
+</div>'),
+ (2721,'designer.routes.help.GameManagerController.games','<div class="mt-4">
+  <div class="card shadow-sm border-0">
+    <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
+      <i class="bi bi-info-circle fs-4"></i>
+      <span class="fw-semibold">Route help</span>
+    </div>
+    <div class="card-body">
+      <div class="d-flex flex-wrap gap-2 mb-3">
+        <span class="badge bg-info text-dark">HTML</span>
+        <span class="badge bg-secondary">none (isAnybody)</span>
+        <span class="badge bg-success">read-only</span>
+      </div>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Description</h6>
+      <p class="mb-0">Entrance page of the games and activities of the site.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Who can use it</h6>
+      <p class="mb-0">Everybody, including a visitor who is not signed in: no authorization is required (GET only, otherwise
+        <em>405 Method Not Allowed</em>).</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Parameters</h6>
+      <p class="mb-0">None: no URL parameter, no query string, no form field is read by the server.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Result and behavior</h6>
+      <p class="mb-0">An HTML page in the games layout: the side menu lists the games, grouped by kind, and the navbar gives
+        access to the contextual help.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Special cases and errors</h6>
+      <p class="mb-0">Some games ask to be signed in or to have an authorization; the page itself is always displayed.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">See also</h6>
+      <ul class="mb-0"><li><a href="/routes/help/GameManagerController::gamesHelp">Help of the games page
+        (/games/help)</a></li></ul>
+    </div>
+  </div>
+</div>','<div class="mt-4">
+  <div class="card shadow-sm border-0">
+    <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
+      <i class="bi bi-info-circle fs-4"></i>
+      <span class="fw-semibold">Aide de la route</span>
+    </div>
+    <div class="card-body">
+      <div class="d-flex flex-wrap gap-2 mb-3">
+        <span class="badge bg-info text-dark">HTML</span>
+        <span class="badge bg-secondary">aucune (isAnybody)</span>
+        <span class="badge bg-success">lecture seule</span>
+      </div>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Description</h6>
+      <p class="mb-0">Page d’entrée des jeux et des activités du site.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Qui peut l’utiliser</h6>
+      <p class="mb-0">Tout le monde, y compris un visiteur non connecté : aucune autorisation n’est requise (GET uniquement,
+        sinon <em>405 Méthode non autorisée</em>).</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Paramètres</h6>
+      <p class="mb-0">Aucun : le serveur ne lit ni paramètre d’URL, ni chaîne de requête, ni champ de formulaire.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Résultat et comportement</h6>
+      <p class="mb-0">Une page HTML dans la mise en page des jeux : le menu latéral liste les jeux, regroupés par genre, et la
+        barre de navigation donne accès à l’aide contextuelle.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Cas particuliers et erreurs</h6>
+      <p class="mb-0">Certains jeux demandent d’être connecté ou d’avoir une autorisation ; la page elle-même s’affiche
+        toujours.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Voir aussi</h6>
+      <ul class="mb-0"><li><a href="/routes/help/GameManagerController::gamesHelp">Aide de la page des jeux
+        (/games/help)</a></li></ul>
+    </div>
+  </div>
+</div>','<div class="mt-4">
+  <div class="card shadow-sm border-0">
+    <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
+      <i class="bi bi-info-circle fs-4"></i>
+      <span class="fw-semibold">Pomoc trasy</span>
+    </div>
+    <div class="card-body">
+      <div class="d-flex flex-wrap gap-2 mb-3">
+        <span class="badge bg-info text-dark">HTML</span>
+        <span class="badge bg-secondary">brak (isAnybody)</span>
+        <span class="badge bg-success">tylko odczyt</span>
+      </div>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Opis</h6>
+      <p class="mb-0">Strona wejściowa gier i aktywności witryny.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Kto może z tego korzystać</h6>
+      <p class="mb-0">Wszyscy, również niezalogowany odwiedzający: nie jest wymagane żadne uprawnienie (tylko GET, w przeciwnym
+        razie <em>405 Method Not Allowed</em>).</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Parametry</h6>
+      <p class="mb-0">Brak: serwer nie odczytuje żadnego parametru URL, żadnych parametrów zapytania ani pól formularza.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Wynik i działanie</h6>
+      <p class="mb-0">Strona HTML w układzie gier: menu boczne wyświetla gry pogrupowane według rodzaju, a pasek nawigacji daje
+        dostęp do pomocy kontekstowej.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Przypadki szczególne i błędy</h6>
+      <p class="mb-0">Niektóre gry wymagają zalogowania lub uprawnienia; sama strona jest zawsze wyświetlana.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Zobacz też</h6>
+      <ul class="mb-0"><li><a href="/routes/help/GameManagerController::gamesHelp">Pomoc strony gier (/games/help)</a></li></ul>
+    </div>
+  </div>
+</div>'),
+ (2722,'designer.routes.help.GameManagerController.gamesHelp','<div class="mt-4">
+  <div class="card shadow-sm border-0">
+    <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
+      <i class="bi bi-info-circle fs-4"></i>
+      <span class="fw-semibold">Route help</span>
+    </div>
+    <div class="card-body">
+      <div class="d-flex flex-wrap gap-2 mb-3">
+        <span class="badge bg-info text-dark">HTML</span>
+        <span class="badge bg-secondary">none (isAnybody)</span>
+        <span class="badge bg-success">read-only</span>
+      </div>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Description</h6>
+      <p class="mb-0">Shows the contextual help article of the page <code>/games</code>, in the language of the current user.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Who can use it</h6>
+      <p class="mb-0">Everybody, including a visitor who is not signed in: no authorization is required (GET only, otherwise
+        <em>405 Method Not Allowed</em>).</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Parameters</h6>
+      <p class="mb-0">None: no URL parameter, no query string, no form field is read by the server.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Result and behavior</h6>
+      <p class="mb-0">An information page with the text of the translation <code>Help_/games</code> and a back button that
+        returns to the previous page. Nothing is written.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Special cases and errors</h6>
+      <p class="mb-0">If the article does not exist in the current language, the message &ldquo;Help article not found&rdquo; is
+        shown instead.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">See also</h6>
+      <ul class="mb-0"><li><a href="/routes/help/GameManagerController::games">Games (/games)</a></li></ul>
+    </div>
+  </div>
+</div>','<div class="mt-4">
+  <div class="card shadow-sm border-0">
+    <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
+      <i class="bi bi-info-circle fs-4"></i>
+      <span class="fw-semibold">Aide de la route</span>
+    </div>
+    <div class="card-body">
+      <div class="d-flex flex-wrap gap-2 mb-3">
+        <span class="badge bg-info text-dark">HTML</span>
+        <span class="badge bg-secondary">aucune (isAnybody)</span>
+        <span class="badge bg-success">lecture seule</span>
+      </div>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Description</h6>
+      <p class="mb-0">Affiche l’article d’aide contextuelle de la page <code>/games</code>, dans la langue de l’utilisateur
+        courant.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Qui peut l’utiliser</h6>
+      <p class="mb-0">Tout le monde, y compris un visiteur non connecté : aucune autorisation n’est requise (GET uniquement,
+        sinon <em>405 Méthode non autorisée</em>).</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Paramètres</h6>
+      <p class="mb-0">Aucun : le serveur ne lit ni paramètre d’URL, ni chaîne de requête, ni champ de formulaire.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Résultat et comportement</h6>
+      <p class="mb-0">Une page d’information avec le texte de la traduction <code>Help_/games</code> et un bouton de retour vers
+        la page précédente. Rien n’est écrit.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Cas particuliers et erreurs</h6>
+      <p class="mb-0">Si l’article n’existe pas dans la langue courante, le message « Article d’aide introuvable » est affiché à
+        la place.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Voir aussi</h6>
+      <ul class="mb-0"><li><a href="/routes/help/GameManagerController::games">Jeux (/games)</a></li></ul>
+    </div>
+  </div>
+</div>','<div class="mt-4">
+  <div class="card shadow-sm border-0">
+    <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
+      <i class="bi bi-info-circle fs-4"></i>
+      <span class="fw-semibold">Pomoc trasy</span>
+    </div>
+    <div class="card-body">
+      <div class="d-flex flex-wrap gap-2 mb-3">
+        <span class="badge bg-info text-dark">HTML</span>
+        <span class="badge bg-secondary">brak (isAnybody)</span>
+        <span class="badge bg-success">tylko odczyt</span>
+      </div>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Opis</h6>
+      <p class="mb-0">Wyświetla artykuł pomocy kontekstowej strony <code>/games</code> w języku bieżącego użytkownika.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Kto może z tego korzystać</h6>
+      <p class="mb-0">Wszyscy, również niezalogowany odwiedzający: nie jest wymagane żadne uprawnienie (tylko GET, w przeciwnym
+        razie <em>405 Method Not Allowed</em>).</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Parametry</h6>
+      <p class="mb-0">Brak: serwer nie odczytuje żadnego parametru URL, żadnych parametrów zapytania ani pól formularza.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Wynik i działanie</h6>
+      <p class="mb-0">Strona informacyjna z tekstem tłumaczenia <code>Help_/games</code> i przyciskiem powrotu do poprzedniej
+        strony. Nic nie jest zapisywane.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Przypadki szczególne i błędy</h6>
+      <p class="mb-0">Jeśli artykuł nie istnieje w bieżącym języku, wyświetlany jest komunikat „Nie znaleziono artykułu
+        pomocy”.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Zobacz też</h6>
+      <ul class="mb-0"><li><a href="/routes/help/GameManagerController::games">Gry (/games)</a></li></ul>
+    </div>
+  </div>
+</div>'),
+ (2723,'designer.routes.help.LeapfrogController.statisticsHelp','<div class="mt-4">
+  <div class="card shadow-sm border-0">
+    <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
+      <i class="bi bi-info-circle fs-4"></i>
+      <span class="fw-semibold">Route help</span>
+    </div>
+    <div class="card-body">
+      <div class="d-flex flex-wrap gap-2 mb-3">
+        <span class="badge bg-info text-dark">HTML</span>
+        <span class="badge bg-secondary">Administrator (isAdministrator)</span>
+        <span class="badge bg-success">read-only</span>
+      </div>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Description</h6>
+      <p class="mb-0">Shows the contextual help article of the page <code>/game/leapfrog/statistics</code>, in the language of
+        the current user.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Who can use it</h6>
+      <p class="mb-0">Administrators (GET only, otherwise <em>405 Method Not Allowed</em>; otherwise <em>403 Forbidden</em>). A
+        visitor who is not signed in but has a valid &ldquo;remember me&rdquo; cookie is signed in automatically and sent back to
+        the requested page.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Parameters</h6>
+      <p class="mb-0">None: no URL parameter, no query string, no form field is read by the server.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Result and behavior</h6>
+      <p class="mb-0">An information page with the text of the translation <code>Help_/game/leapfrog/statistics</code> and a
+        back button that returns to the previous page. Nothing is written.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Special cases and errors</h6>
+      <p class="mb-0">If the article does not exist in the current language, the message &ldquo;Help article not found&rdquo; is
+        shown instead.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">See also</h6>
+      <ul class="mb-0"><li><a href="/routes/help/LeapfrogController::statistics">Leapfrog statistics
+        (/game/leapfrog/statistics)</a></li></ul>
+    </div>
+  </div>
+</div>','<div class="mt-4">
+  <div class="card shadow-sm border-0">
+    <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
+      <i class="bi bi-info-circle fs-4"></i>
+      <span class="fw-semibold">Aide de la route</span>
+    </div>
+    <div class="card-body">
+      <div class="d-flex flex-wrap gap-2 mb-3">
+        <span class="badge bg-info text-dark">HTML</span>
+        <span class="badge bg-secondary">Administrateur (isAdministrator)</span>
+        <span class="badge bg-success">lecture seule</span>
+      </div>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Description</h6>
+      <p class="mb-0">Affiche l’article d’aide contextuelle de la page <code>/game/leapfrog/statistics</code>, dans la langue de
+        l’utilisateur courant.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Qui peut l’utiliser</h6>
+      <p class="mb-0">Les administrateurs (GET uniquement, sinon <em>405 Méthode non autorisée</em> ; sinon <em>403 Accès
+        interdit</em>). Un visiteur non connecté mais disposant d’un cookie « se souvenir de moi » valide est connecté
+        automatiquement puis renvoyé vers la page demandée.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Paramètres</h6>
+      <p class="mb-0">Aucun : le serveur ne lit ni paramètre d’URL, ni chaîne de requête, ni champ de formulaire.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Résultat et comportement</h6>
+      <p class="mb-0">Une page d’information avec le texte de la traduction <code>Help_/game/leapfrog/statistics</code> et un
+        bouton de retour vers la page précédente. Rien n’est écrit.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Cas particuliers et erreurs</h6>
+      <p class="mb-0">Si l’article n’existe pas dans la langue courante, le message « Article d’aide introuvable » est affiché à
+        la place.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Voir aussi</h6>
+      <ul class="mb-0"><li><a href="/routes/help/LeapfrogController::statistics">Statistiques du saute-mouton
+        (/game/leapfrog/statistics)</a></li></ul>
+    </div>
+  </div>
+</div>','<div class="mt-4">
+  <div class="card shadow-sm border-0">
+    <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
+      <i class="bi bi-info-circle fs-4"></i>
+      <span class="fw-semibold">Pomoc trasy</span>
+    </div>
+    <div class="card-body">
+      <div class="d-flex flex-wrap gap-2 mb-3">
+        <span class="badge bg-info text-dark">HTML</span>
+        <span class="badge bg-secondary">Administrator (isAdministrator)</span>
+        <span class="badge bg-success">tylko odczyt</span>
+      </div>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Opis</h6>
+      <p class="mb-0">Wyświetla artykuł pomocy kontekstowej strony <code>/game/leapfrog/statistics</code> w języku bieżącego
+        użytkownika.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Kto może z tego korzystać</h6>
+      <p class="mb-0">Administratorzy (tylko GET, w przeciwnym razie <em>405 Method Not Allowed</em>; w przeciwnym razie <em>403
+        Forbidden</em>). Niezalogowany odwiedzający z ważnym plikiem cookie „zapamiętaj mnie” jest logowany automatycznie i
+        przekierowywany z powrotem na żądaną stronę.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Parametry</h6>
+      <p class="mb-0">Brak: serwer nie odczytuje żadnego parametru URL, żadnych parametrów zapytania ani pól formularza.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Wynik i działanie</h6>
+      <p class="mb-0">Strona informacyjna z tekstem tłumaczenia <code>Help_/game/leapfrog/statistics</code> i przyciskiem
+        powrotu do poprzedniej strony. Nic nie jest zapisywane.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Przypadki szczególne i błędy</h6>
+      <p class="mb-0">Jeśli artykuł nie istnieje w bieżącym języku, wyświetlany jest komunikat „Nie znaleziono artykułu
+        pomocy”.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Zobacz też</h6>
+      <ul class="mb-0"><li><a href="/routes/help/LeapfrogController::statistics">Statystyki skoku przez owce
+        (/game/leapfrog/statistics)</a></li></ul>
+    </div>
+  </div>
+</div>'),
+ (2724,'designer.routes.help.MakeTheTargetController.statisticsHelp','<div class="mt-4">
+  <div class="card shadow-sm border-0">
+    <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
+      <i class="bi bi-info-circle fs-4"></i>
+      <span class="fw-semibold">Route help</span>
+    </div>
+    <div class="card-body">
+      <div class="d-flex flex-wrap gap-2 mb-3">
+        <span class="badge bg-info text-dark">HTML</span>
+        <span class="badge bg-secondary">none (isAnybody)</span>
+        <span class="badge bg-success">read-only</span>
+      </div>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Description</h6>
+      <p class="mb-0">Shows the contextual help article of the page <code>/game/makethetarget/statistics</code>, in the language
+        of the current user.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Who can use it</h6>
+      <p class="mb-0">Everybody, including a visitor who is not signed in: no authorization is required (GET only, otherwise
+        <em>405 Method Not Allowed</em>).</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Parameters</h6>
+      <p class="mb-0">None: no URL parameter, no query string, no form field is read by the server.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Result and behavior</h6>
+      <p class="mb-0">An information page with the text of the translation <code>Help_/game/makethetarget/statistics</code> and
+        a back button that returns to the previous page. Nothing is written.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Special cases and errors</h6>
+      <p class="mb-0">If the article does not exist in the current language, the message &ldquo;Help article not found&rdquo; is
+        shown instead.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">See also</h6>
+      <ul class="mb-0"><li><a href="/routes/help/MakeTheTargetController::statistics">Make the Target statistics
+        (/game/makethetarget/statistics)</a></li></ul>
+    </div>
+  </div>
+</div>','<div class="mt-4">
+  <div class="card shadow-sm border-0">
+    <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
+      <i class="bi bi-info-circle fs-4"></i>
+      <span class="fw-semibold">Aide de la route</span>
+    </div>
+    <div class="card-body">
+      <div class="d-flex flex-wrap gap-2 mb-3">
+        <span class="badge bg-info text-dark">HTML</span>
+        <span class="badge bg-secondary">aucune (isAnybody)</span>
+        <span class="badge bg-success">lecture seule</span>
+      </div>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Description</h6>
+      <p class="mb-0">Affiche l’article d’aide contextuelle de la page <code>/game/makethetarget/statistics</code>, dans la
+        langue de l’utilisateur courant.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Qui peut l’utiliser</h6>
+      <p class="mb-0">Tout le monde, y compris un visiteur non connecté : aucune autorisation n’est requise (GET uniquement,
+        sinon <em>405 Méthode non autorisée</em>).</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Paramètres</h6>
+      <p class="mb-0">Aucun : le serveur ne lit ni paramètre d’URL, ni chaîne de requête, ni champ de formulaire.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Résultat et comportement</h6>
+      <p class="mb-0">Une page d’information avec le texte de la traduction <code>Help_/game/makethetarget/statistics</code> et
+        un bouton de retour vers la page précédente. Rien n’est écrit.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Cas particuliers et erreurs</h6>
+      <p class="mb-0">Si l’article n’existe pas dans la langue courante, le message « Article d’aide introuvable » est affiché à
+        la place.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Voir aussi</h6>
+      <ul class="mb-0"><li><a href="/routes/help/MakeTheTargetController::statistics">Statistiques du Compte est bon
+        (/game/makethetarget/statistics)</a></li></ul>
+    </div>
+  </div>
+</div>','<div class="mt-4">
+  <div class="card shadow-sm border-0">
+    <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
+      <i class="bi bi-info-circle fs-4"></i>
+      <span class="fw-semibold">Pomoc trasy</span>
+    </div>
+    <div class="card-body">
+      <div class="d-flex flex-wrap gap-2 mb-3">
+        <span class="badge bg-info text-dark">HTML</span>
+        <span class="badge bg-secondary">brak (isAnybody)</span>
+        <span class="badge bg-success">tylko odczyt</span>
+      </div>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Opis</h6>
+      <p class="mb-0">Wyświetla artykuł pomocy kontekstowej strony <code>/game/makethetarget/statistics</code> w języku
+        bieżącego użytkownika.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Kto może z tego korzystać</h6>
+      <p class="mb-0">Wszyscy, również niezalogowany odwiedzający: nie jest wymagane żadne uprawnienie (tylko GET, w przeciwnym
+        razie <em>405 Method Not Allowed</em>).</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Parametry</h6>
+      <p class="mb-0">Brak: serwer nie odczytuje żadnego parametru URL, żadnych parametrów zapytania ani pól formularza.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Wynik i działanie</h6>
+      <p class="mb-0">Strona informacyjna z tekstem tłumaczenia <code>Help_/game/makethetarget/statistics</code> i przyciskiem
+        powrotu do poprzedniej strony. Nic nie jest zapisywane.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Przypadki szczególne i błędy</h6>
+      <p class="mb-0">Jeśli artykuł nie istnieje w bieżącym języku, wyświetlany jest komunikat „Nie znaleziono artykułu
+        pomocy”.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Zobacz też</h6>
+      <ul class="mb-0"><li><a href="/routes/help/MakeTheTargetController::statistics">Statystyki Make the Target
+        (/game/makethetarget/statistics)</a></li></ul>
+    </div>
+  </div>
+</div>'),
+ (2725,'designer.routes.help.SolfegeController.learnHelp','<div class="mt-4">
+  <div class="card shadow-sm border-0">
+    <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
+      <i class="bi bi-info-circle fs-4"></i>
+      <span class="fw-semibold">Route help</span>
+    </div>
+    <div class="card-body">
+      <div class="d-flex flex-wrap gap-2 mb-3">
+        <span class="badge bg-info text-dark">HTML</span>
+        <span class="badge bg-secondary">connected (isConnected)</span>
+        <span class="badge bg-success">read-only</span>
+      </div>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Description</h6>
+      <p class="mb-0">Shows the contextual help article of the page <code>/game/solfege/learn</code>, in the language of the
+        current user.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Who can use it</h6>
+      <p class="mb-0">Signed-in members (GET only, otherwise <em>405 Method Not Allowed</em>; otherwise <em>403 Forbidden</em>).
+        A visitor who is not signed in but has a valid &ldquo;remember me&rdquo; cookie is signed in automatically and sent back
+        to the requested page.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Parameters</h6>
+      <p class="mb-0">None: no URL parameter, no query string, no form field is read by the server.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Result and behavior</h6>
+      <p class="mb-0">An information page with the text of the translation <code>Help_/game/solfege/learn</code> and a back
+        button that returns to the previous page. Nothing is written.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Special cases and errors</h6>
+      <p class="mb-0">If the article does not exist in the current language, the message &ldquo;Help article not found&rdquo; is
+        shown instead.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">See also</h6>
+      <ul class="mb-0"><li><a href="/routes/help/SolfegeController::learn">Solfège learning (/game/solfege/learn)</a></li></ul>
+    </div>
+  </div>
+</div>','<div class="mt-4">
+  <div class="card shadow-sm border-0">
+    <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
+      <i class="bi bi-info-circle fs-4"></i>
+      <span class="fw-semibold">Aide de la route</span>
+    </div>
+    <div class="card-body">
+      <div class="d-flex flex-wrap gap-2 mb-3">
+        <span class="badge bg-info text-dark">HTML</span>
+        <span class="badge bg-secondary">connecté (isConnected)</span>
+        <span class="badge bg-success">lecture seule</span>
+      </div>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Description</h6>
+      <p class="mb-0">Affiche l’article d’aide contextuelle de la page <code>/game/solfege/learn</code>, dans la langue de
+        l’utilisateur courant.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Qui peut l’utiliser</h6>
+      <p class="mb-0">Les membres connectés (GET uniquement, sinon <em>405 Méthode non autorisée</em> ; sinon <em>403 Accès
+        interdit</em>). Un visiteur non connecté mais disposant d’un cookie « se souvenir de moi » valide est connecté
+        automatiquement puis renvoyé vers la page demandée.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Paramètres</h6>
+      <p class="mb-0">Aucun : le serveur ne lit ni paramètre d’URL, ni chaîne de requête, ni champ de formulaire.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Résultat et comportement</h6>
+      <p class="mb-0">Une page d’information avec le texte de la traduction <code>Help_/game/solfege/learn</code> et un bouton
+        de retour vers la page précédente. Rien n’est écrit.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Cas particuliers et erreurs</h6>
+      <p class="mb-0">Si l’article n’existe pas dans la langue courante, le message « Article d’aide introuvable » est affiché à
+        la place.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Voir aussi</h6>
+      <ul class="mb-0"><li><a href="/routes/help/SolfegeController::learn">Apprentissage du solfège
+        (/game/solfege/learn)</a></li></ul>
+    </div>
+  </div>
+</div>','<div class="mt-4">
+  <div class="card shadow-sm border-0">
+    <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
+      <i class="bi bi-info-circle fs-4"></i>
+      <span class="fw-semibold">Pomoc trasy</span>
+    </div>
+    <div class="card-body">
+      <div class="d-flex flex-wrap gap-2 mb-3">
+        <span class="badge bg-info text-dark">HTML</span>
+        <span class="badge bg-secondary">zalogowany (isConnected)</span>
+        <span class="badge bg-success">tylko odczyt</span>
+      </div>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Opis</h6>
+      <p class="mb-0">Wyświetla artykuł pomocy kontekstowej strony <code>/game/solfege/learn</code> w języku bieżącego
+        użytkownika.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Kto może z tego korzystać</h6>
+      <p class="mb-0">Zalogowani członkowie (tylko GET, w przeciwnym razie <em>405 Method Not Allowed</em>; w przeciwnym razie
+        <em>403 Forbidden</em>). Niezalogowany odwiedzający z ważnym plikiem cookie „zapamiętaj mnie” jest logowany automatycznie
+        i przekierowywany z powrotem na żądaną stronę.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Parametry</h6>
+      <p class="mb-0">Brak: serwer nie odczytuje żadnego parametru URL, żadnych parametrów zapytania ani pól formularza.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Wynik i działanie</h6>
+      <p class="mb-0">Strona informacyjna z tekstem tłumaczenia <code>Help_/game/solfege/learn</code> i przyciskiem powrotu do
+        poprzedniej strony. Nic nie jest zapisywane.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Przypadki szczególne i błędy</h6>
+      <p class="mb-0">Jeśli artykuł nie istnieje w bieżącym języku, wyświetlany jest komunikat „Nie znaleziono artykułu
+        pomocy”.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Zobacz też</h6>
+      <ul class="mb-0"><li><a href="/routes/help/SolfegeController::learn">Nauka solfeżu (/game/solfege/learn)</a></li></ul>
+    </div>
+  </div>
+</div>'),
+ (2726,'designer.routes.help.ExerciseController.indexHelp','<div class="mt-4">
+  <div class="card shadow-sm border-0">
+    <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
+      <i class="bi bi-info-circle fs-4"></i>
+      <span class="fw-semibold">Route help</span>
+    </div>
+    <div class="card-body">
+      <div class="d-flex flex-wrap gap-2 mb-3">
+        <span class="badge bg-info text-dark">HTML</span>
+        <span class="badge bg-secondary">none (isAnybody)</span>
+        <span class="badge bg-success">read-only</span>
+      </div>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Description</h6>
+      <p class="mb-0">Shows the contextual help article of the page <code>/exercises</code>, in the language of the current
+        user.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Who can use it</h6>
+      <p class="mb-0">Everybody, including a visitor who is not signed in: no authorization is required (GET only, otherwise
+        <em>405 Method Not Allowed</em>).</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Parameters</h6>
+      <p class="mb-0">None: no URL parameter, no query string, no form field is read by the server.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Result and behavior</h6>
+      <p class="mb-0">An information page with the text of the translation <code>Help_/exercises</code> and a back button that
+        returns to the previous page. Nothing is written.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Special cases and errors</h6>
+      <p class="mb-0">If the article does not exist in the current language, the message &ldquo;Help article not found&rdquo; is
+        shown instead.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">See also</h6>
+      <ul class="mb-0"><li><a href="/routes/help/ExerciseController::index">Exercises (/exercises)</a></li></ul>
+    </div>
+  </div>
+</div>','<div class="mt-4">
+  <div class="card shadow-sm border-0">
+    <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
+      <i class="bi bi-info-circle fs-4"></i>
+      <span class="fw-semibold">Aide de la route</span>
+    </div>
+    <div class="card-body">
+      <div class="d-flex flex-wrap gap-2 mb-3">
+        <span class="badge bg-info text-dark">HTML</span>
+        <span class="badge bg-secondary">aucune (isAnybody)</span>
+        <span class="badge bg-success">lecture seule</span>
+      </div>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Description</h6>
+      <p class="mb-0">Affiche l’article d’aide contextuelle de la page <code>/exercises</code>, dans la langue de l’utilisateur
+        courant.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Qui peut l’utiliser</h6>
+      <p class="mb-0">Tout le monde, y compris un visiteur non connecté : aucune autorisation n’est requise (GET uniquement,
+        sinon <em>405 Méthode non autorisée</em>).</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Paramètres</h6>
+      <p class="mb-0">Aucun : le serveur ne lit ni paramètre d’URL, ni chaîne de requête, ni champ de formulaire.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Résultat et comportement</h6>
+      <p class="mb-0">Une page d’information avec le texte de la traduction <code>Help_/exercises</code> et un bouton de retour
+        vers la page précédente. Rien n’est écrit.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Cas particuliers et erreurs</h6>
+      <p class="mb-0">Si l’article n’existe pas dans la langue courante, le message « Article d’aide introuvable » est affiché à
+        la place.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Voir aussi</h6>
+      <ul class="mb-0"><li><a href="/routes/help/ExerciseController::index">Exercices (/exercises)</a></li></ul>
+    </div>
+  </div>
+</div>','<div class="mt-4">
+  <div class="card shadow-sm border-0">
+    <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
+      <i class="bi bi-info-circle fs-4"></i>
+      <span class="fw-semibold">Pomoc trasy</span>
+    </div>
+    <div class="card-body">
+      <div class="d-flex flex-wrap gap-2 mb-3">
+        <span class="badge bg-info text-dark">HTML</span>
+        <span class="badge bg-secondary">brak (isAnybody)</span>
+        <span class="badge bg-success">tylko odczyt</span>
+      </div>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Opis</h6>
+      <p class="mb-0">Wyświetla artykuł pomocy kontekstowej strony <code>/exercises</code> w języku bieżącego użytkownika.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Kto może z tego korzystać</h6>
+      <p class="mb-0">Wszyscy, również niezalogowany odwiedzający: nie jest wymagane żadne uprawnienie (tylko GET, w przeciwnym
+        razie <em>405 Method Not Allowed</em>).</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Parametry</h6>
+      <p class="mb-0">Brak: serwer nie odczytuje żadnego parametru URL, żadnych parametrów zapytania ani pól formularza.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Wynik i działanie</h6>
+      <p class="mb-0">Strona informacyjna z tekstem tłumaczenia <code>Help_/exercises</code> i przyciskiem powrotu do
+        poprzedniej strony. Nic nie jest zapisywane.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Przypadki szczególne i błędy</h6>
+      <p class="mb-0">Jeśli artykuł nie istnieje w bieżącym języku, wyświetlany jest komunikat „Nie znaleziono artykułu
+        pomocy”.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Zobacz też</h6>
+      <ul class="mb-0"><li><a href="/routes/help/ExerciseController::index">Ćwiczenia (/exercises)</a></li></ul>
+    </div>
+  </div>
+</div>'),
+ (2727,'designer.routes.help.AwardsController.seeAwardsHelp','<div class="mt-4">
+  <div class="card shadow-sm border-0">
+    <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
+      <i class="bi bi-info-circle fs-4"></i>
+      <span class="fw-semibold">Route help</span>
+    </div>
+    <div class="card-body">
+      <div class="d-flex flex-wrap gap-2 mb-3">
+        <span class="badge bg-info text-dark">HTML</span>
+        <span class="badge bg-secondary">Home Designer (isHomeDesigner)</span>
+        <span class="badge bg-success">read-only</span>
+      </div>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Description</h6>
+      <p class="mb-0">Shows the contextual help article of the page <code>/awards</code>, in the language of the current user.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Who can use it</h6>
+      <p class="mb-0">Members with the <strong>Home Designer</strong> authorization (GET only, otherwise <em>405 Method Not
+        Allowed</em>; otherwise <em>403 Forbidden</em>). A visitor who is not signed in but has a valid &ldquo;remember me&rdquo;
+        cookie is signed in automatically and sent back to the requested page.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Parameters</h6>
+      <p class="mb-0">None: no URL parameter, no query string, no form field is read by the server.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Result and behavior</h6>
+      <p class="mb-0">An information page with the text of the translation <code>Help_/awards</code> and a back button that
+        returns to the previous page. Nothing is written.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Special cases and errors</h6>
+      <p class="mb-0">If the article does not exist in the current language, the message &ldquo;Help article not found&rdquo; is
+        shown instead.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">See also</h6>
+      <ul class="mb-0"><li><a href="/routes/help/AwardsController::seeAwards">Counters per person (/awards)</a></li></ul>
+    </div>
+  </div>
+</div>','<div class="mt-4">
+  <div class="card shadow-sm border-0">
+    <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
+      <i class="bi bi-info-circle fs-4"></i>
+      <span class="fw-semibold">Aide de la route</span>
+    </div>
+    <div class="card-body">
+      <div class="d-flex flex-wrap gap-2 mb-3">
+        <span class="badge bg-info text-dark">HTML</span>
+        <span class="badge bg-secondary">Concepteur de l’accueil (isHomeDesigner)</span>
+        <span class="badge bg-success">lecture seule</span>
+      </div>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Description</h6>
+      <p class="mb-0">Affiche l’article d’aide contextuelle de la page <code>/awards</code>, dans la langue de l’utilisateur
+        courant.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Qui peut l’utiliser</h6>
+      <p class="mb-0">Les membres disposant de l’autorisation <strong>Concepteur de l’accueil</strong> (GET uniquement, sinon
+        <em>405 Méthode non autorisée</em> ; sinon <em>403 Accès interdit</em>). Un visiteur non connecté mais disposant d’un
+        cookie « se souvenir de moi » valide est connecté automatiquement puis renvoyé vers la page demandée.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Paramètres</h6>
+      <p class="mb-0">Aucun : le serveur ne lit ni paramètre d’URL, ni chaîne de requête, ni champ de formulaire.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Résultat et comportement</h6>
+      <p class="mb-0">Une page d’information avec le texte de la traduction <code>Help_/awards</code> et un bouton de retour
+        vers la page précédente. Rien n’est écrit.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Cas particuliers et erreurs</h6>
+      <p class="mb-0">Si l’article n’existe pas dans la langue courante, le message « Article d’aide introuvable » est affiché à
+        la place.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Voir aussi</h6>
+      <ul class="mb-0"><li><a href="/routes/help/AwardsController::seeAwards">Compteurs par personne (/awards)</a></li></ul>
+    </div>
+  </div>
+</div>','<div class="mt-4">
+  <div class="card shadow-sm border-0">
+    <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
+      <i class="bi bi-info-circle fs-4"></i>
+      <span class="fw-semibold">Pomoc trasy</span>
+    </div>
+    <div class="card-body">
+      <div class="d-flex flex-wrap gap-2 mb-3">
+        <span class="badge bg-info text-dark">HTML</span>
+        <span class="badge bg-secondary">Projektant strony głównej (isHomeDesigner)</span>
+        <span class="badge bg-success">tylko odczyt</span>
+      </div>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Opis</h6>
+      <p class="mb-0">Wyświetla artykuł pomocy kontekstowej strony <code>/awards</code> w języku bieżącego użytkownika.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Kto może z tego korzystać</h6>
+      <p class="mb-0">Członkowie z uprawnieniem <strong>Projektant strony głównej</strong> (tylko GET, w przeciwnym razie
+        <em>405 Method Not Allowed</em>; w przeciwnym razie <em>403 Forbidden</em>). Niezalogowany odwiedzający z ważnym plikiem
+        cookie „zapamiętaj mnie” jest logowany automatycznie i przekierowywany z powrotem na żądaną stronę.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Parametry</h6>
+      <p class="mb-0">Brak: serwer nie odczytuje żadnego parametru URL, żadnych parametrów zapytania ani pól formularza.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Wynik i działanie</h6>
+      <p class="mb-0">Strona informacyjna z tekstem tłumaczenia <code>Help_/awards</code> i przyciskiem powrotu do poprzedniej
+        strony. Nic nie jest zapisywane.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Przypadki szczególne i błędy</h6>
+      <p class="mb-0">Jeśli artykuł nie istnieje w bieżącym języku, wyświetlany jest komunikat „Nie znaleziono artykułu
+        pomocy”.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Zobacz też</h6>
+      <ul class="mb-0"><li><a href="/routes/help/AwardsController::seeAwards">Liczniki według osób (/awards)</a></li></ul>
+    </div>
+  </div>
+</div>'),
+ (2728,'Help_/game/leapfrog','<div class="mt-4">
+  <div class="card shadow-sm border-0">
+    <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
+      <i class="bi bi-info-circle fs-4"></i>
+      <span class="fw-semibold">Sheep leapfrog</span>
+    </div>
+    <div class="card-body">
+      <p>A puzzle for one player: the fat sheep of the meadow must give up their place to the lean sheep of the sheepfold.</p>
+      <dl class="mb-0">
+        <dt>The board</dt>
+        <dd>Seven squares: the three lean sheep on the left, the three fat sheep on the right, and one free square between
+          them.</dd>
+        <dt>Moving</dt>
+        <dd>Click a sheep. The lean sheep go to the right and the fat sheep go to the left, never backwards. A sheep moves one
+          square forward if it is free, or jumps over exactly one sheep if the square after it is free.</dd>
+        <dt>Blocked sheep</dt>
+        <dd>A sheep that cannot move shakes when you click on it.</dd>
+        <dt>Winning</dt>
+        <dd>You win when the three fat sheep are on the three squares on the left. The game is over when no sheep can move any
+          more: it is lost if it is not won.</dd>
+        <dt>Counter</dt>
+        <dd>The number of moves is displayed under the board. The shortest solution takes 15 moves.</dd>
+        <dt>Playing again</dt>
+        <dd>When the game is over, <strong>Play again</strong> starts a new one. Reloading the page also starts a new game.</dd>
+        <dt>What is recorded</dt>
+        <dd>Each move and the end of the game are written in the log of the site with an identifier of the game. Administrators
+          read them in the statistics.</dd>
+      </dl>
+    </div>
+  </div>
+</div>','<div class="mt-4">
+  <div class="card shadow-sm border-0">
+    <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
+      <i class="bi bi-info-circle fs-4"></i>
+      <span class="fw-semibold">Saute-mouton</span>
+    </div>
+    <div class="card-body">
+      <p>Un casse-tête pour un joueur : les moutons gras du prée doivent céder leur place aux moutons maigres de la
+        bergerie.</p>
+      <dl class="mb-0">
+        <dt>Le plateau</dt>
+        <dd>Sept cases : les trois moutons maigres à gauche, les trois moutons gras à droite, et une case libre entre eux.</dd>
+        <dt>Déplacer</dt>
+        <dd>Cliquez sur un mouton. Les moutons maigres vont vers la droite et les moutons gras vers la gauche, jamais en
+          arrière. Un mouton avance d’une case si elle est libre, ou saute par-dessus un seul mouton si la case d’après est
+          libre.</dd>
+        <dt>Mouton bloqué</dt>
+        <dd>Un mouton qui ne peut pas bouger se secoue quand vous cliquez dessus.</dd>
+        <dt>Gagner</dt>
+        <dd>Vous gagnez quand les trois moutons gras sont sur les trois cases de gauche. La partie est terminée quand plus aucun
+          mouton ne peut bouger : elle est perdue si elle n’est pas gagnée.</dd>
+        <dt>Compteur</dt>
+        <dd>Le nombre de déplacements est affiché sous le plateau. La solution la plus courte demande 15 déplacements.</dd>
+        <dt>Rejouer</dt>
+        <dd>Quand la partie est terminée, <strong>Rejouer</strong> en lance une nouvelle. Recharger la page lance aussi une
+          nouvelle partie.</dd>
+        <dt>Ce qui est enregistré</dt>
+        <dd>Chaque déplacement et la fin de la partie sont écrits dans le journal du site avec un identifiant de partie. Les
+          administrateurs les lisent dans les statistiques.</dd>
+      </dl>
+    </div>
+  </div>
+</div>','<div class="mt-4">
+  <div class="card shadow-sm border-0">
+    <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
+      <i class="bi bi-info-circle fs-4"></i>
+      <span class="fw-semibold">Przeskakiwanie owiec</span>
+    </div>
+    <div class="card-body">
+      <p>Łamigłówka dla jednego gracza: tłuste owce z pastwiska muszą ustąpić miejsca chudym owcom z owczarni.</p>
+      <dl class="mb-0">
+        <dt>Plansza</dt>
+        <dd>Siedem pól: trzy chude owce po lewej, trzy tłuste owce po prawej i jedno wolne pole między nimi.</dd>
+        <dt>Ruch</dt>
+        <dd>Kliknij owcę. Chude owce idą w prawo, a tłuste w lewo, nigdy do tyłu. Owca przechodzi o jedno pole do przodu, jeśli
+          jest wolne, albo przeskakuje dokładnie jedną owcę, jeśli następne pole jest wolne.</dd>
+        <dt>Zablokowana owca</dt>
+        <dd>Owca, która nie może się poruszyć, otrząsa się po kliknięciu.</dd>
+        <dt>Wygrana</dt>
+        <dd>Wygrywasz, gdy trzy tłuste owce stoją na trzech polach po lewej. Gra kończy się, gdy żadna owca nie może już się
+          poruszyć: jest przegrana, jeśli nie jest wygrana.</dd>
+        <dt>Licznik</dt>
+        <dd>Liczba ruchów jest wyświetlana pod planszą. Najkrótsze rozwiązanie wymaga 15 ruchów.</dd>
+        <dt>Gra od nowa</dt>
+        <dd>Po zakończeniu gry <strong>Zagraj ponownie</strong> rozpoczyna nową. Przeładowanie strony również rozpoczyna nową
+          grę.</dd>
+        <dt>Co jest zapisywane</dt>
+        <dd>Każdy ruch i koniec gry są zapisywane w dzienniku witryny z identyfikatorem gry. Administratorzy czytają je w
+          statystykach.</dd>
+      </dl>
+    </div>
+  </div>
+</div>'),
+ (2729,'designer.routes.help.LeapfrogController.play','<div class="mt-4">
+  <div class="card shadow-sm border-0">
+    <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
+      <i class="bi bi-info-circle fs-4"></i>
+      <span class="fw-semibold">Route help</span>
+    </div>
+    <div class="card-body">
+      <div class="d-flex flex-wrap gap-2 mb-3">
+        <span class="badge bg-info text-dark">HTML</span>
+        <span class="badge bg-secondary">none (isAnybody)</span>
+        <span class="badge bg-success">read-only</span>
+      </div>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Description</h6>
+      <p class="mb-0">The Leapfrog game: a puzzle where three lean sheep and three fat sheep must swap their places.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Who can use it</h6>
+      <p class="mb-0">Everybody, including a visitor who is not signed in: no authorization is required (GET only, otherwise
+        <em>405 Method Not Allowed</em>).</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Parameters</h6>
+      <p class="mb-0">None: no URL parameter, no query string, no form field is read by the server.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Result and behavior</h6>
+      <ul class="mb-0"><li>An HTML page with the goal, the rules, a board of seven squares (the lean sheep on the left, the fat
+        sheep on the right, one free square in the middle) and a counter of moves. The game runs in the browser.</li><li>Each load
+        of the page creates a new game identifier (the session and a random number). Every move and the end of the game are sent
+        to the server, which writes them in the log (<a href="/routes/help/LeapfrogApi::logMovement">POST /api/leapfrog</a>); the
+        statistics are built from it.</li><li>The navbar shows the icon of the <a href="/game/leapfrog/help">contextual
+        help</a>.</li></ul>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Special cases and errors</h6>
+      <ul class="mb-0"><li>Reloading the page starts a new game; a game that was not over stays in the statistics without a
+        result.</li><li>The game needs JavaScript: without it only the goal and the rules are shown.</li></ul>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">See also</h6>
+      <ul class="mb-0"><li><a href="/routes/help/LeapfrogController::playHelp">Help of the game
+        (/game/leapfrog/help)</a></li><li><a href="/routes/help/LeapfrogController::statistics">Leapfrog statistics
+        (/game/leapfrog/statistics)</a></li><li><a href="/routes/help/LeapfrogApi::logMovement">Log of a move (POST
+        /api/leapfrog)</a></li></ul>
+    </div>
+  </div>
+</div>','<div class="mt-4">
+  <div class="card shadow-sm border-0">
+    <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
+      <i class="bi bi-info-circle fs-4"></i>
+      <span class="fw-semibold">Aide de la route</span>
+    </div>
+    <div class="card-body">
+      <div class="d-flex flex-wrap gap-2 mb-3">
+        <span class="badge bg-info text-dark">HTML</span>
+        <span class="badge bg-secondary">aucune (isAnybody)</span>
+        <span class="badge bg-success">lecture seule</span>
+      </div>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Description</h6>
+      <p class="mb-0">Le jeu du saute-mouton : un casse-tête où trois moutons maigres et trois moutons gras doivent échanger
+        leurs places.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Qui peut l’utiliser</h6>
+      <p class="mb-0">Tout le monde, y compris un visiteur non connecté : aucune autorisation n’est requise (GET uniquement,
+        sinon <em>405 Méthode non autorisée</em>).</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Paramètres</h6>
+      <p class="mb-0">Aucun : le serveur ne lit ni paramètre d’URL, ni chaîne de requête, ni champ de formulaire.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Résultat et comportement</h6>
+      <ul class="mb-0"><li>Une page HTML avec le but, les règles, un plateau de sept cases (les moutons maigres à gauche, les
+        moutons gras à droite, une case libre au milieu) et un compteur de déplacements. Le jeu se déroule dans le
+        navigateur.</li><li>Chaque chargement de la page crée un nouvel identifiant de partie (la session et un nombre aléatoire).
+        Chaque déplacement et la fin de la partie sont envoyés au serveur, qui les écrit dans le journal
+        (<a href="/routes/help/LeapfrogApi::logMovement">POST /api/leapfrog</a>) ; les statistiques en sont tirées.</li><li>La
+        barre de navigation affiche l’icône de l’<a href="/game/leapfrog/help">aide contextuelle</a>.</li></ul>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Cas particuliers et erreurs</h6>
+      <ul class="mb-0"><li>Recharger la page lance une nouvelle partie ; une partie qui n’était pas terminée reste dans les
+        statistiques sans résultat.</li><li>Le jeu a besoin de JavaScript : sans lui, seuls le but et les règles sont
+        affichés.</li></ul>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Voir aussi</h6>
+      <ul class="mb-0"><li><a href="/routes/help/LeapfrogController::playHelp">Aide du jeu
+        (/game/leapfrog/help)</a></li><li><a href="/routes/help/LeapfrogController::statistics">Statistiques du saute-mouton
+        (/game/leapfrog/statistics)</a></li><li><a href="/routes/help/LeapfrogApi::logMovement">Journal d’un déplacement (POST
+        /api/leapfrog)</a></li></ul>
+    </div>
+  </div>
+</div>','<div class="mt-4">
+  <div class="card shadow-sm border-0">
+    <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
+      <i class="bi bi-info-circle fs-4"></i>
+      <span class="fw-semibold">Pomoc trasy</span>
+    </div>
+    <div class="card-body">
+      <div class="d-flex flex-wrap gap-2 mb-3">
+        <span class="badge bg-info text-dark">HTML</span>
+        <span class="badge bg-secondary">brak (isAnybody)</span>
+        <span class="badge bg-success">tylko odczyt</span>
+      </div>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Opis</h6>
+      <p class="mb-0">Gra w skok przez owce: łamigłówka, w której trzy chude i trzy tłuste owce muszą zamienić się miejscami.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Kto może z tego korzystać</h6>
+      <p class="mb-0">Wszyscy, również niezalogowany odwiedzający: nie jest wymagane żadne uprawnienie (tylko GET, w przeciwnym
+        razie <em>405 Method Not Allowed</em>).</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Parametry</h6>
+      <p class="mb-0">Brak: serwer nie odczytuje żadnego parametru URL, żadnych parametrów zapytania ani pól formularza.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Wynik i działanie</h6>
+      <ul class="mb-0"><li>Strona HTML z celem, zasadami, planszą siedmiu pól (chude owce po lewej, tłuste po prawej, jedno
+        wolne pole pośrodku) i licznikiem ruchów. Gra działa w przeglądarce.</li><li>Każde załadowanie strony tworzy nowy
+        identyfikator gry (sesja i liczba losowa). Każdy ruch i koniec gry są wysyłane do serwera, który zapisuje je w dzienniku
+        (<a href="/routes/help/LeapfrogApi::logMovement">POST /api/leapfrog</a>); na ich podstawie budowane są
+        statystyki.</li><li>Pasek nawigacji pokazuje ikonę <a href="/game/leapfrog/help">pomocy kontekstowej</a>.</li></ul>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Przypadki szczególne i błędy</h6>
+      <ul class="mb-0"><li>Przeładowanie strony rozpoczyna nową grę; gra, która nie została zakończona, pozostaje w statystykach
+        bez wyniku.</li><li>Gra wymaga JavaScriptu: bez niego widoczne są tylko cel i zasady.</li></ul>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Zobacz też</h6>
+      <ul class="mb-0"><li><a href="/routes/help/LeapfrogController::playHelp">Pomoc gry
+        (/game/leapfrog/help)</a></li><li><a href="/routes/help/LeapfrogController::statistics">Statystyki skoku przez owce
+        (/game/leapfrog/statistics)</a></li><li><a href="/routes/help/LeapfrogApi::logMovement">Dziennik ruchu (POST
+        /api/leapfrog)</a></li></ul>
+    </div>
+  </div>
+</div>'),
+ (2730,'designer.routes.help.LeapfrogController.playHelp','<div class="mt-4">
+  <div class="card shadow-sm border-0">
+    <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
+      <i class="bi bi-info-circle fs-4"></i>
+      <span class="fw-semibold">Route help</span>
+    </div>
+    <div class="card-body">
+      <div class="d-flex flex-wrap gap-2 mb-3">
+        <span class="badge bg-info text-dark">HTML</span>
+        <span class="badge bg-secondary">none (isAnybody)</span>
+        <span class="badge bg-success">read-only</span>
+      </div>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Description</h6>
+      <p class="mb-0">Shows the contextual help article of the page <code>/game/leapfrog</code>, in the language of the current
+        user.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Who can use it</h6>
+      <p class="mb-0">Everybody, including a visitor who is not signed in: no authorization is required (GET only, otherwise
+        <em>405 Method Not Allowed</em>).</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Parameters</h6>
+      <p class="mb-0">None: no URL parameter, no query string, no form field is read by the server.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Result and behavior</h6>
+      <p class="mb-0">An information page with the text of the translation <code>Help_/game/leapfrog</code> and a back button
+        that returns to the previous page. Nothing is written.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Special cases and errors</h6>
+      <p class="mb-0">If the article does not exist in the current language, the message &ldquo;Help article not found&rdquo; is
+        shown instead.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">See also</h6>
+      <ul class="mb-0"><li><a href="/routes/help/LeapfrogController::play">Leapfrog game (/game/leapfrog)</a></li></ul>
+    </div>
+  </div>
+</div>','<div class="mt-4">
+  <div class="card shadow-sm border-0">
+    <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
+      <i class="bi bi-info-circle fs-4"></i>
+      <span class="fw-semibold">Aide de la route</span>
+    </div>
+    <div class="card-body">
+      <div class="d-flex flex-wrap gap-2 mb-3">
+        <span class="badge bg-info text-dark">HTML</span>
+        <span class="badge bg-secondary">aucune (isAnybody)</span>
+        <span class="badge bg-success">lecture seule</span>
+      </div>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Description</h6>
+      <p class="mb-0">Affiche l’article d’aide contextuelle de la page <code>/game/leapfrog</code>, dans la langue de
+        l’utilisateur courant.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Qui peut l’utiliser</h6>
+      <p class="mb-0">Tout le monde, y compris un visiteur non connecté : aucune autorisation n’est requise (GET uniquement,
+        sinon <em>405 Méthode non autorisée</em>).</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Paramètres</h6>
+      <p class="mb-0">Aucun : le serveur ne lit ni paramètre d’URL, ni chaîne de requête, ni champ de formulaire.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Résultat et comportement</h6>
+      <p class="mb-0">Une page d’information avec le texte de la traduction <code>Help_/game/leapfrog</code> et un bouton de
+        retour vers la page précédente. Rien n’est écrit.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Cas particuliers et erreurs</h6>
+      <p class="mb-0">Si l’article n’existe pas dans la langue courante, le message « Article d’aide introuvable » est affiché à
+        la place.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Voir aussi</h6>
+      <ul class="mb-0"><li><a href="/routes/help/LeapfrogController::play">Jeu du saute-mouton (/game/leapfrog)</a></li></ul>
+    </div>
+  </div>
+</div>','<div class="mt-4">
+  <div class="card shadow-sm border-0">
+    <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
+      <i class="bi bi-info-circle fs-4"></i>
+      <span class="fw-semibold">Pomoc trasy</span>
+    </div>
+    <div class="card-body">
+      <div class="d-flex flex-wrap gap-2 mb-3">
+        <span class="badge bg-info text-dark">HTML</span>
+        <span class="badge bg-secondary">brak (isAnybody)</span>
+        <span class="badge bg-success">tylko odczyt</span>
+      </div>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Opis</h6>
+      <p class="mb-0">Wyświetla artykuł pomocy kontekstowej strony <code>/game/leapfrog</code> w języku bieżącego użytkownika.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Kto może z tego korzystać</h6>
+      <p class="mb-0">Wszyscy, również niezalogowany odwiedzający: nie jest wymagane żadne uprawnienie (tylko GET, w przeciwnym
+        razie <em>405 Method Not Allowed</em>).</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Parametry</h6>
+      <p class="mb-0">Brak: serwer nie odczytuje żadnego parametru URL, żadnych parametrów zapytania ani pól formularza.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Wynik i działanie</h6>
+      <p class="mb-0">Strona informacyjna z tekstem tłumaczenia <code>Help_/game/leapfrog</code> i przyciskiem powrotu do
+        poprzedniej strony. Nic nie jest zapisywane.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Przypadki szczególne i błędy</h6>
+      <p class="mb-0">Jeśli artykuł nie istnieje w bieżącym języku, wyświetlany jest komunikat „Nie znaleziono artykułu
+        pomocy”.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Zobacz też</h6>
+      <ul class="mb-0"><li><a href="/routes/help/LeapfrogController::play">Gra w skok przez owce (/game/leapfrog)</a></li></ul>
+    </div>
+  </div>
+</div>'),
+ (2731,'designer.routes.help.LeapfrogController.statistics','<div class="mt-4">
+  <div class="card shadow-sm border-0">
+    <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
+      <i class="bi bi-info-circle fs-4"></i>
+      <span class="fw-semibold">Route help</span>
+    </div>
+    <div class="card-body">
+      <div class="d-flex flex-wrap gap-2 mb-3">
+        <span class="badge bg-info text-dark">HTML</span>
+        <span class="badge bg-secondary">Administrator (isAdministrator)</span>
+        <span class="badge bg-success">read-only</span>
+      </div>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Description</h6>
+      <p class="mb-0">List of the Leapfrog games played on the site, with filters and pagination, built from the log of the
+        application.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Who can use it</h6>
+      <p class="mb-0">Administrators (GET only, otherwise <em>405 Method Not Allowed</em>; otherwise <em>403 Forbidden</em>). A
+        visitor who is not signed in but has a valid &ldquo;remember me&rdquo; cookie is signed in automatically and sent back to
+        the requested page.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Parameters</h6>
+      <ul class="mb-0"><li>Query string, all optional. Filters: <code>date</code>, <code>who</code>, <code>sessionId</code>,
+        <code>movementCount</code> and <code>gameResult</code>; each keeps the rows that contain the
+        text.</li><li><code>tablePage</code>: page number, starting at 1; a number out of range is replaced by the nearest
+        existing page.</li></ul>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Result and behavior</h6>
+      <ul class="mb-0"><li>One row per game, read in the log database through the view <code>leapfrog_statistics</code>, which
+        is created on the first use if it does not exist. Columns: date (the day of the log lines), who played, the game (its
+        identifier), the number of movements and the result.</li><li>The page is the table of the games layout, with its
+        <a href="/game/leapfrog/statistics/help">contextual help</a>.</li></ul>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Special cases and errors</h6>
+      <ul class="mb-0"><li>The result is <code>won</code> or <code>lost</code> when the line &ldquo;Game over&rdquo; was logged,
+        and empty for a game that was not finished.</li><li>The statistics read the text of the log lines sent by the game
+        (<code>Session &lt;id&gt;: Moved sheep…</code>, <code>Game over: won</code>): these messages must not be changed or
+        translated.</li><li>A filter value that the input rules reject is ignored, as if the field were empty.</li></ul>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">See also</h6>
+      <ul class="mb-0"><li><a href="/routes/help/LeapfrogController::play">Leapfrog game (/game/leapfrog)</a></li></ul>
+    </div>
+  </div>
+</div>','<div class="mt-4">
+  <div class="card shadow-sm border-0">
+    <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
+      <i class="bi bi-info-circle fs-4"></i>
+      <span class="fw-semibold">Aide de la route</span>
+    </div>
+    <div class="card-body">
+      <div class="d-flex flex-wrap gap-2 mb-3">
+        <span class="badge bg-info text-dark">HTML</span>
+        <span class="badge bg-secondary">Administrateur (isAdministrator)</span>
+        <span class="badge bg-success">lecture seule</span>
+      </div>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Description</h6>
+      <p class="mb-0">Liste des parties de saute-mouton jouées sur le site, avec filtres et pagination, construite à partir du
+        journal de l’application.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Qui peut l’utiliser</h6>
+      <p class="mb-0">Les administrateurs (GET uniquement, sinon <em>405 Méthode non autorisée</em> ; sinon <em>403 Accès
+        interdit</em>). Un visiteur non connecté mais disposant d’un cookie « se souvenir de moi » valide est connecté
+        automatiquement puis renvoyé vers la page demandée.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Paramètres</h6>
+      <ul class="mb-0"><li>Chaîne de requête, tous facultatifs. Filtres : <code>date</code>, <code>who</code>,
+        <code>sessionId</code>, <code>movementCount</code> et <code>gameResult</code> ; chacun conserve les lignes qui contiennent
+        le texte.</li><li><code>tablePage</code> : numéro de page, à partir de 1 ; un numéro hors limites est remplacé par la page
+        existante la plus proche.</li></ul>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Résultat et comportement</h6>
+      <ul class="mb-0"><li>Une ligne par partie, lue dans la base des journaux par la vue <code>leapfrog_statistics</code>,
+        créée à la première utilisation si elle n’existe pas. Colonnes : date (le jour des lignes du journal), qui a joué, la
+        partie (son identifiant), le nombre de déplacements et le résultat.</li><li>La page est le tableau de la mise en page des
+        jeux, avec son <a href="/game/leapfrog/statistics/help">aide contextuelle</a>.</li></ul>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Cas particuliers et erreurs</h6>
+      <ul class="mb-0"><li>Le résultat est <code>won</code> ou <code>lost</code> quand la ligne « Game over » a été journalisée,
+        et vide pour une partie non terminée.</li><li>Les statistiques lisent le texte des lignes de journal envoyées par le jeu
+        (<code>Session &lt;id&gt;: Moved sheep…</code>, <code>Game over: won</code>) : ces messages ne doivent pas être modifiés
+        ni traduits.</li><li>Une valeur de filtre rejetée par les règles de saisie est ignorée, comme si le champ était
+        vide.</li></ul>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Voir aussi</h6>
+      <ul class="mb-0"><li><a href="/routes/help/LeapfrogController::play">Jeu du saute-mouton (/game/leapfrog)</a></li></ul>
+    </div>
+  </div>
+</div>','<div class="mt-4">
+  <div class="card shadow-sm border-0">
+    <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
+      <i class="bi bi-info-circle fs-4"></i>
+      <span class="fw-semibold">Pomoc trasy</span>
+    </div>
+    <div class="card-body">
+      <div class="d-flex flex-wrap gap-2 mb-3">
+        <span class="badge bg-info text-dark">HTML</span>
+        <span class="badge bg-secondary">Administrator (isAdministrator)</span>
+        <span class="badge bg-success">tylko odczyt</span>
+      </div>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Opis</h6>
+      <p class="mb-0">Lista gier w skok przez owce rozegranych w witrynie, z filtrami i paginacją, zbudowana na podstawie
+        dziennika aplikacji.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Kto może z tego korzystać</h6>
+      <p class="mb-0">Administratorzy (tylko GET, w przeciwnym razie <em>405 Method Not Allowed</em>; w przeciwnym razie <em>403
+        Forbidden</em>). Niezalogowany odwiedzający z ważnym plikiem cookie „zapamiętaj mnie” jest logowany automatycznie i
+        przekierowywany z powrotem na żądaną stronę.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Parametry</h6>
+      <ul class="mb-0"><li>Parametry zapytania, wszystkie opcjonalne. Filtry: <code>date</code>, <code>who</code>,
+        <code>sessionId</code>, <code>movementCount</code> i <code>gameResult</code>; każdy zachowuje wiersze zawierające
+        tekst.</li><li><code>tablePage</code>: numer strony, od 1; numer spoza zakresu jest zastępowany najbliższą istniejącą
+        stroną.</li></ul>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Wynik i działanie</h6>
+      <ul class="mb-0"><li>Jeden wiersz na grę, odczytany w bazie dzienników przez widok <code>leapfrog_statistics</code>,
+        tworzony przy pierwszym użyciu, jeśli nie istnieje. Kolumny: data (dzień wpisów dziennika), kto grał, gra (jej
+        identyfikator), liczba ruchów i wynik.</li><li>Strona to tabela w układzie gier z własną
+        <a href="/game/leapfrog/statistics/help">pomocą kontekstową</a>.</li></ul>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Przypadki szczególne i błędy</h6>
+      <ul class="mb-0"><li>Wynik to <code>won</code> lub <code>lost</code>, gdy zapisano wiersz „Game over”, i puste dla gry
+        niezakończonej.</li><li>Statystyki odczytują treść wpisów dziennika wysyłanych przez grę (<code>Session &lt;id&gt;: Moved
+        sheep…</code>, <code>Game over: won</code>): tych komunikatów nie wolno zmieniać ani tłumaczyć.</li><li>Wartość filtra
+        odrzucona przez reguły wejściowe jest ignorowana, tak jakby pole było puste.</li></ul>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Zobacz też</h6>
+      <ul class="mb-0"><li><a href="/routes/help/LeapfrogController::play">Gra w skok przez owce (/game/leapfrog)</a></li></ul>
+    </div>
+  </div>
+</div>'),
+ (2732,'designer.routes.help.LeapfrogApi.logMovement','<div class="mt-4">
+  <div class="card shadow-sm border-0">
+    <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
+      <i class="bi bi-info-circle fs-4"></i>
+      <span class="fw-semibold">Route help</span>
+    </div>
+    <div class="card-body">
+      <div class="d-flex flex-wrap gap-2 mb-3">
+        <span class="badge bg-info text-dark">JSON</span>
+        <span class="badge bg-secondary">none (isAnybody)</span>
+        <span class="badge bg-success">update</span>
+      </div>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Description</h6>
+      <p class="mb-0">Writes a line of the Leapfrog game in the log of the application. It is called by the game for each move
+        and at the end of a game.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Who can use it</h6>
+      <p class="mb-0">Everybody, including a visitor who is not signed in: no authorization is checked, only the method (POST
+        only, otherwise a JSON <em>405</em> answer).</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Parameters</h6>
+      <p class="mb-0">JSON body <code>{"message": "..."}</code>: the text of the line. The game sends <code>Session &lt;id&gt;:
+        Moved sheep from &lt;a&gt; to &lt;b&gt; at movement &lt;n&gt;</code> and <code>Session &lt;id&gt;: Game over: won|lost
+        after &lt;n&gt; moves</code>.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Result and behavior</h6>
+      <p class="mb-0">The text is written in the log with the code 200 (OK), and the answer is a JSON success. The
+        <a href="/routes/help/LeapfrogController::statistics">statistics</a> are built from these lines.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Special cases and errors</h6>
+      <ul class="mb-0"><li>If the body is not valid JSON, the answer is a JSON <em>400 Bad Request</em> (&ldquo;Invalid
+        data&rdquo;) and nothing is written.</li><li>A missing message is written as an empty text. The route does not limit the
+        length of the text nor the number of calls.</li></ul>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">See also</h6>
+      <ul class="mb-0"><li><a href="/routes/help/LeapfrogController::play">Leapfrog game
+        (/game/leapfrog)</a></li><li><a href="/routes/help/LeapfrogController::statistics">Leapfrog statistics
+        (/game/leapfrog/statistics)</a></li></ul>
+    </div>
+  </div>
+</div>','<div class="mt-4">
+  <div class="card shadow-sm border-0">
+    <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
+      <i class="bi bi-info-circle fs-4"></i>
+      <span class="fw-semibold">Aide de la route</span>
+    </div>
+    <div class="card-body">
+      <div class="d-flex flex-wrap gap-2 mb-3">
+        <span class="badge bg-info text-dark">JSON</span>
+        <span class="badge bg-secondary">aucune (isAnybody)</span>
+        <span class="badge bg-success">mise à jour</span>
+      </div>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Description</h6>
+      <p class="mb-0">Écrit une ligne du jeu du saute-mouton dans le journal de l’application. Elle est appelée par le jeu à
+        chaque déplacement et à la fin d’une partie.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Qui peut l’utiliser</h6>
+      <p class="mb-0">Tout le monde, y compris un visiteur non connecté : aucune autorisation n’est vérifiée, seulement la
+        méthode (POST uniquement, sinon une réponse JSON <em>405</em>).</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Paramètres</h6>
+      <p class="mb-0">Corps JSON <code>{"message": "..."}</code> : le texte de la ligne. Le jeu envoie <code>Session &lt;id&gt;:
+        Moved sheep from &lt;a&gt; to &lt;b&gt; at movement &lt;n&gt;</code> et <code>Session &lt;id&gt;: Game over: won|lost
+        after &lt;n&gt; moves</code>.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Résultat et comportement</h6>
+      <p class="mb-0">Le texte est écrit dans le journal avec le code 200 (OK), et la réponse est un succès JSON. Les
+        <a href="/routes/help/LeapfrogController::statistics">statistiques</a> sont construites à partir de ces lignes.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Cas particuliers et erreurs</h6>
+      <ul class="mb-0"><li>Si le corps n’est pas du JSON valide, la réponse est un JSON <em>400 Requête incorrecte</em>
+        (« Invalid data ») et rien n’est écrit.</li><li>Un message absent est écrit comme un texte vide. La route ne limite ni la
+        longueur du texte ni le nombre d’appels.</li></ul>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Voir aussi</h6>
+      <ul class="mb-0"><li><a href="/routes/help/LeapfrogController::play">Jeu du saute-mouton
+        (/game/leapfrog)</a></li><li><a href="/routes/help/LeapfrogController::statistics">Statistiques du saute-mouton
+        (/game/leapfrog/statistics)</a></li></ul>
+    </div>
+  </div>
+</div>','<div class="mt-4">
+  <div class="card shadow-sm border-0">
+    <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
+      <i class="bi bi-info-circle fs-4"></i>
+      <span class="fw-semibold">Pomoc trasy</span>
+    </div>
+    <div class="card-body">
+      <div class="d-flex flex-wrap gap-2 mb-3">
+        <span class="badge bg-info text-dark">JSON</span>
+        <span class="badge bg-secondary">brak (isAnybody)</span>
+        <span class="badge bg-success">aktualizacja</span>
+      </div>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Opis</h6>
+      <p class="mb-0">Zapisuje wiersz gry w skok przez owce w dzienniku aplikacji. Jest wywoływana przez grę przy każdym ruchu i
+        na końcu gry.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Kto może z tego korzystać</h6>
+      <p class="mb-0">Wszyscy, również niezalogowany odwiedzający: nie jest sprawdzane żadne uprawnienie, tylko metoda (tylko
+        POST, w przeciwnym razie odpowiedź JSON <em>405</em>).</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Parametry</h6>
+      <p class="mb-0">Ciało JSON <code>{"message": "..."}</code>: treść wpisu. Gra wysyła <code>Session &lt;id&gt;: Moved sheep
+        from &lt;a&gt; to &lt;b&gt; at movement &lt;n&gt;</code> i <code>Session &lt;id&gt;: Game over: won|lost after &lt;n&gt;
+        moves</code>.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Wynik i działanie</h6>
+      <p class="mb-0">Tekst jest zapisywany w dzienniku z kodem 200 (OK), a odpowiedzią jest sukces JSON.
+        <a href="/routes/help/LeapfrogController::statistics">Statystyki</a> są budowane z tych wpisów.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Przypadki szczególne i błędy</h6>
+      <ul class="mb-0"><li>Jeśli ciało nie jest prawidłowym JSON, odpowiedzią jest JSON <em>400 Bad Request</em> („Invalid
+        data”) i nic nie jest zapisywane.</li><li>Brakujący komunikat jest zapisywany jako pusty tekst. Trasa nie ogranicza
+        długości tekstu ani liczby wywołań.</li></ul>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Zobacz też</h6>
+      <ul class="mb-0"><li><a href="/routes/help/LeapfrogController::play">Gra w skok przez owce
+        (/game/leapfrog)</a></li><li><a href="/routes/help/LeapfrogController::statistics">Statystyki skoku przez owce
+        (/game/leapfrog/statistics)</a></li></ul>
+    </div>
+  </div>
+</div>');
 INSERT INTO "Member" VALUES (1,'e427c26faca947919b18b797bc143a35100e4de48c34b70b26202d3a7d8e51f7',NULL,NULL,'no',NULL,NULL,NULL,0,0,NULL,'2025-01-01',0,NULL,NULL,NULL,NULL,NULL,0,0,'',NULL,NULL,'{}');
 INSERT INTO "MemberGroup" VALUES (1,1,1);
-INSERT INTO "Metadata" VALUES (1,'MyClub',123,0,NULL,10,36,6,1000000,NULL,0,NULL,NULL);
+INSERT INTO "Metadata" VALUES (1,'MyClub',125,0,NULL,10,36,6,1000000,NULL,0,NULL,NULL);
 INSERT INTO "Settings" VALUES (1,'Title','title'),
  (2,'LegalNotices','LegalNotices'),
  (3,'SpotlightArticle',''),

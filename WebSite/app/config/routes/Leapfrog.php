@@ -28,7 +28,10 @@ final class Leapfrog implements RouteInterface
         $leapfrogController = fn() => $this->controllerFactory->make(LeapfrogController::class);
 
         $this->routes[] = new Route('GET /game/leapfrog', $leapfrogController, 'play');
+        $this->routes[] = new Route('GET /game/leapfrog/help', $leapfrogController, 'playHelp');
+
         $this->routes[] = new Route('GET /game/leapfrog/statistics', $leapfrogController, 'statistics');
+        $this->routes[] = new Route('GET /game/leapfrog/statistics/help', $leapfrogController, 'statisticsHelp');
 
         return $this->routes;
     }

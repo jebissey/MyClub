@@ -114,4 +114,9 @@ final class SolfegeController extends AbstractController
 
         echo json_encode(['success' => true]);
     }
+
+    public function learnHelp(): void
+    {
+        $this->renderContextualHelp(fn($u) => $u->isConnected(), __FILE__, __LINE__);
+    }
 }

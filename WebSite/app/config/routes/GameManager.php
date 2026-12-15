@@ -28,7 +28,7 @@ final class GameManager implements RouteInterface
         $gameManagerController = fn() => $this->controllerFactory->make(GameManagerController::class);
 
         $this->routes[] = new Route('GET /games', $gameManagerController, 'games');
-        $this->routes[] = new Route('GET /games/help', $gameManagerController, 'help');
+        $this->routes[] = new Route('GET /games/help', $gameManagerController, 'gamesHelp');
 
         return $this->routes;
     }

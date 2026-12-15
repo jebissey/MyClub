@@ -10,7 +10,6 @@ final readonly class AstronomyViewModel extends GameLayoutViewModel
 {
     /**
      * @param array<int, mixed> $navItems
-     * @param array<string, string> $i18n
      * @param array<string, mixed> $layoutParams
      */
     public function __construct(
@@ -20,7 +19,6 @@ final readonly class AstronomyViewModel extends GameLayoutViewModel
         public ?bool $locationSaved,
         public string $currentDate,
         public array $navItems,
-        public array $i18n,
         public array $layoutParams,
     ) {
         parent::__construct(

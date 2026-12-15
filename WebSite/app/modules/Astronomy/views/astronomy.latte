@@ -2,29 +2,29 @@
 
 {block content}
 <div class="container-fluid">
-    <h1 class="my-4">{$i18n['title']}</h1>
+    <h1 class="my-4">{='astronomy.title'|translate}</h1>
 
     {if $locationSaved !== null}
         <div class="alert alert-{if $locationSaved}success{else}danger{/if} alert-dismissible">
-            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="{='close'|translate}"></button>
             {if $locationSaved}
-                {$i18n['locationSaved']}
+                {='astronomy.location_saved'|translate}
             {else}
-                {$i18n['invalidCoordinates']}
+                {='astronomy.invalid_coordinates'|translate}
             {/if}
         </div>
     {/if}
 
-    {* ---- Localisation ---- *}
+    {* ---- Location ---- *}
     <div class="card mb-4">
         <div class="card-header">
-            <h5 class="mb-0">{$i18n['location']}</h5>
+            <h5 class="mb-0">{='astronomy.location'|translate}</h5>
         </div>
         <div class="card-body">
             <form id="locationForm" class="row g-3 align-items-end" action="/astronomy/save" method="post">
                 <div class="col-md-3">
                     <label class="form-label" for="locName">
-                        {$i18n['name']}
+                        {='astronomy.name'|translate}
                     </label>
                     <input
                         type="text"
@@ -32,23 +32,23 @@
                         id="locName"
                         name="name"
                         value="{$locationName}"
-                        placeholder="{$i18n['cityPlaceholder']}"
+                        placeholder="{='astronomy.city_placeholder'|translate}"
                     >
                 </div>
                 <div class="col-md-2">
-                    <label class="form-label" for="lat">{$i18n['latitude']}</label>
+                    <label class="form-label" for="lat">{='astronomy.latitude'|translate}</label>
                     <input type="number" class="form-control" id="lat" name="lat" step="0.00001" min="-90" max="90" value="{$latitude}">
                 </div>
                 <div class="col-md-2">
-                    <label class="form-label" for="lng">{$i18n['longitude']}</label>
+                    <label class="form-label" for="lng">{='astronomy.longitude'|translate}</label>
                     <input type="number" class="form-control" id="lng" name="lng" step="0.00001" min="-180" max="180" value="{$longitude}">
                 </div>
                 <div class="col-md-2">
-                    <button type="submit" class="btn btn-primary w-100">{$i18n['save']}</button>
+                    <button type="submit" class="btn btn-primary w-100">{='astronomy.save'|translate}</button>
                 </div>
                 <div class="col-md-3">
                     <button type="button" id="btnGeo" class="btn btn-outline-secondary w-100">
-                        {$i18n['useGeolocation']}
+                        {='astronomy.use_geolocation'|translate}
                     </button>
                 </div>
             </form>
@@ -56,10 +56,10 @@
         </div>
     </div>
 
-    {* ---- Heures de lever / coucher ---- *}
+    {* ---- Rise and set times ---- *}
     <div class="card mb-4">
         <div class="card-header d-flex justify-content-between align-items-center">
-            <h5 class="mb-0">{$i18n['riseSetTitle']}</h5>
+            <h5 class="mb-0">{='astronomy.rise_set_title'|translate}</h5>
             <span class="badge bg-secondary" id="currentDateLabel" role="button"></span>
             <input type="date" id="datePicker" class="visually-hidden" value="{$currentDate}">
         </div>
@@ -68,10 +68,10 @@
                 <table class="table table-sm table-striped align-middle mb-0" id="riseSetTable">
                     <thead>
                         <tr>
-                            <th>{$i18n['body']}</th>
-                            <th>{$i18n['rise']}</th>
-                            <th>{$i18n['set']}</th>
-                            <th>{$i18n['visible']}</th>
+                            <th>{='astronomy.body'|translate}</th>
+                            <th>{='astronomy.rise'|translate}</th>
+                            <th>{='astronomy.set'|translate}</th>
+                            <th>{='astronomy.visible'|translate}</th>
                         </tr>
                     </thead>
                     <tbody></tbody>
@@ -80,15 +80,15 @@
         </div>
     </div>
 
-    {* ---- Animation / curseur d’heure ---- *}
+    {* ---- Animation / time slider ---- *}
     <div class="card mb-4">
         <div class="card-header">
-            <h5 class="mb-0">{$i18n['skyPosition']}</h5>
+            <h5 class="mb-0">{='astronomy.sky_position'|translate}</h5>
         </div>
         <div class="card-body">
             <div class="mb-3">
                 <label for="timeSlider" class="form-label">
-                    {$i18n['time']} :
+                    {='astronomy.time'|translate} :
                     <strong id="timeLabel">--:--</strong>
                 </label>
                 <input type="range" class="form-range" id="timeSlider" min="0" max="1439" step="1" value="720">
@@ -96,32 +96,32 @@
 
             <div class="sky-container position-relative border rounded bg-dark overflow-hidden user-select-none" style="height: 320px;">
                 <div class="position-absolute bottom-0 start-0 end-0 border-top border-light" style="height: 2px;"></div>
-                <div class="position-absolute bottom-0 start-0 text-white small p-1">{$i18n['east']} (−90°+)</div>
-                <div class="position-absolute bottom-0 start-50 translate-middle-x text-white small p-1">{$i18n['south']} (0°)</div>
-                <div class="position-absolute bottom-0 end-0 text-white small p-1">{$i18n['west']} (+90°+)</div>
+                <div class="position-absolute bottom-0 start-0 text-white small p-1">{='astronomy.east'|translate} (−90°+)</div>
+                <div class="position-absolute bottom-0 start-50 translate-middle-x text-white small p-1">{='astronomy.south'|translate} (0°)</div>
+                <div class="position-absolute bottom-0 end-0 text-white small p-1">{='astronomy.west'|translate} (+90°+)</div>
                 <div id="skyObjects" class="position-absolute top-0 start-0 w-100 h-100"></div>
             </div>
             <p class="text-muted small mt-2 mb-0">
-                {$i18n['azimuthDescription']}
+                {='astronomy.azimuth_description'|translate}
             </p>
         </div>
     </div>
 
-    {* ---- Détails des planètes à l’œil nu ---- *}
+    {* ---- Details of the naked-eye planets ---- *}
     <div class="card mb-4">
         <div class="card-header">
-            <h5 class="mb-0">{$i18n['nakedEye']}</h5>
+            <h5 class="mb-0">{='astronomy.naked_eye'|translate}</h5>
         </div>
         <div class="card-body">
             <div class="table-responsive">
                 <table class="table table-sm table-hover" id="planetDetailsTable">
                     <thead>
                         <tr>
-                            <th>{$i18n['planet']}</th>
-                            <th>{$i18n['altitude']}</th>
-                            <th>{$i18n['azimuth']}</th>
-                            <th>{$i18n['magnitude']}</th>
-                            <th>{$i18n['illumination']}</th>
+                            <th>{='astronomy.planet'|translate}</th>
+                            <th>{='astronomy.altitude'|translate}</th>
+                            <th>{='astronomy.azimuth'|translate}</th>
+                            <th>{='astronomy.magnitude'|translate}</th>
+                            <th>{='astronomy.illumination'|translate}</th>
                         </tr>
                     </thead>
                     <tbody></tbody>
@@ -138,9 +138,25 @@
         latitude: {$latitude},
         longitude: {$longitude},
         locationName: {$locationName},
-        currentDate: {$currentDate},
-        i18n: {=$i18n}
+        currentDate: {$currentDate}
     };
+</script>
+<script>
+    window.i18n ??= {};
+    window.i18n['astronomy.sun'] = {='astronomy.sun'|translate};
+    window.i18n['astronomy.moon'] = {='astronomy.moon'|translate};
+    window.i18n['astronomy.mercury'] = {='astronomy.mercury'|translate};
+    window.i18n['astronomy.venus'] = {='astronomy.venus'|translate};
+    window.i18n['astronomy.mars'] = {='astronomy.mars'|translate};
+    window.i18n['astronomy.jupiter'] = {='astronomy.jupiter'|translate};
+    window.i18n['astronomy.saturn'] = {='astronomy.saturn'|translate};
+    window.i18n['astronomy.altitude'] = {='astronomy.altitude'|translate};
+    window.i18n['astronomy.azimuth'] = {='astronomy.azimuth'|translate};
+    window.i18n['astronomy.south'] = {='astronomy.south'|translate};
+    window.i18n['astronomy.geolocation_not_supported'] = {='astronomy.geolocation_not_supported'|translate};
+    window.i18n['astronomy.searching_position'] = {='astronomy.searching_position'|translate};
+    window.i18n['astronomy.position_unavailable'] = {='astronomy.position_unavailable'|translate};
+    window.i18n['astronomy.my_position'] = {='astronomy.my_position'|translate};
 </script>
 <script src="https://cdn.jsdelivr.net/gh/cosinekitty/astronomy@master/source/js/astronomy.browser.min.js"></script>
 <script type="module" src="{='/app/modules/Astronomy/js/astronomy.js'|version}"></script>

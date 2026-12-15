@@ -1,19 +1,25 @@
+import { t } from "/app/modules/Common/js/i18n.js";
+
 /**
- * Module Astronomie – affichage soleil / lune / planètes à l’œil nu
- * Regard vers le Sud : Est à gauche (−), Ouest à droite (+), azimut > ±90° possible.
+ * Astronomy module: Sun, Moon and naked-eye planets.
+ * Looking south: East on the left (negative), West on the right (positive), azimuth beyond ±90° is possible.
  */
 
 const BODIES = [
-    { name: 'Sun', label: 'Soleil', color: '#ffdd44', size: 18, nakedEye: true },
-    { name: 'Moon', label: 'Lune', color: '#e0e0e0', size: 14, nakedEye: true },
-    { name: 'Mercury', label: 'Mercure', color: '#b0b0b0', size: 8, nakedEye: true },
-    { name: 'Venus', label: 'Vénus', color: '#f5e6c8', size: 10, nakedEye: true },
-    { name: 'Mars', label: 'Mars', color: '#ff6b4a', size: 9, nakedEye: true },
-    { name: 'Jupiter', label: 'Jupiter', color: '#e8c48a', size: 12, nakedEye: true },
-    { name: 'Saturn', label: 'Saturne', color: '#f0d090', size: 11, nakedEye: true },
+    { name: 'Sun', key: 'astronomy.sun', color: '#ffdd44', size: 18, nakedEye: true },
+    { name: 'Moon', key: 'astronomy.moon', color: '#e0e0e0', size: 14, nakedEye: true },
+    { name: 'Mercury', key: 'astronomy.mercury', color: '#b0b0b0', size: 8, nakedEye: true },
+    { name: 'Venus', key: 'astronomy.venus', color: '#f5e6c8', size: 10, nakedEye: true },
+    { name: 'Mars', key: 'astronomy.mars', color: '#ff6b4a', size: 9, nakedEye: true },
+    { name: 'Jupiter', key: 'astronomy.jupiter', color: '#e8c48a', size: 12, nakedEye: true },
+    { name: 'Saturn', key: 'astronomy.saturn', color: '#f0d090', size: 11, nakedEye: true },
 ];
 
-const AZIMUTH_LIMIT = 120; // degrés depuis le Sud, au-delà de ±90° pour l'été
+const AZIMUTH_LIMIT = 120; // degrees from the South, beyond ±90° so that summer sunrises and sunsets fit
+
+const escapeHtml = (text) => String(text).replace(/[&<>"']/g, (c) => (
+    { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]
+));
 
 class AstronomyManager {
     constructor(config = {}) {
@@ -23,6 +29,10 @@ class AstronomyManager {
             0
         );
         this.currentDate = this.parseDate(config.currentDate);
+    }
+
+    labelOf(body) {
+        return t(body.key);
     }
 
     parseDate(value) {
@@ -45,7 +55,7 @@ class AstronomyManager {
         this.refreshAll();
     }
 
-    // ── Sélecteur de date ────────────────────────────────────────────────
+    // ── Date picker ──────────────────────────────────────────────────────
 
     setupDatePicker() {
         const label = document.getElementById('currentDateLabel');
@@ -68,23 +78,23 @@ class AstronomyManager {
         });
     }
 
-    // ── Localisation ─────────────────────────────────────────────────────
+    // ── Location ─────────────────────────────────────────────────────────
 
     setupLocationForm() {
         const btnGeo = document.getElementById('btnGeo');
         btnGeo.addEventListener('click', () => this.handleGeolocation());
-        // Le formulaire lat/lng/nom se soumet nativement vers /astronomy/save.
+        // The lat/lng/name form is submitted natively to /astronomy/save.
     }
 
     handleGeolocation() {
         if (!navigator.geolocation) {
-            this.setStatus('Géolocalisation non supportée.');
+            this.setStatus(t('astronomy.geolocation_not_supported'));
             return;
         }
-        this.setStatus('Recherche de la position…');
+        this.setStatus(t('astronomy.searching_position'));
         navigator.geolocation.getCurrentPosition(
             (pos) => this.onGeolocationSuccess(pos),
-            () => this.setStatus('Impossible d’obtenir la position.'),
+            () => this.setStatus(t('astronomy.position_unavailable')),
             { enableHighAccuracy: true, timeout: 10000 }
         );
     }
@@ -92,7 +102,7 @@ class AstronomyManager {
     onGeolocationSuccess(pos) {
         document.getElementById('lat').value = pos.coords.latitude.toFixed(5);
         document.getElementById('lng').value = pos.coords.longitude.toFixed(5);
-        document.getElementById('locName').value = 'Ma position';
+        document.getElementById('locName').value = t('astronomy.my_position');
         document.getElementById('locationForm').requestSubmit();
     }
 
@@ -101,7 +111,7 @@ class AstronomyManager {
         if (el) el.textContent = msg;
     }
 
-    // ── Curseur d'heure ──────────────────────────────────────────────────
+    // ── Time slider ──────────────────────────────────────────────────────
 
     setupTimeSlider() {
         const slider = document.getElementById('timeSlider');
@@ -133,7 +143,7 @@ class AstronomyManager {
         return d;
     }
 
-    // ── Calculs Astronomy Engine ─────────────────────────────────────────
+    // ── Astronomy Engine calculations ────────────────────────────────────
 
     getEquatorial(bodyName, date) {
         return Astronomy.Equator(bodyName, date, this.observer, true, true);
@@ -145,9 +155,9 @@ class AstronomyManager {
     }
 
     /**
-     * Azimut astronomique → azimut « regard Sud »
-     * Astronomy Engine : 0 = Nord, 90 = Est, 180 = Sud, 270 = Ouest
-     * Nous voulons : 0 = Sud, positif = Ouest, négatif = Est
+     * Astronomical azimuth → "looking south" azimuth
+     * Astronomy Engine: 0 = North, 90 = East, 180 = South, 270 = West
+     * We want: 0 = South, positive = West, negative = East
      */
     toSouthAzimuth(azFromNorth) {
         let az = azFromNorth - 180;
@@ -172,7 +182,7 @@ class AstronomyManager {
         return date.toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' });
     }
 
-    // ── Tableau lever / coucher ──────────────────────────────────────────
+    // ── Rise and set table ───────────────────────────────────────────────
 
     refreshRiseSetTable() {
         const tbody = document.querySelector('#riseSetTable tbody');
@@ -190,7 +200,7 @@ class AstronomyManager {
             tr.innerHTML = `
                 <td>
                     <span class="badge me-1" style="background:${body.color}; width:12px; height:12px; display:inline-block;"></span>
-                    ${body.label}
+                    ${escapeHtml(this.labelOf(body))}
                 </td>
                 <td>${this.formatTime(rise)}</td>
                 <td>${this.formatTime(set)}</td>
@@ -200,7 +210,7 @@ class AstronomyManager {
         }
     }
 
-    // ── Ciel animé ───────────────────────────────────────────────────────
+    // ── Animated sky ─────────────────────────────────────────────────────
 
     updateSky(totalMinutes) {
         const container = document.getElementById('skyObjects');
@@ -243,13 +253,15 @@ class AstronomyManager {
                 font-size: 9px;
                 color: #111;
             `;
-            el.title = `${body.label}\nAlt: ${alt.toFixed(1)}°\nAz (Sud): ${az.toFixed(1)}°`;
-            el.textContent = body.label[0];
+            const label = this.labelOf(body);
+            el.title = `${label}\n${t('astronomy.altitude')}: ${alt.toFixed(1)}°\n`
+                + `${t('astronomy.azimuth')} (${t('astronomy.south')}): ${az.toFixed(1)}°`;
+            el.textContent = label[0];
             container.appendChild(el);
         }
     }
 
-    // ── Détails planètes ─────────────────────────────────────────────────
+    // ── Planet details ───────────────────────────────────────────────────
 
     updatePlanetDetails(totalMinutes) {
         const tbody = document.querySelector('#planetDetailsTable tbody');
@@ -280,7 +292,7 @@ class AstronomyManager {
             tr.innerHTML = `
                 <td>
                     <span class="badge me-1" style="background:${body.color}; width:10px; height:10px; display:inline-block;"></span>
-                    ${body.label}
+                    ${escapeHtml(this.labelOf(body))}
                 </td>
                 <td>${hor.altitude.toFixed(1)}°</td>
                 <td>${az.toFixed(1)}°</td>
@@ -291,7 +303,7 @@ class AstronomyManager {
         }
     }
 
-    // ── Refresh global ───────────────────────────────────────────────────
+    // ── Global refresh ───────────────────────────────────────────────────
 
     refreshAll() {
         const slider = document.getElementById('timeSlider');

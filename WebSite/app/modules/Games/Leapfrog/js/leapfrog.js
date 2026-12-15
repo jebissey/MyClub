@@ -1,3 +1,4 @@
+import { t } from "/app/modules/Common/js/i18n.js";
 import ApiClient from '../../../Common/js/ApiClient.js';
 
 const api = new ApiClient();
@@ -5,7 +6,6 @@ const api = new ApiClient();
 const leanSheepImage = '/app/images/leanSheep.png';
 const fatSheepImage = '/app/images/fatSheep.png';
 
-const i18n = window.leapfrogI18n ?? {};
 const container = document.getElementById('sheep-container');
 const counterElement = document.querySelector('#gameboard-container h2');
 const sessionId = window.sessionId ?? 'no-session';
@@ -23,9 +23,9 @@ container.innerHTML = `
     ${Array.from({ length: 7 }).map((_, i) => `
       <div class="col sheep-col ${i < 3 ? 'bergerie' : i > 3 ? 'pre' : 'separation'}" data-index="${i}">
         ${i < 3
-            ? `<img src="${leanSheepImage}" alt="${escapeHtml(i18n.leanSheep)}" class="sheep" data-type="lean" style="cursor: pointer;">`
+            ? `<img src="${leanSheepImage}" alt="${escapeHtml(t('leapfrog.lean_sheep'))}" class="sheep" data-type="lean" style="cursor: pointer;">`
             : i > 3
-                ? `<img src="${fatSheepImage}" alt="${escapeHtml(i18n.fatSheep)}" class="sheep" data-type="fat" style="cursor: pointer;">`
+                ? `<img src="${fatSheepImage}" alt="${escapeHtml(t('leapfrog.fat_sheep'))}" class="sheep" data-type="fat" style="cursor: pointer;">`
                 : ''
         }
       </div>
@@ -109,7 +109,7 @@ function isGameOver() {
 
 function updateCounter() {
     moves++;
-    counterElement.textContent = (moves > 1 ? i18n.movesOther : i18n.movesOne)
+    counterElement.textContent = (moves > 1 ? t('leapfrog.moves_other') : t('leapfrog.moves_one'))
         .replace('{count}', String(moves));
 }
 
@@ -129,8 +129,8 @@ function showRestartButton(result) {
     div.className = 'text-center mt-3';
 
     div.innerHTML = `
-        <h3>${result === 'won' ? '🎉 ' + escapeHtml(i18n.won) : '❌ ' + escapeHtml(i18n.lost)}</h3>
-        <button class="btn btn-primary mt-2" onclick="location.reload()">${escapeHtml(i18n.replay)}</button>
+        <h3>${result === 'won' ? '🎉 ' + escapeHtml(t('leapfrog.won')) : '❌ ' + escapeHtml(t('leapfrog.lost'))}</h3>
+        <button class="btn btn-primary mt-2" onclick="location.reload()">${escapeHtml(t('leapfrog.replay'))}</button>
     `;
     document.getElementById('gameboard-container').appendChild(div);
     log(`Game over: ${result} after ${moves} moves`);

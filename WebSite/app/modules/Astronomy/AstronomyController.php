@@ -22,6 +22,11 @@ final class AstronomyController extends AbstractController
         parent::__construct($application);
     }
 
+    public function showHelp(): void
+    {
+        $this->renderContextualHelp(fn($u) => $u->isAnybody(), __FILE__, __LINE__);
+    }
+
     public function show(): void
     {
         if (!$this->userIsAllowedAndMethodIsGood('GET', fn($u) => $u->isAnybody(), __FILE__, __LINE__)) {
@@ -35,61 +40,6 @@ final class AstronomyController extends AbstractController
         $currentDate = $this->parseDateOrToday(is_string($dateParam) ? $dateParam : null);
 
         $location = $this->getLocationFromCookieOrDefault();
-        $i18n = [
-            'title' => ($this->t)('astronomy.title'),
-
-            'location' => ($this->t)('astronomy.location'),
-            'name' => ($this->t)('astronomy.name'),
-            'cityPlaceholder' => ($this->t)('astronomy.city_placeholder'),
-            'latitude' => ($this->t)('astronomy.latitude'),
-            'longitude' => ($this->t)('astronomy.longitude'),
-            'save' => ($this->t)('astronomy.save'),
-            'useGeolocation' => ($this->t)('astronomy.use_geolocation'),
-
-            'sunrise' => ($this->t)('astronomy.sunrise'),
-            'sunset' => ($this->t)('astronomy.sunset'),
-            'moonrise' => ($this->t)('astronomy.moonrise'),
-            'moonset' => ($this->t)('astronomy.moonset'),
-
-            'planet' => ($this->t)('astronomy.planet'),
-            'body' => ($this->t)('astronomy.body'),
-            'sun' => ($this->t)('astronomy.sun'),
-            'moon' => ($this->t)('astronomy.moon'),
-            'mercury' => ($this->t)('astronomy.mercury'),
-            'venus' => ($this->t)('astronomy.venus'),
-            'mars' => ($this->t)('astronomy.mars'),
-            'jupiter' => ($this->t)('astronomy.jupiter'),
-            'saturn' => ($this->t)('astronomy.saturn'),
-
-            'rise' => ($this->t)('astronomy.rise'),
-            'set' => ($this->t)('astronomy.set'),
-            'visible' => ($this->t)('astronomy.visible'),
-
-            'altitude' => ($this->t)('astronomy.altitude'),
-            'azimuth' => ($this->t)('astronomy.azimuth'),
-            'time' => ($this->t)('astronomy.time'),
-            'south' => ($this->t)('astronomy.south'),
-            'east' => ($this->t)('astronomy.east'),
-            'west' => ($this->t)('astronomy.west'),
-            'horizon' => ($this->t)('astronomy.horizon'),
-
-            'nakedEye' => ($this->t)('astronomy.naked_eye'),
-            'magnitude' => ($this->t)('astronomy.magnitude'),
-            'illumination' => ($this->t)('astronomy.illumination'),
-
-            'riseSetTitle' => ($this->t)('astronomy.rise_set_title'),
-            'skyPosition' => ($this->t)('astronomy.sky_position'),
-            'azimuthDescription' => ($this->t)('astronomy.azimuth_description'),
-
-            'locationSaved' => ($this->t)('astronomy.location_saved'),
-            'geolocationNotSupported' => ($this->t)('astronomy.geolocation_not_supported'),
-            'searchingPosition' => ($this->t)('astronomy.searching_position'),
-            'positionSaved' => ($this->t)('astronomy.position_saved'),
-            'positionUnavailable' => ($this->t)('astronomy.position_unavailable'),
-            'myPosition' => ($this->t)('astronomy.my_position'),
-            'invalidCoordinates' => ($this->t)('astronomy.invalid_coordinates'),
-            'cookieSaveFailed' => ($this->t)('astronomy.cookie_save_failed'),
-        ];
         $viewModel = new AstronomyViewModel(
             latitude: $location['lat'],
             longitude: $location['lng'],
@@ -97,7 +47,6 @@ final class AstronomyController extends AbstractController
             locationSaved: $locationSaved,
             currentDate: $currentDate->format('Y-m-d'),
             navItems: $this->getNavItems($this->application->getConnectedUser()->person?->email),
-            i18n: $i18n,
             layoutParams: $this->getAllParams([
                 'page' => $this->application->getConnectedUser()->getPage(),
             ]),
@@ -153,7 +102,7 @@ final class AstronomyController extends AbstractController
                         'expires'  => time() + self::COOKIE_TTL,
                         'path'     => '/',
                         'secure'   => true,
-                        'httponly' => false, // accessible en JS pour la géolocalisation
+                        'httponly' => false, // readable by JavaScript
                         'samesite' => 'Lax',
                     ]
                 );

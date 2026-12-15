@@ -28,6 +28,8 @@ final class Astronomy implements RouteInterface
         $astronomyController = fn() => $this->controllerFactory->make(AstronomyController::class);
 
         $this->routes[] = new Route('GET  /astronomy', $astronomyController, 'show');
+        $this->routes[] = new Route('GET  /astronomy/help', $astronomyController, 'showHelp');
+
         $this->routes[] = new Route('POST /astronomy/save', $astronomyController, 'saveLocation');
 
         return $this->routes;

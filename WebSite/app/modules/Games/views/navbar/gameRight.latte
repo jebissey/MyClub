@@ -1,9 +1,5 @@
                   <div class="d-flex align-items-center gap-3 ms-auto">
-                    <a href="/help"
-                      data-bs-toggle="tooltip"
-                      title="{='contextual_help'|translate}">
-                      <i class="bi bi-question-circle-fill fs-2" style="color: {$navbarIconColor|noescape};"></i>
-                    </a>
+                    {include '../../../Common/views/navbar/_contextualHelp.latte'}
 
                     {if $isAdmin}
                       <a href="/admin"

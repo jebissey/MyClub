@@ -16,9 +16,9 @@ final class GameManagerController extends AbstractController
         parent::__construct($application);
     }
 
-    public function help(): void
+    public function gamesHelp(): void
     {
-        $this->renderHelp('Help_Game', fn($u) => $u->isAnybody(), __FILE__, __LINE__);
+        $this->renderContextualHelp(fn($u) => $u->isAnybody(), __FILE__, __LINE__);
     }
 
     public function games(): void

@@ -67,6 +67,8 @@ abstract readonly class LayoutViewModel
         public ?string $btnPlusUrl = null,
         // Sidebar entries; layouts such as home.latte read it, so it must exist on every page
         public array $sidebarMenu = [],
+        // True when the page has its own help (<path>/help): the "?" icon of the navbar leads to it instead of /help
+        public bool $contextualHelp = false,
     ) {
     }
 

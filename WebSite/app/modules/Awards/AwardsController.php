@@ -82,4 +82,9 @@ final class AwardsController extends AbstractController
             $this->redirect('/awards?success=true');
         }
     }
+
+    public function seeAwardsHelp(): void
+    {
+        $this->renderContextualHelp(fn($u) => $u->isHomeDesigner(), __FILE__, __LINE__);
+    }
 }

@@ -28,6 +28,8 @@ final class Solfege implements RouteInterface
         $solfegeController = fn() => $this->controllerFactory->make(SolfegeController::class);
 
         $this->routes[] = new Route('GET  /game/solfege/learn', $solfegeController, 'learn');
+        $this->routes[] = new Route('GET  /game/solfege/learn/help', $solfegeController, 'learnHelp');
+
         $this->routes[] = new Route('POST /game/solfege/save-score', $solfegeController, 'saveScore');
 
         return $this->routes;

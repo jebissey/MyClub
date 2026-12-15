@@ -28,6 +28,8 @@ final class Award implements RouteInterface
         $awardsController = fn() => $this->controllerFactory->make(AwardsController::class);
 
         $this->routes[] = new Route('GET  /awards', $awardsController, 'seeAwards');
+        $this->routes[] = new Route('GET  /awards/help', $awardsController, 'seeAwardsHelp');
+
         $this->routes[] = new Route('POST /award', $awardsController, 'setAward');
 
         return $this->routes;

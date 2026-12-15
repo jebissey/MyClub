@@ -100,4 +100,9 @@ final class MakeTheTargetController extends TableController
 
         $this->views->render('Games/views/statistics.latte', $viewModel);
     }
+
+    public function statisticsHelp(): void
+    {
+        $this->renderContextualHelp(fn($u) => $u->isAnybody(), __FILE__, __LINE__);
+    }
 }
