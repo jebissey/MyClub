@@ -1,4 +1,5 @@
 import { KaraokeApp } from './app/KaraokeApp.js';
+import { t } from '/app/modules/Common/js/i18n.js';
 
 let app;
 
@@ -14,7 +15,7 @@ function initApp() {
         window.karaokeApp = app;
     } catch (error) {
         console.error('Karaoke startup failed:', error);
-        alert(window.karaokeI18n.startError);
+        alert(t('karaoke.js.start_error'));
     }
 }
 

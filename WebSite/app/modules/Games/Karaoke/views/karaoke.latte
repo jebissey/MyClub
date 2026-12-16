@@ -189,7 +189,7 @@
                 </div>
             </div>
             <div id="syncControls" style="display: none;">
-                <div id="connectedClients" class="text-right">{='karaoke.clients_connected'|translate|replace:'{count}','0'}</div>
+                <div id="connectedClients" class="text-right">{='karaoke.clients_connected_one'|translate|replace:'{count}','0'}</div>
                 <div>
                     <button id="launchForAllBtn" class="btn btn-success btn-sm" style="display: none;">
                         {='karaoke.launch_for_all'|translate}
@@ -204,7 +204,27 @@
 {/block}
 
 {block scripts}
-    <script>window.karaokeI18n = {$i18n};</script>
+    <script>
+        window.i18n ??= {};
+        window.i18n['karaoke.js.start_error'] = {='karaoke.js.start_error'|translate};
+        window.i18n['karaoke.js.load_failed'] = {='karaoke.js.load_failed'|translate};
+        window.i18n['karaoke.js.unknown_error'] = {='karaoke.js.unknown_error'|translate};
+        window.i18n['karaoke.js.error_prefix'] = {='karaoke.js.error_prefix'|translate};
+        window.i18n['karaoke.js.click_to_play'] = {='karaoke.js.click_to_play'|translate};
+        window.i18n['karaoke.js.sync_activation_failed'] = {='karaoke.js.sync_activation_failed'|translate};
+        window.i18n['karaoke.js.countdown_failed'] = {='karaoke.js.countdown_failed'|translate};
+        window.i18n['karaoke.play'] = {='karaoke.play'|translate};
+        window.i18n['karaoke.pause'] = {='karaoke.pause'|translate};
+        window.i18n['karaoke.aria.play'] = {='karaoke.aria.play'|translate};
+        window.i18n['karaoke.aria.pause'] = {='karaoke.aria.pause'|translate};
+        window.i18n['karaoke.clients_connected_one'] = {='karaoke.clients_connected_one'|translate};
+        window.i18n['karaoke.clients_connected_other'] = {='karaoke.clients_connected_other'|translate};
+        window.i18n['karaoke.waiting_for_host'] = {='karaoke.waiting_for_host'|translate};
+        window.i18n['karaoke.launch_for_all'] = {='karaoke.launch_for_all'|translate};
+        window.i18n['karaoke.stop_for_all'] = {='karaoke.stop_for_all'|translate};
+        window.i18n['karaoke.aria.launch_for_all'] = {='karaoke.aria.launch_for_all'|translate};
+        window.i18n['karaoke.aria.stop_for_all'] = {='karaoke.aria.stop_for_all'|translate};
+    </script>
     <script>window.lyricsData = {$lines};</script>
     <script>window.sessionId = {$sessionId};</script>
     <script src="https://cdn.jsdelivr.net/npm/javascript-state-machine@3.1.0/dist/state-machine.min.js"></script>

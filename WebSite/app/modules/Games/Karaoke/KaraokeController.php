@@ -13,32 +13,6 @@ final class KaraokeController extends AbstractController
 {
     private const MEDIA_PATH = __DIR__ . '/../../../../data/media/karaoke/';
 
-    /**
-     * Key used by the JavaScript => translation key.
-     *
-     * @var array<string, string>
-     */
-    private const I18N_KEYS = [
-        'startError'           => 'karaoke.js.start_error',
-        'loadFailed'           => 'karaoke.js.load_failed',
-        'unknownError'         => 'karaoke.js.unknown_error',
-        'errorPrefix'          => 'karaoke.js.error_prefix',
-        'clickToPlay'          => 'karaoke.js.click_to_play',
-        'syncActivationFailed' => 'karaoke.js.sync_activation_failed',
-        'countdownFailed'      => 'karaoke.js.countdown_failed',
-        'play'                 => 'karaoke.play',
-        'pause'                => 'karaoke.pause',
-        'ariaPlay'             => 'karaoke.aria.play',
-        'ariaPause'            => 'karaoke.aria.pause',
-        'clientsOne'           => 'karaoke.clients_connected_one',
-        'clientsOther'         => 'karaoke.clients_connected_other',
-        'waitingForHost'       => 'karaoke.waiting_for_host',
-        'launchForAll'         => 'karaoke.launch_for_all',
-        'stopForAll'           => 'karaoke.stop_for_all',
-        'ariaLaunchForAll'     => 'karaoke.aria.launch_for_all',
-        'ariaStopForAll'       => 'karaoke.aria.stop_for_all',
-    ];
-
     public function __construct(Application $application)
     {
         parent::__construct($application);
@@ -61,14 +35,19 @@ final class KaraokeController extends AbstractController
                 lines: $parser->getLines(),
                 audioFile: "/game/karaoke/files/{$song}",
                 sessionId: session_id() ?: '',
-                i18n: array_map(fn(string $key): string => $this->translate($key), self::I18N_KEYS),
                 layoutParams: $this->getAllParams(['page' => $connectedUser->getPage()]),
             );
 
             $this->views->render('Games/Karaoke/views/karaoke.latte', $viewModel);
         } catch (LyricsParserException $e) {
-            $this->renderInfo($this->translate($e->getMessage()), 10000);
+            $this->renderInfo(($this->t)($e->getMessage()), 10000);
         }
+    }
+
+    public function playHelp(): void
+    {
+        // One help for all the songs: its key is not deduced from the address, which contains the name of the song
+        $this->renderHelp('Help_/game/karaoke', fn($u) => $u->isAnybody(), __FILE__, __LINE__);
     }
 
     public function files(string $name): void

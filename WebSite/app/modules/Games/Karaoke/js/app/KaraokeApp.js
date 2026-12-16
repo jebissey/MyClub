@@ -4,12 +4,12 @@ import { PlaybackScheduler } from '../sync/PlaybackScheduler.js';
 import { AudioController } from '../audio/AudioController.js';
 import { LyricsRenderer } from '../lyrics/LyricsRenderer.js';
 import { UIController } from '../ui/UIController.js';
+import { t } from '/app/modules/Common/js/i18n.js';
 
 export class KaraokeApp {
     constructor() {
         this.songId = window.location.pathname.split('/').pop();
         this.clientId = window.sessionId ?? 'no-session';
-        this.i18n = window.karaokeI18n ?? {};
         this.elements = this.getDOMElements();
 
         this.validateDOMElements();
@@ -34,11 +34,11 @@ export class KaraokeApp {
             onPause: () => this.ui.updatePlayButton(false),
             onEnded: () => this.handlePlaybackEnded(),
             onError: (err) => this.showError(err),
-            onInteractionRequired: () => this.showError(this.i18n.clickToPlay)
+            onInteractionRequired: () => this.showError(t('karaoke.js.click_to_play'))
         });
 
         this.lyrics = new LyricsRenderer(this.elements.lyricsDisplay, window.lyricsData || []);
-        this.ui = new UIController(this.elements, this.i18n);
+        this.ui = new UIController(this.elements);
 
         this.sync = new SyncManager(this.api, {
             onActivated: (data) => this.onSyncActivated(data),
@@ -130,7 +130,7 @@ export class KaraokeApp {
             await this.checkForActiveSync();
         } catch (error) {
             console.error('Init failed:', error);
-            this.showError(this.i18n.loadFailed);
+            this.showError(t('karaoke.js.load_failed'));
         }
     }
 
@@ -229,7 +229,7 @@ export class KaraokeApp {
             // Enable sync mode on the server
             const result = await this.sync.activate();
             if (!result.success) {
-                throw new Error(result.error || this.i18n.syncActivationFailed);
+                throw new Error(result.error || t('karaoke.js.sync_activation_failed'));
             }
 
             // Stop solo playback if running
@@ -286,7 +286,7 @@ export class KaraokeApp {
             // Ask the server to initiate the countdown
             const result = await this.sync.initiateCountdown();
             if (!result.success) {
-                throw new Error(this.i18n.countdownFailed);
+                throw new Error(t('karaoke.js.countdown_failed'));
             }
 
             // Move to syncSession
@@ -430,7 +430,7 @@ export class KaraokeApp {
     }
 
     showError(error) {
-        const message = error?.message || error || this.i18n.unknownError;
+        const message = error?.message || error || t('karaoke.js.unknown_error');
         console.error('App error:', message);
         this.ui.showError(message);
     }
