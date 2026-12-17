@@ -28,6 +28,7 @@ final class UserVolunteerHours implements RouteInterface
         $userVolunteerHoursController = fn() => $this->controllerFactory->make(UserVolunteerHoursController::class);
 
         $this->routes[] = new Route('GET /user/volunteerHours', $userVolunteerHoursController, 'index');
+        $this->routes[] = new Route('GET  /user/volunteerHours/export', $userVolunteerHoursController, 'export');
 
         return $this->routes;
     }

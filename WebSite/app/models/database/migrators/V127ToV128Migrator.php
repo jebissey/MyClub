@@ -568,6 +568,35 @@ INSERT OR REPLACE INTO Languages (Name, en_US, fr_FR, pl_PL) VALUES
     </div>
   </div>
 </div>');
+
+-- Export of the volunteer hours of the connected member (ODS)
+INSERT OR REPLACE INTO Languages (Name, en_US, fr_FR, pl_PL) VALUES
+('volunteer_hours.export',
+    'Export (ODS)', 'Exporter (ODS)', 'Eksportuj (ODS)'),
+('volunteer_hours.export.sheet_name',
+    'Volunteer hours', 'Heures de bénévolat', 'Godziny wolontariatu'),
+('volunteer_hours.export.default_file_name',
+    'volunteer-hours', 'heures-benevolat', 'godziny-wolontariatu'),
+('volunteer_hours.export.column.date',
+    'Date', 'Date', 'Data'),
+('volunteer_hours.export.column.event',
+    'Event', 'Événement', 'Wydarzenie'),
+('volunteer_hours.export.column.location',
+    'Location', 'Lieu', 'Miejsce'),
+('volunteer_hours.export.column.hours',
+    'Hours', 'Durée (heures)', 'Godziny'),
+('designer.routes.help.UserVolunteerHoursController.export',
+    'Downloads the volunteer hours of the connected member as an ODS file.',
+    'Télécharge les heures de bénévolat du membre connecté dans un fichier ODS.',
+    'Pobiera godziny wolontariatu zalogowanego członka w pliku ODS.');
+
+INSERT OR REPLACE INTO Languages (Name, en_US, fr_FR, pl_PL) VALUES
+('volunteer_hours.export.column.km',
+    'Km', 'Km', 'Km'),
+('volunteer_hours.export.fill_in',
+    'fill in these cells', 'compléter ces cellules', 'uzupełnij te komórki'),
+('volunteer_hours.export.rates',
+    'Hourly rate / refund per km', 'Prix horaire / remboursement par km', 'Stawka godzinowa / zwrot za km');
 SQL);
 
         return 128;

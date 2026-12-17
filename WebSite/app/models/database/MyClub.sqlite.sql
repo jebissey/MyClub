@@ -29324,7 +29324,18 @@ Jeśli konto istnieje, ale jest wyłączone, możesz je po prostu
       <ul class="mb-0"><li><a href="/routes/help/KaraokeController::play">Strona karaoke (/game/karaoke/…)</a></li></ul>
     </div>
   </div>
-</div>');
+</div>'),
+ (2744,'volunteer_hours.export','Export (ODS)','Exporter (ODS)','Eksportuj (ODS)'),
+ (2745,'volunteer_hours.export.sheet_name','Volunteer hours','Heures de bénévolat','Godziny wolontariatu'),
+ (2746,'volunteer_hours.export.default_file_name','volunteer-hours','heures-benevolat','godziny-wolontariatu'),
+ (2747,'volunteer_hours.export.column.date','Date','Date','Data'),
+ (2748,'volunteer_hours.export.column.event','Event','Événement','Wydarzenie'),
+ (2749,'volunteer_hours.export.column.location','Location','Lieu','Miejsce'),
+ (2750,'volunteer_hours.export.column.hours','Hours','Durée (heures)','Godziny'),
+ (2751,'designer.routes.help.UserVolunteerHoursController.export','Downloads the volunteer hours of the connected member as an ODS file.','Télécharge les heures de bénévolat du membre connecté dans un fichier ODS.','Pobiera godziny wolontariatu zalogowanego członka w pliku ODS.'),
+ (2752,'volunteer_hours.export.column.km','Km','Km','Km'),
+ (2753,'volunteer_hours.export.fill_in','fill in these cells','compléter ces cellules','uzupełnij te komórki'),
+ (2754,'volunteer_hours.export.rates','Hourly rate / refund per km','Prix horaire / remboursement par km','Stawka godzinowa / zwrot za km');
 INSERT INTO "Member" VALUES (1,'e427c26faca947919b18b797bc143a35100e4de48c34b70b26202d3a7d8e51f7',NULL,NULL,'no',NULL,NULL,NULL,0,0,NULL,'2025-01-01',0,NULL,NULL,NULL,NULL,NULL,0,0,'',NULL,NULL,'{}');
 INSERT INTO "MemberGroup" VALUES (1,1,1);
 INSERT INTO "Metadata" VALUES (1,'MyClub',128,0,NULL,10,36,6,1000000,NULL,0,NULL,NULL);

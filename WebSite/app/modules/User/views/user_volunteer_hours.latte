@@ -15,6 +15,13 @@
         <div class="col-auto align-self-end">
             <button type="submit" class="btn btn-primary">{='user_volunteer_hours.filter'|translate}</button>
         </div>
+
+        <div class="col-auto align-self-end ms-auto">
+            <button type="submit" formaction="/user/volunteerHours/export" class="btn btn-outline-secondary">
+                {$exportLabel}
+            </button>
+        </div>
+
     </form>
 
     {if count($rows) === 0}

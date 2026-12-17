@@ -45,7 +45,7 @@ final class OdsWriter
             $files['settings.xml'] = self::settings($sheetName);
         }
 
-        return self::zip($files);
+        return OdsArchive::zip($files);
     }
 
     private static function manifest(bool $withSettings): string
@@ -63,7 +63,7 @@ final class OdsWriter
      */
     private static function settings(string $sheetName): string
     {
-        $name = self::esc($sheetName);
+        $name = OdsArchive::escape($sheetName);
         $items = [
             ['HorizontalSplitMode', 'short', '0'],
             ['VerticalSplitMode', 'short', '2'],      // 2 = volet figé
@@ -104,56 +104,7 @@ final class OdsWriter
             . '</office:document-settings>';
     }
 
-    /**
-     * Archive ZIP minimale, sans compression (méthode « stored »), sans dépendance à ext-zip.
-     *
-     * @param array<string, string> $files nom de l'entrée => contenu
-     */
-    private static function zip(array $files): string
-    {
-        $now = getdate();
-        $dosTime = ($now['hours'] << 11) | ($now['minutes'] << 5) | intdiv($now['seconds'], 2);
-        $dosDate = (max(0, $now['year'] - 1980) << 9) | ($now['mon'] << 5) | $now['mday'];
 
-        $local = '';
-        $central = '';
-        $count = 0;
-        foreach ($files as $name => $data) {
-            $name = (string)$name;
-            $crc = crc32($data);
-            $size = strlen($data);
-            $nameLength = strlen($name);
-            $offset = strlen($local);
-
-            $local .= pack('VvvvvvVVVvv', 0x04034b50, 20, 0, 0, $dosTime, $dosDate, $crc, $size, $size, $nameLength, 0)
-                . $name . $data;
-            $central .= pack(
-                'VvvvvvvVVVvvvvvVV',
-                0x02014b50,
-                20,
-                20,
-                0,
-                0,
-                $dosTime,
-                $dosDate,
-                $crc,
-                $size,
-                $size,
-                $nameLength,
-                0,
-                0,
-                0,
-                0,
-                0,
-                $offset
-            ) . $name;
-            $count++;
-        }
-
-        $end = pack('VvvvvVVv', 0x06054b50, 0, 0, $count, $count, strlen($central), strlen($local), 0);
-
-        return $local . $central . $end;
-    }
 
     /**
      * @param list<string> $header
@@ -214,13 +165,13 @@ final class OdsWriter
             . '<table:content-validation table:name="valCheck"'
             . ' table:condition="of:cell-content-is-in-list(&quot;' . self::CHECKED . '&quot;;&quot;' . self::UNCHECKED . '&quot;)"'
             . ' table:allow-empty-cell="false" table:display-list="unsorted"'
-            . ' table:base-cell-address="' . self::esc($quotedSheet) . '.A1">'
+            . ' table:base-cell-address="' . OdsArchive::escape($quotedSheet) . '.A1">'
             . '<table:error-message table:message-type="stop" table:display="true">'
             . '<text:p>' . self::CHECKED . ' / ' . self::UNCHECKED . '</text:p>'
             . '</table:error-message>'
             . '</table:content-validation>'
             . '</table:content-validations>'
-            . '<table:table table:name="' . self::esc($sheetName) . '">'
+            . '<table:table table:name="' . OdsArchive::escape($sheetName) . '">'
             . $columns;
 
         $xml .= '<table:table-row>';
@@ -243,7 +194,7 @@ final class OdsWriter
             $range = $quotedSheet . '.A1:' . $quotedSheet . '.' . self::columnLetter($columnCount) . (count($rows) + 1);
             $xml .= '<table:database-ranges>'
                 . '<table:database-range table:name="__Anonymous_Sheet_DB__0"'
-                . ' table:target-range-address="' . self::esc($range) . '"'
+                . ' table:target-range-address="' . OdsArchive::escape($range) . '"'
                 . ' table:display-filter-buttons="true"/>'
                 . '</table:database-ranges>';
         }
@@ -312,7 +263,7 @@ final class OdsWriter
     {
         $styleAttr = $style === null ? '' : ' table:style-name="' . $style . '"';
         return '<table:table-cell' . $styleAttr . ' office:value-type="string"><text:p>'
-            . self::esc($text) . '</text:p></table:table-cell>';
+            . OdsArchive::escape($text) . '</text:p></table:table-cell>';
     }
 
     private static function columnLetter(int $number): string
@@ -324,12 +275,5 @@ final class OdsWriter
             $number = intdiv($number, 26);
         }
         return $letters;
-    }
-
-    private static function esc(string $text): string
-    {
-        // Retire les caractères interdits en XML 1.0, puis échappe
-        $clean = preg_replace('/[^\x{9}\x{A}\x{D}\x{20}-\x{D7FF}\x{E000}-\x{FFFD}\x{10000}-\x{10FFFF}]/u', '', $text) ?? '';
-        return htmlspecialchars($clean, ENT_XML1 | ENT_QUOTES, 'UTF-8');
     }
 }

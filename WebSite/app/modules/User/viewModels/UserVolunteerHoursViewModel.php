@@ -18,6 +18,7 @@ final readonly class UserVolunteerHoursViewModel extends LayoutViewModel
         public float $grandTotal,
         public string $fromDate,
         public string $toDate,
+        public string $exportLabel,
         array $layoutParams = []
     ) {
         $baseArgs = self::baseArgsFrom($layoutParams);
