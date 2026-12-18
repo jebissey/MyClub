@@ -125,8 +125,8 @@ document.addEventListener('DOMContentLoaded', function () {
                     return ascending ? aVal - bVal : bVal - aVal;
                 }
                 return ascending
-                    ? aVal.localeCompare(bVal, 'fr', { sensitivity: 'base' })
-                    : bVal.localeCompare(aVal, 'fr', { sensitivity: 'base' });
+                    ? aVal.localeCompare(bVal, undefined, { sensitivity: 'base' })
+                    : bVal.localeCompare(aVal, undefined, { sensitivity: 'base' });
             });
 
             const tbody = table.querySelector('tbody');

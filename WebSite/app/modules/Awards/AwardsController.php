@@ -27,9 +27,6 @@ final class AwardsController extends AbstractController
         $awardsDataHelper = new AwardsDataHelper($this->application);
         $counterNames = $awardsDataHelper->getCounterNames();
 
-        $i18n = $this->translations(['network_error', 'load_persons_error', 'name_required'], 'awards.js.');
-        $i18n['choose_person'] = $this->translate('awards.form.choose_person');
-
         $viewModel = new AwardsViewModel(
             counterNames: $counterNames,
             data: $awardsDataHelper->getData($counterNames),

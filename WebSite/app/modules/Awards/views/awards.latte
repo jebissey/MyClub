@@ -50,10 +50,10 @@
             <div class="modal-content">
                 <div class="modal-header">
                     <h5 class="modal-title" id="addCounterModalLabel">{='awards.add_counter'|translate}</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{='close'|translate}"></button>
                 </div>
                 <div class="modal-body">
-                  <form id="addCounterForm" method="post" action="/awards">
+                  <form id="addCounterForm" method="post" action="/award">
                     <div class="mb-3">
                         <label for="counterName" class="form-label">{='awards.form.counter_name'|translate}</label>
                         <select class="form-select" id="counterName" name="name" required>
