@@ -50,6 +50,32 @@ final class LatteConfigurator
             return strlen($text) > 150 ? substr($text, 0, 150) . '...' : $text;
         });
 
+        // Displays stored HTML (e.g. translation values) with every same-site link routed through the
+        // page-link modal (see pageLinkModal.js): the page then never offers a plain link that may answer 403.
+        $latte->addFilter('pageLinksToModal', function (mixed $html): string {
+            return preg_replace_callback(
+                '/<a\b([^>]*)>(.*?)<\/a>/is',
+                /** @param array<int, string> $match */
+                static function (array $match): string {
+                    if (preg_match('/\shref\s*=\s*(?:"([^"]*)"|\'([^\']*)\')/i', $match[1], $href) !== 1) {
+                        return $match[0];
+                    }
+
+                    $uri = html_entity_decode($href[1] !== '' ? $href[1] : ($href[2] ?? ''), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+                    if (!str_starts_with($uri, '/') || str_starts_with($uri, '//')) {
+                        return $match[0];   // external or relative link: not a same-site page link
+                    }
+
+                    return sprintf(
+                        '<a role="button" class="page-link-trigger link-primary" style="cursor: pointer;" data-uri="%s">%s</a>',
+                        htmlspecialchars($uri, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'),
+                        $match[2]
+                    );
+                },
+                To::str($html)
+            ) ?? '';
+        });
+
         $latte->addFilter('nl2br', function (mixed $string): string {
             return nl2br(
                 htmlspecialchars(To::str($string), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8')

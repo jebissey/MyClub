@@ -95,7 +95,7 @@ class TranslatorController {
     #bindRefCells() {
         document.querySelectorAll('.ref-value').forEach(cell => {
             cell.addEventListener('click', (e) => {
-                if (e.target.closest('.nav-tabs')) return;
+                if (e.target.closest('.nav-tabs, .page-link-trigger')) return;
 
                 const text = cell.dataset.raw ?? cell.innerHTML.trim();
                 if (!text) return;
@@ -159,10 +159,25 @@ class TranslatorController {
                             preview.innerHTML = DOMPurify.sanitize(textarea.value, {
                                 USE_PROFILES: { html: true }
                             });
+                            this.#routeLinksThroughModal(preview);
                         }
                     }
                 });
             });
+        });
+    }
+
+    /**
+     * Same-site links of the preview open the page-link modal (see pageLinkModal.js)
+     * instead of navigating, as they may be forbidden for the current user.
+     */
+    #routeLinksThroughModal(container) {
+        container.querySelectorAll('a[href^="/"]:not([href^="//"])').forEach(anchor => {
+            anchor.dataset.uri = anchor.getAttribute('href');
+            anchor.removeAttribute('href');
+            anchor.setAttribute('role', 'button');
+            anchor.classList.add('page-link-trigger', 'link-primary');
+            anchor.style.cursor = 'pointer';
         });
     }
 

@@ -115,7 +115,7 @@
                 <td>{$row->Name}</td>
 
                 <td class="text-muted ref-value" title="{='translator.table.copy_hint'|translate}" data-raw="{$row->ref_value}">
-                    {$row->ref_value|noescape}
+                    {$row->ref_value|pageLinksToModal|noescape}
                 </td>
 
                 <td class="translation-td">
@@ -134,18 +134,18 @@
                                 class="form-control form-control-sm translation-field"
                                 data-id="{$row->Id}"
                                 data-lang="{$targetLang}"
-                                data-original="{$row->target_value|noescape}"
-                            >{$row->target_value|noescape}</textarea>
+                                data-original="{$row->target_value}"
+                            >{$row->target_value}</textarea>
                         </div>
-                        <div data-content="preview" class="d-none small p-1">{$row->target_value|noescape}</div>
+                        <div data-content="preview" class="d-none small p-1">{$row->target_value|pageLinksToModal|noescape}</div>
                     </div>
                     {else}
                     <textarea
                         class="form-control form-control-sm translation-field"
                         data-id="{$row->Id}"
                         data-lang="{$targetLang}"
-                        data-original="{$row->target_value|noescape}"
-                    >{$row->target_value|noescape}</textarea>
+                        data-original="{$row->target_value}"
+                    >{$row->target_value}</textarea>
                     {/if}
                     <span class="translation-status small ms-1"></span>
                 </td>
@@ -160,6 +160,8 @@
 
 </div>
 
+{include '../../Common/views/partials/pageLinkModal.latte'}
+
 {/block}
 
 {block scripts}
@@ -170,5 +172,6 @@
         window.i18n['translator.js.error'] = {='translator.js.error'|translate};
     </script>
     <script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js"></script>
+    <script type="module" src="{='/app/modules/Common/js/pageLinkModal.js'|version}"></script>
     <script type="module" src="{='/app/modules/Translator/js/main.js'|version}"></script>
 {/block}

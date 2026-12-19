@@ -26,6 +26,7 @@ parameters:
             extractFirstElement: 'Closure(string): string'
             json: 'Closure(mixed): (string|false)'
             nl2br: 'Closure(mixed): string'
+            pageLinksToModal: 'Closure(mixed): string'
             urlencode: 'Closure(mixed): string'
             dayName: 'Closure(DateTimeInterface): string'
             readableDuration: 'Closure(mixed): string'
