@@ -320,6 +320,7 @@ CREATE TABLE IF NOT EXISTS "Member" (
 	"MyPublicDataInPresentationDirectory"	TEXT,
 	"LastPageView"	TEXT CHECK("LastPageView" IS NULL OR ("LastPageView" LIKE '____-__-__ __:__:__' AND datetime("LastPageView") IS NOT NULL)),
 	"CustomFields"	TEXT NOT NULL DEFAULT '{}',
+	"AcceptPrivateMessages"	INTEGER NOT NULL DEFAULT 0,
 	PRIMARY KEY("Id"),
 	FOREIGN KEY("Id") REFERENCES "Individual"("Id") ON DELETE CASCADE
 );
@@ -373,11 +374,13 @@ CREATE TABLE IF NOT EXISTS "Message" (
 	"ArticleId"	INTEGER,
 	"GroupId"	INTEGER,
 	"ImagePath"	TEXT,
+	"PrivateConversationId"	INTEGER,
 	PRIMARY KEY("Id"),
 	FOREIGN KEY("ArticleId") REFERENCES "Article"("Id"),
 	FOREIGN KEY("EventId") REFERENCES "Event"("Id"),
 	FOREIGN KEY("GroupId") REFERENCES "Group"("Id"),
-	FOREIGN KEY("PersonId") REFERENCES "Member"("Id")
+	FOREIGN KEY("PersonId") REFERENCES "Member"("Id"),
+	FOREIGN KEY("PrivateConversationId") REFERENCES "PrivateConversation"("Id") ON DELETE CASCADE
 );
 CREATE TABLE IF NOT EXISTS "Metadata" (
 	"Id"	INTEGER,
@@ -449,6 +452,17 @@ CREATE TABLE IF NOT EXISTS "ParticipantSupply" (
 	PRIMARY KEY("Id"),
 	FOREIGN KEY("IdNeed") REFERENCES "Need"("Id"),
 	FOREIGN KEY("IdParticipant") REFERENCES "Participant"("Id")
+);
+CREATE TABLE IF NOT EXISTS "PrivateConversation" (
+	"Id"	INTEGER,
+	"PersonIdA"	INTEGER NOT NULL,
+	"PersonIdB"	INTEGER NOT NULL,
+	"CreatedAt"	TEXT NOT NULL DEFAULT current_timestamp,
+	PRIMARY KEY("Id"),
+	UNIQUE("PersonIdA","PersonIdB"),
+	FOREIGN KEY("PersonIdA") REFERENCES "Member"("Id") ON DELETE CASCADE,
+	FOREIGN KEY("PersonIdB") REFERENCES "Member"("Id") ON DELETE CASCADE,
+	CHECK("PersonIdA" < "PersonIdB")
 );
 CREATE TABLE IF NOT EXISTS "PushSubscription" (
 	"Id"	INTEGER,
@@ -29483,10 +29497,14 @@ Jeśli konto istnieje, ale jest wyłączone, możesz je po prostu
       <ul class="mb-0"><li><a href="/routes/help/AwardsController::seeAwards">Liczniki według osób (/awards)</a></li></ul>
     </div>
   </div>
-</div>');
-INSERT INTO "Member" VALUES (1,'e427c26faca947919b18b797bc143a35100e4de48c34b70b26202d3a7d8e51f7',NULL,NULL,'no',NULL,NULL,NULL,0,0,NULL,'2025-01-01',0,NULL,NULL,NULL,NULL,NULL,0,0,'',NULL,NULL,'{}');
+</div>'),
+ (2758,'presentation.edit.acceptPrivateMessages','Accept private messages from other members','Accepter les messages privés des autres membres','Akceptuj prywatne wiadomości od innych członków'),
+ (2759,'presentation.edit.acceptPrivateMessages.hint','Other members will see a Message button on your presentation.','Les autres membres verront un bouton Message sur votre présentation.','Inni członkowie zobaczą przycisk Wiadomość na Twojej prezentacji.'),
+ (2760,'user.presentation.send_message','Message','Message','Wiadomość'),
+ (2761,'designer.routes.help.UserPresentationController.showPrivateChat','Opens the private conversation with a member who accepts private messages, and creates it if needed.','Ouvre la conversation privée avec un membre qui accepte les messages privés, et la crée si nécessaire.','Otwiera prywatną rozmowę z członkiem, który akceptuje prywatne wiadomości, i tworzy ją w razie potrzeby.');
+INSERT INTO "Member" VALUES (1,'e427c26faca947919b18b797bc143a35100e4de48c34b70b26202d3a7d8e51f7',NULL,NULL,'no',NULL,NULL,NULL,0,0,NULL,'2025-01-01',0,NULL,NULL,NULL,NULL,NULL,0,0,'',NULL,NULL,'{}',0);
 INSERT INTO "MemberGroup" VALUES (1,1,1);
-INSERT INTO "Metadata" VALUES (1,'MyClub',129,0,NULL,10,36,6,1000000,NULL,0,NULL,NULL);
+INSERT INTO "Metadata" VALUES (1,'MyClub',130,0,NULL,10,36,6,1000000,NULL,0,NULL,NULL);
 INSERT INTO "Settings" VALUES (1,'Title','title'),
  (2,'LegalNotices','LegalNotices'),
  (3,'SpotlightArticle',''),
@@ -29636,6 +29654,12 @@ CREATE VIEW public_article_list_view AS
     ORDER BY LastUpdate DESC;
 CREATE UNIQUE INDEX IF NOT EXISTS "UX_Languages_Name" ON "Languages" (
 	"Name"
+);
+CREATE INDEX IF NOT EXISTS "idx_Message_PrivateConversationId" ON "Message" (
+	"PrivateConversationId"
+);
+CREATE INDEX IF NOT EXISTS "idx_PrivateConversation_PersonIdB" ON "PrivateConversation" (
+	"PersonIdB"
 );
 CREATE INDEX IF NOT EXISTS "idx_RememberToken_IdIndividual" ON "RememberToken" (
 	"IdIndividual"

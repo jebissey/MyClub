@@ -23,6 +23,7 @@ class MessageWriteDataHelperTest extends DataHelperTestCase
             'From',
             'ImagePath',
             'LastUpdate',
+            'PrivateConversationId',
         ]);
 
         // Target tables checked for existence in addMessage() through MessageTarget::reference()

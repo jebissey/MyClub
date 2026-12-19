@@ -27,6 +27,7 @@ final class UserPresentation implements RouteInterface
     {
         $userPresentationController = fn() => $this->controllerFactory->make(UserPresentationController::class);
 
+        $this->routes[] = new Route('GET  /user/chat/@id:[0-9]+', $userPresentationController, 'showPrivateChat');
         $this->routes[] = new Route('GET  /user/presentation/edit', $userPresentationController, 'editPresentation');
         $this->routes[] = new Route('POST /user/presentation/edit', $userPresentationController, 'savePresentation');
         $this->routes[] = new Route('GET  /user/presentation/@id:[0-9]+', $userPresentationController, 'showPresentation');

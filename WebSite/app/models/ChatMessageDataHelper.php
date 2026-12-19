@@ -112,4 +112,37 @@ final class ChatMessageDataHelper extends Data
 
         return $this->mapper->mapAll($rows);
     }
+
+    /** @return list<ChatMessage> */
+    public function getPrivateMessages(int $conversationId): array
+    {
+        $sql = "
+            SELECT
+                Message.Id,
+                Message.PersonId,
+                Message.Text,
+                Message.ImagePath,
+                Message.LastUpdate,
+                Individual.FirstName,
+                Individual.LastName,
+                Individual.NickName,
+                Individual.Avatar,
+                Member.UseGravatar,
+                Individual.Email
+            FROM Message
+            LEFT JOIN Member     ON Message.PersonId = Member.Id
+            LEFT JOIN Individual ON Member.Id = Individual.Id
+            WHERE Message.PrivateConversationId = :conversationId
+            AND Message.\"From\" = 'User'
+            ORDER BY Message.Id ASC
+        ";
+
+        $stmt = $this->pdo->prepare($sql);
+        $stmt->execute([':conversationId' => $conversationId]);
+
+        /** @var list<stdClass> $rows */
+        $rows = $stmt->fetchAll(PDO::FETCH_OBJ);
+
+        return $this->mapper->mapAll($rows);
+    }
 }

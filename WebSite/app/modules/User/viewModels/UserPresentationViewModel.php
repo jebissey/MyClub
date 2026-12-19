@@ -23,6 +23,7 @@ final readonly class UserPresentationViewModel extends LayoutViewModel
         public bool $useGravatar,
         public string $personImg,
         public int $maxZoom,
+        public bool $canReceivePrivateMessages,
         array $layoutParams = []
     ) {
         parent::__construct(

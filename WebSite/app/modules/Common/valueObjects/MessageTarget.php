@@ -10,35 +10,36 @@ final readonly class MessageTarget
         public ?int $articleId,
         public ?int $eventId,
         public ?int $groupId,
+        public ?int $privateConversationId,
     ) {
     }
 
     public static function article(int $id): self
     {
-        return new self($id, null, null);
+        return new self($id, null, null, null);
     }
 
     public static function event(int $id): self
     {
-        return new self(null, $id, null);
+        return new self(null, $id, null, null);
     }
 
     public static function group(int $id): self
     {
-        return new self(null, null, $id);
+        return new self(null, null, $id, null);
     }
 
     /**
      * Boundary helper for raw input: returns null unless exactly one id is provided.
      */
-    public static function fromIds(?int $articleId, ?int $eventId, ?int $groupId): ?self
+    public static function fromIds(?int $articleId, ?int $eventId, ?int $groupId, ?int $privateConversationId): ?self
     {
         $provided = count(array_filter(
-            [$articleId, $eventId, $groupId],
+            [$articleId, $eventId, $groupId, $privateConversationId],
             static fn (?int $id): bool => $id !== null,
         ));
 
-        return $provided === 1 ? new self($articleId, $eventId, $groupId) : null;
+        return $provided === 1 ? new self($articleId, $eventId, $groupId, $privateConversationId) : null;
     }
 
     /**
@@ -49,7 +50,8 @@ final readonly class MessageTarget
         return match (true) {
             $this->articleId !== null => ['Article', $this->articleId],
             $this->eventId !== null => ['Event', $this->eventId],
-            default => ['Group', (int) $this->groupId],
+            $this->groupId !== null => ['Group', $this->groupId],
+            default => ['PrivateConversation', (int) $this->privateConversationId],
         };
     }
 }

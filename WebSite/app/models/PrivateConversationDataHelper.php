@@ -1,0 +1,65 @@
+<?php
+
+declare(strict_types=1);
+
+namespace app\models;
+
+use app\helpers\Application;
+use app\helpers\To;
+
+final class PrivateConversationDataHelper extends Data
+{
+    public function __construct(Application $application)
+    {
+        parent::__construct(
+            $application->getPdo(),
+            $application->getErrorManager(),
+            $application->getPdoForLog()
+        );
+    }
+
+    /** Returns the existing conversation between the two members, or creates it. */
+    public function findOrCreate(int $personId, int $otherId): int
+    {
+        // Ids are stored ordered, see the CHECK constraint
+        [$a, $b] = $personId < $otherId ? [$personId, $otherId] : [$otherId, $personId];
+
+        $this->pdo->prepare(
+            'INSERT OR IGNORE INTO PrivateConversation (PersonIdA, PersonIdB) VALUES (?, ?)'
+        )->execute([$a, $b]);
+
+        $stmt = $this->pdo->prepare('SELECT Id FROM PrivateConversation WHERE PersonIdA = ? AND PersonIdB = ?');
+        $stmt->execute([$a, $b]);
+
+        return To::int($stmt->fetchColumn());
+    }
+
+    /** Returns the other participant, or null if the person is not part of the conversation. */
+    public function getOtherParticipantId(int $conversationId, int $personId): ?int
+    {
+        $stmt = $this->pdo->prepare(
+            'SELECT CASE WHEN PersonIdA = ? THEN PersonIdB ELSE PersonIdA END
+               FROM PrivateConversation
+              WHERE Id = ? AND (PersonIdA = ? OR PersonIdB = ?)'
+        );
+        $stmt->execute([$personId, $conversationId, $personId, $personId]);
+        $other = $stmt->fetchColumn();
+
+        return $other === false ? null : To::int($other);
+    }
+
+    /** The sender must belong to the conversation and the other member must still accept private messages. */
+    public function canPost(int $conversationId, int $personId): bool
+    {
+        $otherId = $this->getOtherParticipantId($conversationId, $personId);
+        if ($otherId === null) {
+            return false;
+        }
+
+        return $this->get('Member', [
+            'Id' => $otherId,
+            'Inactivated' => 0,
+            'AcceptPrivateMessages' => 1,
+        ], 'Id') !== false;
+    }
+}

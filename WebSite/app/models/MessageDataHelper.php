@@ -326,12 +326,43 @@ final class MessageDataHelper extends Data implements NewsProviderInterface
             $params[] = $searchFrom;
         }
 
+        // Private conversations: one row per conversation the person takes part in.
+        // Id is the id of the other participant, so that the link is /user/chat/{Id}
+        // (same route as the Message button on the presentation page).
+        $privateQuery = "
+        SELECT
+            other.Id,
+            COALESCE(NULLIF(oi.NickName, ''), oi.FirstName || ' ' || oi.LastName) AS title,
+            datetime(MAX(m.LastUpdate), 'localtime') AS LastUpdate,
+            COUNT(m.Id) AS message_count,
+            'user' AS type,
+            oi.Avatar,
+            other.UseGravatar,
+            oi.Email
+        FROM PrivateConversation pc
+        INNER JOIN Message    m     ON m.PrivateConversationId = pc.Id AND m.\"From\" = 'User'
+        INNER JOIN Member     other ON other.Id = CASE WHEN pc.PersonIdA = ? THEN pc.PersonIdB ELSE pc.PersonIdA END
+        INNER JOIN Individual oi    ON oi.Id = other.Id
+        WHERE (pc.PersonIdA = ? OR pc.PersonIdB = ?)
+          $whereClause
+        GROUP BY pc.Id, other.Id, oi.FirstName, oi.LastName, oi.NickName, oi.Avatar, other.UseGravatar, oi.Email
+        HAVING message_count > 0";
+
+        $params[] = $personId;
+        $params[] = $personId;
+        $params[] = $personId;
+        if ($searchFrom) {
+            $params[] = $searchFrom;
+        }
+
         $query = "
             $eventsQuery
             UNION ALL
             $articlesQuery
             UNION ALL
             $groupsQuery
+            UNION ALL
+            $privateQuery
             ORDER BY LastUpdate DESC
         ";
 

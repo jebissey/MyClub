@@ -22,6 +22,7 @@ class UserPresentationControllerTest extends DataHelperTestCase
             'ShowPhoneInPresentationDirectory',
             'ShowEmailInPresentationDirectory',
             'MyPublicDataInPresentationDirectory',
+            'AcceptPrivateMessages',
         ]);
     }
 }

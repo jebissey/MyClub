@@ -20,6 +20,7 @@ final readonly class UserEditPresentationViewModel extends LayoutViewModel
         public string $validationMsg,
         public int $maxZoom,
         public array $navItems,
+        public bool $acceptPrivateMessages,
         array $layoutParams = []
     ) {
         parent::__construct(

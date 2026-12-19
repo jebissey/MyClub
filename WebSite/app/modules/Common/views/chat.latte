@@ -1,15 +1,15 @@
 {layout '../../Common/views/layout.latte'}
 
-
 {block title}
     Chat : 
     {if isset($event)}
         {$event->summary}
     {elseif isset($article)}
         {$article->title}
+    {elseif isset($correspondent)}
+        {$correspondent->nickName ?: $correspondent->firstName . ' ' . $correspondent->lastName}
     {/if}
 {/block}
-
 
 {block navbar}
     {include 'navbar/_userLeft.latte'}
@@ -34,6 +34,8 @@
                             {$article->title}
                         {elseif isset($group)}
                             {$group->name}
+                        {elseif isset($correspondent)}
+                            <input type="hidden" id="private-conversation-id" value="{$privateConversationId ?? null}">
                         {/if}
                     </h2>
                 </div>

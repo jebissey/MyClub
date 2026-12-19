@@ -9,19 +9,28 @@ use app\helpers\Application;
 use app\helpers\GravatarHandler;
 use app\helpers\To;
 use app\helpers\WebApp;
+use app\models\ChatMessageDataHelper;
 use app\models\MemberDirectoryDataHelper;
+use app\models\MessageDataHelper;
+use app\models\PrivateConversationDataHelper;
 use app\modules\Common\AbstractController;
 use app\modules\User\viewModels\UserEditPresentationViewModel;
 use app\modules\User\viewModels\UserPresentationViewModel;
 use app\modules\Common\valueObjects\Person;
+use app\modules\Common\viewModels\ChatViewModel;
 
 /**
  * @phpstan-import-type PersonRow from Person
  */
 final class UserPresentationController extends AbstractController
 {
-    public function __construct(Application $application, private readonly MemberDirectoryDataHelper $memberDirectoryDataHelper)
-    {
+    public function __construct(
+        Application $application,
+        private readonly MemberDirectoryDataHelper $memberDirectoryDataHelper,
+        private readonly PrivateConversationDataHelper $privateConversationDataHelper,
+        private readonly ChatMessageDataHelper $chatMessageDataHelper,
+        private readonly MessageDataHelper $messageDataHelper,
+    ) {
         parent::__construct($application);
     }
 
@@ -35,11 +44,12 @@ final class UserPresentationController extends AbstractController
         $member = $this->memberDirectoryDataHelper->getLocatedMember($connectedPerson->id);
 
         // Presentation can be large (embedded images): loaded here only, never in LocatedMemberRow
-        $row = $this->dataHelper->get('Member', ['Id' => $connectedPerson->id], 'Presentation');
+        $row = $this->dataHelper->get('Member', ['Id' => $connectedPerson->id], 'Presentation, AcceptPrivateMessages');
 
         $viewModel = new UserEditPresentationViewModel(
             person: $member,
             presentation: $row === false ? '' : To::str($row->Presentation ?? ''),
+            acceptPrivateMessages: $row !== false && To::bool($row->AcceptPrivateMessages ?? 0),
             navItems: $this->getNavItems($connectedPerson->email),
             validationMsg: ($this->t)('presentation.edit.validation.noContent'),
             maxZoom: 18,
@@ -62,11 +72,13 @@ final class UserPresentationController extends AbstractController
             'showPhoneInPresentationDirectory' => FilterInputRule::Bool->value,
             'showEmailInPresentationDirectory' => FilterInputRule::Bool->value,
             'myPublicDataInPresentationDirectory' => FilterInputRule::Text->value,
+            'acceptPrivateMessages' => FilterInputRule::Bool->value,
         ];
         $input = WebApp::filterInput($schema, $this->flight->request()->data->getData());
         $presentation = $input['content'] ?? '???';
         $location =  $input['location'] ?? '???';
         $inDirectory = $input['inPresentationDirectory'] ?? 0;
+        $acceptPrivateMessages = To::bool($inDirectory) ? ($input['acceptPrivateMessages'] ?? 0) : 0;
 
         $this->dataHelper->set('Member', [
             'Presentation' => $presentation,
@@ -76,27 +88,28 @@ final class UserPresentationController extends AbstractController
             'ShowPhoneInPresentationDirectory' => $input['showPhoneInPresentationDirectory'] ?? 0,
             'ShowEmailInPresentationDirectory' => $input['showEmailInPresentationDirectory'] ?? 0,
             'MyPublicDataInPresentationDirectory' => $input['myPublicDataInPresentationDirectory'] ?? '',
+            'AcceptPrivateMessages' => $acceptPrivateMessages,
         ], ['Id' => $this->application->getConnectedUser(true)->person->id]);
         $this->redirect('/user/directory');
     }
 
-    public function showPresentation(int $personId): void
+    public function showPresentation(int $id): void
     {
         if (!$this->userIsAllowedAndMethodIsGood('GET', fn($u) => $u->isConnected(), __FILE__, __LINE__)) {
             return;
         }
 
         $row = $this->dataHelper->get('Member', [
-            'Id' => $personId,
+            'Id' => $id,
             'Inactivated' => 0,
             'InPresentationDirectory' => 1,
-        ], 'Id, Presentation');
+        ], 'Id, Presentation, AcceptPrivateMessages');
         if ($row === false) {
-            $this->errors->badRequest("Unknown person {$personId}", __FILE__, __LINE__);
+            $this->errors->badRequest("Unknown person {$id}", __FILE__, __LINE__);
             return;
         }
 
-        $person = $this->memberDirectoryDataHelper->getLocatedMember($personId);
+        $person = $this->memberDirectoryDataHelper->getLocatedMember($id);
 
         // Member.UseGravatar is stored as 'yes'/'no': convert it once and reuse it
         $useGravatar = To::bool($person->useGravatar);
@@ -115,8 +128,56 @@ final class UserPresentationController extends AbstractController
             ),
             maxZoom: 12,
             layoutParams: $this->getAllParams([]),
+            canReceivePrivateMessages: To::bool($row->AcceptPrivateMessages ?? 0),
         );
 
         $this->views->render('User/views/user_presentation.latte', $viewModel);
+    }
+
+    public function showPrivateChat(int $id): void
+    {
+        if (!$this->userIsAllowedAndMethodIsGood('GET', fn($u) => $u->isConnected(), __FILE__, __LINE__)) {
+            return;
+        }
+
+        $person = $this->application->getConnectedUser(true)->person;
+        if ($id === $person->id) {
+            $this->errors->badRequest('Cannot open a private conversation with yourself', __FILE__, __LINE__);
+            return;
+        }
+
+        // Same conditions as the Message button on the presentation page
+        $target = $this->dataHelper->get('Member', [
+            'Id' => $id,
+            'Inactivated' => 0,
+            'InPresentationDirectory' => 1,
+            'AcceptPrivateMessages' => 1,
+        ], 'Id');
+        if ($target === false) {
+            $this->errors->forbidden(__FILE__, __LINE__);
+            return;
+        }
+
+        // Idempotent: returns the existing conversation or creates it
+        $conversationId = $this->privateConversationDataHelper->findOrCreate($person->id, $id);
+        $lastLogId = isset($_SESSION['last_log_id']) && is_int($_SESSION['last_log_id'])
+            ? $_SESSION['last_log_id']
+            : 0;
+
+        $viewModel = new ChatViewModel(
+            article: null,
+            event: null,
+            group: null,
+            correspondent: $this->memberDirectoryDataHelper->getLocatedMember($id),
+            privateConversationId: $conversationId,
+            messages: $this->chatMessageDataHelper->getPrivateMessages($conversationId),
+            person: $person,
+            navItems: $this->getNavItems($person->email),
+            newMessages: $this->messageDataHelper->hasNewMessages($person->id, $lastLogId),
+            btnParent: "/user/presentation/{$id}",
+            layoutParams: $this->getAllParams([]),
+        );
+
+        $this->views->render('Common/views/chat.latte', $viewModel);
     }
 }

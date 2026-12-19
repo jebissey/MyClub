@@ -8,6 +8,7 @@ use app\modules\Common\valueObjects\ArticleRow;
 use app\modules\Common\valueObjects\ChatMessage;
 use app\modules\Common\valueObjects\EventChatRow;
 use app\modules\Common\valueObjects\GroupChatRow;
+use app\modules\Common\valueObjects\LocatedMemberRow;
 use app\modules\Common\valueObjects\MenuItemWithParentRow;
 use app\modules\Common\valueObjects\Person;
 
@@ -28,6 +29,8 @@ final readonly class ChatViewModel extends LayoutViewModel
         public bool $newMessages,
         string $btnParent,
         array $layoutParams = [],
+        public ?LocatedMemberRow $correspondent = null,
+        public ?int $privateConversationId = null,
     ) {
         parent::__construct(
             ...self::baseArgsFrom($layoutParams),

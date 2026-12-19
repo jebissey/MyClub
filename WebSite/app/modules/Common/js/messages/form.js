@@ -14,6 +14,7 @@ export function initMessageForm() {
     const imagePreviewWrapper = document.getElementById('image-preview-wrapper');
     const imagePreview = document.getElementById('image-preview');
     const removeImageBtn = document.getElementById('remove-image-btn');
+    const privateConversationId = document.getElementById('private-conversation-id').value;
 
     // ── Prévisualisation ──────────────────────────────────────────────────────
     imageInput.addEventListener('change', () => {
@@ -60,6 +61,7 @@ export function initMessageForm() {
             articleId,
             eventId,
             groupId,
+            privateConversationId,
             text,
             senderEndpoint: senderEndpoint ?? '',
             imageBase64,           // "data:image/jpeg;base64,..." ou null

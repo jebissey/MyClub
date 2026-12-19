@@ -35,13 +35,14 @@ final class MessageWriteDataHelper extends Data
         }
 
         $messageId = $this->set('Message', [
-            'ArticleId' => $target->articleId,
-            'EventId'   => $target->eventId,
-            'GroupId'   => $target->groupId,
-            'PersonId'  => $personId,
-            'Text'      => $text,
-            'From'      => 'User',
-            'ImagePath' => $imagePath,
+            'ArticleId'             => $target->articleId,
+            'EventId'               => $target->eventId,
+            'GroupId'               => $target->groupId,
+            'PrivateConversationId' => $target->privateConversationId,
+            'PersonId'              => $personId,
+            'Text'                  => $text,
+            'From'                  => 'User',
+            'ImagePath'             => $imagePath,
         ]);
 
         return is_int($messageId) ? $messageId : false;

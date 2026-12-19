@@ -15,6 +15,7 @@ use app\helpers\WebApp;
 use app\models\LanguagesDataHelper;
 use app\models\MessageWriteDataHelper;
 use app\models\PersonDataHelper;
+use app\models\PrivateConversationDataHelper;
 use app\modules\Common\services\MessageImageService;
 use app\modules\Common\services\MessageNotificationService;
 use app\modules\Common\valueObjects\ApiResponse;
@@ -30,6 +31,7 @@ final class MessageApi extends AbstractApi
         private readonly MessageWriteDataHelper $messageWriteDataHelper,
         private readonly MessageImageService $messageImageService,
         private readonly MessageNotificationService $messageNotificationService,
+        private readonly PrivateConversationDataHelper $privateConversationDataHelper
     ) {
         parent::__construct($application, $connectedUser, $personDataHelper, $languagesDataHelper);
     }
@@ -51,9 +53,17 @@ final class MessageApi extends AbstractApi
                 $this->optionalId($data, 'articleId'),
                 $this->optionalId($data, 'eventId'),
                 $this->optionalId($data, 'groupId'),
+                $this->optionalId($data, 'privateConversationId'),
             );
             if ($target === null) {
                 $this->renderJsonBadRequest('Exactly one target is required', __FILE__, __LINE__);
+                return;
+            }
+            if (
+                $target->privateConversationId !== null
+                && !$this->privateConversationDataHelper->canPost($target->privateConversationId, $this->currentPersonId())
+            ) {
+                $this->renderJson([], false, ApplicationError::Forbidden->value, 'Not allowed to post in this private conversation');
                 return;
             }
 
@@ -73,7 +83,11 @@ final class MessageApi extends AbstractApi
             $apiResponse = $this->doAddMessage($target, $this->currentPersonId(), To::str($data['text']), $imageUrl);
 
             if ($apiResponse->success === true && isset($apiResponse->data['messageId'])) {
-                $this->messageNotificationService->notifyRecipients($target, To::int($apiResponse->data['messageId']));
+                $this->messageNotificationService->notifyRecipients(
+                    $target,
+                    To::int($apiResponse->data['messageId']),
+                    $this->currentPersonId()
+                );
             }
 
             $this->renderJson($apiResponse->data, $apiResponse->success, $apiResponse->responseCode);
