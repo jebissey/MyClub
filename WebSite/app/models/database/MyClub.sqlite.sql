@@ -29501,10 +29501,38 @@ Jeśli konto istnieje, ale jest wyłączone, możesz je po prostu
  (2758,'presentation.edit.acceptPrivateMessages','Accept private messages from other members','Accepter les messages privés des autres membres','Akceptuj prywatne wiadomości od innych członków'),
  (2759,'presentation.edit.acceptPrivateMessages.hint','Other members will see a Message button on your presentation.','Les autres membres verront un bouton Message sur votre présentation.','Inni członkowie zobaczą przycisk Wiadomość na Twojej prezentacji.'),
  (2760,'user.presentation.send_message','Message','Message','Wiadomość'),
- (2761,'designer.routes.help.UserPresentationController.showPrivateChat','Opens the private conversation with a member who accepts private messages, and creates it if needed.','Ouvre la conversation privée avec un membre qui accepte les messages privés, et la crée si nécessaire.','Otwiera prywatną rozmowę z członkiem, który akceptuje prywatne wiadomości, i tworzy ją w razie potrzeby.');
+ (2761,'designer.routes.help.UserPresentationController.showPrivateChat','Opens the private conversation with a member who accepts private messages, and creates it if needed.','Ouvre la conversation privée avec un membre qui accepte les messages privés, et la crée si nécessaire.','Otwiera prywatną rozmowę z członkiem, który akceptuje prywatne wiadomości, i tworzy ją w razie potrzeby.'),
+ (2762,'user.messages.private.title','Private conversations','Conversations privées','Rozmowy prywatne'),
+ (2763,'user.messages.private.select.label','Open a private conversation','Ouvrir une conversation privée','Otwórz rozmowę prywatną'),
+ (2764,'user.messages.private.select.placeholder','Choose a member…','Choisir un membre…','Wybierz członka…'),
+ (2765,'Error403PrivateChat','<div class="text-center">
+<h1 class="text-danger">🤫 Private conversation</h1>
+<p class="lead">Nice try! 😉</p>
+<p>You probably got here by fiddling with the address bar. Respect for the curiosity, but a private conversation is, well… private.</p>
+<p>Maybe this member does not accept private messages, maybe the conversation does not exist, maybe it is just you talking to yourself. We will not say which one: that would not be very private either.</p>
+<hr>
+<p>If you reached this page by clicking a normal link of the application, please warn the webmaster.</p>
+<a href="/">🏠 Back to home</a>
+</div>','<div class="text-center">
+<h1 class="text-danger">🤫 Conversation privée</h1>
+<p class="lead">Bien tenté ! 😉</p>
+<p>Vous êtes sans doute arrivé(e) ici en bidouillant l’adresse dans la barre du navigateur. Chapeau pour la curiosité, mais une conversation privée, ça reste… privé.</p>
+<p>Peut-être que ce membre n’accepte pas les messages privés, peut-être que la conversation n’existe pas, peut-être que vous essayez simplement de vous écrire à vous-même. Nous ne dirons pas lequel : ce ne serait plus très privé non plus.</p>
+<hr>
+<p>Si vous êtes arrivé(e) ici en cliquant sur un lien normal de l’application, merci de prévenir le webmaster.</p>
+<a href="/">🏠 Retour à l’accueil</a>
+</div>','<div class="text-center">
+<h1 class="text-danger">🤫 Rozmowa prywatna</h1>
+<p class="lead">Niezła próba! 😉</p>
+<p>Prawdopodobnie trafiłeś(aś) tutaj, grzebiąc w pasku adresu. Szacunek za ciekawość, ale prywatna rozmowa jest… prywatna.</p>
+<p>Może ten członek nie akceptuje prywatnych wiadomości, może rozmowa nie istnieje, może po prostu próbujesz pisać do samego siebie. Nie powiemy, które z nich: to też nie byłoby zbyt prywatne.</p>
+<hr>
+<p>Jeśli trafiłeś(aś) tutaj przez zwykły link w aplikacji, poinformuj webmastera.</p>
+<a href="/">🏠 Powrót do strony głównej</a>
+</div>');
 INSERT INTO "Member" VALUES (1,'e427c26faca947919b18b797bc143a35100e4de48c34b70b26202d3a7d8e51f7',NULL,NULL,'no',NULL,NULL,NULL,0,0,NULL,'2025-01-01',0,NULL,NULL,NULL,NULL,NULL,0,0,'',NULL,NULL,'{}',0);
 INSERT INTO "MemberGroup" VALUES (1,1,1);
-INSERT INTO "Metadata" VALUES (1,'MyClub',130,0,NULL,10,36,6,1000000,NULL,0,NULL,NULL);
+INSERT INTO "Metadata" VALUES (1,'MyClub',131,0,NULL,10,36,6,1000000,NULL,0,NULL,NULL);
 INSERT INTO "Settings" VALUES (1,'Title','title'),
  (2,'LegalNotices','LegalNotices'),
  (3,'SpotlightArticle',''),

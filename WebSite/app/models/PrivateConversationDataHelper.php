@@ -4,8 +4,11 @@ declare(strict_types=1);
 
 namespace app\models;
 
+use PDO;
+use stdClass;
 use app\helpers\Application;
 use app\helpers\To;
+use app\modules\Common\valueObjects\PrivateConversationSummary;
 
 final class PrivateConversationDataHelper extends Data
 {
@@ -61,5 +64,35 @@ final class PrivateConversationDataHelper extends Data
             'Inactivated' => 0,
             'AcceptPrivateMessages' => 1,
         ], 'Id') !== false;
+    }
+
+    /** @return list<PrivateConversationSummary> */
+    public function getConversationsOf(int $personId): array
+    {
+        $stmt = $this->pdo->prepare("
+            SELECT
+                other.Id AS OtherId,
+                COALESCE(NULLIF(oi.NickName, ''), oi.FirstName || ' ' || oi.LastName) AS Label
+            FROM PrivateConversation pc
+            INNER JOIN Member     other ON other.Id = CASE WHEN pc.PersonIdA = ? THEN pc.PersonIdB ELSE pc.PersonIdA END
+            INNER JOIN Individual oi    ON oi.Id = other.Id
+            WHERE pc.PersonIdA = ? OR pc.PersonIdB = ?
+            ORDER BY COALESCE(
+                (SELECT MAX(m.LastUpdate) FROM Message m WHERE m.PrivateConversationId = pc.Id),
+                pc.CreatedAt
+            ) DESC
+        ");
+        $stmt->execute([$personId, $personId, $personId]);
+
+        /** @var list<stdClass> $rows */
+        $rows = $stmt->fetchAll(PDO::FETCH_OBJ);
+
+        return array_map(
+            static fn (stdClass $row): PrivateConversationSummary => new PrivateConversationSummary(
+                To::int($row->OtherId ?? 0),
+                To::str($row->Label ?? ''),
+            ),
+            $rows
+        );
     }
 }

@@ -141,20 +141,18 @@ final class UserPresentationController extends AbstractController
         }
 
         $person = $this->application->getConnectedUser(true)->person;
-        if ($id === $person->id) {
-            $this->errors->badRequest('Cannot open a private conversation with yourself', __FILE__, __LINE__);
-            return;
-        }
 
-        // Same conditions as the Message button on the presentation page
-        $target = $this->dataHelper->get('Member', [
+    // Same answer for yourself, an unknown member or a member refusing MP: don't reveal which
+        if (
+            $id === $person->id
+            || $this->dataHelper->get('Member', [
             'Id' => $id,
             'Inactivated' => 0,
             'InPresentationDirectory' => 1,
             'AcceptPrivateMessages' => 1,
-        ], 'Id');
-        if ($target === false) {
-            $this->errors->forbidden(__FILE__, __LINE__);
+            ], 'Id') === false
+        ) {
+            $this->renderInfo(($this->t)('Error403PrivateChat'), 15000);
             return;
         }
 

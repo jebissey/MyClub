@@ -35,7 +35,7 @@
                         {elseif isset($group)}
                             {$group->name}
                         {elseif isset($correspondent)}
-                            <input type="hidden" id="private-conversation-id" value="{$privateConversationId ?? null}">
+                            {$correspondent->nickName ?: $correspondent->firstName . ' ' . $correspondent->lastName}
                         {/if}
                     </h2>
                 </div>

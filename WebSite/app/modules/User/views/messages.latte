@@ -13,6 +13,27 @@
     {/block}
 {/embed}
 
+{if $privateConversations !== []}
+<div class="card mt-3 mb-3">
+    <div class="card-header">
+        <h5 class="card-title mb-0">{='user.messages.private.title'|translate}</h5>
+    </div>
+    <div class="card-body">
+        <label for="privateConversationSelect" class="form-label">{='user.messages.private.select.label'|translate}</label>
+        <select id="privateConversationSelect" class="form-select">
+            <option value="">{='user.messages.private.select.placeholder'|translate}</option>
+            {foreach $privateConversations as $conversation}
+                <option value="/user/chat/{$conversation->personId}">{$conversation->label}</option>
+            {/foreach}
+        </select>
+    </div>
+</div>
+{/if}
+
 {='Help_Messages'|translate|noescape}
 
+{/block}
+
+{block scripts}
+<script type="module" src="{='/app/modules/User/js/messages.js'|version}"></script>
 {/block}

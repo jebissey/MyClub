@@ -7,6 +7,7 @@ namespace app\modules\User;
 use app\helpers\Application;
 use app\helpers\GravatarHandler;
 use app\models\MessageDataHelper;
+use app\models\PrivateConversationDataHelper;
 use app\modules\Common\AbstractShowController;
 use app\modules\User\viewModels\UserMessagesViewModel;
 
@@ -22,6 +23,7 @@ final class UserMessagesController extends AbstractShowController
     public function __construct(
         Application $application,
         private readonly MessageDataHelper $messageDataHelper,
+        private readonly PrivateConversationDataHelper $privateConversationDataHelper,
     ) {
         parent::__construct($application);
     }
@@ -51,6 +53,9 @@ final class UserMessagesController extends AbstractShowController
             groupConfig: self::GROUP_CONFIG,
             btnParent: '/user',
             layoutParams: $this->getAllParams([]),
+            privateConversations: $this->privateConversationDataHelper->getConversationsOf(
+                $connectedUser->person->id ?? 0
+            ),
         );
 
         $this->views->render('User/views/messages.latte', $viewModel);
