@@ -12,6 +12,14 @@ class ArticleApiTest extends DataHelperTestCase
     {
         $pdo = $this->openDatabaseCopyOrSkip();
 
+        $this->assertColumnsExist($pdo, 'Article', [
+            'Id',
+            'CreatedBy',
+            'PublishedBy',
+            'IdGroup',
+            'OnlyForMembers',
+        ]);
+
         $this->assertColumnsExist($pdo, 'Order', [
             'Id',
             'IdArticle',

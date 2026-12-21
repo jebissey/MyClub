@@ -14,8 +14,13 @@ use app\models\LanguagesDataHelper;
 use app\models\OrderReplyDataHelper;
 use app\models\PersonDataHelper;
 use app\models\ReplyDataHelper;
+use app\modules\Article\services\ArticleAuthorizationService;
+use app\modules\Article\valueObjects\ArticleAuthorizationRow;
 use app\modules\Article\valueObjects\QuestionRow;
 
+/**
+ * @phpstan-import-type ArticleAuthorizationRowShape from ArticleAuthorizationRow
+ */
 final class ArticleApi extends AbstractApi
 {
     private readonly OrderReplyDataHelper $orderReplyDataHelper;
@@ -27,6 +32,7 @@ final class ArticleApi extends AbstractApi
         LanguagesDataHelper $languagesDataHelper,
         PersonDataHelper $personDataHelper,
         private readonly DesignDataHelper $designDataHelper,
+        private readonly ArticleAuthorizationService $authorizationService,
     ) {
         parent::__construct($application, $connectedUser, $personDataHelper, $languagesDataHelper);
         $this->replyDataHelper = new ReplyDataHelper($application);
@@ -86,6 +92,15 @@ final class ArticleApi extends AbstractApi
             $this->renderJsonBadRequest('Missing data', __FILE__, __LINE__);
             return;
         }
+        $articleId = $this->findArticleId('Order', To::int($orderId));
+        if ($articleId === null) {
+            $this->renderJsonBadRequest('Unknown order', __FILE__, __LINE__);
+            return;
+        }
+        if (!$this->canReadArticle($articleId)) {
+            $this->renderJsonForbidden(__FILE__, __LINE__);
+            return;
+        }
         try {
             $orderAnswers = isset($data['order_answers'])
                 ? json_encode($data['order_answers'], JSON_THROW_ON_ERROR)
@@ -124,6 +139,15 @@ final class ArticleApi extends AbstractApi
             $this->renderJsonBadRequest('Missing data', __FILE__, __LINE__);
             return;
         }
+        $articleId = $this->findArticleId('Survey', To::int($surveyId));
+        if ($articleId === null) {
+            $this->renderJsonBadRequest('Unknown survey', __FILE__, __LINE__);
+            return;
+        }
+        if (!$this->canReadArticle($articleId)) {
+            $this->renderJsonForbidden(__FILE__, __LINE__);
+            return;
+        }
         try {
             $surveyAnswers = isset($data['survey_answers'])
                 ? json_encode($data['survey_answers'], JSON_THROW_ON_ERROR)
@@ -144,6 +168,11 @@ final class ArticleApi extends AbstractApi
     public function showOrderReplyForm(int $articleId): void
     {
         if (!$this->userIsAllowedAndMethodIsGood('GET', fn($u) => $u->isConnected(), __FILE__, __LINE__)) {
+            return;
+        }
+
+        if (!$this->canReadArticle($articleId)) {
+            $this->renderJsonForbidden(__FILE__, __LINE__);
             return;
         }
 
@@ -185,6 +214,11 @@ final class ArticleApi extends AbstractApi
             return;
         }
 
+        if (!$this->canReadArticle($articleId)) {
+            $this->renderJsonForbidden(__FILE__, __LINE__);
+            return;
+        }
+
         $surveyData = $this->dataHelper->get('Survey', ['IdArticle' => $articleId], 'Id, Question, Options');
         if (!$surveyData) {
             $this->renderJsonBadRequest("Aucun sondage trouvé pour l'article {$articleId}", __FILE__, __LINE__);
@@ -215,5 +249,42 @@ final class ArticleApi extends AbstractApi
         } catch (Throwable $e) {
             $this->renderJsonError($e->getMessage(), $e->getFile(), $e->getLine());
         }
+    }
+
+    /**
+     * Only someone who can read the article may reply to its survey or order.
+     */
+    private function canReadArticle(int $articleId): bool
+    {
+        $row = $this->dataHelper->get(
+            'Article',
+            ['Id' => $articleId],
+            'Id, CreatedBy, PublishedBy, IdGroup, OnlyForMembers'
+        );
+        if ($row === false) {
+            return false;
+        }
+        /** @var ArticleAuthorizationRowShape $row */
+
+        return $this->authorizationService->canRead(
+            ArticleAuthorizationRow::fromStdClass($row),
+            $this->application->getConnectedUser()
+        );
+    }
+
+    /**
+     * Article owning a survey or an order, null when the form does not exist.
+     *
+     * @param 'Order'|'Survey' $table
+     */
+    private function findArticleId(string $table, int $formId): ?int
+    {
+        $row = $this->dataHelper->get($table, ['Id' => $formId], 'IdArticle');
+        if ($row === false) {
+            return null;
+        }
+        /** @var object{IdArticle: int|string} $row */
+
+        return To::int($row->IdArticle);
     }
 }
