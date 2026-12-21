@@ -12,7 +12,48 @@ use app\exceptions\EmailException;
 use app\helpers\Password;
 use app\models\MemberDataHelper;
 use app\modules\Common\services\AuthenticationService;
+use app\modules\Common\services\EmailTemplateService;
+use app\modules\Common\valueObjects\EmailMessage;
 use tests\support\DataHelperFactory;
+
+/**
+ * Test double: overrides build() so unit tests do not need a Languages table.
+ * EmailTemplateService must not be final.
+ */
+final class FakeEmailTemplateService extends EmailTemplateService
+{
+    public function __construct()
+    {
+        // Parent state is unused: build() is fully overridden.
+    }
+
+    /**
+     * @param array<string, string> $vars
+     * @param list<string> $cc
+     * @param list<string> $bcc
+     */
+    public function build(
+        string $templateKey,
+        ?string $from,
+        string $to,
+        array $vars = [],
+        bool $isHtml = false,
+        array $cc = [],
+        array $bcc = [],
+        ?string $replyTo = null,
+    ): EmailMessage {
+        return new EmailMessage(
+            from: $from,
+            to: $to,
+            subject: 'email.' . $templateKey . '.subject',
+            body: 'email.' . $templateKey . '.body ' . ($vars['link'] ?? ''),
+            isHtml: $isHtml,
+            cc: $cc,
+            bcc: $bcc,
+            replyTo: $replyTo,
+        );
+    }
+}
 
 final class AuthenticationServiceTest extends TestCase
 {
@@ -81,22 +122,13 @@ final class AuthenticationServiceTest extends TestCase
      * MemberDataHelper is final and needs a full Application: the real class is used,
      * on top of an in-memory SQLite database.
      */
-    private function makeService(): AuthenticationService
+    private function makeService(?EmailTemplateService $emailTemplateService = null): AuthenticationService
     {
         return new AuthenticationService(
             DataHelperFactory::create(MemberDataHelper::class, $this->pdo),
+            $emailTemplateService ?? new FakeEmailTemplateService(),
             'https://myclub.test'
         );
-    }
-
-    /**
-     * A translator that returns the key itself, so tests can assert on translation keys.
-     *
-     * @return callable(string): string
-     */
-    private function keyTranslator(): callable
-    {
-        return static fn(string $key): string => $key;
     }
 
     private function givenMember(
@@ -444,7 +476,7 @@ final class AuthenticationServiceTest extends TestCase
     {
         $this->expectException(EmailException::class);
 
-        $this->makeService()->prepareForgotPasswordEmail('unknown@example.com', $this->keyTranslator());
+        $this->makeService()->prepareForgotPasswordEmail('unknown@example.com');
     }
 
     public function testPrepareForgotPasswordEmailThrowsWhenIndividualIsNotAMember(): void
@@ -453,19 +485,19 @@ final class AuthenticationServiceTest extends TestCase
 
         $this->expectException(EmailException::class);
 
-        $this->makeService()->prepareForgotPasswordEmail('contact@example.com', $this->keyTranslator());
+        $this->makeService()->prepareForgotPasswordEmail('contact@example.com');
     }
 
     public function testPrepareForgotPasswordEmailStoresTokenAndBuildsMessage(): void
     {
         $this->givenMember(id: 42);
 
-        $message = $this->makeService()->prepareForgotPasswordEmail('user@example.com', $this->keyTranslator());
+        $message = $this->makeService()->prepareForgotPasswordEmail('user@example.com');
 
         $this->assertSame('user@example.com', $message->to);
-        $this->assertSame('auth.forgot_password.email.subject', $message->subject);
-        $this->assertStringContainsString('auth.forgot_password.email.body', $message->body);
-        $this->assertStringContainsString('/user/setPassword/', $message->body);
+        $this->assertSame('email.forgot_password.subject', $message->subject);
+        $this->assertStringContainsString('email.forgot_password.body', $message->body);
+        $this->assertStringContainsString('https://myclub.test/user/setPassword/', $message->body);
 
         $token = $this->memberColumn(42, 'Token');
         $this->assertIsString($token);

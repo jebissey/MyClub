@@ -64,6 +64,9 @@
                 </select>
             </div>
 
+            <button type="button" id="btn-email-templates" class="btn btn-outline-secondary">
+                <i class="bi bi-file-earmark-text"></i> {='communication.email_templates.button'|translate}
+            </button>
             <button type="button" id="btn-test" class="btn btn-info">
                 <i class="bi bi-send-check"></i> {='communication.index.test'|translate}
             </button>
@@ -199,25 +202,8 @@
         </div>
     </div>
 
-    <div class="modal fade" id="modal-confirm" tabindex="-1" aria-labelledby="modal-confirm-label" aria-hidden="true">
-        <div class="modal-dialog">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title" id="modal-confirm-label">
-                        <i class="bi bi-send"></i> {='communication.index.modal_confirm_title'|translate}
-                    </h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-                </div>
-                <div class="modal-body" id="modal-confirm-body"></div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">{='communication.index.modal_cancel'|translate}</button>
-                    <button type="button" class="btn btn-success" id="btn-confirm-send">
-                        <i class="bi bi-send-check"></i> {='communication.index.modal_confirm'|translate}
-                    </button>
-                </div>
-            </div>
-        </div>
-    </div>
+    {include 'partials/confirmSendModal.latte'}
+    {include 'partials/emailTemplatesModal.latte'}
 
     <div id="loading-overlay"
         class="position-fixed top-0 start-0 w-100 h-100 d-none align-items-center justify-content-center bg-dark bg-opacity-50"
@@ -252,7 +238,19 @@
         });
     </script>
     <script>
-        Object.assign(window.i18n, {=$i18n});
+        window.i18n ??= {};
+        window.i18n['communication.email.subject_required']     = {='communication.email.subject_required'|translate};
+        window.i18n['communication.email.content_required']     = {='communication.email.content_required'|translate};
+        window.i18n['communication.email.confirm_send']         = {='communication.email.confirm_send'|translate};
+        window.i18n['communication.email.send_error']           = {='communication.email.send_error'|translate};
+        window.i18n['communication.email.unexpected_error']     = {='communication.email.unexpected_error'|translate};
+        window.i18n['communication.members.none_found']         = {='communication.members.none_found'|translate};
+        window.i18n['communication.quota.daily_reached']        = {='communication.quota.daily_reached'|translate};
+        window.i18n['communication.quota.monthly_reached']      = {='communication.quota.monthly_reached'|translate};
+        window.i18n['communication.quota.almost_exceeded']      = {='communication.quota.almost_exceeded'|translate};
+        window.i18n['communication.email_templates.saved']      = {='communication.email_templates.saved'|translate};
+        window.i18n['communication.email_templates.error']      = {='communication.email_templates.error'|translate};
+        window.i18n['communication.email_templates.placeholders.help'] = {='communication.email_templates.placeholders.help'|translate};
         window.connectedPersonId = {$connectedPersonId};
     </script>
     <script type="module" src="{='/app/modules/Communication/js/main.js'|version}"></script>

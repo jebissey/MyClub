@@ -119,6 +119,7 @@ use app\modules\Common\services\AuthenticationService;
 use app\modules\Common\services\CredentialService;
 use app\modules\Common\services\DatabaseSmtpConfigProvider;
 use app\modules\Common\services\EmailService;
+use app\modules\Common\services\EmailTemplateService;
 use app\modules\Common\services\JsonEmailQuotaTracker;
 use app\modules\Common\valueObjects\Route;
 
@@ -219,13 +220,18 @@ final class Routes
             ArticleAlertService::class,
             fn(Container $c) => new ArticleAlertService(
                 $c->get(AlertRecipientDataHelper::class),
+                $c->get(EmailTemplateService::class),
                 Application::$root
             )
         );
         $container->define(
             AuthenticationService::class,
             function (Container $c) use ($application) {
-                $service = new AuthenticationService($c->get(MemberDataHelper::class), Application::$root);
+                $service = new AuthenticationService(
+                    $c->get(MemberDataHelper::class),
+                    $c->get(EmailTemplateService::class),
+                    Application::$root
+                );
                 $application->setAuthenticationService($service);
                 return $service;
             }

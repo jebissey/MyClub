@@ -1,0 +1,45 @@
+<div class="modal fade" id="modal-email-templates" tabindex="-1"
+     aria-labelledby="modal-email-templates-label" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="modal-email-templates-label">
+                    <i class="bi bi-file-earmark-text"></i>
+                    {='communication.email_templates.title'|translate}
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div class="mb-3">
+                    <label for="email-template-select" class="form-label">
+                        {='communication.email_templates.select.label'|translate}
+                    </label>
+                    <select id="email-template-select" class="form-select"></select>
+                </div>
+                <div class="mb-3">
+                    <label for="email-template-subject" class="form-label">
+                        {='communication.email_templates.subject.label'|translate}
+                    </label>
+                    <input type="text" id="email-template-subject" class="form-control" maxlength="255">
+                </div>
+                <div class="mb-2">
+                    <label for="email-template-body" class="form-label">
+                        {='communication.email_templates.body.label'|translate}
+                    </label>
+                    <textarea id="email-template-body" class="form-control" rows="12"
+                              style="font-family:monospace;white-space:pre-wrap"></textarea>
+                </div>
+                <p class="small text-muted mb-0" id="email-template-placeholders-help"></p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                    {='communication.email_templates.cancel'|translate}
+                </button>
+                <button type="button" class="btn btn-primary" id="btn-save-email-template">
+                    <i class="bi bi-check-lg"></i>
+                    {='communication.email_templates.save'|translate}
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

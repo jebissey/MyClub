@@ -200,7 +200,7 @@ final class ArticleController extends ArticleAccessController
             return;
         }
 
-        $alert = $this->articleAlertService->prepare($idArticle, $articleCreator->Email, $this->t);
+        $alert = $this->articleAlertService->prepare($idArticle, $articleCreator->Email);
 
         try {
             $sent = $this->emailService->send($alert->message);

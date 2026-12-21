@@ -6,7 +6,6 @@ namespace app\modules\Common\services;
 
 use app\helpers\WebApp;
 use app\models\ContactDataHelper;
-use app\modules\Common\valueObjects\EmailMessage;
 use app\modules\Common\valueObjects\EventRegistrationRow;
 
 /**
@@ -17,6 +16,7 @@ final class RegistrationLinkService
     public function __construct(
         private readonly ContactDataHelper $contactDataHelper,
         private readonly EmailService $emailService,
+        private readonly EmailTemplateService $emailTemplateService,
     ) {
     }
 
@@ -27,14 +27,20 @@ final class RegistrationLinkService
         EventRegistrationRow $event
     ): bool {
         $token = $this->contactDataHelper->issueRegistrationToken($emailContact, $name);
+        $link  = WebApp::getBaseUrl() . "event/{$event->id}/{$token}";
 
-        $emailMessage = new EmailMessage(
+        $emailMessage = $this->emailTemplateService->build(
+            templateKey: 'registration_link',
+            vars: [
+                'name'         => $name,
+                'eventSummary' => $event->summary,
+                'link'         => $link,
+            ],
+            to:   $emailContact,
             from: $adminEmail,
-            to: $emailContact,
-            subject: "Lien d'inscription pour " . $event->summary,
-            body: WebApp::getBaseUrl() . "event/{$event->id}/{$token}",
-            isHtml: false
+            isHtml: false,
         );
+
         return $this->emailService->send($emailMessage);
     }
 }

@@ -16,7 +16,7 @@ use app\models\EventInvitationDataHelper;
 use app\models\EventListDataHelper;
 use app\modules\Common\AbstractController;
 use app\modules\Common\services\EmailService;
-use app\modules\Common\valueObjects\EmailMessage;
+use app\modules\Common\services\EmailTemplateService;
 use app\modules\Event\valueObjects\NewInvitation;
 use app\modules\Event\viewModels\EventGuestViewModel;
 
@@ -25,6 +25,7 @@ final class EventGuestController extends AbstractController
     public function __construct(
         Application $application,
         private readonly EmailService $emailService,
+        private readonly EmailTemplateService $emailTemplateService,
         private readonly EventDataHelper $eventDataHelper,
         private readonly EventInvitationDataHelper $eventInvitationDataHelper,
         private readonly EventListDataHelper $eventListDataHelper,
@@ -93,30 +94,21 @@ final class EventGuestController extends AbstractController
 
             $invitationLink = Application::$root . "/event/$eventId?t=$token";
             $startTime = new DateTime($event->startTime);
-            $greeting = $nickname !== ''
-                ? $this->translate('event.guest.email.greeting_named', ['nickname' => $nickname])
-                : $this->translate('event.guest.email.greeting');
 
-            $body = $greeting . "\n\n"
-                . $this->translate('event.guest.email.invited') . "\n\n"
-                . $this->translate('event.guest.email.title') . " {$event->summary}\n"
-                . $this->translate('event.guest.email.description') . " {$event->description}\n"
-                . $this->translate('event.guest.email.location') . " {$event->location}\n"
-                . $this->translate('event.guest.email.date', [
-                    'date' => $startTime->format('d/m/Y'),
-                    'time' => $startTime->format('H:i'),
-                ]) . "\n\n"
-                . $this->translate('event.guest.email.confirm') . "\n"
-                . $invitationLink . "\n\n"
-                . $this->translate('event.guest.email.regards') . "\n"
-                . $this->translate('event.guest.email.team');
-
-            $emailMessage = new EmailMessage(
+            $emailMessage = $this->emailTemplateService->build(
+                templateKey: 'event_invitation',
                 from: $this->application->getConnectedUser()->person->email ?? '',
                 to: $email,
-                subject: $this->translate('event.guest.email.subject', ['summary' => $event->summary]),
-                body: $body,
-                isHtml: false
+                vars: [
+                    'link'         => $invitationLink,
+                    'nickname'     => $nickname,
+                    'eventSummary' => $event->summary,
+                    'description'  => $event->description ?? '',
+                    'location'     => $event->location ?? '',
+                    'date'         => $startTime->format('d/m/Y'),
+                    'time'         => $startTime->format('H:i'),
+                ],
+                isHtml: false,
             );
 
             if ($this->emailService->send($emailMessage)) {

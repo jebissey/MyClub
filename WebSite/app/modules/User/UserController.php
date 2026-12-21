@@ -47,7 +47,7 @@ final class UserController extends AbstractController
 
         try {
             $success = $this->emailService->send(
-                $this->authService->prepareForgotPasswordEmail($email, $this->t)
+                $this->authService->prepareForgotPasswordEmail($email)
             );
         } catch (EmailException $e) {
             Flight::set('message', "Error {$e->getMessage()} with email {$email}");

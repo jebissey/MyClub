@@ -24,15 +24,15 @@ final readonly class AuthenticationService
 
     public function __construct(
         private MemberDataHelper $memberDataHelper,
+        private EmailTemplateService $emailTemplateService,
         private string $baseUrl
     ) {
     }
 
     /**
-     * @param callable(string): string $t translator
      * @throws EmailException if the email address is unknown
      */
-    public function prepareForgotPasswordEmail(string $email, callable $t): EmailMessage
+    public function prepareForgotPasswordEmail(string $email): EmailMessage
     {
         $row = $this->memberDataHelper->findBasicByEmail($email);
         if ($row === false) {
@@ -44,12 +44,14 @@ final readonly class AuthenticationService
 
         $resetLink = $this->baseUrl . '/user/setPassword/' . $token;
 
-        return new EmailMessage(
+        return $this->emailTemplateService->build(
+            templateKey: 'forgot_password',
             from: null,
             to: $email,
-            subject: $t('auth.forgot_password.email.subject'),
-            body: $t('auth.forgot_password.email.body') . ' ' . $resetLink,
-            isHtml: true
+            vars: [
+                'link' => $resetLink,
+            ],
+            isHtml: true,
         );
     }
 

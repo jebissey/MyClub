@@ -26,25 +26,12 @@ final class CommunicationController extends AbstractController
             $connectedUser = $this->application->getConnectedUser();
             $userEmail = $connectedUser->person->email ?? '';
 
-            $contactEmail = $this->dataHelper->getSetting('contactEmail', '');
-
             $viewModel = new CommunicationEditViewModel(
                 groups: $this->groupDataHelper->getActiveGroups(),
                 navItems: $this->getNavItems($connectedUser->person?->email),
                 smtpFrom: $this->emailService->getSmtpConfig()?->getSenderAddress($userEmail),
-                i18n: [
-                    'subjectRequired'     => ($this->t)('communication.email.subject_required'),
-                    'contentRequired'     => ($this->t)('communication.email.content_required'),
-                    'confirmSend'         => ($this->t)('communication.email.confirm_send'),
-                    'sendError'           => ($this->t)('communication.email.send_error'),
-                    'unexpectedError'     => ($this->t)('communication.email.unexpected_error'),
-                    'noMembers'           => ($this->t)('communication.members.none_found'),
-                    'quotaDailyReached'   => ($this->t)('communication.quota.daily_reached'),
-                    'quotaMonthlyReached' => ($this->t)('communication.quota.monthly_reached'),
-                    'quotaAlmost'         => ($this->t)('communication.quota.almost_exceeded'),
-                ],
                 connectedPersonId: $connectedUser->person->id ?? null,
-                contactEmail: $contactEmail,
+                contactEmail: $this->dataHelper->getSetting('contactEmail', ''),
                 layoutParams: $this->getAllParams([
                     'page' => $connectedUser->getPage(),
                     'userEmail' => $userEmail,
