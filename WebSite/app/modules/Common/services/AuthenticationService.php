@@ -51,7 +51,6 @@ final readonly class AuthenticationService
             vars: [
                 'link' => $resetLink,
             ],
-            isHtml: true,
         );
     }
 

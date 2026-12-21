@@ -11,6 +11,20 @@
             </div>
             <div class="modal-body">
                 <div class="mb-3">
+                    <label for="contact-email-input" class="form-label">
+                        {='communication.index.contact_email_tooltip'|translate}
+                    </label>
+                    <div class="input-group">
+                        <span class="input-group-text">
+                            <i class="bi bi-envelope-at"></i>
+                        </span>
+                        <input type="email" id="contact-email-input" class="form-control"
+                               value="{$contactEmail}" placeholder="contact@example.com">
+                        <span id="contact-email-status" class="input-group-text px-2"></span>
+                    </div>
+                </div>
+                <hr>
+                <div class="mb-3">
                     <label for="email-template-select" class="form-label">
                         {='communication.email_templates.select.label'|translate}
                     </label>
@@ -29,7 +43,12 @@
                     <textarea id="email-template-body" class="form-control" rows="12"
                               style="font-family:monospace;white-space:pre-wrap"></textarea>
                 </div>
-                <p class="small text-muted mb-0" id="email-template-placeholders-help"></p>
+                <p class="small text-muted mt-3 mb-1">
+                    {='communication.email_templates.placeholders.title'|translate}
+                </p>
+                <table class="table table-sm small mb-0">
+                    <tbody id="email-template-placeholders"></tbody>
+                </table>
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">

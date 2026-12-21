@@ -49,7 +49,6 @@ final readonly class ArticleAlertService
                 'unsubscribeLink' => $this->baseUrl . '/user/preferences',
                 'root'            => $this->baseUrl,
             ],
-            isHtml: false,
             cc: $recipients,
         );
 

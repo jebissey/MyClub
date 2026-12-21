@@ -38,7 +38,6 @@ final class RegistrationLinkService
             ],
             to:   $emailContact,
             from: $adminEmail,
-            isHtml: false,
         );
 
         return $this->emailService->send($emailMessage);

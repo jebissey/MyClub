@@ -5,19 +5,20 @@ const api = new ApiClient();
 
 export default class EmailTemplatesManager {
     #templates = [];
+    #placeholders = [];
     #currentKey = null;
     #modal = null;
     #select = null;
     #subjectInput = null;
     #bodyInput = null;
-    #helpEl = null;
+    #placeholdersEl = null;
     #saveBtn = null;
 
     constructor() {
         this.#select = document.getElementById('email-template-select');
         this.#subjectInput = document.getElementById('email-template-subject');
         this.#bodyInput = document.getElementById('email-template-body');
-        this.#helpEl = document.getElementById('email-template-placeholders-help');
+        this.#placeholdersEl = document.getElementById('email-template-placeholders');
         this.#saveBtn = document.getElementById('btn-save-email-template');
 
         const modalEl = document.getElementById('modal-email-templates');
@@ -39,7 +40,9 @@ export default class EmailTemplatesManager {
                 this.#toast(t('communication.email_templates.error'), false);
                 return;
             }
-            this.#templates = response.data.templates;
+            this.#templates = response.data.templates
+                .sort((a, b) => a.label.localeCompare(b.label, document.documentElement.lang || undefined));
+            this.#placeholders = response.data.placeholders ?? [];
             this.#fillSelect();
             if (this.#templates.length > 0) {
                 this.#currentKey = this.#templates[0].key;
@@ -72,11 +75,29 @@ export default class EmailTemplatesManager {
     #fillForm(tpl) {
         if (this.#subjectInput) this.#subjectInput.value = tpl.subject ?? '';
         if (this.#bodyInput) this.#bodyInput.value = tpl.body ?? '';
-        if (this.#helpEl) {
-            const list = (tpl.placeholders ?? []).map((p) => `{${p}}`).join(', ');
-            this.#helpEl.textContent = t('communication.email_templates.placeholders.help')
-                .replace('{placeholders}', list);
-        }
+        this.#fillPlaceholders(tpl);
+    }
+
+    #fillPlaceholders(tpl) {
+        if (!this.#placeholdersEl) return;
+        this.#placeholdersEl.replaceChildren(...this.#placeholders.map(({ name, description }) => {
+            const row = document.createElement('tr');
+            if (!tpl.placeholders?.includes(name)) row.className = 'opacity-50';
+
+            const code = document.createElement('code');
+            code.textContent = `{${name}}`;
+            row.insertCell().append(code);
+
+            const cell = row.insertCell();
+            cell.textContent = description;
+            if (tpl.required === name) {
+                const badge = document.createElement('span');
+                badge.className = 'badge text-bg-warning ms-2';
+                badge.textContent = t('communication.email_templates.placeholders.required');
+                cell.append(badge);
+            }
+            return row;
+        }));
     }
 
     async #save() {

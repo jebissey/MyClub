@@ -101,14 +101,13 @@ final class EventGuestController extends AbstractController
                 to: $email,
                 vars: [
                     'link'         => $invitationLink,
-                    'nickname'     => $nickname,
+                    'nickname'     => $nickname !== '' ? ' ' . $nickname : '',
                     'eventSummary' => $event->summary,
                     'description'  => $event->description ?? '',
                     'location'     => $event->location ?? '',
-                    'date'         => $startTime->format('d/m/Y'),
+                    'date'         => $startTime->format('d/m/Y H:i'),
                     'time'         => $startTime->format('H:i'),
                 ],
-                isHtml: false,
             );
 
             if ($this->emailService->send($emailMessage)) {

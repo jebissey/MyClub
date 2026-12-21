@@ -8,22 +8,17 @@
 
 {block navbar}
     <div class="container-fluid d-flex align-items-center gap-3">
-        {include '../../Common/views/navbar/_userLeft.latte'}
+        <div class="d-flex align-items-center gap-2">
+            {include '../../Common/views/navbar/_userLeft.latte'}
 
-        <div class="d-flex align-items-center gap-2 ms-3">
-            <div class="input-group input-group-sm" style="min-width:200px;max-width:280px">
-                <span class="input-group-text px-2">
-                    <i class="bi bi-envelope-at fs-5"></i>
-                </span>
-                <input type="email"
-                    id="contact-email-input"
-                    class="form-control form-control-sm"
-                    value="{$contactEmail|noescape}"
-                    placeholder="contact@example.com"
-                    data-bs-toggle="tooltip"
-                    title="{='communication.index.contact_email_tooltip'|translate}">
-                <span id="contact-email-status" class="input-group-text px-2" style="width:28px"></span>
-            </div>
+            <button type="button" id="btn-email-templates" class="btn fs-4"
+                style="background-color: {$navbarIconColor|noescape}; border-color: {$navbarIconColor|noescape};"
+                data-bs-toggle="tooltip"
+                data-bs-placement="bottom"
+                title="{='communication.email_templates.button'|translate}"
+                aria-label="{='communication.email_templates.button'|translate}">
+                <i class="bi bi-gear" style="color: {$navbarInkColor|noescape};"></i>
+            </button>
         </div>
 
         <div class="ms-auto d-flex align-items-center gap-3 flex-wrap">
@@ -64,9 +59,6 @@
                 </select>
             </div>
 
-            <button type="button" id="btn-email-templates" class="btn btn-outline-secondary">
-                <i class="bi bi-file-earmark-text"></i> {='communication.email_templates.button'|translate}
-            </button>
             <button type="button" id="btn-test" class="btn btn-info">
                 <i class="bi bi-send-check"></i> {='communication.index.test'|translate}
             </button>
@@ -250,7 +242,7 @@
         window.i18n['communication.quota.almost_exceeded']      = {='communication.quota.almost_exceeded'|translate};
         window.i18n['communication.email_templates.saved']      = {='communication.email_templates.saved'|translate};
         window.i18n['communication.email_templates.error']      = {='communication.email_templates.error'|translate};
-        window.i18n['communication.email_templates.placeholders.help'] = {='communication.email_templates.placeholders.help'|translate};
+        window.i18n['communication.email_templates.placeholders.required'] = {='communication.email_templates.placeholders.required'|translate};
         window.connectedPersonId = {$connectedPersonId};
     </script>
     <script type="module" src="{='/app/modules/Communication/js/main.js'|version}"></script>

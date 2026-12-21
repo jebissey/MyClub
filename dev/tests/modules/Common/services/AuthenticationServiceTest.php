@@ -10,50 +10,11 @@ use PDO;
 use PHPUnit\Framework\TestCase;
 use app\exceptions\EmailException;
 use app\helpers\Password;
+use app\models\LanguagesDataHelper;
 use app\models\MemberDataHelper;
 use app\modules\Common\services\AuthenticationService;
 use app\modules\Common\services\EmailTemplateService;
-use app\modules\Common\valueObjects\EmailMessage;
 use tests\support\DataHelperFactory;
-
-/**
- * Test double: overrides build() so unit tests do not need a Languages table.
- * EmailTemplateService must not be final.
- */
-final class FakeEmailTemplateService extends EmailTemplateService
-{
-    public function __construct()
-    {
-        // Parent state is unused: build() is fully overridden.
-    }
-
-    /**
-     * @param array<string, string> $vars
-     * @param list<string> $cc
-     * @param list<string> $bcc
-     */
-    public function build(
-        string $templateKey,
-        ?string $from,
-        string $to,
-        array $vars = [],
-        bool $isHtml = false,
-        array $cc = [],
-        array $bcc = [],
-        ?string $replyTo = null,
-    ): EmailMessage {
-        return new EmailMessage(
-            from: $from,
-            to: $to,
-            subject: 'email.' . $templateKey . '.subject',
-            body: 'email.' . $templateKey . '.body ' . ($vars['link'] ?? ''),
-            isHtml: $isHtml,
-            cc: $cc,
-            bcc: $bcc,
-            replyTo: $replyTo,
-        );
-    }
-}
 
 final class AuthenticationServiceTest extends TestCase
 {
@@ -107,6 +68,12 @@ final class AuthenticationServiceTest extends TestCase
                 ExpiresAt TEXT NOT NULL
             );
         ');
+        $this->pdo->exec("
+            CREATE TABLE Languages (Name TEXT PRIMARY KEY, en_US TEXT, fr_FR TEXT, pl_PL TEXT);
+            INSERT INTO Languages VALUES
+                ('email.forgot_password.subject', 'Reset', 'Reset', 'Reset'),
+                ('email.forgot_password.body', 'Link: {link}', 'Link: {link}', 'Link: {link}');
+        ");
     }
 
     protected function tearDown(): void
@@ -122,11 +89,11 @@ final class AuthenticationServiceTest extends TestCase
      * MemberDataHelper is final and needs a full Application: the real class is used,
      * on top of an in-memory SQLite database.
      */
-    private function makeService(?EmailTemplateService $emailTemplateService = null): AuthenticationService
+    private function makeService(): AuthenticationService
     {
         return new AuthenticationService(
             DataHelperFactory::create(MemberDataHelper::class, $this->pdo),
-            $emailTemplateService ?? new FakeEmailTemplateService(),
+            new EmailTemplateService(DataHelperFactory::create(LanguagesDataHelper::class, $this->pdo)),
             'https://myclub.test'
         );
     }
@@ -495,8 +462,8 @@ final class AuthenticationServiceTest extends TestCase
         $message = $this->makeService()->prepareForgotPasswordEmail('user@example.com');
 
         $this->assertSame('user@example.com', $message->to);
-        $this->assertSame('email.forgot_password.subject', $message->subject);
-        $this->assertStringContainsString('email.forgot_password.body', $message->body);
+        $this->assertSame('Reset', $message->subject);
+        $this->assertStringContainsString('Link: ', $message->body);
         $this->assertStringContainsString('https://myclub.test/user/setPassword/', $message->body);
 
         $token = $this->memberColumn(42, 'Token');

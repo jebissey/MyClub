@@ -29369,7 +29369,6 @@ Aby zarządzać preferencjami powiadomień:
  (2776,'communication.email_templates.select.label','Template','Modèle','Szablon'),
  (2777,'communication.email_templates.subject.label','Subject','Objet','Temat'),
  (2778,'communication.email_templates.body.label','Body','Corps','Treść'),
- (2779,'communication.email_templates.placeholders.help','Available placeholders: {placeholders}','Placeholders disponibles : {placeholders}','Dostępne placeholdery: {placeholders}'),
  (2780,'communication.email_templates.save','Save','Enregistrer','Zapisz'),
  (2781,'communication.email_templates.cancel','Cancel','Annuler','Anuluj'),
  (2782,'communication.email_templates.saved','Template saved.','Modèle enregistré.','Szablon zapisany.'),
@@ -29772,10 +29771,121 @@ Aby zarządzać preferencjami powiadomień:
       <ul class="mb-0"><li><a href="/routes/help/DesignController::index">Propozycje projektów (/designs)</a></li></ul>
     </div>
   </div>
+</div>'),
+ (2793,'communication.email_templates.placeholders.title','Variable fields (greyed out: not available in this template)','Champs variables (grisés : non disponibles dans ce modèle)','Pola zmienne (wyszarzone: niedostępne w tym szablonie)'),
+ (2794,'communication.email_templates.placeholders.required','required','obligatoire','wymagane'),
+ (2795,'communication.email_templates.placeholder.articleLink','Link to the new article','Lien vers le nouvel article','Link do nowego artykułu'),
+ (2796,'communication.email_templates.placeholder.date','Date and start time of the event','Date et heure de début de l''événement','Data i godzina rozpoczęcia wydarzenia'),
+ (2797,'communication.email_templates.placeholder.description','Description of the event','Description de l''événement','Opis wydarzenia'),
+ (2798,'communication.email_templates.placeholder.eventSummary','Title of the event','Titre de l''événement','Tytuł wydarzenia'),
+ (2799,'communication.email_templates.placeholder.link','Link to act on: registration, password reset or participation confirmation','Lien d''action : inscription, nouveau mot de passe ou confirmation de participation','Link do działania: rejestracja, reset hasła lub potwierdzenie udziału'),
+ (2800,'communication.email_templates.placeholder.location','Location of the event','Lieu de l''événement','Miejsce wydarzenia'),
+ (2801,'communication.email_templates.placeholder.name','Name entered in the contact form','Nom saisi dans le formulaire de contact','Imię i nazwisko z formularza kontaktowego'),
+ (2802,'communication.email_templates.placeholder.nickname','Nickname of the guest, preceded by a space (empty if unknown)','Surnom de l''invité, précédé d''une espace (vide s''il est inconnu)','Pseudonim gościa poprzedzony spacją (puste, jeśli nieznany)'),
+ (2803,'communication.email_templates.placeholder.root','Address of the website','Adresse du site','Adres strony'),
+ (2804,'communication.email_templates.placeholder.time','Start time of the event','Heure de début de l''événement','Godzina rozpoczęcia wydarzenia'),
+ (2805,'communication.email_templates.placeholder.unsubscribeLink','Link to the notification preferences','Lien vers les préférences de notification','Link do ustawień powiadomień'),
+ (2806,'designer.routes.help.EmailTemplateApi.getTemplates','<div class="container mt-4" style="max-width: 720px;">
+  <div class="card shadow-sm border-0">
+    <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
+      <i class="bi bi-info-circle fs-4"></i>
+      <span class="fw-semibold">Route help</span>
+    </div>
+    <div class="card-body">
+      <div class="d-flex flex-wrap gap-2 mb-3">
+        <span class="badge bg-info text-dark">JSON</span>
+        <span class="badge bg-secondary">communication manager</span>
+        <span class="badge bg-success">view</span>
+      </div>
+      <h6 class="text-muted text-uppercase small mb-2">Description</h6>
+      <p class="mb-0">Returns the e-mail templates and their variable fields, in the current language.</p>
+    </div>
+  </div>
+</div>','<div class="container mt-4" style="max-width: 720px;">
+  <div class="card shadow-sm border-0">
+    <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
+      <i class="bi bi-info-circle fs-4"></i>
+      <span class="fw-semibold">Aide de la route</span>
+    </div>
+    <div class="card-body">
+      <div class="d-flex flex-wrap gap-2 mb-3">
+        <span class="badge bg-info text-dark">JSON</span>
+        <span class="badge bg-secondary">responsable de la communication</span>
+        <span class="badge bg-success">consultation</span>
+      </div>
+      <h6 class="text-muted text-uppercase small mb-2">Description</h6>
+      <p class="mb-0">Retourne les modèles d''e-mails et leurs champs variables, dans la langue courante.</p>
+    </div>
+  </div>
+</div>','<div class="container mt-4" style="max-width: 720px;">
+  <div class="card shadow-sm border-0">
+    <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
+      <i class="bi bi-info-circle fs-4"></i>
+      <span class="fw-semibold">Pomoc trasy</span>
+    </div>
+    <div class="card-body">
+      <div class="d-flex flex-wrap gap-2 mb-3">
+        <span class="badge bg-info text-dark">JSON</span>
+        <span class="badge bg-secondary">kierownik ds. komunikacji</span>
+        <span class="badge bg-success">odczyt</span>
+      </div>
+      <h6 class="text-muted text-uppercase small mb-2">Description</h6>
+      <p class="mb-0">Zwraca szablony e-maili i ich pola zmienne w bieżącym języku.</p>
+    </div>
+  </div>
+</div>'),
+ (2807,'designer.routes.help.EmailTemplateApi.saveTemplate','<div class="container mt-4" style="max-width: 720px;">
+  <div class="card shadow-sm border-0">
+    <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
+      <i class="bi bi-info-circle fs-4"></i>
+      <span class="fw-semibold">Route help</span>
+    </div>
+    <div class="card-body">
+      <div class="d-flex flex-wrap gap-2 mb-3">
+        <span class="badge bg-info text-dark">JSON</span>
+        <span class="badge bg-secondary">communication manager</span>
+        <span class="badge bg-success">update</span>
+      </div>
+      <h6 class="text-muted text-uppercase small mb-2">Description</h6>
+      <p class="mb-0">Saves the subject and body of an e-mail template, in the current language.</p>
+    </div>
+  </div>
+</div>','<div class="container mt-4" style="max-width: 720px;">
+  <div class="card shadow-sm border-0">
+    <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
+      <i class="bi bi-info-circle fs-4"></i>
+      <span class="fw-semibold">Aide de la route</span>
+    </div>
+    <div class="card-body">
+      <div class="d-flex flex-wrap gap-2 mb-3">
+        <span class="badge bg-info text-dark">JSON</span>
+        <span class="badge bg-secondary">responsable de la communication</span>
+        <span class="badge bg-success">mise à jour</span>
+      </div>
+      <h6 class="text-muted text-uppercase small mb-2">Description</h6>
+      <p class="mb-0">Enregistre l''objet et le corps d''un modèle d''e-mail, dans la langue courante.</p>
+    </div>
+  </div>
+</div>','<div class="container mt-4" style="max-width: 720px;">
+  <div class="card shadow-sm border-0">
+    <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
+      <i class="bi bi-info-circle fs-4"></i>
+      <span class="fw-semibold">Pomoc trasy</span>
+    </div>
+    <div class="card-body">
+      <div class="d-flex flex-wrap gap-2 mb-3">
+        <span class="badge bg-info text-dark">JSON</span>
+        <span class="badge bg-secondary">kierownik ds. komunikacji</span>
+        <span class="badge bg-success">aktualizacja</span>
+      </div>
+      <h6 class="text-muted text-uppercase small mb-2">Description</h6>
+      <p class="mb-0">Zapisuje temat i treść szablonu e-maila w bieżącym języku.</p>
+    </div>
+  </div>
 </div>');
 INSERT INTO "Member" VALUES (1,'e427c26faca947919b18b797bc143a35100e4de48c34b70b26202d3a7d8e51f7',NULL,NULL,'no',NULL,NULL,NULL,0,0,NULL,'2025-01-01',0,NULL,NULL,NULL,NULL,NULL,0,0,'',NULL,NULL,'{}',0);
 INSERT INTO "MemberGroup" VALUES (1,1,1);
-INSERT INTO "Metadata" VALUES (1,'MyClub',133,0,NULL,10,36,6,1000000,NULL,0,NULL,NULL);
+INSERT INTO "Metadata" VALUES (1,'MyClub',134,0,NULL,10,36,6,1000000,NULL,0,NULL,NULL);
 INSERT INTO "Settings" VALUES (1,'Title','title'),
  (2,'LegalNotices','LegalNotices'),
  (3,'SpotlightArticle',''),

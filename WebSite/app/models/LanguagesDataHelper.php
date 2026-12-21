@@ -136,6 +136,19 @@ final class LanguagesDataHelper extends Data
         ]);
     }
 
+    public function updateByName(string $name, string $value): bool
+    {
+        $lang = TranslationManager::getCurrentLanguage();
+        if (!in_array($lang, $this->allowedLanguages, true)) {
+            $lang = $this->defaultLanguage;
+        }
+        $target = $this->escapeColumn($lang);
+
+        $stmt = $this->pdo->prepare("UPDATE Languages SET $target = :value WHERE Name = :name");
+
+        return $stmt->execute([':value' => $value, ':name' => $name]) && $stmt->rowCount() === 1;
+    }
+
     #endregion
 
     #region Private helpers

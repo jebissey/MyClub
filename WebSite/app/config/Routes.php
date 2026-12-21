@@ -23,6 +23,7 @@ use app\config\routes\Credential;
 use app\config\routes\DbBrowser;
 use app\config\routes\Design;
 use app\config\routes\Designer;
+use app\config\routes\EmailTemplateApi;
 use app\config\routes\EventApi;
 use app\config\routes\EventAttributeApi;
 use app\config\routes\EventAvailabilities;
@@ -288,6 +289,7 @@ final class Routes
             new DbBrowser($this->controllerFactory),
             new Design($this->controllerFactory),
             new Designer($this->controllerFactory),
+            new EmailTemplateApi($this->apiFactory),
             new EventApi($this->apiFactory),
             new EventAttributeApi($this->apiFactory),
             new EventAvailabilities($this->controllerFactory),
