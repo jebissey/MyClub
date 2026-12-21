@@ -7,6 +7,7 @@ namespace app\modules\Common\services;
 use PHPMailer\PHPMailer\PHPMailer;
 use PHPMailer\PHPMailer\Exception as PHPMailerException;
 use app\helpers\VirtualEmail;
+use app\models\DataHelper;
 use app\modules\Common\valueObjects\EmailMessage;
 use app\modules\Common\valueObjects\SmtpConfig;
 use app\exceptions\EmailException;
@@ -16,6 +17,7 @@ final class EmailService
     public function __construct(
         private readonly ?DatabaseSmtpConfigProvider $configProvider,
         private readonly ?JsonEmailQuotaTracker $quotaTracker,
+        private readonly ?DataHelper $dataHelper = null,
     ) {
     }
 
@@ -110,8 +112,15 @@ final class EmailService
 
     private function sendWithNativeMail(EmailMessage $message): bool
     {
+        $fromName = $this->resolveFromName();
+        $fromHeader = $message->from ?? '';
+        if ($fromHeader !== '' && $fromName !== '') {
+            // RFC 5322 display-name
+            $fromHeader = sprintf('"%s" <%s>', addcslashes($fromName, '"\\'), $fromHeader);
+        }
+
         $headers = [
-            'From' => $message->from,
+            'From' => $fromHeader,
             'X-Mailer' => 'PHP/' . phpversion(),
             'MIME-Version' => '1.0',
             'Content-Type' => $message->isHtml
@@ -174,7 +183,7 @@ final class EmailService
                 default => null,
             };
 
-            $mail->setFrom($config->from, 'MyClub');
+            $mail->setFrom($config->from, $this->resolveFromName());
 
             if ($message->replyTo !== null) {
                 $mail->addReplyTo($message->replyTo);
@@ -227,5 +236,15 @@ final class EmailService
                 previous: $e
             );
         }
+    }
+
+    private function resolveFromName(): string
+    {
+        $name = trim($this->dataHelper?->getSetting('emailFromName', '') ?? '');
+        if ($name === '') {
+            return 'MyClub';
+        }
+
+        return $name;
     }
 }

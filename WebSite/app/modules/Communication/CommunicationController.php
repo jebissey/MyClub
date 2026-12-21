@@ -32,6 +32,7 @@ final class CommunicationController extends AbstractController
                 smtpFrom: $this->emailService->getSmtpConfig()?->getSenderAddress($userEmail),
                 connectedPersonId: $connectedUser->person->id ?? null,
                 contactEmail: $this->dataHelper->getSetting('contactEmail', ''),
+                emailFromName: $this->dataHelper->getSetting('emailFromName', ''),
                 layoutParams: $this->getAllParams([
                     'page' => $connectedUser->getPage(),
                     'userEmail' => $userEmail,

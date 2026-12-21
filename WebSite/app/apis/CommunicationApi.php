@@ -129,7 +129,7 @@ final class CommunicationApi extends AbstractApi
                 }
                 $count  = count($bcc);
 
-                if ($config->dailyLimit !== null && ($this->quotaTracker?->getDailySent() ?? 0) + $count > $config->dailyLimit) {
+                if ($config->dailyLimit !== 0 && ($this->quotaTracker?->getDailySent() ?? 0) + $count > $config->dailyLimit) {
                     $this->renderJsonOk([
                         ...$this->buildQuotaStats(),
                         'quotaHit' => true,
@@ -137,7 +137,7 @@ final class CommunicationApi extends AbstractApi
                     ]);
                     return;
                 }
-                if ($config->monthlyLimit !== null && ($this->quotaTracker?->getMonthlySent() ?? 0) + $count > $config->monthlyLimit) {
+                if ($config->monthlyLimit !== 0 && ($this->quotaTracker?->getMonthlySent() ?? 0) + $count > $config->monthlyLimit) {
                     $this->renderJsonOk([
                         ...$this->buildQuotaStats(),
                         'quotaHit' => true,
@@ -207,6 +207,36 @@ final class CommunicationApi extends AbstractApi
             }
 
             $this->dataHelper->setSetting('contactEmail', $value);
+            $this->renderJsonOk();
+        }
+    }
+
+
+    public function updateFromName(): void
+    {
+        if ($this->userIsAllowedAndMethodIsGood('POST', fn($u) => $u->isCommunicationManager(), __FILE__, __LINE__)) {
+            try {
+                $body = $this->getJsonInput();
+            } catch (JsonException $e) {
+                $this->renderJsonBadRequest('Invalid data', __FILE__, __LINE__);
+                return;
+            }
+
+            $value = trim(To::str($body['value'] ?? null));
+
+            // Empty is allowed (falls back to "MyClub" at send time).
+            // Reject header-injection characters.
+            if ($value !== '' && preg_match('/[\r\n"<>]/', $value)) {
+                $this->renderJsonBadRequest('Invalid from name', __FILE__, __LINE__);
+                return;
+            }
+
+            if (mb_strlen($value) > 78) {
+                $this->renderJsonBadRequest('From name too long', __FILE__, __LINE__);
+                return;
+            }
+
+            $this->dataHelper->setSetting('emailFromName', $value);
             $this->renderJsonOk();
         }
     }

@@ -14,8 +14,8 @@ final readonly class SmtpConfig
         public string $from = '',
         public int $port = 587,
         public string $encryption = 'tls',
-        public ?int $dailyLimit = null,
-        public ?int $monthlyLimit = null,
+        public int $dailyLimit = 0,
+        public int $monthlyLimit = 0,
     ) {
     }
 

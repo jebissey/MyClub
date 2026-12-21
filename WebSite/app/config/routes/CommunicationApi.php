@@ -31,6 +31,7 @@ final class CommunicationApi implements RouteInterface
         $this->routes[] = new Route('POST /api/communication/members', $communicationApi, 'getMembers');
         $this->routes[] = new Route('POST /api/communication/send', $communicationApi, 'sendCommunication');
         $this->routes[] = new Route('POST /api/communication/contact-email', $communicationApi, 'updateContactEmail');
+        $this->routes[] = new Route('POST /api/communication/from-name', $communicationApi, 'updateFromName');
 
         return $this->routes;
     }

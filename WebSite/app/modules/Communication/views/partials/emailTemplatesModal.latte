@@ -23,6 +23,21 @@
                         <span id="contact-email-status" class="input-group-text px-2"></span>
                     </div>
                 </div>
+                <div class="mb-3">
+                    <label for="email-from-name-input" class="form-label">
+                        {='communication.index.from_name_label'|translate}
+                    </label>
+                    <div class="input-group">
+                        <span class="input-group-text">
+                            <i class="bi bi-person-badge"></i>
+                        </span>
+                        <input type="text" id="email-from-name-input" class="form-control"
+                               value="{$emailFromName}" maxlength="78"
+                               placeholder="MyClub">
+                        <span id="email-from-name-status" class="input-group-text px-2"></span>
+                    </div>
+                    <div class="form-text">{='communication.index.from_name_help'|translate}</div>
+                </div>
                 <hr>
                 <div class="mb-3">
                     <label for="email-template-select" class="form-label">

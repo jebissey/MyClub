@@ -19,6 +19,7 @@ final readonly class CommunicationEditViewModel extends LayoutViewModel
         public ?string $smtpFrom,
         public ?int $connectedPersonId,
         public string $contactEmail,
+        public string $emailFromName = '',
         array $layoutParams = []
     ) {
         parent::__construct(

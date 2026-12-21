@@ -214,7 +214,8 @@ final class Routes
             EmailService::class,
             fn(Container $c) => new EmailService(
                 new DatabaseSmtpConfigProvider($c->get(CredentialService::class)),
-                $c->get(JsonEmailQuotaTracker::class)
+                $c->get(JsonEmailQuotaTracker::class),
+                $c->get(DataHelper::class),
             )
         );
         $container->define(
