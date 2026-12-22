@@ -26,12 +26,13 @@ INSERT OR REPLACE INTO Languages (Name, en_US, fr_FR, pl_PL) VALUES
  'Szyfr podstawieniowy'),
 
 ('cipher.help',
- 'Encrypt or decrypt short texts (especially passwords) with a 64-character substitution grid.' . 
-  ' The grid is the secret key — keep it private.',
- 'Chiffrez ou déchiffrez des textes courts (notamment des mots de passe) avec une grille de substitution de 64 caractères.' . 
-  ' La grille est la clé secrète — gardez-la privée.',
- 'Szyfruj lub deszyfruj krótkie teksty (zwłaszcza hasła) za pomocą siatki podstawień 64 znaków.' . 
-  ' Siatka jest tajnym kluczem — trzymaj ją w tajemnicy.'),
+ 'Encrypt or decrypt short texts (especially passwords) with a 64-character '
+ || 'substitution grid. The grid is the secret key — keep it private.',
+ 'Chiffrez ou déchiffrez des textes courts (notamment des mots de passe) avec '
+ || 'une grille de substitution de 64 caractères. La grille est la clé secrète '
+ || '— gardez-la privée.',
+ 'Szyfruj lub deszyfruj krótkie teksty (zwłaszcza hasła) za pomocą siatki '
+ || 'podstawień 64 znaków. Siatka jest tajnym kluczem — trzymaj ją w tajemnicy.'),
 
 ('cipher.grid.title',
  'Substitution grid',
@@ -44,10 +45,12 @@ INSERT OR REPLACE INTO Languages (Name, en_US, fr_FR, pl_PL) VALUES
  'Przetasuj'),
 
 ('cipher.grid.hint',
- 'Click Shuffle to generate a new random permutation. Share this exact grid with the person who needs to decrypt.',
- 'Cliquez sur Mélanger pour générer une nouvelle permutation aléatoire.' .
-    ' Partagez exactement cette grille avec la personne qui doit déchiffrer.',
- 'Kliknij Przetasuj, aby wygenerować nową losową permutację. Udostępnij dokładnie tę siatkę osobie, która ma deszyfrować.'),
+ 'Click Shuffle to generate a new random permutation. Share this exact grid '
+ || 'with the person who needs to decrypt.',
+ 'Cliquez sur Mélanger pour générer une nouvelle permutation aléatoire. '
+ || 'Partagez exactement cette grille avec la personne qui doit déchiffrer.',
+ 'Kliknij Przetasuj, aby wygenerować nową losową permutację. Udostępnij '
+ || 'dokładnie tę siatkę osobie, która ma deszyfrować.'),
 
 ('cipher.plaintext',
  'Text to encrypt / decrypt',
@@ -56,7 +59,8 @@ INSERT OR REPLACE INTO Languages (Name, en_US, fr_FR, pl_PL) VALUES
 
 ('cipher.plaintext.placeholder',
  'Enter text using only the 64 allowed characters (A-Z a-z 0-9 + /)',
- 'Saisissez un texte composé uniquement des 64 caractères autorisés (A-Z a-z 0-9 + /)',
+ 'Saisissez un texte composé uniquement des 64 caractères autorisés '
+ || '(A-Z a-z 0-9 + /)',
  'Wpisz tekst używający tylko 64 dozwolonych znaków (A-Z a-z 0-9 + /)'),
 
 ('cipher.ciphertext',
@@ -91,7 +95,8 @@ INSERT OR REPLACE INTO Languages (Name, en_US, fr_FR, pl_PL) VALUES
 
 ('cipher.error.invalid',
  'The text contains characters that are not in the 64-character alphabet.',
- 'Le texte contient des caractères qui ne font pas partie de l’alphabet de 64 caractères.',
+ 'Le texte contient des caractères qui ne font pas partie de l’alphabet de '
+ || '64 caractères.',
  'Tekst zawiera znaki spoza 64-znakowego alfabetu.'),
 
 ('cipher.error.empty',
@@ -101,7 +106,8 @@ INSERT OR REPLACE INTO Languages (Name, en_US, fr_FR, pl_PL) VALUES
 
 -- Route help (shown on the routes page) of the /cipher route
 INSERT OR REPLACE INTO Languages (Name, en_US, fr_FR, pl_PL) VALUES
-('designer.routes.help.CipherController.show','<div class="container mt-4" style="max-width: 720px;">
+('designer.routes.help.CipherController.show',
+'<div class="container mt-4" style="max-width: 720px;">
   <div class="card shadow-sm border-0">
     <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
       <i class="bi bi-info-circle fs-4"></i>
@@ -118,7 +124,8 @@ INSERT OR REPLACE INTO Languages (Name, en_US, fr_FR, pl_PL) VALUES
         (especially passwords) with a 64-character substitution grid. The grid is the secret key.</p>
     </div>
   </div>
-</div>','<div class="container mt-4" style="max-width: 720px;">
+</div>',
+'<div class="container mt-4" style="max-width: 720px;">
   <div class="card shadow-sm border-0">
     <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
       <i class="bi bi-info-circle fs-4"></i>
@@ -136,7 +143,8 @@ INSERT OR REPLACE INTO Languages (Name, en_US, fr_FR, pl_PL) VALUES
         La grille est la clé secrète.</p>
     </div>
   </div>
-</div>','<div class="container mt-4" style="max-width: 720px;">
+</div>',
+'<div class="container mt-4" style="max-width: 720px;">
   <div class="card shadow-sm border-0">
     <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
       <i class="bi bi-info-circle fs-4"></i>
@@ -158,7 +166,8 @@ INSERT OR REPLACE INTO Languages (Name, en_US, fr_FR, pl_PL) VALUES
 
 -- Route help (shown on the routes page) of the /cipher/help route
 INSERT OR REPLACE INTO Languages (Name, en_US, fr_FR, pl_PL) VALUES
-('designer.routes.help.CipherController.showHelp','<div class="container mt-4" style="max-width: 720px;">
+('designer.routes.help.CipherController.showHelp',
+'<div class="container mt-4" style="max-width: 720px;">
   <div class="card shadow-sm border-0">
     <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
       <i class="bi bi-info-circle fs-4"></i>
@@ -175,7 +184,8 @@ INSERT OR REPLACE INTO Languages (Name, en_US, fr_FR, pl_PL) VALUES
         Reads the help text Help_ShowCipher.</p>
     </div>
   </div>
-</div>','<div class="container mt-4" style="max-width: 720px;">
+</div>',
+'<div class="container mt-4" style="max-width: 720px;">
   <div class="card shadow-sm border-0">
     <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
       <i class="bi bi-info-circle fs-4"></i>
@@ -192,7 +202,8 @@ INSERT OR REPLACE INTO Languages (Name, en_US, fr_FR, pl_PL) VALUES
         Lit le texte d''aide Help_ShowCipher.</p>
     </div>
   </div>
-</div>','<div class="container mt-4" style="max-width: 720px;">
+</div>',
+'<div class="container mt-4" style="max-width: 720px;">
   <div class="card shadow-sm border-0">
     <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
       <i class="bi bi-info-circle fs-4"></i>

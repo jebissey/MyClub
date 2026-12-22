@@ -127,6 +127,7 @@ final class ConnectedUser
                 'isAdmin' => $this->isAdministrator(),
                 'isAnybody' => $this->isAnybody(),
                 'isBackupManager' => $this->isBackupManager(),
+                'isCipherManager' => $this->isCipherManager(),
                 'isCommunicationManager' => $this->isCommunicationManager(),
                 'isDesigner' => $this->isDesigner(),
                 'isEditor' => $this->isEditor(),

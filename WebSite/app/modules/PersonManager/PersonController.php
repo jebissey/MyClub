@@ -307,7 +307,7 @@ final class PersonController extends TableController
             'firstName' => FilterInputRule::PersonName->value,
             'lastName' => FilterInputRule::PersonName->value,
             'nickName' => FilterInputRule::PersonName->value,
-            'email' => FilterInputRule::Email->value,
+            'email' => FilterInputRule::Text->value,
             'alert' => FilterInputRule::Text->value,
             'passwordCreated' => ['oui', 'non'],
             'presentInDirectory' => ['oui', 'non'],
