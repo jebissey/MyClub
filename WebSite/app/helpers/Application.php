@@ -26,7 +26,7 @@ use app\modules\Common\valueObjects\Person;
 
 final class Application
 {
-    public const VERSION = '0.106.3';
+    public const VERSION = '0.106.4';
 
     // @formatter:off
     public const EMOJI_LIST = [

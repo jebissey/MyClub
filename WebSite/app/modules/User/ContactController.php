@@ -181,7 +181,7 @@ final class ContactController extends AbstractController
         if (empty($errors)) {
             $this->sendContactMessage($name, $email, $message, $eventId);
         } else {
-            $this->redirectWithErrors($errors, $name, $email, $message);
+            $this->redirectWithErrors($errors, $name, $email, $message, $eventId);
         }
     }
 
@@ -299,14 +299,22 @@ final class ContactController extends AbstractController
                 'old_email'   => $email,
                 'old_message' => $message,
             ];
-            $this->redirect('/contact?' . http_build_query($params));
+            $this->redirect($this->contactUrl($eventId) . '?' . http_build_query($params));
         }
+    }
+
+    /**
+     * Contact form URL, keeping the event form when the submission came from it so the visitor can try again.
+     */
+    private function contactUrl(?int $eventId): string
+    {
+        return $eventId === null ? '/contact' : '/contact/event/' . $eventId;
     }
 
     /**
      * @param array<int, string> $errors
      */
-    private function redirectWithErrors(array $errors, string $name, string $email, string $message): void
+    private function redirectWithErrors(array $errors, string $name, string $email, string $message, ?int $eventId): void
     {
         $params = [
             'errors'      => implode('|', $errors),
@@ -314,7 +322,7 @@ final class ContactController extends AbstractController
             'old_email'   => $email,
             'old_message' => $message,
         ];
-        $this->redirect('/contact?' . http_build_query($params));
+        $this->redirect($this->contactUrl($eventId) . '?' . http_build_query($params));
     }
     #endregion
 }
