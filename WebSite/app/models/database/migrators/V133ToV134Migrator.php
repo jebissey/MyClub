@@ -96,15 +96,21 @@ INSERT OR REPLACE INTO Languages (Name, en_US, fr_FR, pl_PL) VALUES
         <span class="badge bg-success">update</span>
       </div>
       <h6 class="text-muted text-uppercase small mt-4 mb-2">Description</h6>
-      <p class="mb-0">Saves the sender display name used in outgoing e-mails (setting <code>emailFromName</code>). Independent of the club PWA name.</p>
+      <p class="mb-0">Saves the sender display name used in outgoing e-mails (setting <code>emailFromName</code>).
+        Independent of the club PWA name.</p>
       <h6 class="text-muted text-uppercase small mt-4 mb-2">Who can use it</h6>
-      <p class="mb-0">Signed-in members with the <strong>Communication manager</strong> role. Otherwise: <em>403 Forbidden</em>.</p>
+      <p class="mb-0">Signed-in members with the <strong>Communication manager</strong> role.
+        Otherwise: <em>403 Forbidden</em>.</p>
       <h6 class="text-muted text-uppercase small mt-4 mb-2">Parameters</h6>
-      <p class="mb-0">JSON body: <code>value</code> (string; empty restores the default « MyClub »). Max. 78 characters; no header-injection characters (<code>CR</code>, <code>LF</code>, quotes, <code>&lt;</code>, <code>&gt;</code>).</p>
+      <p class="mb-0">JSON body: <code>value</code> (string; empty restores the default « MyClub »).
+        Max. 78 characters; no header-injection characters (<code>CR</code>, <code>LF</code>, quotes,
+        <code>&lt;</code>, <code>&gt;</code>).</p>
       <h6 class="text-muted text-uppercase small mt-4 mb-2">Result and behavior</h6>
-      <p class="mb-0">JSON <code>{success, message, data}</code>. The name is applied on the next send via <code>EmailService</code>.</p>
+      <p class="mb-0">JSON <code>{success, message, data}</code>.
+        The name is applied on the next send via <code>EmailService</code>.</p>
       <h6 class="text-muted text-uppercase small mt-4 mb-2">Special cases and errors</h6>
-      <p class="mb-0">Invalid body: <em>400</em>. Forbidden characters or name too long: <em>400</em>. Not connected or wrong role: <em>403</em>.</p>
+      <p class="mb-0">Invalid body: <em>400</em>.
+        Forbidden characters or name too long: <em>400</em>. Not connected or wrong role: <em>403</em>.</p>
       <h6 class="text-muted text-uppercase small mt-4 mb-2">See also</h6>
       <ul class="mb-0">
         <li><a href="/routes/help/CommunicationApi::updateContactEmail">POST /api/communication/contact-email</a></li>
@@ -126,15 +132,21 @@ INSERT OR REPLACE INTO Languages (Name, en_US, fr_FR, pl_PL) VALUES
         <span class="badge bg-success">mise à jour</span>
       </div>
       <h6 class="text-muted text-uppercase small mt-4 mb-2">Description</h6>
-      <p class="mb-0">Enregistre le nom d''expéditeur affiché dans les e-mails sortants (paramètre <code>emailFromName</code>). Indépendant du nom PWA du club.</p>
+      <p class="mb-0">Enregistre le nom d''expéditeur affiché dans les e-mails sortants (paramètre <code>emailFromName</code>).
+        Indépendant du nom PWA du club.</p>
       <h6 class="text-muted text-uppercase small mt-4 mb-2">Qui peut l''utiliser</h6>
-      <p class="mb-0">Les membres connectés ayant le rôle <strong>Gestionnaire de communication</strong>. Sinon : <em>403 Accès interdit</em>.</p>
+      <p class="mb-0">Les membres connectés ayant le rôle <strong>Gestionnaire de communication</strong>.
+        Sinon : <em>403 Accès interdit</em>.</p>
       <h6 class="text-muted text-uppercase small mt-4 mb-2">Paramètres</h6>
-      <p class="mb-0">Corps JSON : <code>value</code> (chaîne ; vide pour revenir à « MyClub »). Max. 78 caractères ; pas de caractères d''injection d''en-tête (<code>CR</code>, <code>LF</code>, guillemets, <code>&lt;</code>, <code>&gt;</code>).</p>
+      <p class="mb-0">Corps JSON : <code>value</code> (chaîne ; vide pour revenir à « MyClub »).
+        Max. 78 caractères ; pas de caractères d''injection d''en-tête (<code>CR</code>, <code>LF</code>,
+        guillemets, <code>&lt;</code>, <code>&gt;</code>).</p>
       <h6 class="text-muted text-uppercase small mt-4 mb-2">Résultat et comportement</h6>
-      <p class="mb-0">JSON <code>{success, message, data}</code>. Le nom est pris en compte au prochain envoi via <code>EmailService</code>.</p>
+      <p class="mb-0">JSON <code>{success, message, data}</code>.
+        Le nom est pris en compte au prochain envoi via <code>EmailService</code>.</p>
       <h6 class="text-muted text-uppercase small mt-4 mb-2">Cas particuliers et erreurs</h6>
-      <p class="mb-0">Corps invalide : <em>400</em>. Caractères interdits ou nom trop long : <em>400</em>. Non connecté ou mauvais rôle : <em>403</em>.</p>
+      <p class="mb-0">Corps invalide : <em>400</em>.
+        Caractères interdits ou nom trop long : <em>400</em>. Non connecté ou mauvais rôle : <em>403</em>.</p>
       <h6 class="text-muted text-uppercase small mt-4 mb-2">Voir aussi</h6>
       <ul class="mb-0">
         <li><a href="/routes/help/CommunicationApi::updateContactEmail">POST /api/communication/contact-email</a></li>
@@ -156,15 +168,21 @@ INSERT OR REPLACE INTO Languages (Name, en_US, fr_FR, pl_PL) VALUES
         <span class="badge bg-success">aktualizacja</span>
       </div>
       <h6 class="text-muted text-uppercase small mt-4 mb-2">Opis</h6>
-      <p class="mb-0">Zapisuje nazwę nadawcy wyświetlaną w wychodzących e-mailach (ustawienie <code>emailFromName</code>). Niezależne od nazwy PWA klubu.</p>
+      <p class="mb-0">Zapisuje nazwę nadawcy wyświetlaną w wychodzących e-mailach (ustawienie <code>emailFromName</code>).
+        Niezależne od nazwy PWA klubu.</p>
       <h6 class="text-muted text-uppercase small mt-4 mb-2">Kto może z tego korzystać</h6>
-      <p class="mb-0">Zalogowani członkowie z rolą <strong>Menedżer komunikacji</strong>. W przeciwnym razie: <em>403 Brak dostępu</em>.</p>
+      <p class="mb-0">Zalogowani członkowie z rolą <strong>Menedżer komunikacji</strong>.
+        W przeciwnym razie: <em>403 Brak dostępu</em>.</p>
       <h6 class="text-muted text-uppercase small mt-4 mb-2">Parametry</h6>
-      <p class="mb-0">Treść JSON: <code>value</code> (łańcuch; pusty przywraca domyślne « MyClub »). Maks. 78 znaków; bez znaków wstrzykiwania nagłówków (<code>CR</code>, <code>LF</code>, cudzysłowy, <code>&lt;</code>, <code>&gt;</code>).</p>
+      <p class="mb-0">Treść JSON: <code>value</code> (łańcuch; pusty przywraca domyślne « MyClub »).
+        Maks. 78 znaków; bez znaków wstrzykiwania nagłówków (<code>CR</code>, <code>LF</code>,
+        cudzysłowy, <code>&lt;</code>, <code>&gt;</code>).</p>
       <h6 class="text-muted text-uppercase small mt-4 mb-2">Wynik i działanie</h6>
-      <p class="mb-0">JSON <code>{success, message, data}</code>. Nazwa jest używana przy następnym wysłaniu przez <code>EmailService</code>.</p>
+      <p class="mb-0">JSON <code>{success, message, data}</code>.
+        Nazwa jest używana przy następnym wysłaniu przez <code>EmailService</code>.</p>
       <h6 class="text-muted text-uppercase small mt-4 mb-2">Przypadki szczególne i błędy</h6>
-      <p class="mb-0">Nieprawidłowa treść: <em>400</em>. Zabronione znaki lub zbyt długa nazwa: <em>400</em>. Brak logowania lub zła rola: <em>403</em>.</p>
+      <p class="mb-0">Nieprawidłowa treść: <em>400</em>. Zabronione znaki lub zbyt długa nazwa: <em>400</em>.
+        Brak logowania lub zła rola: <em>403</em>.</p>
       <h6 class="text-muted text-uppercase small mt-4 mb-2">Zobacz też</h6>
       <ul class="mb-0">
         <li><a href="/routes/help/CommunicationApi::updateContactEmail">POST /api/communication/contact-email</a></li>

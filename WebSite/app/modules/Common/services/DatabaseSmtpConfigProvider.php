@@ -26,16 +26,16 @@ final class DatabaseSmtpConfigProvider
 
         $this->resolved = true;
 
+        // The route tester must not depend on the local e-mail settings
+        if (EmailService::isTestDevice()) {
+            $this->cached = new SmtpConfig('mail', from: 'test@myclub.foo', dailyLimit: 1000, monthlyLimit: 10000);
+
+            return $this->cached;
+        }
+
         $method = $this->credentials->get('email', 'method');
 
         if (!$method) {
-            if (EmailService::isTestDevice()) {
-                // Lets the route tester exercise the sending routes without any real SMTP setup
-                $this->cached = new SmtpConfig('mail', from: 'test@myclub.foo', dailyLimit: 1000, monthlyLimit: 10000);
-
-                return $this->cached;
-            }
-
             return null;
         }
 
