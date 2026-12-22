@@ -25,6 +25,7 @@ final readonly class ConnectedUser
     public function isAdministrator(): bool
     {
         return $this->isBackupManager()
+            || $this->isCipherManager()
             || $this->isCommunicationManager()
             || $this->isDesigner()
             || $this->isEditor()
@@ -40,6 +41,11 @@ final readonly class ConnectedUser
     public function isBackupManager(): bool
     {
         return $this->hasAuthorization(Authorization::BackupManager);
+    }
+
+    public function isCipherManager(): bool
+    {
+        return $this->hasAuthorization(Authorization::CipherManager);
     }
 
     public function isCommunicationManager(): bool

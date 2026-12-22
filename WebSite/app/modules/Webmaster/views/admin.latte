@@ -49,6 +49,12 @@
         icon: '💾',
         visible: $isBackupManager
     ),
+    new app\modules\Common\valueObjects\MenuItem(
+        href: '/cipher',
+        label: 'navbar.admin.cipher_manager',
+        icon: '🔐',
+        visible: $isCipherManager
+    ),
 ]}
 
 {block navbar}

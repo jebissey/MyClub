@@ -220,6 +220,7 @@ INSERT INTO "Group" VALUES
  (14,'Loan manager',0,0),
  (15,'Exercice designer',0,0),
  (16,'Backup',0,0),
+ (17,'Cipher',0,0),
  (99,'Deleteble group',0,0);
 
 INSERT INTO "GroupAuthorization" VALUES
@@ -237,7 +238,8 @@ INSERT INTO "GroupAuthorization" VALUES
  (13,13,13),
  (14,14,14),
  (15,15,15),
- (16,16,16);
+ (16,16,16),
+ (17,17,17);
  
 
 INSERT INTO "Individual" VALUES
@@ -255,7 +257,8 @@ INSERT INTO "Individual" VALUES
  (13,'Member','loandesigner@myclub.foo','Loan','Designer',NULL,NULL,NULL,'2026-09-29 07:26:46'),
  (14,'Member','loanmanager@myclub.foo','Loan','Manager',NULL,NULL,NULL,'2026-09-29 07:26:46'),
  (15,'Member','exercisedesigner@myclub.foo','Exercise','Designer',NULL,NULL,NULL,'2026-09-29 07:26:47'),
- (16,'Member','backup@myclub.foo','Exercise','Designer',NULL,NULL,NULL,'2026-10-09 13:33:00'),
+ (16,'Member','backup@myclub.foo','Backup','Manager',NULL,NULL,NULL,'2026-10-09 13:33:00'),
+ (17,'Member','cipher@myclub.foo','Cipher','Manager',NULL,NULL,NULL,'2026-12-22 14:54:00'),
  (99,'Member','foo@myclub.foo','fake','user',NULL,NULL,NULL,'2026-10-09 13:33:00');
 
 INSERT INTO "Member" VALUES
@@ -274,6 +277,7 @@ INSERT INTO "Member" VALUES
  (14,'9c50f9ef79a4b371317c5923c286b0695222ddfecd4695ba5e7ec0f548587154',NULL,NULL,'no',NULL,NULL,NULL,0,0,NULL,'2026-09-29 07:26:46',0,NULL,'2026-09-29 07:29:39',NULL,NULL,'',0,0,'',NULL,NULL,'{}',0),
  (15,'a3ec9066e25deb463d5b90a2a87c364dfc89665bde799720b0d50177ed67d9c4',NULL,NULL,'no',NULL,NULL,NULL,0,0,NULL,'2026-09-29 07:26:47',0,NULL,'2026-09-29 07:29:39',NULL,NULL,'',0,0,'',NULL,NULL,'{}',0),
  (16,'0400cbf4ca27bf6a40c7c304d74e550c3ac09a89fdcf6aeac24df22cb97e58d4',NULL,NULL,'no',NULL,NULL,NULL,0,0,NULL,'2026-09-29 07:26:47',0,NULL,'2026-09-29 07:29:39',NULL,NULL,'',0,0,'',NULL,NULL,'{}',0),
+ (17,'0400cbf4ca27bf6a40c7c304d74e550c3ac09a89fdcf6aeac24df22cb97e58d4',NULL,NULL,'no',NULL,NULL,NULL,0,0,NULL,'2026-09-29 07:26:47',0,NULL,'2026-09-29 07:29:39',NULL,NULL,'',0,0,'',NULL,NULL,'{}',0),
  (99,'?',NULL,NULL,'no',NULL,NULL,NULL,0,0,NULL,'2026-09-29 07:26:47',0,NULL,'2026-09-29 07:29:39',NULL,NULL,'',0,0,'',NULL,NULL,'{}',0);
 
 INSERT INTO "MemberGroup" VALUES
@@ -291,7 +295,8 @@ INSERT INTO "MemberGroup" VALUES
  (14,13,13),
  (15,14,14),
  (16,15,15),
- (17,16,16);
+ (17,16,16),
+ (18,17,17);
 
 INSERT INTO "Article" VALUES (1,'Title 1','Content 1',4,'2026-10-01 18:41:29',4,NULL,'2026-10-01 18:41:29',1,'fr_FR');
 INSERT INTO "Article" VALUES (2,'Title 2','Content 2',4,'2026-10-01 18:41:29',4,NULL,'2026-10-01 18:41:29',0,'fr_FR');
@@ -394,7 +399,7 @@ INSERT INTO "Message" (Id, EventId, PersonId, Text, "From", ImagePath) VALUES
 INSERT INTO "SharedFile" (Id, Item, IdGroup, OnlyForMembers, Token) VALUES (1,'2026/01/zz',NULL,0,'1');
 
 -- Group membership for the remove tests
-INSERT INTO "MemberGroup" VALUES (18,99,15),(19,99,16);
+INSERT INTO "MemberGroup" VALUES (100,99,15),(101,99,16);
 
 -- Presentation page and setPassword tokens
 UPDATE "Member" SET InPresentationDirectory = 1 WHERE Id = 1;
@@ -423,7 +428,7 @@ INSERT INTO "LoanRecord" (Id, ItemId, BorrowerId, LenderId, LoanDate, DueDate, Q
 INSERT INTO "NeedType" VALUES (3,'NeedType simulation deletable');
 
 -- Person 99 in group 14 (remove step of the simulation)
-INSERT INTO "MemberGroup" VALUES (20,99,14);
+INSERT INTO "MemberGroup" VALUES (102,99,14);
 
 SQL);
 

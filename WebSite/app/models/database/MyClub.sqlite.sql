@@ -533,7 +533,8 @@ INSERT INTO "Authorization" VALUES (1,'Webmaster'),
  (13,'LoanDesigner'),
  (14,'LoanManager'),
  (15,'ExerciseDesigner'),
- (16,'BackupManager');
+ (16,'BackupManager'),
+ (17,'CipherManager');
 INSERT INTO "Group" VALUES (1,'Webmaster',0,0);
 INSERT INTO "GroupAuthorization" VALUES (1,1,1);
 INSERT INTO "Individual" VALUES (1,'Member','webmaster@myclub.foo','my first name','my last name','my nick name or nothing',NULL,NULL,'2026-09-14 13:04:32');
@@ -30269,10 +30270,132 @@ Aby zarządzać preferencjami powiadomień:
         Cloudflare Turnstile (/turnstile)</a></li></ul>
     </div>
   </div>
+</div>'),
+ (2819,'navbar.admin.cipher_manager','Cipher manager','Gestionnaire de chiffrement','Menedżer szyfrowania'),
+ (2820,'cipher.title','Substitution cipher','Chiffrement par substitution','Szyfr podstawieniowy'),
+ (2821,'cipher.help','Encrypt or decrypt short texts (especially passwords) with a 64-character substitution grid. The grid is the secret key — keep it private.','Chiffrez ou déchiffrez des textes courts (notamment des mots de passe) avec une grille de substitution de 64 caractères. La grille est la clé secrète — gardez-la privée.','Szyfruj lub deszyfruj krótkie teksty (zwłaszcza hasła) za pomocą siatki podstawień 64 znaków. Siatka jest tajnym kluczem — trzymaj ją w tajemnicy.'),
+ (2822,'cipher.grid.title','Substitution grid','Grille de substitution','Siatka podstawień'),
+ (2823,'cipher.grid.shuffle','Shuffle','Mélanger','Przetasuj'),
+ (2824,'cipher.grid.hint','Click Shuffle to generate a new random permutation. Share this exact grid with the person who needs to decrypt.','Cliquez sur Mélanger pour générer une nouvelle permutation aléatoire. Partagez exactement cette grille avec la personne qui doit déchiffrer.','Kliknij Przetasuj, aby wygenerować nową losową permutację. Udostępnij dokładnie tę siatkę osobie, która ma deszyfrować.'),
+ (2825,'cipher.plaintext','Text to encrypt / decrypt','Texte à chiffrer / déchiffrer','Tekst do zaszyfrowania / odszyfrowania'),
+ (2826,'cipher.plaintext.placeholder','Enter text using only the 64 allowed characters (A-Z a-z 0-9 + /)','Saisissez un texte composé uniquement des 64 caractères autorisés (A-Z a-z 0-9 + /)','Wpisz tekst używający tylko 64 dozwolonych znaków (A-Z a-z 0-9 + /)'),
+ (2827,'cipher.ciphertext','Result','Résultat','Wynik'),
+ (2828,'cipher.encrypt','Encrypt','Chiffrer','Zaszyfruj'),
+ (2829,'cipher.decrypt','Decrypt','Déchiffrer','Odszyfruj'),
+ (2830,'cipher.copy','Copy result','Copier le résultat','Kopiuj wynik'),
+ (2831,'cipher.clear','Clear','Effacer','Wyczyść'),
+ (2832,'cipher.copied','Copied to clipboard.','Copié dans le presse-papiers.','Skopiowano do schowka.'),
+ (2833,'cipher.error.invalid','The text contains characters that are not in the 64-character alphabet.','Le texte contient des caractères qui ne font pas partie de l’alphabet de 64 caractères.','Tekst zawiera znaki spoza 64-znakowego alfabetu.'),
+ (2834,'cipher.error.empty','Please enter some text.','Veuillez saisir un texte.','Proszę wprowadzić tekst.'),
+ (2835,'designer.routes.help.CipherController.show','<div class="container mt-4" style="max-width: 720px;">
+  <div class="card shadow-sm border-0">
+    <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
+      <i class="bi bi-info-circle fs-4"></i>
+      <span class="fw-semibold">Route help</span>
+    </div>
+    <div class="card-body">
+      <div class="d-flex flex-wrap gap-2 mb-3">
+        <span class="badge bg-info text-dark">HTML</span>
+        <span class="badge bg-secondary">Cipher Manager (isCipherManager)</span>
+        <span class="badge bg-success">read-only</span>
+      </div>
+      <h6 class="text-muted text-uppercase small mb-2">Description</h6>
+      <p class="mb-0">Substitution cipher page: lets a cipher manager encrypt or decrypt short texts
+        (especially passwords) with a 64-character substitution grid. The grid is the secret key.</p>
+    </div>
+  </div>
+</div>','<div class="container mt-4" style="max-width: 720px;">
+  <div class="card shadow-sm border-0">
+    <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
+      <i class="bi bi-info-circle fs-4"></i>
+      <span class="fw-semibold">Aide de la route</span>
+    </div>
+    <div class="card-body">
+      <div class="d-flex flex-wrap gap-2 mb-3">
+        <span class="badge bg-info text-dark">HTML</span>
+        <span class="badge bg-secondary">Gestionnaire de chiffrement (isCipherManager)</span>
+        <span class="badge bg-success">lecture seule</span>
+      </div>
+      <h6 class="text-muted text-uppercase small mb-2">Description</h6>
+      <p class="mb-0">Page de chiffrement par substitution : permet à un gestionnaire de chiffrement de chiffrer
+        ou déchiffrer des textes courts (notamment des mots de passe) avec une grille de 64 caractères.
+        La grille est la clé secrète.</p>
+    </div>
+  </div>
+</div>','<div class="container mt-4" style="max-width: 720px;">
+  <div class="card shadow-sm border-0">
+    <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
+      <i class="bi bi-info-circle fs-4"></i>
+      <span class="fw-semibold">Pomoc trasy</span>
+    </div>
+    <div class="card-body">
+      <div class="d-flex flex-wrap gap-2 mb-3">
+        <span class="badge bg-info text-dark">HTML</span>
+        <span class="badge bg-secondary">Menedżer szyfrowania (isCipherManager)</span>
+        <span class="badge bg-success">tylko odczyt</span>
+      </div>
+      <h6 class="text-muted text-uppercase small mb-2">Opis</h6>
+      <p class="mb-0">Strona szyfru podstawieniowego: pozwala menedżerowi szyfrowania zaszyfrować
+        lub odszyfrować krótkie teksty (zwłaszcza hasła) za pomocą siatki 64 znaków.
+        Siatka jest tajnym kluczem.</p>
+    </div>
+  </div>
+</div>'),
+ (2836,'designer.routes.help.CipherController.showHelp','<div class="container mt-4" style="max-width: 720px;">
+  <div class="card shadow-sm border-0">
+    <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
+      <i class="bi bi-info-circle fs-4"></i>
+      <span class="fw-semibold">Route help</span>
+    </div>
+    <div class="card-body">
+      <div class="d-flex flex-wrap gap-2 mb-3">
+        <span class="badge bg-info text-dark">HTML</span>
+        <span class="badge bg-secondary">Cipher Manager (isCipherManager)</span>
+        <span class="badge bg-success">read-only</span>
+      </div>
+      <h6 class="text-muted text-uppercase small mb-2">Description</h6>
+      <p class="mb-0">Contextual help of the cipher page (/cipher).
+        Reads the help text Help_ShowCipher.</p>
+    </div>
+  </div>
+</div>','<div class="container mt-4" style="max-width: 720px;">
+  <div class="card shadow-sm border-0">
+    <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
+      <i class="bi bi-info-circle fs-4"></i>
+      <span class="fw-semibold">Aide de la route</span>
+    </div>
+    <div class="card-body">
+      <div class="d-flex flex-wrap gap-2 mb-3">
+        <span class="badge bg-info text-dark">HTML</span>
+        <span class="badge bg-secondary">Gestionnaire de chiffrement (isCipherManager)</span>
+        <span class="badge bg-success">lecture seule</span>
+      </div>
+      <h6 class="text-muted text-uppercase small mb-2">Description</h6>
+      <p class="mb-0">Aide contextuelle de la page de chiffrement (/cipher).
+        Lit le texte d''aide Help_ShowCipher.</p>
+    </div>
+  </div>
+</div>','<div class="container mt-4" style="max-width: 720px;">
+  <div class="card shadow-sm border-0">
+    <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
+      <i class="bi bi-info-circle fs-4"></i>
+      <span class="fw-semibold">Pomoc trasy</span>
+    </div>
+    <div class="card-body">
+      <div class="d-flex flex-wrap gap-2 mb-3">
+        <span class="badge bg-info text-dark">HTML</span>
+        <span class="badge bg-secondary">Menedżer szyfrowania (isCipherManager)</span>
+        <span class="badge bg-success">tylko odczyt</span>
+      </div>
+      <h6 class="text-muted text-uppercase small mb-2">Opis</h6>
+      <p class="mb-0">Pomoc kontekstowa strony szyfrowania (/cipher).
+        Odczytuje tekst pomocy Help_ShowCipher.</p>
+    </div>
+  </div>
 </div>');
 INSERT INTO "Member" VALUES (1,'e427c26faca947919b18b797bc143a35100e4de48c34b70b26202d3a7d8e51f7',NULL,NULL,'no',NULL,NULL,NULL,0,0,NULL,'2025-01-01',0,NULL,NULL,NULL,NULL,NULL,0,0,'',NULL,NULL,'{}',0);
 INSERT INTO "MemberGroup" VALUES (1,1,1);
-INSERT INTO "Metadata" VALUES (1,'MyClub',136,0,NULL,10,36,6,1000000,NULL,0,NULL,NULL);
+INSERT INTO "Metadata" VALUES (1,'MyClub',137,0,NULL,10,36,6,1000000,NULL,0,NULL,NULL);
 INSERT INTO "Settings" VALUES (1,'Title','title'),
  (2,'LegalNotices','LegalNotices'),
  (3,'SpotlightArticle',''),

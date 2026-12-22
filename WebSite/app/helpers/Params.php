@@ -90,6 +90,7 @@ final class Params
             'isAdmin' => false,
             'isAnybody' => true,
             'isBackupManager' => false,
+            'isCipherManager' => false,
             'isCommunicationManager' => false,
             'isEditor' => false,
             'isEventDesigner' => false,

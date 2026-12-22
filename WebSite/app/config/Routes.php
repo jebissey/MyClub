@@ -16,6 +16,7 @@ use app\config\routes\Astronomy;
 use app\config\routes\Backup as BackupAllData;
 use app\config\routes\CarouselApi;
 use app\config\routes\ChatApi;
+use app\config\routes\Cipher;
 use app\config\routes\Communication;
 use app\config\routes\CommunicationApi;
 use app\config\routes\Contact;
@@ -283,6 +284,7 @@ final class Routes
             new BackupAllData($this->controllerFactory),
             new CarouselApi($this->apiFactory),
             new ChatApi($this->apiFactory),
+            new Cipher($this->controllerFactory),
             new Communication($this->controllerFactory),
             new CommunicationApi($this->apiFactory),
             new Contact($this->controllerFactory),

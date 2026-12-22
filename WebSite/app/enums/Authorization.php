@@ -7,6 +7,7 @@ namespace app\enums;
 enum Authorization: string
 {
     case BackupManager = 'BackupManager';
+    case CipherManager = 'CipherManager';
     case CommunicationManager = 'CommunicationManager';
     case Editor = 'Editor';
     case EventDesigner = 'EventDesigner';

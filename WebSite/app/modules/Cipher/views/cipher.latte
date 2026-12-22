@@ -1,0 +1,54 @@
+{extends ../../Webmaster/views/admin.latte}
+
+{block content}
+<div class="container-fluid">
+    <h2>{='cipher.title'|translate}</h2>
+    <p class="text-muted">{='cipher.help'|translate}</p>
+
+    <div class="card mb-4">
+        <div class="card-header d-flex justify-content-between align-items-center">
+            <span>{='cipher.grid.title'|translate}</span>
+            <button type="button" class="btn btn-sm btn-outline-secondary" id="shuffleBtn">
+                {='cipher.grid.shuffle'|translate}
+            </button>
+        </div>
+        <div class="card-body">
+            <div id="gridDisplay" class="font-monospace fs-5 text-center user-select-all"
+                 style="letter-spacing: 0.15em; word-break: break-all; line-height: 1.8;"></div>
+            <div class="mt-2 small text-muted">
+                {='cipher.grid.hint'|translate}
+            </div>
+        </div>
+    </div>
+
+    <div class="mb-3">
+        <label for="plainText" class="form-label">{='cipher.plaintext'|translate}</label>
+        <textarea id="plainText" class="form-control font-monospace" rows="4"
+                  placeholder="{='cipher.plaintext.placeholder'|translate}"></textarea>
+    </div>
+
+    <div class="mb-3 d-flex gap-2 flex-wrap">
+        <button type="button" class="btn btn-primary" id="encryptBtn">{='cipher.encrypt'|translate}</button>
+        <button type="button" class="btn btn-outline-primary" id="decryptBtn">{='cipher.decrypt'|translate}</button>
+        <button type="button" class="btn btn-outline-secondary" id="copyBtn">{='cipher.copy'|translate}</button>
+        <button type="button" class="btn btn-outline-danger" id="clearBtn">{='cipher.clear'|translate}</button>
+    </div>
+
+    <div class="mb-3">
+        <label for="cipherText" class="form-label">{='cipher.ciphertext'|translate}</label>
+        <textarea id="cipherText" class="form-control font-monospace" rows="4" readonly></textarea>
+    </div>
+
+    <div id="status" class="mt-2" role="status"></div>
+</div>
+{/block}
+
+{block scripts}
+<script>
+    window.i18n ??= {};
+    window.i18n['cipher.copied'] = {='cipher.copied'|translate};
+    window.i18n['cipher.error.invalid'] = {='cipher.error.invalid'|translate};
+    window.i18n['cipher.error.empty'] = {='cipher.error.empty'|translate};
+</script>
+<script type="module" src="{='/app/modules/Cipher/js/cipher.js'|version}"></script>
+{/block}

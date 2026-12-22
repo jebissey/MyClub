@@ -223,6 +223,11 @@ final class ConnectedUser
         return $this->user?->isBackupManager() ?? false;
     }
 
+    public function isCipherManager(): bool
+    {
+        return $this->user?->isCipherManager() ?? false;
+    }
+
     public function isConnected(): bool
     {
         return $this->user !== null;
