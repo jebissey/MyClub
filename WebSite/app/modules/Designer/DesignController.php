@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace app\modules\Designer;
 
-use RuntimeException;
 use app\enums\FilterInputRule;
 use app\helpers\Application;
 use app\helpers\WebApp;
@@ -64,7 +63,6 @@ final class DesignController extends AbstractController
         }
 
         $schema = [
-            'id' => FilterInputRule::Int->value,
             'name' => FilterInputRule::HtmlSafeName->value,
             'detail' => FilterInputRule::HtmlSafeName->value,
             'navbar' => FilterInputRule::Content->value,
@@ -81,11 +79,7 @@ final class DesignController extends AbstractController
             'OnlyForMembers' => $filterValues['onlyForMembers'] ?? 1,
             'IdGroup' => $filterValues['idGroup']
         ];
-        $this->dataHelper->set(
-            'Design',
-            $values,
-            ['Id' => $filterValues['id'] ?? throw new RuntimeException('Missing Id in file ' . __FILE__ . ' at line ' . __LINE__)]
-        );
+        $this->dataHelper->set('Design', $values);
 
         $this->redirect('/designs');
     }
@@ -97,6 +91,6 @@ final class DesignController extends AbstractController
 
     public function showCreateHelp(): void
     {
-        $this->renderHelp('Help_ShowCreate', fn($u) => $u->isHomeDesigner(), __FILE__, __LINE__);
+        $this->renderHelp('Help_DesignCreate', fn($u) => $u->isHomeDesigner(), __FILE__, __LINE__);
     }
 }

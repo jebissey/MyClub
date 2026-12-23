@@ -20,7 +20,7 @@ class DesignControllerTest extends DataHelperTestCase
             'Inactivated',
         ]);
 
-        // Design : set('Design', $values, ['Id' => ...]) dans save()
+        // Design : set('Design', $values) dans save()
         $this->assertColumnsExist($pdo, 'Design', [
             'Id',
             'IdPerson',
