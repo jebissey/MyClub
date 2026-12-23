@@ -39,10 +39,11 @@ export default class AttributeManager {
             }
             response.data.attributes.forEach(attr => {
                 const option = document.createElement('option');
-                option.value = attr.Id;
-                option.textContent = attr.Name;
-                option.dataset.color = attr.Color;
-                option.dataset.detail = attr.Detail;
+                // EventTypeAttributeRow is serialized in camelCase
+                option.value = attr.id;
+                option.textContent = attr.name;
+                option.dataset.color = attr.color;
+                option.dataset.detail = attr.detail;
                 this.availableAttributesSelect.appendChild(option);
             });
         };
@@ -134,19 +135,16 @@ export default class AttributeManager {
         if (!attributes) return;
 
         attributes.forEach(attr => {
-            const element = this._createAttributeElement(
-                String(attr.AttributeId),
-                attr.Name,
-                attr.Color,
-                attr.Detail
-            );
+            // getEventAttributes still returns PascalCase (AttributeId, Name, Color, Detail)
+            // while EventTypeAttributeRow uses camelCase — support both
+            const id = String(attr.AttributeId ?? attr.attributeId ?? attr.id);
+            const name = attr.Name ?? attr.name;
+            const color = attr.Color ?? attr.color;
+            const detail = attr.Detail ?? attr.detail;
+
+            const element = this._createAttributeElement(id, name, color, detail);
             this.attributesList.appendChild(element);
-            this.selectedAttributes.push({
-                id: String(attr.AttributeId),
-                name: attr.Name,
-                color: attr.Color,
-                detail: attr.Detail
-            });
+            this.selectedAttributes.push({ id, name, color, detail });
         });
     }
 

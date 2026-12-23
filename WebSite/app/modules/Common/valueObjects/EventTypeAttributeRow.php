@@ -10,6 +10,7 @@ use app\helpers\To;
 final readonly class EventTypeAttributeRow
 {
     public function __construct(
+        public int $id,
         public string $name,
         public string $detail,
         public string $color,
@@ -19,6 +20,7 @@ final readonly class EventTypeAttributeRow
     public static function fromStdClass(stdClass $row): self
     {
         return new self(
+            id: To::int($row->Id),
             name: To::str($row->Name),
             detail: To::str($row->Detail),
             color: To::str($row->Color),
