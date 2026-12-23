@@ -38,6 +38,7 @@ final class CredentialsController extends TableController
                 smtpEncryption: $this->credentials->get('smtp', 'encryption'),
                 dailyLimit: $this->credentials->get('email', 'daily_limit'),
                 monthlyLimit: $this->credentials->get('email', 'monthly_limit'),
+                smtpPasswordConfigured: !empty($this->credentials->get('smtp', 'password')),
                 layoutParams: $this->getAllParams([
                     'page' => $this->application->getConnectedUser()->getPage(),
                 ]),

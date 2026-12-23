@@ -56,6 +56,12 @@ class EmailCredentials {
 
         this.setRequired(this.smtpFields, method === 'smtp');
 
+        // An empty password field keeps the stored password, so it is mandatory only until one is stored
+        const passwordEl = document.getElementById('smtpPassword');
+        if (passwordEl && passwordEl.dataset.configured === '1') {
+            passwordEl.required = false;
+        }
+
         const placeholders = this.limitPlaceholders[method] ?? {
             daily: '0',
             monthly: '0'

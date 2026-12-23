@@ -24,6 +24,7 @@ final readonly class EmailCredentialsViewModel extends LayoutViewModel
         public ?string $smtpEncryption,
         public ?string $dailyLimit,
         public ?string $monthlyLimit,
+        public bool $smtpPasswordConfigured = false,
         public array $error = [],
         array $layoutParams = []
     ) {

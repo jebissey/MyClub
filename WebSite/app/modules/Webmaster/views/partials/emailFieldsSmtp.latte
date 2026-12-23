@@ -32,12 +32,18 @@
             <input type="password" 
                    class="form-control {if $error['smtpPassword'] ?? false}is-invalid{/if}"
                    id="smtpPassword"
-                   name="smtpPassword">
+                   name="smtpPassword"
+                   data-configured="{if $smtpPasswordConfigured}1{else}0{/if}"
+                   placeholder="{if $smtpPasswordConfigured}••••••••••••••••••••{/if}">
             
             <button class="btn btn-outline-secondary" type="button" id="togglePassword">
                 <i class="bi bi-eye"></i>
             </button>
         </div>
+
+        {if $smtpPasswordConfigured}
+            <div class="form-text">{='emailCredentials.password_keep'|translate}</div>
+        {/if}
 
         {if $error['smtpPassword'] ?? false}
             <div class="invalid-feedback">
