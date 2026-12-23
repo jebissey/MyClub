@@ -3,72 +3,42 @@ import ApiClient from '/app/modules/Common/js/ApiClient.js';
 const api = new ApiClient();
 
 export default class ContactManager {
-    #emailInput  = null;
-    #emailStatus = null;
-    #fromInput   = null;
-    #fromStatus  = null;
+    #emailInput = null;
+    #fromInput  = null;
 
     constructor() {
-        this.#emailInput  = document.getElementById('contact-email-input');
-        this.#emailStatus = document.getElementById('contact-email-status');
-        this.#fromInput   = document.getElementById('email-from-name-input');
-        this.#fromStatus  = document.getElementById('email-from-name-status');
+        this.#emailInput = document.getElementById('contact-email-input');
+        this.#fromInput  = document.getElementById('email-from-name-input');
     }
 
     bindEvents() {
-        this.#emailInput?.addEventListener('blur', () => this.#onEmailBlur());
-        this.#fromInput?.addEventListener('blur', () => this.#onFromNameBlur());
+        // Settings are saved only when the dialog is confirmed (see EmailTemplatesManager).
     }
 
-    // ── Private ─────────────────────────────────────────────────────────────────
+    /**
+     * Persist contact email and from-name settings.
+     * Called by EmailTemplatesManager when the user clicks Save.
+     * @throws {Error} when validation fails or the API returns an error
+     */
+    async saveSettings() {
+        const emailValue = this.#emailInput?.value.trim() ?? '';
+        const fromValue  = this.#fromInput?.value.trim() ?? '';
 
-    async #onEmailBlur() {
-        const value = this.#emailInput.value.trim();
-
-        if (value && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
-            this.#setStatus(this.#emailStatus, '✗', 'text-danger');
-            return;
+        if (emailValue && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailValue)) {
+            throw new Error('invalid_email');
         }
 
-        try {
-            const response = await api.post('/api/communication/contact-email', { value });
-            this.#setStatus(
-                this.#emailStatus,
-                response.success ? '✓' : '✗',
-                response.success ? 'text-success' : 'text-danger'
-            );
-        } catch {
-            this.#setStatus(this.#emailStatus, '✗', 'text-danger');
+        if (fromValue && /[\r\n"<>]/.test(fromValue)) {
+            throw new Error('invalid_from_name');
         }
 
-        setTimeout(() => this.#setStatus(this.#emailStatus, '', ''), 3000);
-    }
+        const [emailRes, fromRes] = await Promise.all([
+            api.post('/api/communication/contact-email', { value: emailValue }),
+            api.post('/api/communication/from-name', { value: fromValue }),
+        ]);
 
-    async #onFromNameBlur() {
-        const value = this.#fromInput.value.trim();
-
-        if (value && /[\r\n"<>]/.test(value)) {
-            this.#setStatus(this.#fromStatus, '✗', 'text-danger');
-            return;
+        if (!emailRes.success || !fromRes.success) {
+            throw new Error('save_failed');
         }
-
-        try {
-            const response = await api.post('/api/communication/from-name', { value });
-            this.#setStatus(
-                this.#fromStatus,
-                response.success ? '✓' : '✗',
-                response.success ? 'text-success' : 'text-danger'
-            );
-        } catch {
-            this.#setStatus(this.#fromStatus, '✗', 'text-danger');
-        }
-
-        setTimeout(() => this.#setStatus(this.#fromStatus, '', ''), 3000);
-    }
-
-    #setStatus(el, icon, colorClass) {
-        if (!el) return;
-        el.textContent = icon;
-        el.className   = `input-group-text px-2 ${colorClass}`.trim();
     }
 }

@@ -23,7 +23,7 @@ export default class EmailForm {
             () => this.#onTestClick());
     }
 
-    // ── Privé ─────────────────────────────────────────────────────────────────
+    // ── Private ─────────────────────────────────────────────────────────────────
 
     #resolveReplyTo() {
         return document.getElementById('reply-to-select')?.value || null;
@@ -34,12 +34,12 @@ export default class EmailForm {
         const content = tinymce.get('tinymce-email')?.getContent()?.trim();
 
         if (!subject) {
-            showToast(window.t('subjectRequired'), false);
+            showToast(window.t('communication.email.subject_required'), false);
             document.getElementById('email-subject').focus();
             return null;
         }
         if (!content || content === '<p><br></p>') {
-            showToast(window.t('contentRequired'), false);
+            showToast(window.t('communication.email.content_required'), false);
             return null;
         }
         return { subject, content };
@@ -64,11 +64,11 @@ export default class EmailForm {
             if (response.success) {
                 showToast(`✓ ${data.toast ?? ''}`, true);
             } else {
-                showToast(`✗ ${response.message ?? window.t('sendError')}`, false);
+                showToast(`✗ ${response.message ?? window.t('communication.email.send_error')}`, false);
             }
         } catch (e) {
             console.error('Test send error:', e);
-            showToast(`✗ ${window.t('unexpectedError')}`, false);
+            showToast(`✗ ${window.t('communication.email.unexpected_error')}`, false);
         } finally {
             hideOverlay();
         }
@@ -81,8 +81,11 @@ export default class EmailForm {
         const count     = this.#members.getCheckedIds().length;
         const quotaLine = this.#quota.buildConfirmQuotaLine();
 
+        // Use the correct i18n key and {count} placeholder
+        const confirmText = window.t('communication.email.confirm_send', { count });
+
         document.getElementById('modal-confirm-body').innerHTML = `
-            <p>${window.t('confirmSend').replace('%d', count)}</p>
+            <p>${confirmText}</p>
             ${quotaLine ? `<p class="text-muted small mb-0">${quotaLine}</p>` : ''}
         `;
 
@@ -118,11 +121,11 @@ export default class EmailForm {
                 tinymce.get('tinymce-email')?.setContent('');
                 this.#members.clearSelection();
             } else {
-                showToast(`✗ ${response.message ?? window.t('sendError')}`, false);
+                showToast(`✗ ${response.message ?? window.t('communication.email.send_error')}`, false);
             }
         } catch (e) {
             console.error('Send error:', e);
-            showToast(`✗ ${window.t('unexpectedError')}`, false);
+            showToast(`✗ ${window.t('communication.email.unexpected_error')}`, false);
         } finally {
             hideOverlay();
         }

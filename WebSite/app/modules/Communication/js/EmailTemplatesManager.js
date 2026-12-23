@@ -13,8 +13,14 @@ export default class EmailTemplatesManager {
     #bodyInput = null;
     #placeholdersEl = null;
     #saveBtn = null;
+    #contact = null;
 
-    constructor() {
+    /**
+     * @param {import('./ContactManager.js').default} contactManager
+     */
+    constructor(contactManager) {
+        this.#contact = contactManager;
+
         this.#select = document.getElementById('email-template-select');
         this.#subjectInput = document.getElementById('email-template-subject');
         this.#bodyInput = document.getElementById('email-template-body');
@@ -101,25 +107,36 @@ export default class EmailTemplatesManager {
     }
 
     async #save() {
-        if (!this.#currentKey) return;
         try {
-            const response = await api.post('/api/communication/email-templates', {
-                key: this.#currentKey,
-                subject: this.#subjectInput?.value ?? '',
-                body: this.#bodyInput?.value ?? '',
-            });
-            if (response.success) {
+            // 1. Persist contact email + from-name
+            await this.#contact.saveSettings();
+
+            // 2. Persist the currently selected template (if any)
+            if (this.#currentKey) {
+                const response = await api.post('/api/communication/email-templates', {
+                    key: this.#currentKey,
+                    subject: this.#subjectInput?.value ?? '',
+                    body: this.#bodyInput?.value ?? '',
+                });
+
+                if (!response.success) {
+                    this.#toast(t('communication.email_templates.error'), false);
+                    return;
+                }
+
                 const tpl = this.#templates.find((x) => x.key === this.#currentKey);
                 if (tpl) {
                     tpl.subject = this.#subjectInput?.value ?? '';
                     tpl.body = this.#bodyInput?.value ?? '';
                 }
+
                 this.#toast(
                     response.data?.toast ?? t('communication.email_templates.saved'),
                     true
                 );
             } else {
-                this.#toast(t('communication.email_templates.error'), false);
+                // Only settings were saved
+                this.#toast(t('communication.email_templates.saved'), true);
             }
         } catch {
             this.#toast(t('communication.email_templates.error'), false);

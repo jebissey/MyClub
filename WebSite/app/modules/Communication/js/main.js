@@ -8,7 +8,7 @@ const quota = new QuotaManager();
 const members = new MemberManager();
 const form = new EmailForm(quota, members);
 const contact = new ContactManager();
-const emailTemplates = new EmailTemplatesManager();
+const emailTemplates = new EmailTemplatesManager(contact);
 
 members.onChange(() => {
     const count = members.getCheckedIds().length;
