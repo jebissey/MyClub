@@ -30743,10 +30743,12 @@ Aby zarządzać preferencjami powiadomień:
         href="/routes/help/MembershipController::index">Strona członkostwa (płatność przez HelloAsso)</a></li></ul>
     </div>
   </div>
-</div>');
+</div>'),
+ (2844,'article.show.actions','Actions','Actions','Akcje'),
+ (2845,'article.show.edit','Edit article','Modifier l''article','Edytuj artykuł');
 INSERT INTO "Member" VALUES (1,'e427c26faca947919b18b797bc143a35100e4de48c34b70b26202d3a7d8e51f7',NULL,NULL,'no',NULL,NULL,NULL,0,0,NULL,'2025-01-01',0,NULL,NULL,NULL,NULL,NULL,0,0,'',NULL,NULL,'{}',0);
 INSERT INTO "MemberGroup" VALUES (1,1,1);
-INSERT INTO "Metadata" VALUES (1,'MyClub',138,0,NULL,10,36,6,1000000,NULL,0,NULL,NULL);
+INSERT INTO "Metadata" VALUES (1,'MyClub',139,0,NULL,10,36,6,1000000,NULL,0,NULL,NULL);
 INSERT INTO "Settings" VALUES (1,'Title','title'),
  (2,'LegalNotices','LegalNotices'),
  (3,'SpotlightArticle',''),

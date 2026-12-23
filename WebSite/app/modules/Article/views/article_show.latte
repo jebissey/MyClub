@@ -8,51 +8,126 @@
         {include '../../Common/views/navbar/_userLeft.latte'}
     </div>
 
-    <div class="ms-auto d-flex flex-wrap align-items-center justify-content-end row-gap-2">
-    {if $isCreator}
-        {if $article->publishedBy !== null}
-        <a href="/emails/article/{$id}" class="btn btn-warning ms-2">{='article.show.notify_subscribers'|translate}</a>
+    <div class="ms-auto d-flex flex-wrap align-items-center justify-content-end gap-2">
+
+        {* Messages (visible to any connected member) *}
+        {if $isMember}
+            <a href="/article/chat/{$article->id}" class="btn btn-warning btn-sm">
+                {='article.label.messages'|translate}
+                {if $countOfMessages > 0} ({$countOfMessages}){/if}
+            </a>
         {/if}
-        <a href="/article/carousel/{$id}" class="btn btn-info ms-2">
-            <i class="bi bi-images"></i> {='article.show.manage_gallery'|translate}
-        </a>
-        {if $hasSurvey}
-        <a href="/survey/add/{$id}" class="btn btn-danger ms-2">{='article.show.edit_survey'|translate}</a>
-        {else}
-        <a href="/survey/add/{$id}" class="btn btn-success ms-2">{='article.show.add_survey'|translate}</a>
+
+        {* Survey / Order results and reply buttons (based on permissions) *}
+        {if $canReadPool}
+            <a href="/survey/results/{$article->id}" class="btn btn-info btn-sm">
+                {='article.show.view_survey_results'|translate}
+            </a>
         {/if}
-        {if $hasOrder}
-        <a href="/order/add/{$id}" class="btn btn-danger ms-2">{='article.show.edit_order'|translate}</a>
-        {else}
-        <a href="/order/add/{$id}" class="btn btn-success ms-2">{='article.show.add_order'|translate}</a>
+        {if $hasSurvey && $userConnected && $article->publishedBy !== null && $hasSurvey->closingDate >= date('Y-m-d')}
+            <button id="reply-survey-btn" class="btn btn-success btn-sm">
+                {='article.show.reply_survey'|translate}
+            </button>
         {/if}
-    {else}
-        <small class="text-muted">{='article.show.only_creator_can_edit'|translate}</small>
-    {/if}
-    {if $isMember}
-        <a href="/article/chat/{$article->id}" class="btn btn-warning ms-2">
-            {='article.label.messages'|translate}{if $countOfMessages > 0} ({$countOfMessages}){/if}
-        </a>
-    {/if}
-    {if $canReadPool}
-        <button class="btn btn-info ms-2" onclick="window.location.href='/survey/results/{$article->id}'">{='article.show.view_survey_results'|translate}</button>
-    {/if}
-    {if $hasSurvey && $userConnected && $article->publishedBy !== null && $hasSurvey->closingDate >= date('Y-m-d')}
-        <button id="reply-survey-btn" class="btn btn-success ms-2">{='article.show.reply_survey'|translate}</button>
-    {/if}
-    {if $canReadOrder}
-        <button class="btn btn-info ms-2" onclick="window.location.href='/order/results/{$article->id}'">{='article.show.view_order_results'|translate}</button>
-    {/if}
-    {if $hasOrder && $userConnected && $article->publishedBy !== null && $hasOrder->closingDate >= date('Y-m-d')}
-        <button id="reply-order-btn" class="btn btn-success ms-2">{='article.show.reply_order'|translate}</button>
-    {/if}
-    {if $isCreator}
-        <button class="btn ms-2" 
-                onclick="window.location.href='/article/edit/{$article->id}'" 
-                style="background-color: {$navbarIconColor|noescape}; border-color: {$navbarIconColor|noescape};">
-            <i class="bi bi-pencil" style="color: {$navbarInkColor|noescape};"></i>
-        </button>
-    {/if}
+        {if $canReadOrder}
+            <a href="/order/results/{$article->id}" class="btn btn-info btn-sm">
+                {='article.show.view_order_results'|translate}
+            </a>
+        {/if}
+        {if $hasOrder && $userConnected && $article->publishedBy !== null && $hasOrder->closingDate >= date('Y-m-d')}
+            <button id="reply-order-btn" class="btn btn-success btn-sm">
+                {='article.show.reply_order'|translate}
+            </button>
+        {/if}
+
+        {* Creator actions *}
+        {if $isCreator}
+
+            {* Desktop: individual buttons *}
+            <div class="d-none d-lg-flex flex-wrap align-items-center gap-2">
+                {if $article->publishedBy !== null}
+                    <a href="/emails/article/{$id}" class="btn btn-warning btn-sm">
+                        {='article.show.notify_subscribers'|translate}
+                    </a>
+                {/if}
+                <a href="/article/carousel/{$id}" class="btn btn-info btn-sm">
+                    <i class="bi bi-images"></i> {='article.show.manage_gallery'|translate}
+                </a>
+                {if $hasSurvey}
+                    <a href="/survey/add/{$id}" class="btn btn-danger btn-sm">
+                        {='article.show.edit_survey'|translate}
+                    </a>
+                {else}
+                    <a href="/survey/add/{$id}" class="btn btn-success btn-sm">
+                        {='article.show.add_survey'|translate}
+                    </a>
+                {/if}
+                {if $hasOrder}
+                    <a href="/order/add/{$id}" class="btn btn-danger btn-sm">
+                        {='article.show.edit_order'|translate}
+                    </a>
+                {else}
+                    <a href="/order/add/{$id}" class="btn btn-success btn-sm">
+                        {='article.show.add_order'|translate}
+                    </a>
+                {/if}
+                <button class="btn btn-sm"
+                        onclick="window.location.href='/article/edit/{$article->id}'"
+                        style="background-color: {$navbarIconColor|noescape}; border-color: {$navbarIconColor|noescape};"
+                        title="{='article.show.edit'|translate}">
+                    <i class="bi bi-pencil" style="color: {$navbarInkColor|noescape};"></i>
+                </button>
+            </div>
+
+            {* Mobile: single Actions dropdown *}
+            <div class="dropdown d-lg-none">
+                <button class="btn btn-secondary btn-sm dropdown-toggle" type="button"
+                        data-bs-toggle="dropdown" aria-expanded="false">
+                    <i class="bi bi-gear"></i> {='article.show.actions'|translate}
+                </button>
+                <ul class="dropdown-menu dropdown-menu-end">
+                    {if $article->publishedBy !== null}
+                    <li>
+                        <a class="dropdown-item" href="/emails/article/{$id}">
+                            <i class="bi bi-bell me-2"></i>{='article.show.notify_subscribers'|translate}
+                        </a>
+                    </li>
+                    {/if}
+                    <li>
+                        <a class="dropdown-item" href="/article/carousel/{$id}">
+                            <i class="bi bi-images me-2"></i>{='article.show.manage_gallery'|translate}
+                        </a>
+                    </li>
+                    <li>
+                        <a class="dropdown-item" href="/survey/add/{$id}">
+                            <i class="bi bi-bar-chart me-2"></i>
+                            {if $hasSurvey}
+                                {='article.show.edit_survey'|translate}
+                            {else}
+                                {='article.show.add_survey'|translate}
+                            {/if}
+                        </a>
+                    </li>
+                    <li>
+                        <a class="dropdown-item" href="/order/add/{$id}">
+                            <i class="bi bi-cart me-2"></i>
+                            {if $hasOrder}
+                                {='article.show.edit_order'|translate}
+                            {else}
+                                {='article.show.add_order'|translate}
+                            {/if}
+                        </a>
+                    </li>
+                    <li><hr class="dropdown-divider"></li>
+                    <li>
+                        <a class="dropdown-item" href="/article/edit/{$article->id}">
+                            <i class="bi bi-pencil me-2"></i>{='article.show.edit'|translate}
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+        {/if}
     </div>
 </div>
 {/block}
@@ -63,7 +138,7 @@
 
 {block content}
     <div id="liveAlertPlaceholder"></div>
-    {if isset($message) && $message !=''}
+    {if isset($message) && $message != ''}
     <div class="alert alert-{if $messageType === 'success'}success{else}danger{/if} alert-dismissible">
         {$message}
         <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
@@ -150,75 +225,5 @@
 {/block}
 
 {block scripts}
-    <script n:syntax="off">
-        document.addEventListener('DOMContentLoaded', function() {
-            const editToggleBtn = document.getElementById('edit-toggle-btn');
-            const contentDisplay = document.getElementById('content-display');
-            const editorContainer = document.getElementById('editor-container');
-            
-            if (editToggleBtn && contentDisplay && editorContainer) {
-                let isEditMode = false;
-                
-                editToggleBtn.addEventListener('click', function() {
-                    isEditMode = !isEditMode;
-                    
-                    if (isEditMode) {
-                        contentDisplay.style.display = 'none';
-                        editorContainer.style.display = 'block';
-                        editToggleBtn.innerHTML = '<i class="bi bi-eye"></i> Mode lecture';
-                        editToggleBtn.classList.remove('btn-primary');
-                        editToggleBtn.classList.add('btn-secondary');
-                    } else {
-                        contentDisplay.style.display = 'block';
-                        editorContainer.style.display = 'none';
-                        editToggleBtn.innerHTML = '<i class="bi bi-pencil"></i> Mode édition';
-                        editToggleBtn.classList.remove('btn-secondary');
-                        editToggleBtn.classList.add('btn-warning');
-                    }
-                });
-            }
-        });
-    </script>
-    <script type="module">
-        import ArticleShow from '/app/modules/Article/js/ArticleShow.js';
-
-        document.addEventListener('DOMContentLoaded', () => {
-            const container = document.querySelector('.container-fluid[data-article-id]');
-            
-            if (!container) {
-                console.error('Container with data-article-id not found');
-                return;
-            }
-
-            const config = {
-                articleId: parseInt(container.dataset.articleId) || null,
-                userEmail: container.dataset.userEmail || '',
-                isEditor: container.dataset.isEditor === '1'
-            };
-
-            if (!config.articleId) {
-                console.error('Invalid article ID');
-                return;
-            }
-
-            try {
-                const articleShow = new ArticleShow(config);
-                articleShow.init();
-
-                window.articleShow = articleShow;
-
-                console.log('✓ ArticleShow initialized successfully', config);
-            } catch (error) {
-                console.error('Error initializing ArticleShow:', error);
-                appendAlert('Erreur lors de l\'initialisation de la page', 'danger');
-            }
-        });
-    </script>
-
-    <!-- Fallback pour navigateurs sans support des modules ES6 -->
-    <script nomodule>
-        console.warn('⚠️  Votre navigateur ne supporte pas les modules ES6.');
-        console.warn('Certaines fonctionnalités peuvent ne pas fonctionner correctement.');
-        appendAlert('Votre navigateur est obsolète. Certaines fonctionnalités peuvent ne pas fonctionner.', 'warning');
-    </script>
+    <script type="module" src="{='/app/modules/Article/js/ArticleShow.js'|version}"></script>
 {/block}
