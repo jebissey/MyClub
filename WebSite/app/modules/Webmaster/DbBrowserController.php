@@ -109,7 +109,7 @@ final class DbBrowserController extends TableController
                 filters: array_values($filterConfig),
                 columns: array_values($columns),
                 table: $table,
-                resetUrl: '/dbbrowser',
+                resetUrl: '/dbbrowser/' . urlencode($table),
                 confirmDeleteMessage: ($this->t)('dbbrowser.delete.confirm'),
                 layoutParams: $this->getAllParams([]),
             );
