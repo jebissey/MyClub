@@ -25,6 +25,7 @@ final class RouteTestOrchestrator
         private TestExecutor $executor,
         private TestReporterInterface $reporter,
         private ?string $dbTestsPath = null,
+        private ?string $dbSitePath = null,
     ) {}
 
     /**
@@ -54,8 +55,8 @@ final class RouteTestOrchestrator
                 echo "Found {$totalRoutes} routes.\n";
                 echo str_repeat('-', 80) . "\n";
 
-                if ($this->dbTestsPath !== null) {
-                    TestCoverageChecker::check($routes, $this->dbTestsPath);
+                if ($this->dbTestsPath !== null && $this->dbSitePath !== null) {
+                    TestCoverageChecker::check($routes, $this->dbTestsPath, $this->dbSitePath);
                 }
 
                 $results = $this->executor->testRoutes($routes, $stop);

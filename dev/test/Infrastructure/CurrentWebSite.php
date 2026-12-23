@@ -23,7 +23,7 @@ final class CurrentWebSite
         'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==';
 
     /** Individuals owning a message with an image (see the "Messages per user" seed). */
-    private const MESSAGE_IMAGE_OWNER_IDS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 100];
+    private const MESSAGE_IMAGE_OWNER_IDS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 100];
 
     public static function backup(string $dbWebSitePath): bool
     {
@@ -277,7 +277,7 @@ INSERT INTO "Member" VALUES
  (14,'9c50f9ef79a4b371317c5923c286b0695222ddfecd4695ba5e7ec0f548587154',NULL,NULL,'no',NULL,NULL,NULL,0,0,NULL,'2026-09-29 07:26:46',0,NULL,'2026-09-29 07:29:39',NULL,NULL,'',0,0,'',NULL,NULL,'{}',0),
  (15,'a3ec9066e25deb463d5b90a2a87c364dfc89665bde799720b0d50177ed67d9c4',NULL,NULL,'no',NULL,NULL,NULL,0,0,NULL,'2026-09-29 07:26:47',0,NULL,'2026-09-29 07:29:39',NULL,NULL,'',0,0,'',NULL,NULL,'{}',0),
  (16,'0400cbf4ca27bf6a40c7c304d74e550c3ac09a89fdcf6aeac24df22cb97e58d4',NULL,NULL,'no',NULL,NULL,NULL,0,0,NULL,'2026-09-29 07:26:47',0,NULL,'2026-09-29 07:29:39',NULL,NULL,'',0,0,'',NULL,NULL,'{}',0),
- (17,'0400cbf4ca27bf6a40c7c304d74e550c3ac09a89fdcf6aeac24df22cb97e58d4',NULL,NULL,'no',NULL,NULL,NULL,0,0,NULL,'2026-09-29 07:26:47',0,NULL,'2026-09-29 07:29:39',NULL,NULL,'',0,0,'',NULL,NULL,'{}',0),
+ (17,'1670903845e10318c678b90586634fc3e67b9edbe3b80c415b5b3b3132b2819b',NULL,NULL,'no',NULL,NULL,NULL,0,0,NULL,'2026-09-29 07:26:47',0,NULL,'2026-09-29 07:29:39',NULL,NULL,'',0,0,'',NULL,NULL,'{}',0),
  (99,'?',NULL,NULL,'no',NULL,NULL,NULL,0,0,NULL,'2026-09-29 07:26:47',0,NULL,'2026-09-29 07:29:39',NULL,NULL,'',0,0,'',NULL,NULL,'{}',0);
 
 INSERT INTO "MemberGroup" VALUES
@@ -296,72 +296,90 @@ INSERT INTO "MemberGroup" VALUES
  (15,14,14),
  (16,15,15),
  (17,16,16),
- (18,17,17);
+ (18,17,17),
+ -- Member 99: remove tests (100, 101 = route tests, 102 = simulation)
+ (100,99,15),
+ (101,99,16),
+ (102,99,14);
 
-INSERT INTO "Article" VALUES (1,'Title 1','Content 1',4,'2026-10-01 18:41:29',4,NULL,'2026-10-01 18:41:29',1,'fr_FR');
-INSERT INTO "Article" VALUES (2,'Title 2','Content 2',4,'2026-10-01 18:41:29',4,NULL,'2026-10-01 18:41:29',0,'fr_FR');
--- Article owned by redactor (Individual 4) that no other test edits: order / survey creation tests
-INSERT INTO "Article" VALUES (10,'Title 10','Content 10',4,'2026-10-01 18:41:29',4,NULL,'2026-10-01 18:41:29',1,'fr_FR');
-INSERT INTO "Attribute" VALUES (1,'Attribute name','Attribute detail','#2d2a2a');
-INSERT INTO "Attribute" VALUES (2,'Attribute deletable','Attribute detail','#2d2a2a');
+-- Articles 1 and 2 belong to redactor (Individual 4); no other test edits article 10 (order / survey creation).
+-- Article 3 and deletable draft 11 belong to user@myclub.foo (Individual 100, created by the simulations):
+-- only the creator can edit an article.
+INSERT INTO "Article" VALUES
+ (1,'Title 1','Content 1',4,'2026-10-01 18:41:29',4,NULL,'2026-10-01 18:41:29',1,'fr_FR'),
+ (2,'Title 2','Content 2',4,'2026-10-01 18:41:29',4,NULL,'2026-10-01 18:41:29',0,'fr_FR'),
+ (10,'Title 10','Content 10',4,'2026-10-01 18:41:29',4,NULL,'2026-10-01 18:41:29',1,'fr_FR'),
+ (3,'Title 3','Content 3',100,'2026-10-01 18:41:29',100,NULL,'2026-10-01 18:41:29',1,'fr_FR'),
+ (11,'Title 11','Content 11',100,'2026-10-01 18:41:29',NULL,NULL,'2026-10-01 18:41:29',1,'fr_FR');
+
+INSERT INTO "Attribute" VALUES
+ (1,'Attribute name','Attribute detail','#2d2a2a'),
+ (2,'Attribute deletable','Attribute detail','#2d2a2a');
+
 INSERT INTO "Design" (Id, IdPerson) VALUES (1,1);
 
+-- Event 3 belongs to user@myclub.foo: only the creator can edit an event
 INSERT INTO "Event"
   (Id, Summary, Description, Location, StartTime, Duration,
    IdEventType, CreatedBy, MaxParticipants, Audience, LastUpdate, Canceled)
 VALUES
-  (1,'Event summary','Event description','Event location','2026-12-31T08:30:00',3600,
-   1,1,0,'ClubMembersOnly','2026-10-02 08:23:45',0),
-  (2,'Event summary','Event deletable','Event location','2026-12-31T08:30:00',3600,
-   1,1,0,'ClubMembersOnly','2026-10-02 08:23:45',0);
+ (1,'Event summary','Event description','Event location','2026-12-31T08:30:00',3600,
+  1,1,0,'ClubMembersOnly','2026-10-02 08:23:45',0),
+ (2,'Event summary','Event deletable','Event location','2026-12-31T08:30:00',3600,
+  1,1,0,'ClubMembersOnly','2026-10-02 08:23:45',0),
+ (3,'Event summary 3','Event description 3','Event location','2026-12-31T09:30:00',3600,
+  1,100,0,'ClubMembersOnly','2026-10-02 08:23:45',0);
 
 INSERT INTO "EventAttribute" VALUES (1,1,1);
 INSERT INTO "EventType" VALUES (1,'EventType1',0,NULL);
 INSERT INTO "EventTypeAttribute" VALUES (1,1,1);
-INSERT INTO "Need" VALUES (1,'🍶','water',1,1);
-INSERT INTO "Need" VALUES (2,'🍶','deletable',0,1);
-INSERT INTO "NeedType" VALUES (1,'NeedType1');
-INSERT INTO "NeedType" VALUES (2,'NeedType deletable');
+
+INSERT INTO "Need" VALUES
+ (1,'🍶','water',1,1),
+ (2,'🍶','deletable',0,1);
+
+-- 2 = deletable (route tests), 3 = deletable (simulation)
+INSERT INTO "NeedType" VALUES
+ (1,'NeedType1'),
+ (2,'NeedType deletable'),
+ (3,'NeedType simulation deletable');
 
 INSERT INTO "Settings" VALUES
  (11,'Home_LatestArticlesCount',5),
  (12,'Home_FeaturedArticleId',1);
 
--- Rows owned by user@myclub.foo (Individual Id = 100, created at step 1010 of the simulations).
--- Only the creator can edit an article or an event, so the simulation user needs its own.
-INSERT INTO "Article" VALUES (3,'Title 3','Content 3',100,'2026-10-01 18:41:29',100,NULL,'2026-10-01 18:41:29',1,'fr_FR');
-INSERT INTO "Event"
-  (Id, Summary, Description, Location, StartTime, Duration,
-   IdEventType, CreatedBy, MaxParticipants, Audience, LastUpdate, Canceled)
-VALUES
-  (3,'Event summary 3','Event description 3','Event location','2026-12-31T09:30:00',3600,
-   1,100,0,'ClubMembersOnly','2026-10-02 08:23:45',0);
+-- 1 = reservation tests, 99 = deletable (route tests), 100 = deletable (simulation)
+INSERT INTO "LoanItem" (Id, Name, Description, Type, Quantity, IsActive) VALUES
+ (1,'Test item','Item for automated reservation tests','both',100,1),
+ (99,'Deletable item','Item for deletion test','both',1,1),
+ (100,'Simulation deletable item','Item for the deletion step','both',1,1);
 
--- Loan item for reservation tests (step 1780 /api/loan/reservation/save)
-INSERT INTO "LoanItem" (Id, Name, Description, Type, Quantity, IsActive)
-VALUES (1, 'Test item', 'Item for automated reservation tests', 'both', 100, 1);
-
-INSERT INTO "LoanItem" (Id, Name, Description, Type, Quantity, IsActive)
-VALUES (99, 'Deletable item', 'Item for deletion test', 'both', 1, 1);
-
--- LoanReservation pour tests GET/cancel (appartient à user@myclub.foo = Individual 100)
--- recréée en 'active' par le Query de Step 1010 après que loanManager l'ait cancelée
+-- 1 = GET/cancel tests of user@myclub.foo (set back to 'active' by the Query of a simulation step),
+-- 2 = GET test (its owner must exist in the route phase),
+-- 1000 + Individual.Id = one reservation per member for the cancel tests
 INSERT INTO "LoanReservation" (Id, ItemId, UserId, ReservationDate, StartTime, EndTime, QuantityReserved, Status)
-VALUES (1, 1, 100, '2026-12-15', '10:00', '12:00', 1, 'active');
+VALUES
+ (1,1,100,'2026-12-15','10:00','12:00',1,'active'),
+ (2,1,2,'2030-01-15','14:00','16:00',1,'active')
+UNION ALL
+SELECT 1000 + Id, 1, Id, '2030-01-16', '10:00', '12:00', 1, 'active' FROM "Individual" WHERE Id BETWEEN 1 AND 17;
 
--- Order et Survey liés à l'Article 1 (pour /api/order/reply/1 et /api/survey/reply/1)
+-- Order and survey of article 1 (/api/order/reply/1 and /api/survey/reply/1)
 INSERT INTO "Order" (Id, Question, Options, IdArticle, ClosingDate, Visibility)
 VALUES (1, 'Question commande', '["option1","option2"]', 1, '2026-12-31', 'all');
 
 INSERT INTO "Survey" (Id, Question, Options, IdArticle, ClosingDate, Visibility)
 VALUES (1, 'Question sondage', '["option1","option2"]', 1, '2026-12-31', 'all');
 
-
--- Exercise owned by exerciseDesigner (15): GET/delete/save tests
-INSERT INTO "Exercise" (Id, Title, Detail, Content, CreatedBy, LastUpdate, IdGroup, OnlyForMembers)
-VALUES (1,'Exercise title','Exercise detail',
- '[{"prep":{"title":"Preparation","text":"","image":"","sound":"","duration":0},"exercise":{"duration":60}},{"prep":{"title":"Preparation","text":"","image":"","sound":"","duration":0},"exercise":{"duration":60}}]',
- 15,'2026-10-01 18:41:29',NULL,1);
+-- 1 belongs to exerciseDesigner (15): GET/delete/save tests
+-- 2 belongs to user@myclub.foo: /exercise/edit/2 and /exercise/save/2
+INSERT INTO "Exercise" (Id, Title, Detail, Content, CreatedBy, LastUpdate, IdGroup, OnlyForMembers) VALUES
+ (1,'Exercise title','Exercise detail',
+  '[{"prep":{"title":"Preparation","text":"","image":"","sound":"","duration":0},"exercise":{"duration":60}},{"prep":{"title":"Preparation","text":"","image":"","sound":"","duration":0},"exercise":{"duration":60}}]',
+  15,'2026-10-01 18:41:29',NULL,1),
+ (2,'Exercise title 2','Exercise detail 2',
+  '[{"prep":{"title":"Preparation","text":"","image":"","sound":"","duration":0},"exercise":{"duration":60}},{"prep":{"title":"Preparation","text":"","image":"","sound":"","duration":0},"exercise":{"duration":60}}]',
+  100,'2026-10-01 18:41:29',NULL,1);
 
 -- Kanban owned by kanbanDesigner (10); 99 = deletable
 INSERT INTO "KanbanProject" (Id, Title, Detail, IdPerson) VALUES (1,'Project 1','Detail',10),(99,'Deletable project','Detail',10);
@@ -369,28 +387,30 @@ INSERT INTO "KanbanCardType" (Id, Label, Detail, IdKanbanProject, Color) VALUES 
 INSERT INTO "KanbanCard" (Id, Title, Detail, IdKanbanCardType) VALUES (1,'Card 1','Detail',1),(99,'Deletable card','Detail',1);
 INSERT INTO "KanbanCardStatus" (Id, IdKanbanCard, What, Remark, LastUpdate) VALUES (1,1,'Created','',CURRENT_TIMESTAMP),(99,99,'Created','',CURRENT_TIMESTAMP);
 
--- Carousel item on Article 1 (created by redactor, Id 4)
+-- Carousel item on article 1 (created by redactor, Id 4)
 INSERT INTO "Carousel" (Id, IdArticle, Item) VALUES (1,1,'media.file');
 
--- Loan: record 1 = return test, 2 = cancel test (borrower/lender are existing individuals)
+-- Loan records (borrower/lender are existing individuals):
+-- 1 = return test, 2 = cancel test (route tests), 3 = return test, 4 = cancel test (simulation)
 INSERT INTO "LoanRecord" (Id, ItemId, BorrowerId, LenderId, LoanDate, DueDate, QuantityLent, Status) VALUES
  (1,1,2,14,'2030-01-01','2030-12-31',1,'active'),
- (2,1,2,14,'2030-01-01','2030-12-31',1,'active');
--- GET test: owner must exist in the route phase (Individual 100 does not yet)
-INSERT INTO "LoanReservation" (Id, ItemId, UserId, ReservationDate, StartTime, EndTime, QuantityReserved, Status)
-VALUES (2,1,2,'2030-01-15','14:00','16:00',1,'active');
--- cancel tests: one reservation per user, 1000 + Individual.Id
-INSERT INTO "LoanReservation" (Id, ItemId, UserId, ReservationDate, StartTime, EndTime, QuantityReserved, Status)
-SELECT 1000 + Id, 1, Id, '2030-01-16', '10:00', '12:00', 1, 'active' FROM "Individual" WHERE Id BETWEEN 1 AND 16;
+ (2,1,2,14,'2030-01-01','2030-12-31',1,'active'),
+ (3,1,2,14,'2030-01-01','2030-12-31',1,'active'),
+ (4,1,2,14,'2030-01-01','2030-12-31',1,'active');
 
 -- Participants on event 1 (updateSupply needs a registered user; /event/1/register is idempotent)
-INSERT INTO "Participant" (IdEvent, IdIndividual) SELECT 1, Id FROM "Individual" WHERE Id BETWEEN 1 AND 16;
+INSERT INTO "Participant" (IdEvent, IdIndividual) SELECT 1, Id FROM "Individual" WHERE Id BETWEEN 1 AND 17;
 
--- Messages per user: 1000+Id (delete), 2000+Id (delete-image, with image), 3000+Id (update); 1100/2100/3100 for user 100
-INSERT INTO "Message" (Id, EventId, PersonId, Text, "From") SELECT 1000 + Id, 1, Id, 'To delete', 'User' FROM "Individual" WHERE Id BETWEEN 1 AND 16;
-INSERT INTO "Message" (Id, EventId, PersonId, Text, "From", ImagePath) SELECT 2000 + Id, 1, Id, 'With image', 'User', '/data/media/2026/12/message-image-' || Id || '.png' FROM "Individual" WHERE Id BETWEEN 1 AND 16;
-INSERT INTO "Message" (Id, EventId, PersonId, Text, "From") SELECT 3000 + Id, 1, Id, 'To update', 'User' FROM "Individual" WHERE Id BETWEEN 1 AND 16;
-INSERT INTO "Message" (Id, EventId, PersonId, Text, "From", ImagePath) VALUES
+-- Messages per member: 1000+Id (delete), 2000+Id (delete-image, with image), 3000+Id (update);
+-- 1100/2100/3100 for user 100
+INSERT INTO "Message" (Id, EventId, PersonId, Text, "From", ImagePath)
+SELECT 1000 + Id, 1, Id, 'To delete', 'User', NULL FROM "Individual" WHERE Id BETWEEN 1 AND 17
+UNION ALL
+SELECT 2000 + Id, 1, Id, 'With image', 'User', '/data/media/2026/12/message-image-' || Id || '.png' FROM "Individual" WHERE Id BETWEEN 1 AND 17
+UNION ALL
+SELECT 3000 + Id, 1, Id, 'To update', 'User', NULL FROM "Individual" WHERE Id BETWEEN 1 AND 17
+UNION ALL
+VALUES
  (1100,1,100,'To delete','User',NULL),
  (2100,1,100,'With image','User','/data/media/2026/12/message-image-100.png'),
  (3100,1,100,'To update','User',NULL);
@@ -398,37 +418,10 @@ INSERT INTO "Message" (Id, EventId, PersonId, Text, "From", ImagePath) VALUES
 -- Shared file token used by GET /media/sharedFile/1 (member-only = 0)
 INSERT INTO "SharedFile" (Id, Item, IdGroup, OnlyForMembers, Token) VALUES (1,'2026/01/zz',NULL,0,'1');
 
--- Group membership for the remove tests
-INSERT INTO "MemberGroup" VALUES (100,99,15),(101,99,16);
-
 -- Presentation page and setPassword tokens
 UPDATE "Member" SET InPresentationDirectory = 1 WHERE Id = 1;
 UPDATE "Member" SET Token = lower(printf('%032x', 4096 + Id)), TokenCreatedAt = CURRENT_TIMESTAMP
- WHERE Id BETWEEN 1 AND 16 OR Id = 99;
-
-
--- Resources reserved for the simulation steps (the route phase consumes the ones above before they run)
--- Deletable draft article (not published) owned by user@myclub.foo (Individual 100)
-INSERT INTO "Article" VALUES (11,'Title 11','Content 11',100,'2026-10-01 18:41:29',NULL,NULL,'2026-10-01 18:41:29',1,'fr_FR');
-
--- Exercise owned by user@myclub.foo: /exercise/edit/2 and /exercise/save/2
-INSERT INTO "Exercise" (Id, Title, Detail, Content, CreatedBy, LastUpdate, IdGroup, OnlyForMembers)
-VALUES (2,'Exercise title 2','Exercise detail 2',
- '[{"prep":{"title":"Preparation","text":"","image":"","sound":"","duration":0},"exercise":{"duration":60}},{"prep":{"title":"Preparation","text":"","image":"","sound":"","duration":0},"exercise":{"duration":60}}]',
- 100,'2026-10-01 18:41:29',NULL,1);
-
--- Deletable loan item, loan 3 = return test and loan 4 = cancel test
-INSERT INTO "LoanItem" (Id, Name, Description, Type, Quantity, IsActive)
-VALUES (100, 'Simulation deletable item', 'Item for the deletion step', 'both', 1, 1);
-INSERT INTO "LoanRecord" (Id, ItemId, BorrowerId, LenderId, LoanDate, DueDate, QuantityLent, Status) VALUES
- (3,1,2,14,'2030-01-01','2030-12-31',1,'active'),
- (4,1,2,14,'2030-01-01','2030-12-31',1,'active');
-
--- Deletable need type
-INSERT INTO "NeedType" VALUES (3,'NeedType simulation deletable');
-
--- Person 99 in group 14 (remove step of the simulation)
-INSERT INTO "MemberGroup" VALUES (102,99,14);
+ WHERE Id BETWEEN 1 AND 17 OR Id = 99;
 
 SQL);
 

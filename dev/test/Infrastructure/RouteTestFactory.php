@@ -69,7 +69,8 @@ final class RouteTestFactory
                 new LinkExtractor()
             ),
             $reporter,
-            $dbTestsPath
+            $dbTestsPath,
+            $dbMyClubPath
         );
     }
 }

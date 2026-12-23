@@ -61,6 +61,13 @@ final class FlightRouteExtractor
             fn(Route $r): bool => !in_array($r->path, self::EXCLUDED_PATHS, true)
         ));
 
+        // The same route can be captured twice (two regexes, or two declarations)
+        $unique = [];
+        foreach ($this->routes as $route) {
+            $unique[$route->method . ' ' . $route->path] = $route;
+        }
+        $this->routes = array_values($unique);
+
         usort($this->routes, fn(Route $a, Route $b): int => strcmp($a->path, $b->path));
 
         return $this->routes;

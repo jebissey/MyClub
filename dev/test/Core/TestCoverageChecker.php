@@ -13,13 +13,50 @@ use test\Core\ValueObjects\Route;
 final class TestCoverageChecker
 {
     /** @param Route[] $routes */
-    public static function check(array $routes, string $dbTestsPath): void
+    public static function check(array $routes, string $dbTestsPath, string $dbSitePath): void
     {
-        $pdo = new PDO('sqlite:' . $dbTestsPath);
-        $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+        $pdo = self::open($dbTestsPath);
 
         self::checkPutCoverage($pdo, $routes);
-        self::checkAuthorizationCoverage($pdo, $routes);
+        self::checkOrphanTests($pdo, $routes);
+        self::checkAuthorizationCoverage($pdo, $routes, self::authorizationMembers(self::open($dbSitePath)));
+    }
+
+    private static function open(string $dbPath): PDO
+    {
+        $pdo = new PDO('sqlite:' . $dbPath);
+        $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+
+        return $pdo;
+    }
+
+    /**
+     * Seeded members holding each authorization of the Authorization table.
+     *
+     * @return array<string, list<string>> authorization name => lowercase emails, oldest member first
+     */
+    private static function authorizationMembers(PDO $pdo): array
+    {
+        /** @var list<array{Name: string, Email: ?string}> $rows */
+        $rows = self::query(
+            $pdo,
+            'SELECT a."Name", i."Email"
+             FROM "Authorization" a
+             LEFT JOIN "GroupAuthorization" ga ON ga."IdAuthorization" = a."Id"
+             LEFT JOIN "MemberGroup" mg ON mg."IdGroup" = ga."IdGroup"
+             LEFT JOIN "Individual" i ON i."Id" = mg."IdMember"
+             ORDER BY a."Id", i."Id"'
+        )->fetchAll(PDO::FETCH_ASSOC);
+
+        $members = [];
+        foreach ($rows as $row) {
+            $members[$row['Name']] ??= [];
+            if ($row['Email'] !== null && $row['Email'] !== '') {
+                $members[$row['Name']][] = strtolower($row['Email']);
+            }
+        }
+
+        return $members;
     }
 
     /** @param Route[] $routes */
@@ -78,14 +115,78 @@ final class TestCoverageChecker
     }
 
     /**
-     * Every route (HTTP method AND path) must be tested with every required context.
-     * The method is part of the route identity: GET /x and POST /x are different routes.
+     * Every route test (Step IS NULL) must match an existing route (HTTP method AND path).
+     * PUT tests are already checked by checkPutCoverage().
      *
      * @param Route[] $routes
      */
-    private static function checkAuthorizationCoverage(PDO $pdo, array $routes): void
+    private static function checkOrphanTests(PDO $pdo, array $routes): void
+    {
+        /** @var list<array{Id: int|string, Method: string, Uri: string}> $rows */
+        $rows = self::query(
+            $pdo,
+            'SELECT "Id", "Method", "Uri" FROM "Test"
+             WHERE "Step" IS NULL AND "Method" != \'PUT\'
+             ORDER BY "Id"'
+        )->fetchAll(PDO::FETCH_ASSOC);
+
+        $regexesByMethod = [];
+        foreach ($routes as $route) {
+            $regexesByMethod[strtoupper($route->method)][] = self::routePathToRegex($route->path);
+        }
+
+        $orphans = [];
+        foreach ($rows as $row) {
+            $method = strtoupper($row['Method']);
+            foreach ($regexesByMethod[$method] ?? [] as $regex) {
+                if (preg_match($regex, $row['Uri']) === 1) {
+                    continue 2;
+                }
+            }
+            $orphans["{$method} {$row['Uri']}"][] = $row['Id'];
+        }
+
+        if ($orphans === []) {
+            return;
+        }
+
+        $lines = [];
+        foreach ($orphans as $key => $ids) {
+            $lines[] = "  {$key} : Id " . implode(', ', $ids);
+        }
+        throw new TestCoverageException("Tests not matching any route:\n" . implode("\n", $lines));
+    }
+
+    /**
+     * Every route (HTTP method AND path) must be tested with every required context.
+     * The method is part of the route identity: GET /x and POST /x are different routes.
+     *
+     * Every authorization must also be represented by one of its members: when none is used yet
+     * (new authorization), its first member becomes a required context, so that every missing
+     * line is reported.
+     *
+     * @param Route[] $routes
+     * @param array<string, list<string>> $authorizationMembers
+     */
+    private static function checkAuthorizationCoverage(PDO $pdo, array $routes, array $authorizationMembers): void
     {
         $requiredContexts = self::deriveRequiredContexts($pdo);
+
+        $orphans = [];
+        foreach ($authorizationMembers as $authorization => $emails) {
+            if ($emails === []) {
+                $orphans[] = $authorization;
+            } elseif (array_intersect($emails, $requiredContexts) === []) {
+                $requiredContexts[] = $emails[0];
+            }
+        }
+
+        if ($orphans !== []) {
+            throw new TestCoverageException(
+                'Authorizations without any test member (add one in CurrentWebSite::seedTestData()): '
+                . implode(', ', $orphans)
+            );
+        }
 
         // Route matrix = Step IS NULL; user@ lives in simulations (Step IS NOT NULL)
         /** @var list<array<string, mixed>> $rows */
@@ -234,7 +335,7 @@ final class TestCoverageChecker
 
         $decoded = json_decode($jsonConnectedUser, true);
         if (is_array($decoded) && isset($decoded['email']) && is_string($decoded['email'])) {
-            return $decoded['email'];
+            return strtolower($decoded['email']);
         }
 
         return $jsonConnectedUser;
