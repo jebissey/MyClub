@@ -1,0 +1,75 @@
+{extends '../../Article/views/redactor.latte'}
+
+{block content}
+<div class="container-fluid">
+    <h2>🚨 {='breaking_news.title'|translate}</h2>
+    <div id="formError" class="alert alert-danger d-none" role="alert"></div>
+
+    <form id="breakingNewsForm" method="post" action="{$action}">
+        <div class="mb-3">
+            <label for="title" class="form-label">{='breaking_news.field.title'|translate}</label>
+            <input type="text" class="form-control" id="title" name="title" value="{$news?->title}" maxlength="150" required>
+        </div>
+
+        <div class="row g-3 mb-3">
+            <div class="col-12 col-sm-6 col-xl-4">
+                <label for="startDate" class="form-label">{='breaking_news.field.start_time'|translate}</label>
+                <div class="input-group">
+                    <input type="date" class="form-control" id="startDate" name="startDate" value="{=substr($startTime, 0, 10)}" required>
+                    <input type="time" class="form-control" id="startTime" name="startTime" value="{=substr($startTime, 11, 5)}" required>
+                </div>
+            </div>
+            <div class="col-12 col-sm-6 col-xl-4">
+                <label for="duration" class="form-label">{='breaking_news.field.duration'|translate}</label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="duration" name="duration" min="1" max="100000" value="{$news?->durationValue() ?? 1}" required>
+                    <select class="form-select" name="durationUnit">
+                        {foreach $units as $unit}
+                            <option value="{$unit->value}" {if $unit->value === ($news?->durationUnit()->value ?? 'days')}selected{/if}>{=('breaking_news.unit.' . $unit->value)|translate}</option>
+                        {/foreach}
+                    </select>
+                </div>
+            </div>
+            <div class="col-12 col-sm-6 col-xl-4">
+                <label for="idGroup" class="form-label">{='breaking_news.field.group'|translate}</label>
+                <select class="form-select" id="idGroup" name="idGroup">
+                    <option value="">{='breaking_news.field.no_group'|translate}</option>
+                    {foreach $groups as $group}
+                        <option value="{$group->id}" {if $news?->idGroup === $group->id}selected{/if}>{$group->name}</option>
+                    {/foreach}
+                </select>
+                <div class="form-check mt-2">
+                    <input class="form-check-input" type="checkbox" id="membersOnly" name="membersOnly" value="1" {if $news->onlyForMembers ?? true}checked{/if}>
+                    <label class="form-check-label" for="membersOnly">{='breaking_news.field.members_only'|translate}</label>
+                </div>
+            </div>
+            <div class="col-12 col-sm-6 col-xl-4">
+                <label for="probability" class="form-label">{='breaking_news.field.probability'|translate}</label>
+                <div class="input-group">
+                    <span class="input-group-text">1 /</span>
+                    <input type="number" class="form-control" id="probability" name="probability" min="1" max="1000" value="{$news->probability ?? 1}" required>
+                </div>
+            </div>
+            <div class="col-12 col-sm-6 col-xl-4">
+                <label for="maxDisplays" class="form-label">{='breaking_news.field.max_displays'|translate}</label>
+                <input type="number" class="form-control" id="maxDisplays" name="maxDisplays" min="1" max="1000" value="{$news->maxDisplays ?? 1}" required>
+            </div>
+        </div>
+
+        <label for="newsContent" class="form-label">{='breaking_news.field.content'|translate}</label>
+        <textarea id="newsContent" name="content">{$news?->content}</textarea>
+
+        <button type="submit" class="btn btn-success mt-3"><i class="bi bi-check-circle"></i> {='save'|translate}</button>
+        <a href="/breakingNews" class="btn btn-secondary mt-3">{='cancel'|translate}</a>
+    </form>
+</div>
+{/block}
+
+{block scripts}
+<script src="{='/app/modules/Common/js/tinymce/tinymce.min.js'|version}"></script>
+<script>
+    window.i18n ??= {};
+    window.i18n['breaking_news.js.content_required'] = {='breaking_news.js.content_required'|translate};
+</script>
+<script type="module" src="{='/app/modules/BreakingNews/js/breakingNewsForm.js'|version}"></script>
+{/block}

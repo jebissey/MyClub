@@ -11,6 +11,12 @@ final class MyClubDateTime
 {
     private const DISPLAY_TIMEZONE = 'Europe/Paris';
 
+    /** Current local date, in the format of the dates typed by users. */
+    public static function nowLocal(): string
+    {
+        return (new DateTime('now', new DateTimeZone(self::DISPLAY_TIMEZONE)))->format('Y-m-d H:i:s');
+    }
+
     public static function calculateMinutesAgo(string $dateTime): int
     {
         $datetime = new DateTime($dateTime, new DateTimeZone('UTC'));

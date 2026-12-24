@@ -1,0 +1,97 @@
+{extends '../../Article/views/redactor.latte'}
+
+{block content}
+<div class="container-fluid">
+    <h2>🚨 {='breaking_news.title'|translate}</h2>
+
+    {if empty($newsList)}
+        <p class="text-muted">{='breaking_news.empty'|translate}</p>
+    {else}
+        <div class="table-responsive">
+            <table class="table table-sm align-middle">
+                <thead>
+                    <tr>
+                        <th>{='breaking_news.field.title'|translate}</th>
+                        <th>{='breaking_news.field.start_time'|translate}</th>
+                        <th>{='breaking_news.field.duration'|translate}</th>
+                        <th>{='breaking_news.col.status'|translate}</th>
+                        <th>{='breaking_news.col.visibility'|translate}</th>
+                        <th>{='breaking_news.col.author'|translate}</th>
+                        <th>{='breaking_news.field.probability'|translate}</th>
+                        <th>{='breaking_news.field.max_displays'|translate}</th>
+                        <th>{='breaking_news.col.attempts'|translate}</th>
+                        <th>{='breaking_news.col.displays'|translate}</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {foreach $newsList as $news}
+                        <tr>
+                            <td>{$news->title}</td>
+                            <td>{$news->startTime|date:'d/m/Y H:i'}</td>
+                            <td>{$news->durationValue()} {=('breaking_news.unit.' . $news->durationUnit()->value)|translate}</td>
+                            <td>{=('breaking_news.status.' . $news->status($now))|translate}</td>
+                            <td>
+                                {if $news->idGroup !== null}{$news->groupName}
+                                {elseif $news->onlyForMembers}{='breaking_news.visibility.members'|translate}
+                                {else}{='breaking_news.visibility.public'|translate}
+                                {/if}
+                            </td>
+                            <td>{$news->authorName}</td>
+                            <td>1/{$news->probability}</td>
+                            <td>{$news->maxDisplays}</td>
+                            <td>{$news->attemptCount}</td>
+                            <td>{$news->displayCount}</td>
+                            <td class="text-nowrap">
+                                {if isset($audiences[$news->id])}
+                                    <button type="button" class="btn btn-sm btn-outline-secondary" data-bs-toggle="collapse" data-bs-target="#audience{$news->id}">
+                                        <i class="bi bi-people"></i>
+                                    </button>
+                                {/if}
+                                {if $news->createdBy === $memberId}
+                                    <a class="btn btn-sm btn-primary" href="/breakingNews/edit/{$news->id}"><i class="bi bi-pencil"></i></a>
+                                    <form method="post" action="/breakingNews/delete/{$news->id}" class="d-inline js-delete-news">
+                                        <button type="submit" class="btn btn-sm btn-danger"><i class="bi bi-trash"></i></button>
+                                    </form>
+                                {/if}
+                            </td>
+                        </tr>
+                        {if isset($audiences[$news->id])}
+                            <tr id="audience{$news->id}" class="collapse">
+                                <td colspan="11">
+                                    <table class="table table-sm table-striped w-auto mb-0">
+                                        <thead>
+                                            <tr>
+                                                <th>{='breaking_news.col.individual'|translate}</th>
+                                                <th>{='breaking_news.col.attempts'|translate}</th>
+                                                <th>{='breaking_news.col.displays'|translate}</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            {foreach $audiences[$news->id] as $audience}
+                                                <tr>
+                                                    <td>{if $audience->idIndividual === null}{='breaking_news.anonymous'|translate}{else}{$audience->name}{/if}</td>
+                                                    <td>{$audience->attemptCount}</td>
+                                                    <td>{$audience->displayCount}</td>
+                                                </tr>
+                                            {/foreach}
+                                        </tbody>
+                                    </table>
+                                </td>
+                            </tr>
+                        {/if}
+                    {/foreach}
+                </tbody>
+            </table>
+        </div>
+    {/if}
+</div>
+{/block}
+
+{block scripts}
+<script>
+    window.i18n ??= {};
+    window.i18n['breaking_news.js.delete_confirm'] = {='breaking_news.js.delete_confirm'|translate};
+</script>
+<script type="module" src="{='/app/modules/BreakingNews/js/breakingNewsList.js'|version}"></script>
+{/block}

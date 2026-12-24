@@ -14,6 +14,7 @@ use app\config\routes\ArticleStatistics;
 use app\config\routes\Award;
 use app\config\routes\Astronomy;
 use app\config\routes\Backup as BackupAllData;
+use app\config\routes\BreakingNews;
 use app\config\routes\CarouselApi;
 use app\config\routes\ChatApi;
 use app\config\routes\Cipher;
@@ -282,6 +283,7 @@ final class Routes
             new Award($this->controllerFactory),
             new Astronomy($this->controllerFactory),
             new BackupAllData($this->controllerFactory),
+            new BreakingNews($this->controllerFactory),
             new CarouselApi($this->apiFactory),
             new ChatApi($this->apiFactory),
             new Cipher($this->controllerFactory),

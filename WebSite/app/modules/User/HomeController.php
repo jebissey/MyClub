@@ -12,6 +12,7 @@ use app\models\ArticleDataHelper;
 use app\models\CarouselDataHelper;
 use app\models\PersonDataHelper;
 use app\models\SurveyDataHelper;
+use app\modules\BreakingNews\services\BreakingNewsSelector;
 use app\modules\Common\AbstractController;
 use app\modules\Common\valueObjects\ArticleRow;
 use app\modules\Common\viewModels\HomeViewModel;
@@ -24,6 +25,10 @@ use app\modules\User\valueObjects\PendingItems;
 
 final class HomeController extends AbstractController
 {
+    private const NEWS_COOKIE = 'breaking_news_seen';
+    private const NEWS_JUST_SHOWN = 'breaking_news_just_shown';
+    private const NEWS_DISPLAY_MS = 60000;
+
     public function __construct(
         Application $application,
         private readonly ArticleDataHelper $articleDataHelper,
@@ -33,7 +38,8 @@ final class HomeController extends AbstractController
         private readonly FeaturedArticleSelector $featuredArticleSelector,
         private readonly SidebarMenuBuilder $sidebarMenuBuilder,
         private readonly PendingItemsProvider $pendingItemsProvider,
-        private readonly GuestLayoutParams $guestLayoutParams
+        private readonly GuestLayoutParams $guestLayoutParams,
+        private readonly BreakingNewsSelector $breakingNewsSelector
     ) {
         parent::__construct($application);
     }
@@ -64,6 +70,12 @@ final class HomeController extends AbstractController
         } else {
             $pending = PendingItems::none();
             $this->guestLayoutParams->apply($lang, $connectedUser);
+        }
+
+        $memberId = $userEmail !== '' ? $connectedUser->person->id : null;
+        // A contact sees the news of a visitor, but its statistics are kept
+        if ($this->showBreakingNews($memberId, $memberId ?? $connectedUser->contact?->id)) {
+            return;
         }
 
         $latestArticlesCount = To::int($this->dataHelper->getSetting('Home_LatestArticlesCount', '10'));
@@ -133,6 +145,42 @@ final class HomeController extends AbstractController
     }
 
     #region Privates functions
+    /**
+     * Shows a breaking news for one minute instead of the home page, which follows it.
+     */
+    private function showBreakingNews(?int $memberId, ?int $individualId): bool
+    {
+        // The news redirects to the home page: do not draw again on that return
+        if (isset($_SESSION[self::NEWS_JUST_SHOWN])) {
+            unset($_SESSION[self::NEWS_JUST_SHOWN]);
+            return false;
+        }
+
+        $draw = $this->breakingNewsSelector->draw($memberId, $individualId, $this->input->cookie(self::NEWS_COOKIE));
+        if ($draw->news === null || $draw->cookieValue === null) {
+            return false;
+        }
+
+        setcookie(self::NEWS_COOKIE, $draw->cookieValue, [
+            'expires'  => time() + 31536000,
+            'path'     => '/',
+            'secure'   => !empty($_SERVER['HTTPS']),
+            'httponly' => true,
+            'samesite' => 'Lax',
+        ]);
+        $_SESSION[self::NEWS_JUST_SHOWN] = true;
+
+        $this->renderInfo(
+            $this->latte->renderToString('BreakingNews/views/partials/breakingNews.latte', [
+                'title'   => $draw->news->title,
+                'content' => $draw->news->content,
+            ]),
+            self::NEWS_DISPLAY_MS
+        );
+
+        return true;
+    }
+
     /**
      * Picks the featured or spotlight article, falling back to the latest published one.
      */
