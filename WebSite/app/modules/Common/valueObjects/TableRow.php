@@ -28,6 +28,12 @@ final readonly class TableRow
             $cells[(string) $name] = is_scalar($value) ? $value : null;
         }
 
-        return new self(To::str($cells['Id'] ?? null), $cells);
+        // Prefer classic PK names, fallback to first cell value
+        $id = $cells['Id'] ?? $cells['id'] ?? $cells['ID'] ?? null;
+        if ($id === null && $cells !== []) {
+            $id = reset($cells);
+        }
+
+        return new self(To::str($id), $cells);
     }
 }

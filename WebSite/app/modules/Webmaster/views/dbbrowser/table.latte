@@ -2,7 +2,7 @@
 
 {block content}
     <div class="container-fluid mt-4">
-        <h1>Table: {$table}</h1>
+        <h1>{='dbbrowser.table.title'|translate} {$table}</h1>
 
         {if count($records) > 0}
             {include '../../../Common/views/dataTable.latte',

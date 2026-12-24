@@ -2,10 +2,10 @@
 
 {block content}
     <div class="container-fluid">
-        <h1>Modifier un enregistrement dans {$table}</h1>
+        <h1>{='dbbrowser.edit.title'|translate:$table}</h1>
         <div class="card">
             <div class="card-header bg-primary text-white">
-                <h5 class="mb-0">Modifier l'enregistrement</h5>
+                <h5 class="mb-0">{='dbbrowser.edit.header'|translate}</h5>
             </div>
             <div class="card-body">
                 <form method="POST" action="/dbbrowser/{$table}/edit/{$record->$primaryKey}">
@@ -22,7 +22,7 @@
                             {if $columnInfo['pk']}
                                 <input type="text" class="form-control" id="{$column}" name="{$column}" 
                                     value="{$record->$column}" readonly>
-                                <small class="form-text text-muted">Ce champ est une clé primaire et ne peut pas être modifié.</small>
+                                <small class="form-text text-muted">{='dbbrowser.edit.pk_help'|translate}</small>
                             {elseif strpos($columnInfo['type'], 'TEXT') !== false && strpos($columnInfo['type'], 'BLOB') === false}
                                 <textarea class="form-control" id="{$column}" name="{$column}" rows="3"
                                         {if $columnInfo['notnull']}required{/if}>{$record->$column}</textarea>
@@ -34,8 +34,8 @@
                                     value="{$record->$column}" {if $columnInfo['notnull']}required{/if}>
                             {elseif strpos($columnInfo['type'], 'BOOL') !== false}
                                 <select class="form-select" id="{$column}" name="{$column}" {if $columnInfo['notnull']}required{/if}>
-                                    <option value="0" {if $record->$column == '0'}selected{/if}>Faux (0)</option>
-                                    <option value="1" {if $record->$column == '1'}selected{/if}>Vrai (1)</option>
+                                    <option value="0" {if $record->$column == '0'}selected{/if}>{='dbbrowser.bool.false'|translate}</option>
+                                    <option value="1" {if $record->$column == '1'}selected{/if}>{='dbbrowser.bool.true'|translate}</option>
                                 </select>
                             {elseif strpos(strtoupper($column), 'DATE') !== false || strpos($columnInfo['type'], 'DATE') !== false}
                                 <input type="date" class="form-control" id="{$column}" name="{$column}" 
@@ -45,11 +45,11 @@
                                     value="{$record->$column}" {if $columnInfo['notnull']}required{/if}>
                             {/if}
                             
-                            <small class="form-text text-muted">Type: {$columnInfo['type']}</small>
+                            <small class="form-text text-muted">{='dbbrowser.field.type'|translate:$columnInfo['type']}</small>
                         </div>
                     {/foreach}
                     
-                    <button type="submit" class="btn btn-primary">Enregistrer les modifications</button>
+                    <button type="submit" class="btn btn-primary">{='dbbrowser.action.save'|translate}</button>
                 </form>
             </div>
         </div>

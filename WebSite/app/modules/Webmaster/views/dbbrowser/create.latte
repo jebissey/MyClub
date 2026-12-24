@@ -2,11 +2,11 @@
 
 {block content}
     <div class="container-fluid">
-        <h1>Créer un enregistrement dans {$table}</h1>
+        <h1>{='dbbrowser.create.title'|translate:$table}</h1>
         
         <div class="card">
             <div class="card-header bg-success text-white">
-                <h5 class="mb-0">Nouveau enregistrement</h5>
+                <h5 class="mb-0">{='dbbrowser.create.header'|translate}</h5>
             </div>
             <div class="card-body">
                 <form method="POST" action="/dbbrowser/{$table}/create">
@@ -22,8 +22,8 @@
                         
                         {if $columnInfo['pk']}
                             <input type="text" class="form-control" id="{$column}" name="{$column}" 
-                                placeholder="Généré automatiquement" disabled>
-                            <small class="form-text text-muted">Ce champ est une clé primaire et sera généré automatiquement.</small>
+                                placeholder="{='dbbrowser.create.pk_placeholder'|translate}" disabled>
+                            <small class="form-text text-muted">{='dbbrowser.create.pk_help'|translate}</small>
                         {elseif strpos($columnInfo['type'], 'TEXT') !== false && strpos($columnInfo['type'], 'BLOB') === false}
                             <textarea class="form-control" id="{$column}" name="{$column}" rows="3"
                                     {if $columnInfo['notnull']}required{/if}>{$columnInfo['dflt_value']}</textarea>
@@ -35,8 +35,8 @@
                                 value="{$columnInfo['dflt_value']}" {if $columnInfo['notnull']}required{/if}>
                         {elseif strpos($columnInfo['type'], 'BOOL') !== false}
                             <select class="form-select" id="{$column}" name="{$column}" {if $columnInfo['notnull']}required{/if}>
-                                <option value="0" {if $columnInfo['dflt_value'] == '0'}selected{/if}>Faux (0)</option>
-                                <option value="1" {if $columnInfo['dflt_value'] == '1'}selected{/if}>Vrai (1)</option>
+                                <option value="0" {if $columnInfo['dflt_value'] == '0'}selected{/if}>{='dbbrowser.bool.false'|translate}</option>
+                                <option value="1" {if $columnInfo['dflt_value'] == '1'}selected{/if}>{='dbbrowser.bool.true'|translate}</option>
                             </select>
                         {elseif strpos(strtoupper($column), 'DATE') !== false || strpos($columnInfo['type'], 'DATE') !== false}
                             <input type="date" class="form-control" id="{$column}" name="{$column}" 
@@ -46,11 +46,11 @@
                                 value="{$columnInfo['dflt_value']}" {if $columnInfo['notnull']}required{/if}>
                         {/if}
                         
-                        <small class="form-text text-muted">Type: {$columnInfo['type']}</small>
+                        <small class="form-text text-muted">{='dbbrowser.field.type'|translate:$columnInfo['type']}</small>
                     </div>
                     {/foreach}
                     
-                    <button type="submit" class="btn btn-success">Créer</button>
+                    <button type="submit" class="btn btn-success">{='dbbrowser.action.create'|translate}</button>
                 </form>
             </div>
         </div>

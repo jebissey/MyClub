@@ -2,22 +2,22 @@
 
 {block content}
     <div class="container-fluid">
-        <h1 class="text-center">⚠️ DB Browser⚠️</h1>
+        <h1 class="text-center">⚠️ {='dbbrowser.title'|translate} ⚠️</h1>
         <div class="alert alert-danger text-center fw-bold d-flex align-items-center justify-content-center gap-2" role="alert">
             <i class="bi bi-exclamation-triangle-fill"></i>
-            Attention – Zone critique ! Une mauvaise manipulation ici peut détruire le site.
+            {='dbbrowser.warning'|translate}
             <i class="bi bi-exclamation-triangle-fill"></i>
         </div>
 
         <div class="card">
             <div class="card-header">
-                Sélectionnez une table
+                {='dbbrowser.select_table'|translate}
             </div>
             <div class="card-body">
                 <div class="form-group">
-                    <label for="tableSelect">Tables disponibles:</label>
+                    <label for="tableSelect">{='dbbrowser.available_tables'|translate}</label>
                     <select class="form-select" id="tableSelect" onchange="window.location.href='/dbbrowser/' + this.value">
-                        <option value="">-- Sélectionnez une table --</option>
+                        <option value="">{='dbbrowser.select_placeholder'|translate}</option>
                         {foreach $tables as $table}
                             <option value="{$table}">{$table}</option>
                         {/foreach}

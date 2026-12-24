@@ -3893,8 +3893,6 @@ Jeśli konto istnieje, ale jest wyłączone, możesz je po prostu
  (489,'turnstile.field.secret_key.private','private key','clé privée','klucz prywatny'),
  (490,'turnstile.field.secret_key.not_configured','Not configured','Non configurée','Nieskonfigurowany'),
  (491,'turnstile.field.secret_key.hint','Leave empty to keep the current key.','Laisser vide pour conserver la clé actuelle.','Pozostaw puste, aby zachować bieżący klucz.'),
- (492,'dbbrowser.records.empty','No records found.','Aucun enregistrement trouvé.','Nie znaleziono żadnych rekordów.'),
- (493,'dbbrowser.delete.confirm','Are you sure you want to delete this record?','Voulez-vous vraiment supprimer cet enregistrement ?','Czy na pewno chcesz usunąć ten rekord?'),
  (494,'user_connections.details.title','Connections details','Détails des connexions','Szczegóły połączeń'),
  (495,'user_connections.table.people','People','Personnes','Osoby'),
  (496,'user_connections.table.common_events','Common events','Événements communs','Wspólne wydarzenia'),
@@ -32047,10 +32045,30 @@ Aby zarządzać preferencjami powiadomień:
       <ul class="mb-0"><li><a href="/routes/help/BreakingNewsController::index">GET /breakingNews</a></li></ul>
     </div>
   </div>
-</div>');
+</div>'),
+ (2929,'dbbrowser.title','DB Browser','DB Browser','Przeglądarka bazy danych'),
+ (2930,'dbbrowser.warning','Warning – Critical area! A wrong action here can destroy the site.','Attention – Zone critique ! Une mauvaise manipulation ici peut détruire le site.','Uwaga – Strefa krytyczna! Błędna operacja może zniszczyć witrynę.'),
+ (2931,'dbbrowser.select_table','Select a table','Sélectionnez une table','Wybierz tabelę'),
+ (2932,'dbbrowser.available_tables','Available tables:','Tables disponibles:','Dostępne tabele:'),
+ (2933,'dbbrowser.select_placeholder','-- Select a table --','-- Sélectionnez une table --','-- Wybierz tabelę --'),
+ (2934,'dbbrowser.table.title','Table: ','Table : ','Tabela: '),
+ (2935,'dbbrowser.records.empty','No records in this table.','Aucun enregistrement dans cette table.','Brak rekordów w tej tabeli.'),
+ (2936,'dbbrowser.delete.confirm','Delete this record?','Supprimer cet enregistrement ?','Usunąć ten rekord?'),
+ (2937,'dbbrowser.create.title','Create a record in %s','Créer un enregistrement dans %s','Utwórz rekord w %s'),
+ (2938,'dbbrowser.create.header','New record','Nouvel enregistrement','Nowy rekord'),
+ (2939,'dbbrowser.create.pk_placeholder','Generated automatically','Généré automatiquement','Generowane automatycznie'),
+ (2940,'dbbrowser.create.pk_help','This field is a primary key and will be generated automatically.','Ce champ est une clé primaire et sera généré automatiquement.','To pole jest kluczem głównym i zostanie wygenerowane automatycznie.'),
+ (2941,'dbbrowser.edit.title','Edit a record in %s','Modifier un enregistrement dans %s','Edytuj rekord w %s'),
+ (2942,'dbbrowser.edit.header','Edit record','Modifier l''enregistrement','Edytuj rekord'),
+ (2943,'dbbrowser.edit.pk_help','This field is a primary key and cannot be modified.','Ce champ est une clé primaire et ne peut pas être modifié.','To pole jest kluczem głównym i nie może być zmienione.'),
+ (2944,'dbbrowser.field.type','Type: %s','Type : %s','Typ: %s'),
+ (2945,'dbbrowser.bool.false','False (0)','Faux (0)','Fałsz (0)'),
+ (2946,'dbbrowser.bool.true','True (1)','Vrai (1)','Prawda (1)'),
+ (2947,'dbbrowser.action.create','Create','Créer','Utwórz'),
+ (2948,'dbbrowser.action.save','Save changes','Enregistrer les modifications','Zapisz zmiany');
 INSERT INTO "Member" VALUES (1,'e427c26faca947919b18b797bc143a35100e4de48c34b70b26202d3a7d8e51f7',NULL,NULL,'no',NULL,NULL,NULL,0,0,NULL,'2025-01-01',0,NULL,NULL,NULL,NULL,NULL,0,0,'',NULL,NULL,'{}',0);
 INSERT INTO "MemberGroup" VALUES (1,1,1);
-INSERT INTO "Metadata" VALUES (1,'MyClub',143,0,NULL,10,36,6,1000000,NULL,0,NULL,NULL);
+INSERT INTO "Metadata" VALUES (1,'MyClub',144,0,NULL,10,36,6,1000000,NULL,0,NULL,NULL);
 INSERT INTO "Settings" VALUES (1,'Title','title'),
  (2,'LegalNotices','LegalNotices'),
  (3,'SpotlightArticle',''),
