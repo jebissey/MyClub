@@ -48,6 +48,17 @@ const ROOT_DIR       = __DIR__;
 const TEMP_DIR        = ROOT_DIR . '/_install_tmp';
 const DATA_DIR        = ROOT_DIR . '/data';
 
+/** Fichiers images personnalisables (paramètres de la page d'accueil)
+ *  à préserver lors d'une mise à jour. Chemins relatifs à ROOT_DIR. */
+const PRESERVED_IMAGES = [
+    'app/images/header-banner.jpg',
+    'app/images/home.png',
+    'app/images/logo.png',
+];
+
+const PRESERVE_DIR = DATA_DIR . '/_preserved_images';
+
+
 // Convertit les warnings/notices PHP (ex: ZipArchive::extractTo en cas de
 // quota dépassé) en exceptions, pour un affichage propre au lieu d'un texte
 // PHP brut exposant les chemins serveur.
@@ -285,6 +296,49 @@ function render(string $title, string $body): void
         . "</style></head><body><h1>$title</h1>$body</body></html>";
 }
 
+/** Sauvegarde les images personnalisées dans data/_preserved_images/ */
+function backupPreservedImages(): void
+{
+    if (!is_dir(PRESERVE_DIR)) {
+        mkdir(PRESERVE_DIR, 0755, true);
+    }
+    foreach (PRESERVED_IMAGES as $rel) {
+        $src = ROOT_DIR . '/' . $rel;
+        if (is_file($src)) {
+            $dst = PRESERVE_DIR . '/' . basename($rel);
+            if (!@copy($src, $dst)) {
+                // non bloquant : on continue même si une image ne peut pas être copiée
+                error_log("install.php: impossible de sauvegarder $rel");
+            }
+        }
+    }
+}
+
+/** Restaure les images personnalisées (écrase les versions fournies par l'archive) */
+function restorePreservedImages(): void
+{
+    if (!is_dir(PRESERVE_DIR)) {
+        return;
+    }
+    foreach (PRESERVED_IMAGES as $rel) {
+        $src = PRESERVE_DIR . '/' . basename($rel);
+        $dst = ROOT_DIR . '/' . $rel;
+        if (is_file($src)) {
+            // s'assurer que le dossier de destination existe
+            $dir = dirname($dst);
+            if (!is_dir($dir)) {
+                mkdir($dir, 0755, true);
+            }
+            if (!@rename($src, $dst) && !@copy($src, $dst)) {
+                error_log("install.php: impossible de restaurer $rel");
+            }
+        }
+    }
+    // nettoyage du dossier de sauvegarde
+    rrmdirAll(PRESERVE_DIR);
+    @rmdir(PRESERVE_DIR);
+}
+
 // ------------------------------------------------------------------
 // Point d'entrée
 // ------------------------------------------------------------------
@@ -369,6 +423,11 @@ try {
     // 1) Libérer la place AVANT toute extraction : on supprime l'ancien
     //    contenu (sauf data, install.php, l'archive) en tout premier.
     if ($mode === 'mise à jour') {
+
+    // Sauvegarde des images personnalisées AVANT suppression
+        backupPreservedImages();
+        $log[] = 'Images personnalisées sauvegardées (data/_preserved_images).';
+
         cleanRootExcept(ROOT_DIR, ['data', basename(__FILE__), ARCHIVE_NAME]);
         $log[] = 'Anciens fichiers supprimés (data conservé).';
     }
@@ -396,6 +455,12 @@ try {
     $source = resolveArchiveRoot(TEMP_DIR);
     rmoveAll($source, ROOT_DIR, ['data']);
     $log[] = 'Nouveaux fichiers déplacés en place (data non touché).';
+
+    // Restauration des images personnalisées (après le déplacement)
+    if ($mode === 'mise à jour') {
+        restorePreservedImages();
+        $log[] = 'Images personnalisées restaurées.';
+    }
 
     rrmdirAll(TEMP_DIR);
     @rmdir(TEMP_DIR);
