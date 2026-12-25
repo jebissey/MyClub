@@ -38,6 +38,7 @@ CREATE TABLE IF NOT EXISTS "BreakingNews" (
 	"OnlyForMembers"	INTEGER NOT NULL DEFAULT 1 CHECK("OnlyForMembers" IN (0, 1)),
 	"Probability"	INTEGER NOT NULL DEFAULT 1 CHECK("Probability" BETWEEN 1 AND 1000),
 	"MaxDisplays"	INTEGER NOT NULL DEFAULT 1 CHECK("MaxDisplays" >= 1),
+	"DisplaySeconds"	INTEGER NOT NULL DEFAULT 60 CHECK("DisplaySeconds" BETWEEN 1 AND 120),
 	PRIMARY KEY("Id"),
 	FOREIGN KEY("CreatedBy") REFERENCES "Member"("Id"),
 	FOREIGN KEY("IdGroup") REFERENCES "Group"("Id")
@@ -31462,7 +31463,6 @@ Aby zarządzać preferencjami powiadomień:
 </div>'),
  (2889,'navbar.redactor.breaking_news','Breaking news','Breaking News','Wiadomości z ostatniej chwili'),
  (2890,'breaking_news.title','Breaking news','Breaking News','Wiadomości z ostatniej chwili'),
- (2891,'breaking_news.label','Breaking news','Flash info','Z ostatniej chwili'),
  (2892,'breaking_news.empty','No breaking news yet.','Aucune Breaking News pour le moment.','Brak wiadomości.'),
  (2893,'breaking_news.field.title','Title','Titre','Tytuł'),
  (2894,'breaking_news.field.content','Content','Contenu','Treść'),
@@ -31492,7 +31492,7 @@ Aby zarządzać preferencjami powiadomień:
  (2918,'breaking_news.error.invalid','Invalid breaking news data.','Données de la Breaking News invalides.','Nieprawidłowe dane wiadomości.'),
  (2919,'breaking_news.js.content_required','The content is required.','Le contenu est obligatoire.','Treść jest wymagana.'),
  (2920,'breaking_news.js.delete_confirm','Delete this breaking news?','Supprimer cette Breaking News ?','Usunąć tę wiadomość?'),
- (2921,'Help_/breakingNews','<div class="container"><h2>Breaking news</h2><p>A breaking news is shown for one minute before the home page, during its publication period, with a 1/n probability and a limited number of displays per visitor (counted in a cookie). Only its author can edit or delete it.</p></div>','<div class="container"><h2>Breaking News</h2><p>Une Breaking News est affichée une minute avant la page d’accueil, pendant sa période de publication, avec une probabilité de 1/n et un nombre limité d’affichages par visiteur (comptés dans un cookie). Seul son auteur peut la modifier ou la supprimer.</p></div>','<div class="container"><h2>Wiadomości z ostatniej chwili</h2><p>Wiadomość jest wyświetlana przez minutę przed stroną główną, w okresie publikacji, z prawdopodobieństwem 1/n i ograniczoną liczbą wyświetleń na odwiedzającego (liczoną w pliku cookie). Tylko autor może ją edytować lub usunąć.</p></div>'),
+ (2921,'Help_/breakingNews','<div class="container"><h2>Breaking news</h2><p>A breaking news is shown for 1 to 120 seconds before the home page, during its publication period, with a 1/n probability and a limited number of displays per visitor (counted in a cookie). Only its author can edit or delete it.</p></div>','<div class="container"><h2>Breaking News</h2><p>Une Breaking News est affichée de 1 à 120 secondes avant la page d’accueil, pendant sa période de publication, avec une probabilité de 1/n et un nombre limité d’affichages par visiteur (comptés dans un cookie). Seul son auteur peut la modifier ou la supprimer.</p></div>','<div class="container"><h2>Wiadomości z ostatniej chwili</h2><p>Wiadomość jest wyświetlana przez 1 do 120 sekund przed stroną główną, w okresie publikacji, z prawdopodobieństwem 1/n i ograniczoną liczbą wyświetleń na odwiedzającego (liczoną w pliku cookie). Tylko autor może ją edytować lub usunąć.</p></div>'),
  (2922,'designer.routes.help.BreakingNewsController.index','<div class="mt-4">
   <div class="card shadow-sm border-0">
     <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
@@ -31514,7 +31514,7 @@ Aby zarządzać preferencjami powiadomień:
       <h6 class="text-muted text-uppercase small mt-4 mb-2">Result and behavior</h6>
       <ul class="mb-0"><li>A table of every breaking news, most recent start first: title, start, duration, status (scheduled, on air, ended), visibility, author, probability, maximum displays, attempts and displays.</li><li>A button unfolds the statistics per person; anonymous visitors are counted together.</li><li>The + button opens the creation form. Only the author sees the edit and delete buttons.</li></ul>
       <h6 class="text-muted text-uppercase small mt-4 mb-2">Special cases and errors</h6>
-      <ul class="mb-0"><li>On the home page, a drawn breaking news is shown for one minute before the page itself.</li></ul>
+      <ul class="mb-0"><li>On the home page, a drawn breaking news is shown for 1 to 120 seconds before the page itself.</li></ul>
       <h6 class="text-muted text-uppercase small mt-4 mb-2">See also</h6>
       <ul class="mb-0"><li><a href="/routes/help/BreakingNewsController::create">GET /breakingNews/create</a></li><li><a href="/routes/help/BreakingNewsController::help">GET /breakingNews/help</a></li></ul>
     </div>
@@ -31540,7 +31540,7 @@ Aby zarządzać preferencjami powiadomień:
       <h6 class="text-muted text-uppercase small mt-4 mb-2">Résultat et comportement</h6>
       <ul class="mb-0"><li>Un tableau de toutes les Breaking News, début le plus récent en premier : titre, début, durée, état (programmée, en cours, terminée), visibilité, auteur, probabilité, affichages maximum, tentatives et affichages.</li><li>Un bouton déplie les statistiques par personne ; les visiteurs anonymes sont cumulés.</li><li>Le bouton + ouvre le formulaire de création. Seul l’auteur voit les boutons de modification et de suppression.</li></ul>
       <h6 class="text-muted text-uppercase small mt-4 mb-2">Cas particuliers et erreurs</h6>
-      <ul class="mb-0"><li>Sur la page d’accueil, une Breaking News tirée au sort est affichée une minute avant la page elle-même.</li></ul>
+      <ul class="mb-0"><li>Sur la page d’accueil, une Breaking News tirée au sort est affichée de 1 à 120 secondes avant la page elle-même.</li></ul>
       <h6 class="text-muted text-uppercase small mt-4 mb-2">Voir aussi</h6>
       <ul class="mb-0"><li><a href="/routes/help/BreakingNewsController::create">GET /breakingNews/create</a></li><li><a href="/routes/help/BreakingNewsController::help">GET /breakingNews/help</a></li></ul>
     </div>
@@ -31566,7 +31566,7 @@ Aby zarządzać preferencjami powiadomień:
       <h6 class="text-muted text-uppercase small mt-4 mb-2">Wynik i działanie</h6>
       <ul class="mb-0"><li>Tabela wszystkich wiadomości, od najnowszej daty rozpoczęcia: tytuł, początek, czas trwania, stan (zaplanowana, aktywna, zakończona), widoczność, autor, prawdopodobieństwo, maksymalna liczba wyświetleń, próby i wyświetlenia.</li><li>Przycisk rozwija statystyki dla poszczególnych osób; anonimowi odwiedzający są liczeni razem.</li><li>Przycisk + otwiera formularz tworzenia. Tylko autor widzi przyciski edycji i usuwania.</li></ul>
       <h6 class="text-muted text-uppercase small mt-4 mb-2">Przypadki szczególne i błędy</h6>
-      <ul class="mb-0"><li>Na stronie głównej wylosowana wiadomość jest wyświetlana przez minutę przed samą stroną.</li></ul>
+      <ul class="mb-0"><li>Na stronie głównej wylosowana wiadomość jest wyświetlana przez 1 do 120 sekund przed samą stroną.</li></ul>
       <h6 class="text-muted text-uppercase small mt-4 mb-2">Zobacz też</h6>
       <ul class="mb-0"><li><a href="/routes/help/BreakingNewsController::create">GET /breakingNews/create</a></li><li><a href="/routes/help/BreakingNewsController::help">GET /breakingNews/help</a></li></ul>
     </div>
@@ -31747,7 +31747,7 @@ Aby zarządzać preferencjami powiadomień:
       <h6 class="text-muted text-uppercase small mt-4 mb-2">Who can use it</h6>
       <p class="mb-0">Members with the <strong>Redactor</strong> authorization (granted through a group). The HTTP method is checked first (POST only, otherwise <em>405 Method Not Allowed</em>), then the authorization (otherwise <em>403 Forbidden</em>). A visitor who is not signed in but has a valid &ldquo;remember me&rdquo; cookie is signed in automatically.</p>
       <h6 class="text-muted text-uppercase small mt-4 mb-2">Parameters</h6>
-      <p class="mb-0"><code>title</code>, <code>content</code> (HTML), <code>startTime</code> (local time), <code>duration</code> (1 to 100000) with <code>durationUnit</code> (seconds, minutes, hours, days), <code>idGroup</code> (optional), <code>membersOnly</code> (checkbox), <code>probability</code> (n of 1/n, 1 to 1000), <code>maxDisplays</code> (1 to 1000).</p>
+      <p class="mb-0"><code>title</code>, <code>content</code> (HTML), <code>startTime</code> (local time), <code>duration</code> (1 to 100000) with <code>durationUnit</code> (seconds, minutes, hours, days), <code>idGroup</code> (optional), <code>membersOnly</code> (checkbox), <code>probability</code> (n of 1/n, 1 to 1000), <code>maxDisplays</code> (1 to 1000), <code>displaySeconds</code> (1 to 120).</p>
       <h6 class="text-muted text-uppercase small mt-4 mb-2">Result and behavior</h6>
       <ul class="mb-0"><li>The duration is stored in seconds.</li><li>The browser is then redirected to the list.</li></ul>
       <h6 class="text-muted text-uppercase small mt-4 mb-2">Special cases and errors</h6>
@@ -31773,7 +31773,7 @@ Aby zarządzać preferencjami powiadomień:
       <h6 class="text-muted text-uppercase small mt-4 mb-2">Qui peut l’utiliser</h6>
       <p class="mb-0">Les membres disposant de l’autorisation <strong>Redactor</strong> (accordée par un groupe). La méthode HTTP est vérifiée en premier (POST uniquement, sinon <em>405 Method Not Allowed</em>), puis l’autorisation (sinon <em>403 Forbidden</em>). Un visiteur non connecté qui possède un cookie « se souvenir de moi » valide est connecté automatiquement.</p>
       <h6 class="text-muted text-uppercase small mt-4 mb-2">Paramètres</h6>
-      <p class="mb-0"><code>title</code>, <code>content</code> (HTML), <code>startTime</code> (heure locale), <code>duration</code> (1 à 100000) avec <code>durationUnit</code> (secondes, minutes, heures, jours), <code>idGroup</code> (facultatif), <code>membersOnly</code> (case à cocher), <code>probability</code> (le n de 1/n, 1 à 1000), <code>maxDisplays</code> (1 à 1000).</p>
+      <p class="mb-0"><code>title</code>, <code>content</code> (HTML), <code>startTime</code> (heure locale), <code>duration</code> (1 à 100000) avec <code>durationUnit</code> (secondes, minutes, heures, jours), <code>idGroup</code> (facultatif), <code>membersOnly</code> (case à cocher), <code>probability</code> (le n de 1/n, 1 à 1000), <code>maxDisplays</code> (1 à 1000), <code>displaySeconds</code> (1 à 120).</p>
       <h6 class="text-muted text-uppercase small mt-4 mb-2">Résultat et comportement</h6>
       <ul class="mb-0"><li>La durée est enregistrée en secondes.</li><li>Le navigateur est ensuite redirigé vers la liste.</li></ul>
       <h6 class="text-muted text-uppercase small mt-4 mb-2">Cas particuliers et erreurs</h6>
@@ -31799,7 +31799,7 @@ Aby zarządzać preferencjami powiadomień:
       <h6 class="text-muted text-uppercase small mt-4 mb-2">Kto może z tego korzystać</h6>
       <p class="mb-0">Członkowie z uprawnieniem <strong>Redactor</strong> (przyznawanym przez grupę). Najpierw sprawdzana jest metoda HTTP (tylko POST, w przeciwnym razie <em>405 Method Not Allowed</em>), następnie uprawnienie (w przeciwnym razie <em>403 Forbidden</em>). Niezalogowany odwiedzający z ważnym plikiem cookie „zapamiętaj mnie” jest logowany automatycznie.</p>
       <h6 class="text-muted text-uppercase small mt-4 mb-2">Parametry</h6>
-      <p class="mb-0"><code>title</code>, <code>content</code> (HTML), <code>startTime</code> (czas lokalny), <code>duration</code> (od 1 do 100000) z <code>durationUnit</code> (sekundy, minuty, godziny, dni), <code>idGroup</code> (opcjonalnie), <code>membersOnly</code> (pole wyboru), <code>probability</code> (n z 1/n, od 1 do 1000), <code>maxDisplays</code> (od 1 do 1000).</p>
+      <p class="mb-0"><code>title</code>, <code>content</code> (HTML), <code>startTime</code> (czas lokalny), <code>duration</code> (od 1 do 100000) z <code>durationUnit</code> (sekundy, minuty, godziny, dni), <code>idGroup</code> (opcjonalnie), <code>membersOnly</code> (pole wyboru), <code>probability</code> (n z 1/n, od 1 do 1000), <code>maxDisplays</code> (od 1 do 1000), <code>displaySeconds</code> (od 1 do 120).</p>
       <h6 class="text-muted text-uppercase small mt-4 mb-2">Wynik i działanie</h6>
       <ul class="mb-0"><li>Czas trwania jest zapisywany w sekundach.</li><li>Następnie przeglądarka jest przekierowywana na listę.</li></ul>
       <h6 class="text-muted text-uppercase small mt-4 mb-2">Przypadki szczególne i błędy</h6>
@@ -31905,7 +31905,7 @@ Aby zarządzać preferencjami powiadomień:
       <h6 class="text-muted text-uppercase small mt-4 mb-2">Who can use it</h6>
       <p class="mb-0">Members with the <strong>Redactor</strong> authorization (granted through a group). The HTTP method is checked first (POST only, otherwise <em>405 Method Not Allowed</em>), then the authorization (otherwise <em>403 Forbidden</em>). A visitor who is not signed in but has a valid &ldquo;remember me&rdquo; cookie is signed in automatically.</p>
       <h6 class="text-muted text-uppercase small mt-4 mb-2">Parameters</h6>
-      <p class="mb-0"><code>id</code> (URL): number of the breaking news. <code>title</code>, <code>content</code> (HTML), <code>startTime</code> (local time), <code>duration</code> (1 to 100000) with <code>durationUnit</code> (seconds, minutes, hours, days), <code>idGroup</code> (optional), <code>membersOnly</code> (checkbox), <code>probability</code> (n of 1/n, 1 to 1000), <code>maxDisplays</code> (1 to 1000).</p>
+      <p class="mb-0"><code>id</code> (URL): number of the breaking news. <code>title</code>, <code>content</code> (HTML), <code>startTime</code> (local time), <code>duration</code> (1 to 100000) with <code>durationUnit</code> (seconds, minutes, hours, days), <code>idGroup</code> (optional), <code>membersOnly</code> (checkbox), <code>probability</code> (n of 1/n, 1 to 1000), <code>maxDisplays</code> (1 to 1000), <code>displaySeconds</code> (1 to 120).</p>
       <h6 class="text-muted text-uppercase small mt-4 mb-2">Result and behavior</h6>
       <ul class="mb-0"><li>The statistics are kept, so a person who already reached the maximum does not see the news again unless that maximum is raised.</li><li>The browser is then redirected to the list.</li></ul>
       <h6 class="text-muted text-uppercase small mt-4 mb-2">Special cases and errors</h6>
@@ -31931,7 +31931,7 @@ Aby zarządzać preferencjami powiadomień:
       <h6 class="text-muted text-uppercase small mt-4 mb-2">Qui peut l’utiliser</h6>
       <p class="mb-0">Les membres disposant de l’autorisation <strong>Redactor</strong> (accordée par un groupe). La méthode HTTP est vérifiée en premier (POST uniquement, sinon <em>405 Method Not Allowed</em>), puis l’autorisation (sinon <em>403 Forbidden</em>). Un visiteur non connecté qui possède un cookie « se souvenir de moi » valide est connecté automatiquement.</p>
       <h6 class="text-muted text-uppercase small mt-4 mb-2">Paramètres</h6>
-      <p class="mb-0"><code>id</code> (URL) : numéro de la Breaking News. <code>title</code>, <code>content</code> (HTML), <code>startTime</code> (heure locale), <code>duration</code> (1 à 100000) avec <code>durationUnit</code> (secondes, minutes, heures, jours), <code>idGroup</code> (facultatif), <code>membersOnly</code> (case à cocher), <code>probability</code> (le n de 1/n, 1 à 1000), <code>maxDisplays</code> (1 à 1000).</p>
+      <p class="mb-0"><code>id</code> (URL) : numéro de la Breaking News. <code>title</code>, <code>content</code> (HTML), <code>startTime</code> (heure locale), <code>duration</code> (1 à 100000) avec <code>durationUnit</code> (secondes, minutes, heures, jours), <code>idGroup</code> (facultatif), <code>membersOnly</code> (case à cocher), <code>probability</code> (le n de 1/n, 1 à 1000), <code>maxDisplays</code> (1 à 1000), <code>displaySeconds</code> (1 à 120).</p>
       <h6 class="text-muted text-uppercase small mt-4 mb-2">Résultat et comportement</h6>
       <ul class="mb-0"><li>Les statistiques sont conservées : une personne ayant atteint le maximum ne revoit pas la news, sauf si ce maximum est augmenté.</li><li>Le navigateur est ensuite redirigé vers la liste.</li></ul>
       <h6 class="text-muted text-uppercase small mt-4 mb-2">Cas particuliers et erreurs</h6>
@@ -31957,7 +31957,7 @@ Aby zarządzać preferencjami powiadomień:
       <h6 class="text-muted text-uppercase small mt-4 mb-2">Kto może z tego korzystać</h6>
       <p class="mb-0">Członkowie z uprawnieniem <strong>Redactor</strong> (przyznawanym przez grupę). Najpierw sprawdzana jest metoda HTTP (tylko POST, w przeciwnym razie <em>405 Method Not Allowed</em>), następnie uprawnienie (w przeciwnym razie <em>403 Forbidden</em>). Niezalogowany odwiedzający z ważnym plikiem cookie „zapamiętaj mnie” jest logowany automatycznie.</p>
       <h6 class="text-muted text-uppercase small mt-4 mb-2">Parametry</h6>
-      <p class="mb-0"><code>id</code> (URL): numer wiadomości. <code>title</code>, <code>content</code> (HTML), <code>startTime</code> (czas lokalny), <code>duration</code> (od 1 do 100000) z <code>durationUnit</code> (sekundy, minuty, godziny, dni), <code>idGroup</code> (opcjonalnie), <code>membersOnly</code> (pole wyboru), <code>probability</code> (n z 1/n, od 1 do 1000), <code>maxDisplays</code> (od 1 do 1000).</p>
+      <p class="mb-0"><code>id</code> (URL): numer wiadomości. <code>title</code>, <code>content</code> (HTML), <code>startTime</code> (czas lokalny), <code>duration</code> (od 1 do 100000) z <code>durationUnit</code> (sekundy, minuty, godziny, dni), <code>idGroup</code> (opcjonalnie), <code>membersOnly</code> (pole wyboru), <code>probability</code> (n z 1/n, od 1 do 1000), <code>maxDisplays</code> (od 1 do 1000), <code>displaySeconds</code> (od 1 do 120).</p>
       <h6 class="text-muted text-uppercase small mt-4 mb-2">Wynik i działanie</h6>
       <ul class="mb-0"><li>Statystyki są zachowywane: osoba, która osiągnęła limit, nie zobaczy wiadomości ponownie, chyba że limit zostanie zwiększony.</li><li>Następnie przeglądarka jest przekierowywana na listę.</li></ul>
       <h6 class="text-muted text-uppercase small mt-4 mb-2">Przypadki szczególne i błędy</h6>
@@ -32076,10 +32076,11 @@ Aby zarządzać preferencjami powiadomień:
  (2952,'Help_/breakingNews/edit','<div class="container"><h2>Edit a Breaking News</h2><p>Only its author can change it. Update the fields, then
   save: the new settings apply immediately.</p></div>','<div class="container"><h2>Modifier une Breaking News</h2><p>Seul son auteur peut la modifier. Changez les champs
   puis enregistrez : les nouveaux réglages s’appliquent immédiatement.</p></div>','<div class="container"><h2>Edycja wiadomości z ostatniej chwili</h2><p>Tylko jej autor może ją zmienić. Zmień pola
-  i zapisz: nowe ustawienia działają natychmiast.</p></div>');
+  i zapisz: nowe ustawienia działają natychmiast.</p></div>'),
+ (2953,'breaking_news.field.display_seconds','On screen (seconds)','Affichage à l’écran (secondes)','Czas na ekranie (sekundy)');
 INSERT INTO "Member" VALUES (1,'e427c26faca947919b18b797bc143a35100e4de48c34b70b26202d3a7d8e51f7',NULL,NULL,'no',NULL,NULL,NULL,0,0,NULL,'2025-01-01',0,NULL,NULL,NULL,NULL,NULL,0,0,'',NULL,NULL,'{}',0);
 INSERT INTO "MemberGroup" VALUES (1,1,1);
-INSERT INTO "Metadata" VALUES (1,'MyClub',145,0,NULL,10,36,6,1000000,NULL,0,NULL,NULL);
+INSERT INTO "Metadata" VALUES (1,'MyClub',146,0,NULL,10,36,6,1000000,NULL,0,NULL,NULL);
 INSERT INTO "Settings" VALUES (1,'Title','title'),
  (2,'LegalNotices','LegalNotices'),
  (3,'SpotlightArticle',''),

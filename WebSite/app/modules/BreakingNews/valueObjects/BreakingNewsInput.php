@@ -16,6 +16,7 @@ final readonly class BreakingNewsInput
     private const MAX_DURATION = 100000;
     private const MAX_PROBABILITY = 1000;
     private const MAX_DISPLAYS = 1000;
+    private const MAX_DISPLAY_SECONDS = 120;
 
     public function __construct(
         public string $title,
@@ -26,6 +27,7 @@ final readonly class BreakingNewsInput
         public bool $onlyForMembers,
         public int $probability,
         public int $maxDisplays,
+        public int $displaySeconds,
     ) {
     }
 
@@ -45,10 +47,12 @@ final readonly class BreakingNewsInput
         $duration = self::intInRange($form['duration'] ?? null, self::MAX_DURATION);
         $probability = self::intInRange($form['probability'] ?? null, self::MAX_PROBABILITY);
         $maxDisplays = self::intInRange($form['maxDisplays'] ?? null, self::MAX_DISPLAYS);
+        $displaySeconds = self::intInRange($form['displaySeconds'] ?? null, self::MAX_DISPLAY_SECONDS);
 
         if (
             $title === '' || $content === '' || $start === false || $unit === null
             || $duration === null || $probability === null || $maxDisplays === null
+            || $displaySeconds === null
         ) {
             return null;
         }
@@ -64,6 +68,7 @@ final readonly class BreakingNewsInput
             onlyForMembers: ($form['membersOnly'] ?? null) !== null,
             probability: $probability,
             maxDisplays: $maxDisplays,
+            displaySeconds: $displaySeconds,
         );
     }
 

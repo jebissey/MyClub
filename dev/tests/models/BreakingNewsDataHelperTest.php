@@ -14,7 +14,7 @@ class BreakingNewsDataHelperTest extends DataHelperTestCase
 
         $this->assertColumnsExist($pdo, 'BreakingNews', [
             'Id', 'Title', 'Content', 'CreatedBy', 'StartTime', 'Duration',
-            'IdGroup', 'OnlyForMembers', 'Probability', 'MaxDisplays',
+            'IdGroup', 'OnlyForMembers', 'Probability', 'MaxDisplays', 'DisplaySeconds',
         ]);
         $this->assertColumnsExist($pdo, 'BreakingNewsIndividual', [
             'IdBreakingNews', 'IdIndividual', 'AttemptCount', 'DisplayCount',

@@ -15,7 +15,7 @@ final class BreakingNewsDataHelper extends Data
 {
     private const SELECT = <<<'SQL'
         SELECT b.Id, b.Title, b.Content, b.CreatedBy, b.StartTime, b.Duration,
-               b.IdGroup, b.OnlyForMembers, b.Probability, b.MaxDisplays,
+               b.IdGroup, b.OnlyForMembers, b.Probability, b.MaxDisplays, b.DisplaySeconds,
                (SELECT TOTAL(AttemptCount) FROM BreakingNewsIndividual WHERE IdBreakingNews = b.Id) AS AttemptCount,
                (SELECT TOTAL(DisplayCount) FROM BreakingNewsIndividual WHERE IdBreakingNews = b.Id) AS DisplayCount,
                TRIM(i.FirstName || ' ' || i.LastName) AS AuthorName,
@@ -168,6 +168,7 @@ final class BreakingNewsDataHelper extends Data
             'OnlyForMembers' => $input->onlyForMembers ? 1 : 0,
             'Probability'    => $input->probability,
             'MaxDisplays'    => $input->maxDisplays,
+            'DisplaySeconds' => $input->displaySeconds,
         ];
     }
 }

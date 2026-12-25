@@ -54,6 +54,10 @@
                 <label for="maxDisplays" class="form-label">{='breaking_news.field.max_displays'|translate}</label>
                 <input type="number" class="form-control" id="maxDisplays" name="maxDisplays" min="1" max="1000" value="{$news->maxDisplays ?? 1}" required>
             </div>
+            <div class="col-12 col-sm-6 col-xl-4">
+                <label for="displaySeconds" class="form-label">{='breaking_news.field.display_seconds'|translate}</label>
+                <input type="number" class="form-control" id="displaySeconds" name="displaySeconds" min="1" max="120" value="{$news->displaySeconds ?? 60}" required>
+            </div>
         </div>
 
         <label for="newsContent" class="form-label">{='breaking_news.field.content'|translate}</label>

@@ -19,6 +19,7 @@
                         <th>{='breaking_news.col.author'|translate}</th>
                         <th>{='breaking_news.field.probability'|translate}</th>
                         <th>{='breaking_news.field.max_displays'|translate}</th>
+                        <th>{='breaking_news.field.display_seconds'|translate}</th>
                         <th>{='breaking_news.col.attempts'|translate}</th>
                         <th>{='breaking_news.col.displays'|translate}</th>
                         <th></th>
@@ -40,6 +41,7 @@
                             <td>{$news->authorName}</td>
                             <td>1/{$news->probability}</td>
                             <td>{$news->maxDisplays}</td>
+                            <td>{$news->displaySeconds}</td>
                             <td>{$news->attemptCount}</td>
                             <td>{$news->displayCount}</td>
                             <td class="text-nowrap">
@@ -58,7 +60,7 @@
                         </tr>
                         {if isset($audiences[$news->id])}
                             <tr id="audience{$news->id}" class="collapse">
-                                <td colspan="11">
+                                <td colspan="12">
                                     <table class="table table-sm table-striped w-auto mb-0">
                                         <thead>
                                             <tr>

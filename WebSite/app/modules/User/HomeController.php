@@ -27,7 +27,7 @@ final class HomeController extends AbstractController
 {
     private const NEWS_COOKIE = 'breaking_news_seen';
     private const NEWS_JUST_SHOWN = 'breaking_news_just_shown';
-    private const NEWS_DISPLAY_MS = 60000;
+    private const SECONDS_TO_MILLISECONDS = 1000;
 
     public function __construct(
         Application $application,
@@ -146,7 +146,7 @@ final class HomeController extends AbstractController
 
     #region Privates functions
     /**
-     * Shows a breaking news for one minute instead of the home page, which follows it.
+     * Shows a breaking news alone on the screen instead of the home page, which follows it.
      */
     private function showBreakingNews(?int $memberId, ?int $individualId): bool
     {
@@ -170,14 +170,7 @@ final class HomeController extends AbstractController
         ]);
         $_SESSION[self::NEWS_JUST_SHOWN] = true;
 
-        $this->renderInfo(
-            $this->latte->renderToString('BreakingNews/views/partials/breakingNews.latte', [
-                'title'   => $draw->news->title,
-                'content' => $draw->news->content,
-            ]),
-            self::NEWS_DISPLAY_MS
-        );
-
+        $this->renderInfo($draw->news->content,$draw->news->displaySeconds * self::SECONDS_TO_MILLISECONDS);
         return true;
     }
 
