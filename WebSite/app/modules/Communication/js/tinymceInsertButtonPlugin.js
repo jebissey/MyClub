@@ -3,13 +3,10 @@
 // Plugin TinyMCE : insère un bouton HTML "bulletproof" (compatible clients mail)
 // avec data-link-no-tracking="true" pour éviter le 404 Brevo sur les liens
 // réservés aux membres connectés.
-
 tinymce.PluginManager.add('insertbutton', (editor) => {
-
     function buildButtonHtml(label, url) {
         const safeLabel = editor.dom.encode(label);
-        const safeUrl   = editor.dom.encode(url);
-
+        const safeUrl = editor.dom.encode(url);
         return `
 <table role="presentation" cellspacing="0" cellpadding="0" border="0" align="center" style="margin:16px auto;">
   <tr>
@@ -26,10 +23,8 @@ tinymce.PluginManager.add('insertbutton', (editor) => {
 </table>
 <p></p>`;
     }
-
     function openDialog() {
         const selectedText = editor.selection.getContent({ format: 'text' }) || '';
-
         editor.windowManager.open({
             title: window.t ? window.t('insertButtonTitle') : 'Insérer un bouton',
             body: {
@@ -63,13 +58,11 @@ tinymce.PluginManager.add('insertbutton', (editor) => {
             },
         });
     }
-
     editor.ui.registry.addButton('insertbutton', {
         icon: 'browse',
         tooltip: window.t ? window.t('insertButtonTooltip') : 'Insérer un bouton cliquable',
         onAction: openDialog,
     });
-
     return {
         getMetadata: () => ({ name: 'Insert Button', url: '' }),
     };

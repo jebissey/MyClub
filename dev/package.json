@@ -1,0 +1,8 @@
+{
+  "name": "myclub-dev",
+  "private": true,
+  "description": "Development tooling for MyClub (TypeScript to JavaScript)",
+  "devDependencies": {
+    "typescript": "5.9.3"
+  }
+}

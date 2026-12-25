@@ -15,11 +15,6 @@
  * @param {Object<string, string|number>} [params]  Optional placeholders.
  * @returns {string}  Translated string, or the key itself if missing.
  */
-export const t = (key, params = {}) =>
-    Object.entries(params).reduce(
-        (text, [name, value]) => text.replaceAll(`{${name}}`, String(value)),
-        window.i18n?.[key] ?? key
-    );
-
+export const t = (key, params = {}) => Object.entries(params).reduce((text, [name, value]) => text.replaceAll(`{${name}}`, String(value)), window.i18n?.[key] ?? key);
 // Expose globally so non-module scripts (layout.js) can use window.t('...').
 window.t = t;

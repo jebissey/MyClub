@@ -6,10 +6,10 @@
     {* Columns computed as 'oui'/'non' by exercise_list_view (hard-coded literals), translated at display time *}
     {var $yesNoFields = ['ForMembers']}
 
-    {if $isEditor && $isExerciseDesigner}
+    {if $isExerciseDesigner}
         {include '../../Common/views/dataTable.latte',
             'createButton' => [
-                'url' => '/exercise/create',
+                'url' => '/exercise',
                 'label' => 'bi bi-plus',
                 'alignment' => 'end',
             ],
@@ -38,55 +38,6 @@
                     'type' => 'button',
                     'label' => 'bi bi-globe',
                     'class' => 'btn-secondary',
-                    'onClick' => 'showPublish({id})'
-                ]
-            ]
-        }
-    {elseif $isRedactor}
-        {include '../../Common/views/dataTable.latte',
-            'createButton' => [
-                'url' => '/exercise/create',
-                'label' => 'bi bi-plus',
-                'alignment' => 'end',
-            ],
-            'items' => $exercises,
-            'yesNoFields' => $yesNoFields,
-            'actions' => [
-                [
-                    'type' => 'link',
-                    'label' => 'bi bi-eye',
-                    'url' => '/exercise/play/{id}',
-                    'class' => 'btn-success'
-                ],
-                [
-                    'type' => 'link',
-                    'label' => 'bi bi-pencil',
-                    'url' => '/exercise/edit/{id}',
-                    'class' => 'btn-warning'
-                ]
-            ]
-        }
-    {elseif $isEditor}
-        {include '../../Common/views/dataTable.latte',
-            'items' => $exercises,
-            'yesNoFields' => $yesNoFields,
-            'actions' => [
-                [
-                    'type' => 'link',
-                    'label' => 'bi bi-eye',
-                    'url' => '/exercise/play/{id}',
-                    'class' => 'btn-success'
-                ],
-                [
-                    'type' => 'button',
-                    'label' => 'bi bi-arrow-left-right',
-                    'class' => 'btn-secondary',
-                    'onClick' => 'changeOwner({id})'
-                ],
-                [
-                    'type' => 'button',
-                    'label' => 'bi bi-globe',
-                    'class' => 'btn-primary',
                     'onClick' => 'showPublish({id})'
                 ]
             ]

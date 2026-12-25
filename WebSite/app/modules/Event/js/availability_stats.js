@@ -1,18 +1,17 @@
 import Chart from 'https://cdn.jsdelivr.net/npm/chart.js@3.9.1/auto/+esm';
 import ChartDataLabels from 'https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/+esm';
 import EventDetailModal from './modules/EventDetailModal.js';
-
 Chart.register(ChartDataLabels);
-
 const data = window.availabilityChartData;
-
 if (!data || !data.labels) {
     console.error('availabilityChartData manquant ou invalide', data);
-} else {
+}
+else {
     const ctx = document.getElementById('availabilityChart');
     if (!ctx) {
         console.error('Canvas #availabilityChart introuvable');
-    } else {
+    }
+    else {
         // Plugin personnalisé : dessine le pourcentage centré sur chaque segment empilé
         const centeredPercentPlugin = {
             id: 'centeredPercentPlugin',
@@ -20,14 +19,13 @@ if (!data || !data.labels) {
                 const { ctx } = chart;
                 chart.data.datasets.forEach((dataset, datasetIndex) => {
                     const meta = chart.getDatasetMeta(datasetIndex);
-                    if (meta.hidden) return;
-
+                    if (meta.hidden)
+                        return;
                     meta.data.forEach((bar, index) => {
                         const value = dataset.data[index];
-                        if (!value || value <= 0) return;
-
+                        if (!value || value <= 0)
+                            return;
                         const { x, y } = bar.getCenterPoint();
-
                         ctx.save();
                         ctx.textAlign = 'center';
                         ctx.textBaseline = 'middle';
@@ -39,7 +37,6 @@ if (!data || !data.labels) {
                 });
             }
         };
-
         new Chart(ctx.getContext('2d'), {
             type: 'bar',
             plugins: [centeredPercentPlugin],
@@ -104,10 +101,7 @@ if (!data || !data.labels) {
         });
     }
 }
-
-
 const pData = window.participationChartData;
-
 if (pData && pData.labels) {
     const pCtx = document.getElementById('participationChart');
     if (pCtx) {
@@ -126,13 +120,9 @@ if (pData && pData.labels) {
             afternoon: pData.afternoonCount,
             evening: pData.eveningCount,
         };
-
         // 'average' | 'total'
         let mode = document.querySelector('input[name="participationMode"]:checked')?.value ?? 'average';
-
-        const valuesFor = (slotKey) =>
-            mode === 'total' ? totalsBySlot[slotKey] : averagesBySlot[slotKey];
-
+        const valuesFor = (slotKey) => mode === 'total' ? totalsBySlot[slotKey] : averagesBySlot[slotKey];
         // Valeur principale = celle des barres ; valeur entre parenthèses = l'autre
         const centeredValuePlugin = {
             id: 'centeredValuePlugin',
@@ -140,34 +130,29 @@ if (pData && pData.labels) {
                 const { ctx } = chart;
                 chart.data.datasets.forEach((dataset, datasetIndex) => {
                     const meta = chart.getDatasetMeta(datasetIndex);
-                    if (meta.hidden) return;
-
+                    if (meta.hidden)
+                        return;
                     meta.data.forEach((bar, index) => {
                         const value = dataset.data[index];
-                        if (!value || value <= 0) return;
-
+                        if (!value || value <= 0)
+                            return;
                         const other = mode === 'total'
                             ? averagesBySlot[dataset.slotKey][index]
                             : totalsBySlot[dataset.slotKey][index];
                         const { x, y } = bar.getCenterPoint();
-
                         ctx.save();
                         ctx.textAlign = 'center';
                         ctx.textBaseline = 'middle';
                         ctx.fillStyle = dataset.slotKey === 'afternoon' ? '#000000' : '#ffffff';
-
                         ctx.font = 'bold 13px sans-serif';
                         ctx.fillText(String(value), x, y - 7);
-
                         ctx.font = 'normal 11px sans-serif';
                         ctx.fillText(`(${other})`, x, y + 7);
-
                         ctx.restore();
                     });
                 });
             }
         };
-
         const participationChart = new Chart(pCtx.getContext('2d'), {
             type: 'bar',
             plugins: [centeredValuePlugin],
@@ -232,11 +217,11 @@ if (pData && pData.labels) {
                 }
             }
         });
-
         // --- Toggle moyenne / total ---
         document.querySelectorAll('input[name="participationMode"]').forEach((radio) => {
             radio.addEventListener('change', (e) => {
-                if (!e.target.checked) return;
+                if (!e.target.checked)
+                    return;
                 mode = e.target.value;
                 participationChart.data.datasets.forEach((dataset) => {
                     dataset.data = valuesFor(dataset.slotKey);
@@ -244,28 +229,17 @@ if (pData && pData.labels) {
                 participationChart.update();
             });
         });
-
         // --- Clic sur une barre : ouvre la liste des événements du jour/créneau ---
         const eventDetailModal = new EventDetailModal();
         eventDetailModal.bind();
-
         pCtx.onclick = (evt) => {
-            const points = participationChart.getElementsAtEventForMode(
-                evt, 'nearest', { intersect: true }, true
-            );
-            if (!points.length) return;
-
+            const points = participationChart.getElementsAtEventForMode(evt, 'nearest', { intersect: true }, true);
+            if (!points.length)
+                return;
             const { datasetIndex, index } = points[0];
             const slotKey = participationChart.data.datasets[datasetIndex].slotKey;
             const dayLabel = pData.labels[index];
-
-            eventDetailModal.open(
-                index,
-                slotKey,
-                dayLabel,
-                window.selectedRange || '6m',
-                window.selectedStartDate || ''
-            );
+            eventDetailModal.open(index, slotKey, dayLabel, window.selectedRange || '6m', window.selectedStartDate || '');
         };
     }
 }

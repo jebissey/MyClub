@@ -5,7 +5,6 @@ document.addEventListener('DOMContentLoaded', function () {
         const allChecked = Array.from(checkboxes).every(checkbox => checkbox.checked);
         selector.checked = allChecked;
     }
-
     document.querySelectorAll('.row-selector').forEach(selector => {
         selector.addEventListener('change', function () {
             const rowType = this.id.split('_')[0];
@@ -15,14 +14,12 @@ document.addEventListener('DOMContentLoaded', function () {
             });
         });
     });
-
     ['morning', 'afternoon', 'evening'].forEach(rowType => {
         document.querySelectorAll('.' + rowType).forEach(checkbox => {
             checkbox.addEventListener('change', function () {
                 updateRowSelector(rowType);
             });
         });
-
         updateRowSelector(rowType);
     });
 });

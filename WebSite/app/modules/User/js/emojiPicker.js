@@ -1,14 +1,6 @@
 import { t } from '/app/modules/Common/js/i18n.js';
-
 export function initEmojiPicker(options = {}) {
-    const {
-        pasteInputId = 'emojiPasteInput',
-        feedbackId = 'emojiPasteFeedback',
-        avatarFieldId = 'avatar',
-        selectedSpanId = 'selectedEmoji',
-        emojiLabelId = 'emojiLabel',
-        emojiListId = 'emojiList',
-    } = options;
+    const { pasteInputId = 'emojiPasteInput', feedbackId = 'emojiPasteFeedback', avatarFieldId = 'avatar', selectedSpanId = 'selectedEmoji', emojiLabelId = 'emojiLabel', emojiListId = 'emojiList', } = options;
     const pasteInput = document.getElementById(pasteInputId);
     const feedback = document.getElementById(feedbackId);
     const avatarField = document.getElementById(avatarFieldId);

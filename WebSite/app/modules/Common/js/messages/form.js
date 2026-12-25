@@ -1,9 +1,7 @@
 import ApiClient from '../ApiClient.js';
 import { getCurrentPushEndpoint } from '../../../User/js/push-subscription.js';
 import ImageHelper from '../ImageHelper.js';
-
 const api = new ApiClient('');
-
 export function initMessageForm() {
     const form = document.getElementById('new-message-form');
     const messageText = document.getElementById('message-text');
@@ -15,12 +13,11 @@ export function initMessageForm() {
     const imagePreview = document.getElementById('image-preview');
     const removeImageBtn = document.getElementById('remove-image-btn');
     const privateConversationId = document.getElementById('private-conversation-id').value;
-
     // ── Prévisualisation ──────────────────────────────────────────────────────
     imageInput.addEventListener('change', () => {
         const file = imageInput.files[0];
-        if (!file) return;
-
+        if (!file)
+            return;
         const reader = new FileReader();
         reader.onload = (e) => {
             imagePreview.src = e.target.result;
@@ -28,13 +25,11 @@ export function initMessageForm() {
         };
         reader.readAsDataURL(file);
     });
-
     removeImageBtn.addEventListener('click', () => {
         imageInput.value = '';
         imagePreview.src = '';
         imagePreviewWrapper.classList.add('d-none');
     });
-
     // ── Lecture base64 ────────────────────────────────────────────────────────
     function readAsBase64(file) {
         return new Promise((resolve, reject) => {
@@ -44,19 +39,15 @@ export function initMessageForm() {
             reader.readAsDataURL(file);
         });
     }
-
     // ── Envoi ─────────────────────────────────────────────────────────────────
     form.addEventListener('submit', async (e) => {
         e.preventDefault();
-
         const text = messageText.value.trim();
         const file = imageInput.files[0] ?? null;
-
-        if (!text && !file) return;
-
+        if (!text && !file)
+            return;
         const senderEndpoint = await getCurrentPushEndpoint();
         const imageBase64 = file ? await ImageHelper.fileToDataUrl(file, 1200, 0.9) : null;
-
         const data = await api.post('/api/message/add', {
             articleId,
             eventId,
@@ -64,13 +55,13 @@ export function initMessageForm() {
             privateConversationId,
             text,
             senderEndpoint: senderEndpoint ?? '',
-            imageBase64,           // "data:image/jpeg;base64,..." ou null
+            imageBase64, // "data:image/jpeg;base64,..." ou null
             imageName: file?.name ?? null,
         });
-
         if (data.success) {
             location.reload();
-        } else {
+        }
+        else {
             alert('Erreur : ' + (data.message || "Impossible d'envoyer le message"));
         }
     });

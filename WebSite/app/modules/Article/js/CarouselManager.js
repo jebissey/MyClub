@@ -1,12 +1,10 @@
 import ApiClient from '../../Common/js/ApiClient.js';
-
 export default class CarouselManager {
     constructor(articleId) {
         this.articleId = articleId;
         this.apiClient = new ApiClient();
         this.deleteModal = null;
         this.itemToDelete = null;
-
         this.elements = {
             alertContainer: null,
             carouselGallery: null,
@@ -18,13 +16,11 @@ export default class CarouselManager {
             confirmDelete: null
         };
     }
-
     init() {
         this.cacheElements();
         this.initModal();
         this.attachEventListeners();
     }
-
     cacheElements() {
         this.elements.alertContainer = document.getElementById('alertContainer');
         this.elements.carouselGallery = document.getElementById('carouselGallery');
@@ -35,50 +31,43 @@ export default class CarouselManager {
         this.elements.deletePreview = document.getElementById('deletePreview');
         this.elements.confirmDelete = document.getElementById('confirmDelete');
     }
-
     initModal() {
         const modalElement = document.getElementById('deleteModal');
         if (modalElement && typeof bootstrap !== 'undefined') {
             this.deleteModal = new bootstrap.Modal(modalElement);
         }
     }
-
     attachEventListeners() {
         this.elements.addImageForm?.addEventListener('submit', (e) => this.handleAddImage(e));
         document.addEventListener('click', (e) => this.handleDeleteClick(e));
         this.elements.confirmDelete?.addEventListener('click', () => this.handleConfirmDelete());
     }
-
     async handleAddImage(e) {
         e.preventDefault();
-
         const imageSrc = this.elements.imageSrc.value.trim();
         const imageAlt = this.elements.imageAlt.value.trim();
-
         if (!imageSrc) {
             this.showAlert(window.t('article.carousel.js.url_required'), 'warning');
             return;
         }
-
         const itemHtml = `<img src="${this.escapeHtml(imageSrc)}" class="img-fluid" alt="${this.escapeHtml(imageAlt)}">`;
-
         const result = await this.apiClient.post('/api/carousel/save', {
             idArticle: this.articleId,
             item: itemHtml
         });
-
         if (result.success !== false) {
             if (result.item) {
                 this.addItemToGallery(result.item);
-            } else {
+            }
+            else {
                 window.location.reload();
             }
             this.elements.addImageForm.reset();
-        } else {
+        }
+        else {
             this.showAlert(result.message || window.t('article.carousel.js.add_error'), 'danger');
         }
     }
-
     addItemToGallery(item) {
         const emptyState = document.getElementById('emptyState');
         if (emptyState) {
@@ -86,46 +75,39 @@ export default class CarouselManager {
             container.innerHTML = `<div class="row g-3" id="carouselGallery"></div>`;
             this.elements.carouselGallery = document.getElementById('carouselGallery');
         }
-
         if (this.elements.carouselGallery) {
             const itemElement = this.getItemHtml(item);
             this.elements.carouselGallery.insertAdjacentHTML('beforeend', itemElement);
             this.updateItemCount();
         }
     }
-
     async handleDeleteClick(e) {
         const deleteBtn = e.target.closest('.delete-btn');
-        if (!deleteBtn) return;
-
+        if (!deleteBtn)
+            return;
         this.itemToDelete = deleteBtn.dataset.id;
-
         const itemWrapper = deleteBtn.closest('.carousel-item-wrapper');
         const itemHtml = itemWrapper?.dataset.itemHtml;
-
         if (itemHtml) {
             const imgInfo = this.extractImgInfo(itemHtml);
             this.elements.deletePreview.src = imgInfo.src;
             this.elements.deletePreview.alt = imgInfo.alt;
         }
-
         this.deleteModal?.show();
     }
-
     async handleConfirmDelete() {
-        if (!this.itemToDelete) return;
-
+        if (!this.itemToDelete)
+            return;
         const result = await this.apiClient.post(`/api/carousel/delete/${this.itemToDelete}`, {});
-
         if (result.success !== false) {
             this.removeItemVisually(this.itemToDelete);
             this.deleteModal?.hide();
             this.itemToDelete = null;
-        } else {
+        }
+        else {
             this.showAlert(result.message || window.t('article.carousel.js.delete_error'), 'danger');
         }
     }
-
     getItemHtml(item) {
         return `
             <div class="col-md-3 col-sm-4 col-6 carousel-item-wrapper" 
@@ -150,7 +132,6 @@ export default class CarouselManager {
             </div>
         `;
     }
-
     getEmptyStateHtml() {
         return `
             <div class="text-center py-5" id="emptyState">
@@ -160,27 +141,22 @@ export default class CarouselManager {
             </div>
         `;
     }
-
     removeItemVisually(itemId) {
         const itemElement = document.querySelector(`.carousel-item-wrapper[data-id="${itemId}"]`);
-        if (!itemElement) return;
-
+        if (!itemElement)
+            return;
         itemElement.style.transition = 'opacity 0.3s ease';
         itemElement.style.opacity = '0';
-
         setTimeout(() => {
             itemElement.remove();
             this.updateItemCount();
         }, 300);
     }
-
     updateItemCount() {
         const count = document.querySelectorAll('.carousel-item-wrapper').length;
-
         if (this.elements.itemCount) {
             this.elements.itemCount.textContent = `${count} ${window.t('article.carousel.images_count')}`;
         }
-
         if (count === 0 && this.elements.carouselGallery) {
             const container = this.elements.carouselGallery.parentElement;
             if (container) {
@@ -188,41 +164,34 @@ export default class CarouselManager {
             }
         }
     }
-
     showAlert(message, type = 'success') {
-        if (!this.elements.alertContainer) return;
-
+        if (!this.elements.alertContainer)
+            return;
         const alert = document.createElement('div');
         alert.className = `alert alert-${type} alert-dismissible fade show`;
         alert.innerHTML = `
             ${message}
             <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
         `;
-
         this.elements.alertContainer.appendChild(alert);
-
         setTimeout(() => {
             alert.remove();
         }, 5000);
     }
-
     extractImgInfo(html) {
         const srcMatch = html.match(/src="([^"]+)"/);
         const altMatch = html.match(/alt="([^"]*)"/);
-
         return {
             src: srcMatch ? srcMatch[1] : '',
             alt: altMatch ? altMatch[1] : ''
         };
     }
-
     escapeHtml(text) {
         const div = document.createElement('div');
         div.textContent = text;
         return div.innerHTML;
     }
 }
-
 document.addEventListener('DOMContentLoaded', function () {
     const articleId = window.ARTICLE_ID;
     const carouselManager = new CarouselManager(articleId);

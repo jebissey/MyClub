@@ -1,13 +1,11 @@
 export class AlertHelper {
     #placeholder;
-
     constructor(placeholderId = 'liveAlertPlaceholder') {
         this.#placeholder = document.getElementById(placeholderId);
     }
-
     append(message, type) {
-        if (!this.#placeholder) return;
-
+        if (!this.#placeholder)
+            return;
         const wrapper = document.createElement('div');
         wrapper.innerHTML = `
             <div class="alert alert-${type} alert-dismissible" role="alert">

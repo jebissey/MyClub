@@ -1,5 +1,4 @@
 export const supportsSavePicker = 'showSaveFilePicker' in window;
-
 /**
  * Build a safe file name: trims, removes an existing extension
  * and replaces characters forbidden in file names.
@@ -11,7 +10,6 @@ export function sanitizeFileName(rawName, extension, fallbackBase) {
         .replace(/[\\/:*?"<>|]/g, '_');
     return `${base || fallbackBase}.${extension}`;
 }
-
 function downloadWithAnchor(blob, fileName) {
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
@@ -22,7 +20,6 @@ function downloadWithAnchor(blob, fileName) {
     link.remove();
     URL.revokeObjectURL(url);
 }
-
 /**
  * Save a file chosen by the user.
  *
@@ -43,23 +40,21 @@ export async function saveFile({ fileName, description, mimeType, extension, get
         ? await window.showSaveFilePicker({
             suggestedName: fileName,
             types: [{
-                description,
-                accept: { [mimeType]: [`.${extension}`] },
-            }],
+                    description,
+                    accept: { [mimeType]: [`.${extension}`] },
+                }],
         })
         : null;
-
     if (onPicked) {
         onPicked();
     }
-
     const blob = await getBlob();
-
     if (handle) {
         const writable = await handle.createWritable();
         await writable.write(blob);
         await writable.close();
-    } else {
+    }
+    else {
         downloadWithAnchor(blob, fileName);
     }
 }

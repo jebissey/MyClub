@@ -3,21 +3,18 @@ self.addEventListener('push', event => {
         console.error('[SW] No payload received');
         return;
     }
-
     let incoming;
-
     try {
         incoming = event.data.json();
-    } catch (e) {
+    }
+    catch (e) {
         console.error('[SW] Invalid JSON payload');
         return;
     }
-
     if (!incoming.title || !incoming.body) {
         console.error('[SW] Invalid payload structure', incoming);
         return;
     }
-
     const payload = {
         title: incoming.title,
         body: incoming.body,
@@ -29,40 +26,31 @@ self.addEventListener('push', event => {
             ...incoming.data
         }
     };
-
     const tag = payload.data?.messageId
         ? `message-${payload.data.messageId}`
         : `notif-${Date.now()}`;
-
-    event.waitUntil(
-        self.registration.showNotification(payload.title, {
-            body: payload.body,
-            icon: payload.icon,
-            badge: payload.badge,
-            vibrate: payload.vibrate,
-            data: payload.data,
-            tag: tag,
-            renotify: true,
-            requireInteraction: false
-        })
-    );
+    event.waitUntil(self.registration.showNotification(payload.title, {
+        body: payload.body,
+        icon: payload.icon,
+        badge: payload.badge,
+        vibrate: payload.vibrate,
+        data: payload.data,
+        tag: tag,
+        renotify: true,
+        requireInteraction: false
+    }));
 });
-
 self.addEventListener('notificationclick', event => {
     event.notification.close();
-
     const url = event.notification.data?.url ?? '/';
-
-    event.waitUntil(
-        clients.matchAll({ type: 'window', includeUncontrolled: true })
-            .then(windowClients => {
-                for (const client of windowClients) {
-                    if (client.url.includes(self.location.origin) && 'focus' in client) {
-                        client.focus();
-                        return client.navigate(url);
-                    }
-                }
-                return clients.openWindow(url);
-            })
-    );
+    event.waitUntil(clients.matchAll({ type: 'window', includeUncontrolled: true })
+        .then(windowClients => {
+        for (const client of windowClients) {
+            if (client.url.includes(self.location.origin) && 'focus' in client) {
+                client.focus();
+                return client.navigate(url);
+            }
+        }
+        return clients.openWindow(url);
+    }));
 });

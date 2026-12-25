@@ -1,9 +1,7 @@
 import ApiClient from '../../Common/js/ApiClient.js';
 import ImageHelper from '../../Common/js/ImageHelper.js';
 import { t } from '/app/modules/Common/js/i18n.js';
-
 const api = new ApiClient();
-
 // ── Edit image modal ──────────────────────────────────────────────────────────
 const editModal = new bootstrap.Modal(document.getElementById('editImageModal'));
 const editImageEl = document.getElementById('editImageEl');
@@ -15,42 +13,42 @@ const saveEditBtn = document.getElementById('saveEditBtn');
 const cropDimensions = document.getElementById('cropDimensions');
 let cropper = null;
 let currentEditPath = null;
-
 function setEditStatus(message, type = 'info') {
     editStatus.innerHTML = `<div class="alert alert-${type} py-2">${message}</div>`;
 }
-
 function clearEditStatus() {
     editStatus.innerHTML = '';
 }
-
 function updateDimensionHint() {
-    if (!cropper) return;
-    const d = cropper.getData(true);          // rounded integers
+    if (!cropper)
+        return;
+    const d = cropper.getData(true); // rounded integers
     const maxPx = Math.min(parseInt(maxSizeInput.value, 10) || 1200, 1200);
     const ratio = Math.min(maxPx / d.width, maxPx / d.height, 1);
     const outW = Math.round(d.width * ratio);
     const outH = Math.round(d.height * ratio);
     cropDimensions.textContent = `${d.width} × ${d.height} px → ${outW} × ${outH} px`;
 }
-
 // Clamp the max-size input to [50, 1200]
 maxSizeInput.addEventListener('change', () => {
     let v = parseInt(maxSizeInput.value, 10);
-    if (isNaN(v) || v < 50) v = 50;
-    if (v > 1200) v = 1200;
+    if (isNaN(v) || v < 50)
+        v = 50;
+    if (v > 1200)
+        v = 1200;
     maxSizeInput.value = v;
     updateDimensionHint();
 });
-
 resetCropBtn.addEventListener('click', () => cropper?.reset());
-
 let imageLoaded = false;
 let modalShown = false;
-
 function tryInitCropper() {
-    if (!imageLoaded || !modalShown) return;
-    if (cropper) { cropper.destroy(); cropper = null; }
+    if (!imageLoaded || !modalShown)
+        return;
+    if (cropper) {
+        cropper.destroy();
+        cropper = null;
+    }
     cropper = new Cropper(editImageEl, {
         viewMode: 1,
         autoCropArea: 1,
@@ -59,18 +57,18 @@ function tryInitCropper() {
         crop() { updateDimensionHint(); },
     });
 }
-
 document.getElementById('editImageModal').addEventListener('shown.bs.modal', () => {
     modalShown = true;
     tryInitCropper();
 });
-
 document.getElementById('editImageModal').addEventListener('hidden.bs.modal', () => {
     modalShown = false;
     imageLoaded = false;
-    if (cropper) { cropper.destroy(); cropper = null; }
+    if (cropper) {
+        cropper.destroy();
+        cropper = null;
+    }
 });
-
 document.querySelectorAll('.edit-image-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
         currentEditPath = btn.dataset.path;
@@ -80,7 +78,10 @@ document.querySelectorAll('.edit-image-btn').forEach((btn) => {
         maxSizeInput.value = 1200;
         imageLoaded = false;
         modalShown = false;
-        if (cropper) { cropper.destroy(); cropper = null; }
+        if (cropper) {
+            cropper.destroy();
+            cropper = null;
+        }
         editImageEl.onload = () => {
             imageLoaded = true;
             tryInitCropper();
@@ -89,14 +90,16 @@ document.querySelectorAll('.edit-image-btn').forEach((btn) => {
         editModal.show();
     });
 });
-
 // Destroy cropper when modal closes to free memory
 document.getElementById('editImageModal').addEventListener('hidden.bs.modal', () => {
-    if (cropper) { cropper.destroy(); cropper = null; }
+    if (cropper) {
+        cropper.destroy();
+        cropper = null;
+    }
 });
-
 saveEditBtn.addEventListener('click', async () => {
-    if (!cropper) return;
+    if (!cropper)
+        return;
     const maxPx = Math.min(parseInt(maxSizeInput.value, 10) || 1200, 1200);
     // 1. Get cropped canvas at natural resolution
     let canvas = cropper.getCroppedCanvas();
@@ -123,10 +126,12 @@ saveEditBtn.addEventListener('click', async () => {
         const row = document.querySelector(`tr .edit-image-btn[data-path="${CSS.escape(currentEditPath)}"]`)?.closest('tr');
         if (row) {
             const thumb = row.querySelector('td:first-child img');
-            if (thumb) thumb.src = thumb.src.split('?')[0] + '?_=' + Date.now();
+            if (thumb)
+                thumb.src = thumb.src.split('?')[0] + '?_=' + Date.now();
         }
         setTimeout(() => editModal.hide(), 1200);
-    } finally {
+    }
+    finally {
         saveEditBtn.disabled = false;
         saveEditBtn.innerHTML = '<i class="bi bi-floppy me-1"></i>' + t('media.manager.edit.save');
     }

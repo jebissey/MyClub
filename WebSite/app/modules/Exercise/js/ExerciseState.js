@@ -5,21 +5,17 @@
 export class ExerciseState {
     /** @type {Array<object>} */
     #exercises = [];
-
     /** @param {Array<object>} initial */
     constructor(initial = []) {
         this.#exercises = structuredClone(initial);
     }
-
     /** Returns a deep copy of the current exercises array. */
     getAll() {
         return structuredClone(this.#exercises);
     }
-
     get length() {
         return this.#exercises.length;
     }
-
     /**
      * Appends a new exercise entry.
      * @param {object} exercise
@@ -27,7 +23,6 @@ export class ExerciseState {
     add(exercise) {
         this.#exercises.push(structuredClone(exercise));
     }
-
     /**
      * Removes the exercise at the given index.
      * @param {number} index
@@ -35,27 +30,26 @@ export class ExerciseState {
     remove(index) {
         this.#exercises.splice(index, 1);
     }
-
     /**
      * Swaps exercise at index with the one above it.
      * @param {number} index
      */
     moveUp(index) {
-        if (index <= 0) return;
+        if (index <= 0)
+            return;
         [this.#exercises[index - 1], this.#exercises[index]] =
             [this.#exercises[index], this.#exercises[index - 1]];
     }
-
     /**
      * Swaps exercise at index with the one below it.
      * @param {number} index
      */
     moveDown(index) {
-        if (index >= this.#exercises.length - 1) return;
+        if (index >= this.#exercises.length - 1)
+            return;
         [this.#exercises[index], this.#exercises[index + 1]] =
             [this.#exercises[index + 1], this.#exercises[index]];
     }
-
     /**
      * Updates a single scalar property inside a group (prep|exercise).
      * Does not trigger a re-render — the caller decides.
@@ -70,7 +64,6 @@ export class ExerciseState {
         }
         this.#exercises[index][group][key] = value;
     }
-
     /**
      * Assigns a media file path to an exercise.
      * For sounds, also stores duration and pre-fills prep.duration when empty.
@@ -84,7 +77,6 @@ export class ExerciseState {
             this.#exercises[index].prep = {};
         }
         this.#exercises[index].prep[field] = path;
-
         if (field === 'sound' && soundDuration !== null) {
             this.#exercises[index].prep.soundDuration = soundDuration;
             // Auto-fill prep duration only when it has not been set yet
@@ -93,14 +85,14 @@ export class ExerciseState {
             }
         }
     }
-
     /**
      * Clears a media file assignment from an exercise.
      * @param {number}          index
      * @param {'image'|'sound'} field
      */
     clearMedia(index, field) {
-        if (!this.#exercises[index].prep) return;
+        if (!this.#exercises[index].prep)
+            return;
         this.#exercises[index].prep[field] = '';
         if (field === 'sound') {
             this.#exercises[index].prep.soundDuration = 0;

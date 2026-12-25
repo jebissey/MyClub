@@ -1,32 +1,28 @@
 export default class ApiClient {
-
     async get(endpoint) {
         try {
             const response = await fetch(endpoint, {
                 headers: { "Accept": "application/json" },
                 credentials: "same-origin"
             });
-
             if (!response.ok) {
                 const text = await response.text();
                 console.error(`HTTP ${response.status}`, text);
                 return { success: false, message: `HTTP ${response.status}` };
             }
-
             const contentType = response.headers.get("content-type");
             if (!contentType || !contentType.includes("application/json")) {
                 const text = await response.text();
                 console.error("Non-JSON response:", text);
                 return { success: false, message: "Server response is not JSON" };
             }
-
             return await response.json();
-        } catch (err) {
+        }
+        catch (err) {
             console.error("GET error:", err);
             return { success: false, message: err.message };
         }
     }
-
     async getBlob(endpoint) {
         const response = await fetch(endpoint, { credentials: 'same-origin' });
         if (!response.ok) {
@@ -34,7 +30,6 @@ export default class ApiClient {
         }
         return await response.blob();
     }
-
     async getHtml(endpoint) {
         try {
             const response = await fetch(endpoint, {
@@ -42,19 +37,16 @@ export default class ApiClient {
                     "Accept": "text/html"
                 }
             });
-
             if (!response.ok) {
                 throw new Error(`HTTP ${response.status}`);
             }
-
             return await response.text();
-
-        } catch (err) {
+        }
+        catch (err) {
             console.error("GET HTML error:", err);
             throw err;
         }
     }
-
     async post(endpoint, payload) {
         try {
             const response = await fetch(endpoint, {
@@ -65,49 +57,42 @@ export default class ApiClient {
                 },
                 body: JSON.stringify(payload)
             });
-
             const contentType = response.headers.get("content-type");
             if (!contentType || !contentType.includes("application/json")) {
                 const text = await response.text();
                 console.error("Non-JSON response:", text);
                 throw new Error("Réponse serveur non JSON");
             }
-
             const data = await response.json();
             if (!response.ok) {
                 throw new Error(data.message || "Erreur serveur");
             }
-
             return data;
-
-        } catch (err) {
+        }
+        catch (err) {
             console.error("POST error:", err);
             return { success: false, message: err.message };
         }
     }
-
     async postFormData(endpoint, formData) {
         try {
             const response = await fetch(endpoint, {
                 method: 'POST',
                 body: formData
             });
-
             const contentType = response.headers.get("content-type");
             if (!contentType || !contentType.includes("application/json")) {
                 const text = await response.text();
                 console.error("Non-JSON response:", text);
                 throw new Error(`Réponse serveur non JSON (HTTP ${response.status})`);
             }
-
             const data = await response.json();
             if (!response.ok) {
                 throw new Error(data.message || 'Erreur serveur');
             }
-
             return data;
-
-        } catch (err) {
+        }
+        catch (err) {
             console.error('POST FormData error:', err);
             return { success: false, message: err.message };
         }

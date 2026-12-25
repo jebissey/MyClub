@@ -1,19 +1,15 @@
 // Shared avatar rendering. The kind of avatar is decided by the server (AvatarInfo):
 // "image" (e.g. Gravatar), "emoji" or "placeholder".
-
 const HTML_ESCAPES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
-
 function escapeHtml(value) {
     return String(value).replace(/[&<>"']/g, (character) => HTML_ESCAPES[character]);
 }
-
 function placeholderHtml(size) {
     return `<span class="d-inline-flex align-items-center justify-content-center rounded-circle bg-light"
         style="width: ${size}px; height: ${size}px;">
         <i class="bi bi-person-circle" style="font-size: ${Math.round(size * 0.75)}px; line-height: 1;"></i>
     </span>`;
 }
-
 /**
  * @param {{kind: string, value: string}} avatar
  * @param {number} size Diameter in pixels
@@ -33,7 +29,6 @@ export function avatarHtml(avatar, size) {
             return placeholderHtml(size);
     }
 }
-
 /**
  * Replaces by the placeholder every image marked data-avatar-fallback that fails to load
  * (e.g. a member who selected Gravatar but has no Gravatar account).

@@ -1,11 +1,8 @@
 import ApiClient from '../../Common/js/ApiClient.js';
-
 const api = new ApiClient('/api');
-
 document.addEventListener('DOMContentLoaded', function () {
     const i18n = window.needsI18n;
     const withName = (text, name) => text.replace('{name}', name);
-
     let deleteItemId = null;
     let deleteItemType = null;
     const needTypeModal = new bootstrap.Modal(document.getElementById('addNeedTypeModal'));
@@ -13,26 +10,23 @@ document.addEventListener('DOMContentLoaded', function () {
     const needModal = new bootstrap.Modal(document.getElementById('addNeedModal'));
     const needForm = document.getElementById('needForm');
     const deleteConfirmModal = new bootstrap.Modal(document.getElementById('deleteConfirmModal'));
-
     async function postJson(url, payload, modalToHide, fallbackError) {
         // ApiClient never throws: failures come back as { success: false, message }
         // An empty object is sent when there is no payload (delete endpoints read the id from the URL)
         const data = await api.post(url, payload ?? {});
-
         if (data.success === true) {
             modalToHide.hide();
             window.location.reload();
-        } else {
+        }
+        else {
             alert(`${i18n.errorPrefix} ${data.message || fallbackError}`);
         }
     }
-
     document.querySelector('[data-bs-target="#addNeedTypeModal"]').addEventListener('click', function () {
         document.getElementById('needTypeModalTitle').textContent = i18n.addTypeTitle;
         needTypeForm.reset();
         document.getElementById('needTypeId').value = '';
     });
-
     document.querySelectorAll('.edit-need-type').forEach(button => {
         button.addEventListener('click', function () {
             document.getElementById('needTypeModalTitle').textContent = i18n.editTypeTitle;
@@ -41,13 +35,11 @@ document.addEventListener('DOMContentLoaded', function () {
             needTypeModal.show();
         });
     });
-
     document.querySelector('[data-bs-target="#addNeedModal"]').addEventListener('click', function () {
         document.getElementById('needModalTitle').textContent = i18n.addNeedTitle;
         needForm.reset();
         document.getElementById('needId').value = '';
     });
-
     document.querySelectorAll('.edit-need').forEach(button => {
         button.addEventListener('click', function () {
             document.getElementById('needModalTitle').textContent = i18n.editNeedTitle;
@@ -59,14 +51,12 @@ document.addEventListener('DOMContentLoaded', function () {
             needModal.show();
         });
     });
-
     document.getElementById('saveNeedType').addEventListener('click', function () {
         postJson('/api/need/type/save', {
             id: document.getElementById('needTypeId').value,
             name: document.getElementById('needTypeName').value
         }, needTypeModal, i18n.saveError);
     });
-
     document.getElementById('saveNeed').addEventListener('click', function () {
         postJson('/api/need/save', {
             id: document.getElementById('needId').value,
@@ -76,7 +66,6 @@ document.addEventListener('DOMContentLoaded', function () {
             participantDependent: document.getElementById('needParticipantDependent').checked ? 1 : 0
         }, needModal, i18n.saveError);
     });
-
     document.querySelectorAll('.delete-need-type').forEach(button => {
         button.addEventListener('click', function () {
             deleteItemId = this.dataset.id;
@@ -86,7 +75,6 @@ document.addEventListener('DOMContentLoaded', function () {
             deleteConfirmModal.show();
         });
     });
-
     document.querySelectorAll('.delete-need').forEach(button => {
         button.addEventListener('click', function () {
             deleteItemId = this.dataset.id;
@@ -96,7 +84,6 @@ document.addEventListener('DOMContentLoaded', function () {
             deleteConfirmModal.show();
         });
     });
-
     document.getElementById('confirmDelete').addEventListener('click', function () {
         const endpoint = deleteItemType === 'type' ? '/api/need/type/delete/' : '/api/need/delete/';
         postJson(endpoint + deleteItemId, null, deleteConfirmModal, i18n.deleteError);

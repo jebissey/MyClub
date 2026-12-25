@@ -1,8 +1,6 @@
 import CalendarService from './CalendarService.js';
 import DateUtils from './DateUtils.js';
-
 export default class ICalCalendar extends CalendarService {
-
     download() {
         const content = `
 BEGIN:VCALENDAR
@@ -18,15 +16,12 @@ DESCRIPTION:${this.getDetailsText().replace(/\n/g, '\\n')}
 LOCATION:${this.event.Location}
 END:VEVENT
 END:VCALENDAR`.trim();
-
         const blob = new Blob([content], { type: 'text/calendar;charset=utf-8' });
         const url = URL.createObjectURL(blob);
-
         const a = document.createElement('a');
         a.href = url;
         a.download = `${this.event.Summary.replace(/\s+/g, '_')}.ics`;
         a.click();
-
         URL.revokeObjectURL(url);
     }
 }

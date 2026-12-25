@@ -1,24 +1,19 @@
 import { t } from "/app/modules/Common/js/i18n.js";
-
 const ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/"; // 64 caractères (exemple ; change les 2 symboles si tu veux)
-
 document.addEventListener('DOMContentLoaded', () => {
-    const gridEl      = document.getElementById('gridDisplay');
-    const plainEl     = document.getElementById('plainText');
-    const cipherEl    = document.getElementById('cipherText');
-    const statusEl    = document.getElementById('status');
-    const shuffleBtn  = document.getElementById('shuffleBtn');
-    const encryptBtn  = document.getElementById('encryptBtn');
-    const decryptBtn  = document.getElementById('decryptBtn');
-    const copyBtn     = document.getElementById('copyBtn');
-    const clearBtn    = document.getElementById('clearBtn');
-
+    const gridEl = document.getElementById('gridDisplay');
+    const plainEl = document.getElementById('plainText');
+    const cipherEl = document.getElementById('cipherText');
+    const statusEl = document.getElementById('status');
+    const shuffleBtn = document.getElementById('shuffleBtn');
+    const encryptBtn = document.getElementById('encryptBtn');
+    const decryptBtn = document.getElementById('decryptBtn');
+    const copyBtn = document.getElementById('copyBtn');
+    const clearBtn = document.getElementById('clearBtn');
     let currentGrid = ALPHABET.split('');
-
     function renderGrid() {
         gridEl.textContent = currentGrid.join('');
     }
-
     function shuffle() {
         // Fisher-Yates
         for (let i = currentGrid.length - 1; i > 0; i--) {
@@ -28,7 +23,6 @@ document.addEventListener('DOMContentLoaded', () => {
         renderGrid();
         showStatus('', '');
     }
-
     function buildMaps() {
         const enc = {};
         const dec = {};
@@ -38,7 +32,6 @@ document.addEventListener('DOMContentLoaded', () => {
         }
         return { enc, dec };
     }
-
     function transform(text, map) {
         let out = '';
         for (const c of text) {
@@ -49,14 +42,11 @@ document.addEventListener('DOMContentLoaded', () => {
         }
         return out;
     }
-
     function showStatus(msg, kind) {
         statusEl.className = kind ? `alert alert-${kind}` : '';
         statusEl.textContent = msg;
     }
-
     shuffleBtn.addEventListener('click', shuffle);
-
     encryptBtn.addEventListener('click', () => {
         try {
             const text = plainEl.value;
@@ -67,11 +57,11 @@ document.addEventListener('DOMContentLoaded', () => {
             const { enc } = buildMaps();
             cipherEl.value = transform(text, enc);
             showStatus('', '');
-        } catch (e) {
+        }
+        catch (e) {
             showStatus(e.message, 'danger');
         }
     });
-
     decryptBtn.addEventListener('click', () => {
         try {
             const text = cipherEl.value || plainEl.value;
@@ -85,28 +75,28 @@ document.addEventListener('DOMContentLoaded', () => {
             plainEl.value = result;
             cipherEl.value = text;
             showStatus('', '');
-        } catch (e) {
+        }
+        catch (e) {
             showStatus(e.message, 'danger');
         }
     });
-
     copyBtn.addEventListener('click', async () => {
         const text = cipherEl.value || plainEl.value;
-        if (!text) return;
+        if (!text)
+            return;
         try {
             await navigator.clipboard.writeText(text);
             showStatus(t('cipher.copied'), 'success');
-        } catch {
+        }
+        catch {
             showStatus('Clipboard error', 'danger');
         }
     });
-
     clearBtn.addEventListener('click', () => {
         plainEl.value = '';
         cipherEl.value = '';
         showStatus('', '');
     });
-
     // Init
     renderGrid();
 });

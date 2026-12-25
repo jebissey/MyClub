@@ -11,7 +11,7 @@ use app\modules\BreakingNews\valueObjects\BreakingNewsDraw;
 /**
  * Draws the breaking news to show to a visitor. The number of displays already seen is read
  * from the database for an identified individual, and from a cookie, a JSON object
- * {newsId: count}, for this browser.
+ * {newsId: count}, for an anonymous visitor.
  */
 final readonly class BreakingNewsSelector
 {
@@ -28,8 +28,8 @@ final readonly class BreakingNewsSelector
         $activeNews = $this->breakingNewsDataHelper->getActiveFor($memberId, MyClubDateTime::nowLocal());
 
         foreach ($activeNews as $news) {
-            $count = $seen[$news->id] ?? 0;
-            $count = max(is_int($count) ? $count : 0, $stored[$news->id] ?? 0);
+            $count = $individualId === null ? ($seen[$news->id] ?? 0) : ($stored[$news->id] ?? 0);
+            $count = is_int($count) ? $count : 0;
             if ($count >= $news->maxDisplays) {
                 continue;
             }
@@ -38,7 +38,9 @@ final readonly class BreakingNewsSelector
             $this->breakingNewsDataHelper->countAttempt($news->id, $individualId, $displayed);
 
             if ($displayed) {
-                $seen[$news->id] = $count + 1;
+                if ($individualId === null) {
+                    $seen[$news->id] = $count + 1;
+                }
 
                 return new BreakingNewsDraw($news, json_encode($seen, JSON_THROW_ON_ERROR));
             }

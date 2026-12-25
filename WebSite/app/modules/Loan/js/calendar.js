@@ -1,13 +1,10 @@
 import ApiClient from '../../Common/js/ApiClient.js';
-
 const api = new ApiClient();
-
 document.addEventListener('DOMContentLoaded', () => {
     const calEl = document.getElementById('loanCalendar');
     const modal = new bootstrap.Modal(document.getElementById('modalEventDetail'));
     const detailTitle = document.getElementById('detailTitle');
     const detailBody = document.getElementById('detailBody');
-
     const calendar = new FullCalendar.Calendar(calEl, {
         locale: document.documentElement.lang || 'fr',
         initialView: 'dayGridMonth',
@@ -27,17 +24,18 @@ document.addEventListener('DOMContentLoaded', () => {
         },
         events: async (info, successCb, failureCb) => {
             const start = info.startStr.slice(0, 10);
-            const end   = info.endStr.slice(0, 10);
+            const end = info.endStr.slice(0, 10);
             const json = await api.get(`/api/loan/calendar?start=${start}&end=${end}`);
             if (json.success) {
                 successCb(json.data);
-            } else {
+            }
+            else {
                 failureCb(json.error ?? json.message);
             }
         },
         eventClick: (info) => {
             const props = info.event.extendedProps;
-            const ev    = info.event;
+            const ev = info.event;
             detailTitle.textContent = ev.title;
             let html = '';
             if (props.type === 'loan') {
@@ -53,7 +51,8 @@ document.addEventListener('DOMContentLoaded', () => {
                             ${window.t('loan.calendar.record.status.' + props.status)}
                         </span>
                     </p>`;
-            } else {
+            }
+            else {
                 const d = ev.startStr.slice(0, 10);
                 const s = ev.startStr.slice(11, 16);
                 const e = ev.endStr ? ev.endStr.slice(11, 16) : '';
@@ -66,14 +65,12 @@ document.addEventListener('DOMContentLoaded', () => {
             modal.show();
         },
     });
-
     calendar.render();
 });
-
 function badgeClass(status) {
     return {
         returned: 'bg-success',
-        overdue:  'bg-danger',
+        overdue: 'bg-danger',
         cancelled: 'bg-secondary',
     }[status] ?? 'bg-primary';
 }

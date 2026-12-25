@@ -2,38 +2,29 @@ import DragDropManager from '../../Common/js/DragDropManager.js';
 import ApiClient from '../../Common/js/ApiClient.js';
 import { saveFile, sanitizeFileName, supportsSavePicker } from '../../Common/js/FileSaver.js';
 import { t } from '/app/modules/Common/js/i18n.js';
-
 const apiClient = new ApiClient();
-
 const MAX_ODS_MB = 10;
-
 document.addEventListener('DOMContentLoaded', () => {
     initExport();
     initOdsImport();
 });
-
 function initExport() {
     const form = document.getElementById('exportForm');
     const fileNameInput = document.getElementById('fileName');
     const button = document.getElementById('exportBtn');
     const status = document.getElementById('exportStatus');
-
     if (!supportsSavePicker) {
         document.getElementById('exportFallbackNote').style.display = 'block';
     }
-
     function showStatus(message, kind) {
         status.className = `mt-3 alert alert-${kind}`;
         status.textContent = message;
     }
-
     form.addEventListener('submit', async (event) => {
         event.preventDefault();
-
         status.className = 'mt-3';
         status.textContent = '';
         button.disabled = true;
-
         try {
             await saveFile({
                 fileName: sanitizeFileName(fileNameInput.value, 'ods', 'export'),
@@ -45,21 +36,21 @@ function initExport() {
                 },
                 getBlob: () => apiClient.getBlob(form.dataset.url),
             });
-
             showStatus(t('export.js.done'), 'success');
-        } catch (error) {
+        }
+        catch (error) {
             // AbortError: the user closed the save dialog
             if (error.name !== 'AbortError') {
                 console.error(error);
                 showStatus(`${t('export.js.error')} (${error.message})`, 'danger');
             }
-        } finally {
+        }
+        finally {
             button.disabled = false;
             button.textContent = t('export.form.submit');
         }
     });
 }
-
 function initOdsImport() {
     const zone = document.getElementById('odsDropZone');
     const fileInput = document.getElementById('odsFileInput');
@@ -67,7 +58,6 @@ function initOdsImport() {
     if (!zone || !fileInput || !resultsBox) {
         return;
     }
-
     const manager = new DragDropManager({
         containerSelector: '#odsDropZone',
         itemSelector: '.ods-no-draggable-item', // no element to move: only files are dropped
@@ -81,7 +71,6 @@ function initOdsImport() {
         },
     });
     manager.init();
-
     // A file dropped outside the zone must not be opened by the browser
     ['dragover', 'drop'].forEach((type) => {
         window.addEventListener(type, (event) => {
@@ -90,7 +79,6 @@ function initOdsImport() {
             }
         });
     });
-
     // Alternative to drag-and-drop: click or keyboard
     zone.addEventListener('click', () => fileInput.click());
     zone.addEventListener('keydown', (event) => {
@@ -105,10 +93,8 @@ function initOdsImport() {
             processFile(file);
         }
     });
-
     async function processFile(file) {
         resultsBox.replaceChildren();
-
         if (!file.name.toLowerCase().endsWith('.ods')) {
             showMessage(t('export.import.error.wrong_type'), 'danger');
             return;
@@ -117,7 +103,6 @@ function initOdsImport() {
             showMessage(t('import.js.file_too_large', { max: `${MAX_ODS_MB} MB` }), 'danger');
             return;
         }
-
         setBusy(true);
         try {
             // 1) Preview: the server replays the import then rolls everything back
@@ -132,29 +117,26 @@ function initOdsImport() {
                 return;
             }
             renderResults(await upload(file, false), true);
-        } catch (error) {
+        }
+        catch (error) {
             console.error(error);
             showMessage(error.message || t('export.import.error.generic'), 'danger');
-        } finally {
+        }
+        finally {
             setBusy(false);
             fileInput.value = '';
         }
     }
-
     async function upload(file, dryRun) {
         const body = new FormData();
         body.append('odsFile', file);
         body.append('dryRun', dryRun ? '1' : '0');
-
         const response = await apiClient.postFormData('/api/import/ods', body);
-
         if (!response.success) {
             throw new Error(response.message || t('export.import.error.generic'));
         }
-
         return response.data;
     }
-
     function setBusy(busy) {
         zone.classList.toggle('opacity-50', busy);
         zone.style.pointerEvents = busy ? 'none' : '';
@@ -162,7 +144,6 @@ function initOdsImport() {
             showMessage(t('import.form.submitting'), 'info');
         }
     }
-
     function showMessage(message, kind) {
         resultsBox.replaceChildren();
         const box = document.createElement('div');
@@ -170,17 +151,13 @@ function initOdsImport() {
         box.textContent = message;
         resultsBox.appendChild(box);
     }
-
     function renderResults(data, applied) {
         resultsBox.replaceChildren();
-
         const box = document.createElement('div');
         box.className = `alert alert-${data.errors > 0 ? 'warning' : 'success'}`;
-
         const title = document.createElement('h5');
         title.textContent = applied ? t('export.import.result.applied') : t('export.import.no_change');
         box.appendChild(title);
-
         const counters = document.createElement('ul');
         [
             ['import.result.created', data.created],
@@ -194,12 +171,10 @@ function initOdsImport() {
             counters.appendChild(item);
         });
         box.appendChild(counters);
-
         if (data.messages.length > 0) {
             const details = document.createElement('h6');
             details.textContent = t('import.result.details');
             box.appendChild(details);
-
             // textContent: messages contain emails typed by the user
             const list = document.createElement('ul');
             list.className = 'small mb-0';
@@ -212,7 +187,6 @@ function initOdsImport() {
             });
             box.appendChild(list);
         }
-
         resultsBox.appendChild(box);
     }
 }

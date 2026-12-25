@@ -1,8 +1,6 @@
 import ApiClient from '../../Common/js/ApiClient.js';
 import { t } from '/app/modules/Common/js/i18n.js';
-
 const api = new ApiClient();
-
 // ── Copy URL buttons ──────────────────────────────────────────────────────────
 document.querySelectorAll('.copy-url-btn').forEach((btn) => {
     btn.addEventListener('click', async () => {
@@ -17,11 +15,11 @@ document.querySelectorAll('.copy-url-btn').forEach((btn) => {
         }, 1500);
     });
 });
-
 // ── Delete file buttons ───────────────────────────────────────────────────────
 document.querySelectorAll('.delete-file-btn').forEach((btn) => {
     btn.addEventListener('click', async () => {
-        if (!confirm(t('media.manager.delete.confirm'))) return;
+        if (!confirm(t('media.manager.delete.confirm')))
+            return;
         const [year, month, ...rest] = btn.dataset.path.split('/');
         const filename = rest.join('/');
         const data = await api.post(`/api/media/delete/${year}/${month}/${filename}`, {});
@@ -32,7 +30,6 @@ document.querySelectorAll('.delete-file-btn').forEach((btn) => {
         btn.closest('tr').remove();
     });
 });
-
 // ── Share modal ───────────────────────────────────────────────────────────────
 const shareModal = new bootstrap.Modal(document.getElementById('shareModal'));
 const shareFileName = document.getElementById('shareFileName');
@@ -46,16 +43,13 @@ const createShareBtn = document.getElementById('createShareBtn');
 const deleteShareBtn = document.getElementById('deleteShareBtn');
 const copyShareLink = document.getElementById('copyShareLink');
 let currentPath = null;
-
 function setStatus(message, type = 'info', detail = '') {
     const detailHtml = detail ? `<br><small class="opacity-75">${detail}</small>` : '';
     shareStatus.innerHTML = `<div class="alert alert-${type} py-2">${message}${detailHtml}</div>`;
 }
-
 function clearStatus() {
     shareStatus.innerHTML = '';
 }
-
 async function loadShareState(path) {
     const response = await api.get(`/api/media/isShared?path=${encodeURIComponent(path)}`);
     if (response.success === false) {
@@ -70,25 +64,27 @@ async function loadShareState(path) {
         shareLinkBox.classList.remove('d-none');
         deleteShareBtn.classList.remove('d-none');
         createShareBtn.classList.add('d-none');
-    } else {
+    }
+    else {
         shareLinkBox.classList.add('d-none');
         deleteShareBtn.classList.add('d-none');
         createShareBtn.classList.remove('d-none');
     }
 }
-
 function updateSharedColumn(path, isShared) {
     const row = document.querySelector(`tr .share-file-btn[data-path="${CSS.escape(path)}"]`)?.closest('tr');
-    if (!row) return;
+    if (!row)
+        return;
     const sharedCell = row.querySelector('td:nth-child(7)'); // 7th column = "Shared"
-    if (!sharedCell) return;
+    if (!sharedCell)
+        return;
     if (isShared) {
         sharedCell.innerHTML = `<span class="text-success">Oui</span>`;
-    } else {
+    }
+    else {
         sharedCell.innerHTML = '';
     }
 }
-
 document.querySelectorAll('.share-file-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
         currentPath = btn.dataset.path;
@@ -98,7 +94,6 @@ document.querySelectorAll('.share-file-btn').forEach((btn) => {
         shareModal.show();
     });
 });
-
 // ── Create Share ─────────────────────────────────────────────────────────────
 createShareBtn.addEventListener('click', async () => {
     const response = await api.post('/api/media/shareFile', {
@@ -117,13 +112,13 @@ createShareBtn.addEventListener('click', async () => {
     setStatus(t('media.manager.share.created'), 'success');
     updateSharedColumn(currentPath, true);
 });
-
 // ── Delete Share ─────────────────────────────────────────────────────────────
 deleteShareBtn.addEventListener('click', async () => {
     let data;
     try {
         data = await api.post('/api/media/removeShare', { path: currentPath });
-    } catch (err) {
+    }
+    catch (err) {
         setStatus(t('media.manager.share.error'), 'danger', err.message);
         return;
     }
@@ -137,7 +132,6 @@ deleteShareBtn.addEventListener('click', async () => {
     setStatus(t('media.manager.share.deleted'), 'warning');
     updateSharedColumn(currentPath, false);
 });
-
 copyShareLink.addEventListener('click', async () => {
     await navigator.clipboard.writeText(shareLinkInput.value);
     const original = copyShareLink.innerHTML;
