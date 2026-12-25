@@ -32,7 +32,9 @@ final class BreakingNews implements RouteInterface
 
         $this->routes[] = new Route('GET  /breakingNews/create', $controller, 'create');
         $this->routes[] = new Route('POST /breakingNews/create', $controller, 'insert');
+        $this->routes[] = new Route('GET  /breakingNews/create/help', $controller, 'help');
 
+        $this->routes[] = new Route('GET  /breakingNews/edit/help', $controller, 'help');
         $this->routes[] = new Route('GET  /breakingNews/edit/@id:[0-9]+', $controller, 'edit');
         $this->routes[] = new Route('POST /breakingNews/edit/@id:[0-9]+', $controller, 'update');
 

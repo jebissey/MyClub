@@ -32065,10 +32065,21 @@ Aby zarządzać preferencjami powiadomień:
  (2945,'dbbrowser.bool.false','False (0)','Faux (0)','Fałsz (0)'),
  (2946,'dbbrowser.bool.true','True (1)','Vrai (1)','Prawda (1)'),
  (2947,'dbbrowser.action.create','Create','Créer','Utwórz'),
- (2948,'dbbrowser.action.save','Save changes','Enregistrer les modifications','Zapisz zmiany');
+ (2948,'dbbrowser.action.save','Save changes','Enregistrer les modifications','Zapisz zmiany'),
+ (2951,'Help_/breakingNews/create','<div class="container"><h2>New Breaking News</h2><p>Enter the title, the content, the start date and the duration.
+  You may restrict it to a group or to members, then set the probability (1 in n) and the maximum number of displays
+  per visitor.</p></div>','<div class="container"><h2>Nouvelle Breaking News</h2><p>Saisissez le titre, le contenu, la date de début et la
+  durée. Vous pouvez la réserver à un groupe ou aux membres, puis régler la probabilité (1 sur n) et le nombre
+  maximal d’affichages par visiteur.</p></div>','<div class="container"><h2>Nowa wiadomość z ostatniej chwili</h2><p>Wpisz tytuł, treść, datę rozpoczęcia i czas
+  trwania. Możesz ograniczyć ją do grupy lub do członków, a następnie ustawić prawdopodobieństwo (1 na n) i
+  maksymalną liczbę wyświetleń na odwiedzającego.</p></div>'),
+ (2952,'Help_/breakingNews/edit','<div class="container"><h2>Edit a Breaking News</h2><p>Only its author can change it. Update the fields, then
+  save: the new settings apply immediately.</p></div>','<div class="container"><h2>Modifier une Breaking News</h2><p>Seul son auteur peut la modifier. Changez les champs
+  puis enregistrez : les nouveaux réglages s’appliquent immédiatement.</p></div>','<div class="container"><h2>Edycja wiadomości z ostatniej chwili</h2><p>Tylko jej autor może ją zmienić. Zmień pola
+  i zapisz: nowe ustawienia działają natychmiast.</p></div>');
 INSERT INTO "Member" VALUES (1,'e427c26faca947919b18b797bc143a35100e4de48c34b70b26202d3a7d8e51f7',NULL,NULL,'no',NULL,NULL,NULL,0,0,NULL,'2025-01-01',0,NULL,NULL,NULL,NULL,NULL,0,0,'',NULL,NULL,'{}',0);
 INSERT INTO "MemberGroup" VALUES (1,1,1);
-INSERT INTO "Metadata" VALUES (1,'MyClub',144,0,NULL,10,36,6,1000000,NULL,0,NULL,NULL);
+INSERT INTO "Metadata" VALUES (1,'MyClub',145,0,NULL,10,36,6,1000000,NULL,0,NULL,NULL);
 INSERT INTO "Settings" VALUES (1,'Title','title'),
  (2,'LegalNotices','LegalNotices'),
  (3,'SpotlightArticle',''),

@@ -364,6 +364,15 @@ VALUES
 UNION ALL
 SELECT 1000 + Id, 1, Id, '2030-01-16', '10:00', '12:00', 1, 'active' FROM "Individual" WHERE Id BETWEEN 1 AND 17;
 
+-- Breaking news, all in the future so that no page displays them: only the author can change one.
+-- redactor (4): 1 = edit tests, 2 = deletable (route tests)
+-- user@myclub.foo (100): 3 = edit, 4 = deletable (simulation)
+INSERT INTO "BreakingNews" (Id, Title, Content, CreatedBy, StartTime, Duration) VALUES
+ (1,'News title 1','News content 1',4,'2030-01-01 00:00:00',86400),
+ (2,'News deletable','News content 2',4,'2030-01-01 00:00:00',86400),
+ (3,'News title 3','News content 3',100,'2030-01-01 00:00:00',86400),
+ (4,'News simulation deletable','News content 4',100,'2030-01-01 00:00:00',86400);
+
 -- Order and survey of article 1 (/api/order/reply/1 and /api/survey/reply/1)
 INSERT INTO "Order" (Id, Question, Options, IdArticle, ClosingDate, Visibility)
 VALUES (1, 'Question commande', '["option1","option2"]', 1, '2026-12-31', 'all');
