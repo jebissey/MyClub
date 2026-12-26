@@ -1,0 +1,121 @@
+{extends '../../Designer/views/designer.latte'}
+
+{define answer, string $text, bool $correct}
+<div class="input-group mb-2 js-answer">
+    <div class="input-group-text">
+        <input type="checkbox" class="form-check-input mt-0 js-correct" data-field="correct" value="1" aria-label="{='quiz.field.correct'|translate}" {if $correct}checked{/if}>
+    </div>
+    <input type="text" class="form-control" data-field="label" value="{$text}" placeholder="{='quiz.field.answer'|translate}" maxlength="500" required>
+    <button type="button" class="btn btn-outline-danger js-remove-answer" title="{='quiz.action.remove_answer'|translate}"><i class="bi bi-x-lg"></i></button>
+</div>
+{/define}
+
+{define question, ?app\modules\Quiz\valueObjects\QuestionData $question}
+<div class="card mb-3 js-question">
+    <div class="card-body">
+        <div class="row g-2 mb-2">
+            <div class="col-12 col-md">
+                <label class="form-label">{='quiz.field.question'|translate}</label>
+                <input type="text" class="form-control" data-field="label" value="{$question?->label}" maxlength="1000" required>
+            </div>
+            <div class="col-8 col-md-3">
+                <label class="form-label">{='quiz.field.question_duration'|translate}</label>
+                <input type="number" class="form-control" data-field="duration" min="0" max="3600" value="{$question->duration ?? 0}" required>
+            </div>
+            <div class="col-4 col-md-auto align-self-end">
+                <button type="button" class="btn btn-danger js-remove-question" title="{='quiz.action.remove_question'|translate}"><i class="bi bi-trash"></i></button>
+            </div>
+        </div>
+        <div class="js-answers">
+            {if $question !== null}
+                {foreach $question->answers as $item}{include answer, text: $item->label, correct: $item->isCorrect}{/foreach}
+            {else}
+                {include answer, text: '', correct: false}
+                {include answer, text: '', correct: false}
+            {/if}
+        </div>
+        <button type="button" class="btn btn-sm btn-secondary js-add-answer">{='quiz.action.add_answer'|translate}</button>
+    </div>
+</div>
+{/define}
+
+{block content}
+{var $locked = $quiz !== null && $quiz->isLocked()}
+<div class="container-fluid">
+    <h2>❓ {='quiz.title'|translate}</h2>
+
+    <form id="quizForm" method="post" action="{$action}">
+        <div class="mb-3">
+            <label for="title" class="form-label">{='quiz.field.title'|translate}</label>
+            <input type="text" class="form-control" id="title" name="title" value="{$quiz?->title}" maxlength="150" required>
+        </div>
+        <div class="mb-3">
+            <label for="description" class="form-label">{='quiz.field.description'|translate}</label>
+            <textarea class="form-control" id="description" name="description" rows="2">{$quiz?->description}</textarea>
+        </div>
+
+        <div class="row g-3 mb-3">
+            <div class="col-12 col-sm-6 col-xl-3">
+                <label for="mode" class="form-label">{='quiz.field.mode'|translate}</label>
+                <select class="form-select" id="mode" name="mode">
+                    <option value="deferred">{='quiz.mode.deferred'|translate}</option>
+                    <option value="live" {if ($quiz?->mode->value) === 'live'}selected{/if}>{='quiz.mode.live'|translate}</option>
+                </select>
+            </div>
+            <div class="col-12 col-sm-6 col-xl-3">
+                <label for="duration" class="form-label">{='quiz.field.duration'|translate}</label>
+                <input type="number" class="form-control" id="duration" name="duration" min="1" max="1440" value="{$quiz?->durationMinutes() ?? 10}" required>
+            </div>
+            <div class="col-12 col-sm-6 col-xl-3 js-live">
+                <label for="registrationStart" class="form-label">{='quiz.field.registration_start'|translate}</label>
+                <input type="datetime-local" class="form-control" id="registrationStart" name="registrationStart" value="{=str_replace(' ', 'T', substr($quiz->registrationStart ?? '', 0, 16))}">
+            </div>
+            <div class="col-12 col-sm-6 col-xl-3 js-live">
+                <label for="registrationEnd" class="form-label">{='quiz.field.registration_end'|translate}</label>
+                <input type="datetime-local" class="form-control" id="registrationEnd" name="registrationEnd" value="{=str_replace(' ', 'T', substr($quiz->registrationEnd ?? '', 0, 16))}">
+            </div>
+            <div class="col-12 col-sm-6 col-xl-3">
+                <label for="idGroup" class="form-label">{='quiz.field.group'|translate}</label>
+                <select class="form-select" id="idGroup" name="idGroup">
+                    <option value="">{='quiz.field.no_group'|translate}</option>
+                    {foreach $groups as $group}
+                        <option value="{$group->id}" {if $quiz?->idGroup === $group->id}selected{/if}>{$group->name}</option>
+                    {/foreach}
+                </select>
+                <div class="form-check mt-2">
+                    <input class="form-check-input" type="checkbox" id="membersOnly" name="membersOnly" value="1" {if $quiz->onlyForMembers ?? true}checked{/if}>
+                    <label class="form-check-label" for="membersOnly">{='quiz.field.members_only'|translate}</label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="isActive" name="isActive" value="1" {if $quiz->isActive ?? false}checked{/if}>
+                    <label class="form-check-label" for="isActive">{='quiz.field.active'|translate}</label>
+                </div>
+            </div>
+        </div>
+
+        {if $locked}
+            <div class="alert alert-warning">{='quiz.locked'|translate}</div>
+        {/if}
+        <fieldset {if $locked}disabled{/if}>
+            <div id="questions">
+                {foreach $questions as $item}{include question, question: $item}{/foreach}
+            </div>
+            <button type="button" class="btn btn-secondary" id="addQuestion">{='quiz.action.add_question'|translate}</button>
+        </fieldset>
+
+        <button type="submit" class="btn btn-success mt-3"><i class="bi bi-check-circle"></i> {='save'|translate}</button>
+        <a href="/quiz" class="btn btn-secondary mt-3">{='cancel'|translate}</a>
+    </form>
+
+    <template id="questionTemplate">{include question, question: null}</template>
+    <template id="answerTemplate">{include answer, text: '', correct: false}</template>
+</div>
+{/block}
+
+{block scripts}
+<script>
+    window.i18n ??= {};
+    window.i18n['quiz.js.correct_required'] = {='quiz.js.correct_required'|translate};
+</script>
+<script type="module" src="{='/app/modules/Quiz/js/quizEdit.js'|version}"></script>
+{/block}

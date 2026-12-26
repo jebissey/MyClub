@@ -91,6 +91,27 @@ abstract class AbstractApi
      */
     protected function renderJson(array $data, bool $success, int $statusCode, string $message = ''): void
     {
+        $this->sendJson($data, $success, $statusCode, $message);
+        $this->logWriterDataHelper->add((string) $statusCode, $message);
+        exit;
+    }
+
+    /**
+     * Successful answer of an endpoint polled too often to be logged.
+     *
+     * @param array<string, mixed> $data
+     */
+    protected function renderJsonUnlogged(array $data): void
+    {
+        $this->sendJson($data, true, ApplicationError::Ok->value, 'OK');
+        exit;
+    }
+
+    /**
+     * @param array<int|string, mixed> $data
+     */
+    private function sendJson(array $data, bool $success, int $statusCode, string $message): void
+    {
         $response = [
             'success' => $success,
             'message' => $message,
@@ -114,9 +135,6 @@ abstract class AbstractApi
         $flightResponse->header('Content-Type', 'application/json; charset=utf-8');
         $flightResponse->write($json);
         $flightResponse->send();
-
-        $this->logWriterDataHelper->add((string) $statusCode, $message);
-        exit;
     }
 
     protected function renderJsonBadRequest(string $message, string $file, int $line): void

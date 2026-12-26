@@ -102,6 +102,7 @@ final class Params
             'isLoanManager' => false,
             'isMember' => false,
             'isPersonManager' => false,
+            'isQuizManager' => false,
             'isRedactor' => false,
             'isTranslator' => false,
             'isVisitorInsights' => false,

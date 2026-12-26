@@ -15,6 +15,9 @@ use app\config\routes\Award;
 use app\config\routes\Astronomy;
 use app\config\routes\Backup as BackupAllData;
 use app\config\routes\BreakingNews;
+use app\config\routes\Quiz;
+use app\config\routes\QuizApi;
+use app\config\routes\QuizPlay;
 use app\config\routes\CarouselApi;
 use app\config\routes\ChatApi;
 use app\config\routes\Cipher;
@@ -284,6 +287,9 @@ final class Routes
             new Astronomy($this->controllerFactory),
             new BackupAllData($this->controllerFactory),
             new BreakingNews($this->controllerFactory),
+            new Quiz($this->controllerFactory),
+            new QuizApi($this->apiFactory),
+            new QuizPlay($this->controllerFactory),
             new CarouselApi($this->apiFactory),
             new ChatApi($this->apiFactory),
             new Cipher($this->controllerFactory),

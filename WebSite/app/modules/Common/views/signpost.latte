@@ -223,6 +223,13 @@
                                     title: ('home.action.navigation.title'|translate),
                                     desc:  ('home.action.navigation.desc'|translate)}
                                 {/if}
+                                {if $isQuizManager}
+                                {include 'CardAction.latte',
+                                    href: '/quiz',
+                                    icon: '❓',
+                                    title: ('home.action.quiz.title'|translate),
+                                    desc:  ('home.action.quiz.desc'|translate)}
+                                {/if}
                             </div>
                         </div>
                     </div>

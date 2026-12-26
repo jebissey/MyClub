@@ -65,7 +65,8 @@ final readonly class ConnectedUser
             || $this->isHomeDesigner()
             || $this->isKanbanDesigner()
             || $this->isLoanDesigner()
-            || $this->isMenuDesigner();
+            || $this->isMenuDesigner()
+            || $this->isQuizManager();
     }
 
     public function isEditor(): bool
@@ -126,6 +127,11 @@ final readonly class ConnectedUser
     public function isPersonManager(): bool
     {
         return $this->hasAuthorization(Authorization::PersonManager);
+    }
+
+    public function isQuizManager(): bool
+    {
+        return $this->hasAuthorization(Authorization::QuizManager);
     }
 
     public function isRedactor(): bool

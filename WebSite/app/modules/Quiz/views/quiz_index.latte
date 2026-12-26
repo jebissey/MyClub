@@ -1,0 +1,66 @@
+{extends '../../Designer/views/designer.latte'}
+
+{block content}
+<div class="container-fluid">
+    <h2>❓ {='quiz.title'|translate}</h2>
+    <p>
+        <a class="btn btn-success" href="/quiz/create"><i class="bi bi-plus-circle"></i> {='quiz.action.new'|translate}</a>
+        <a class="btn btn-outline-primary" href="/quizzes">{='quiz.action.available'|translate}</a>
+    </p>
+
+    {if empty($quizzes)}
+        <p class="text-muted">{='quiz.empty'|translate}</p>
+    {else}
+        <div class="table-responsive">
+            <table class="table table-sm align-middle">
+                <thead>
+                    <tr>
+                        <th>{='quiz.field.title'|translate}</th>
+                        <th>{='quiz.field.mode'|translate}</th>
+                        <th>{='quiz.col.questions'|translate}</th>
+                        <th>{='quiz.col.visibility'|translate}</th>
+                        <th>{='quiz.field.active'|translate}</th>
+                        <th>{='quiz.col.participants'|translate}</th>
+                        <th>{='quiz.col.author'|translate}</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {foreach $quizzes as $quiz}
+                        <tr>
+                            <td>{if $quiz->isActive}<a href="/quiz/play/{$quiz->id}">{$quiz->title}</a>{else}{$quiz->title}{/if}</td>
+                            <td>{=('quiz.mode.' . $quiz->mode->value)|translate}</td>
+                            <td>{$quiz->questionCount}</td>
+                            <td>
+                                {if $quiz->idGroup !== null}{$quiz->groupName}
+                                {elseif $quiz->onlyForMembers}{='quiz.visibility.members'|translate}
+                                {else}{='quiz.visibility.public'|translate}
+                                {/if}
+                            </td>
+                            <td>{if $quiz->isActive}<i class="bi bi-check-circle text-success"></i>{else}<i class="bi bi-dash-circle text-muted"></i>{/if}</td>
+                            <td>{$quiz->participantCount}</td>
+                            <td>{$quiz->authorName}</td>
+                            <td class="text-nowrap">
+                                {if $quiz->createdBy === $memberId}
+                                    <a class="btn btn-sm btn-primary" href="/quiz/edit/{$quiz->id}" title="{='quiz.action.edit'|translate}"><i class="bi bi-pencil"></i></a>
+                                    <a class="btn btn-sm btn-outline-secondary" href="/quiz/results/{$quiz->id}" title="{='quiz.action.results'|translate}"><i class="bi bi-trophy"></i></a>
+                                    <form method="post" action="/quiz/reset/{$quiz->id}" class="d-inline js-confirm" data-confirm="{='quiz.js.reset_confirm'|translate}">
+                                        <button type="submit" class="btn btn-sm btn-warning" title="{='quiz.action.reset'|translate}"><i class="bi bi-arrow-counterclockwise"></i></button>
+                                    </form>
+                                    <form method="post" action="/quiz/delete/{$quiz->id}" class="d-inline js-confirm" data-confirm="{='quiz.js.delete_confirm'|translate}">
+                                        <button type="submit" class="btn btn-sm btn-danger" title="{='quiz.action.delete'|translate}"><i class="bi bi-trash"></i></button>
+                                    </form>
+                                {/if}
+                            </td>
+                        </tr>
+                    {/foreach}
+                </tbody>
+            </table>
+        </div>
+    {/if}
+</div>
+{/block}
+
+{block scripts}
+<script type="module" src="{='/app/modules/Quiz/js/quizList.js'|version}"></script>
+{/block}

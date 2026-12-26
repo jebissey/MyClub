@@ -2,6 +2,6 @@
   // Folders that are free of type errors and must stay so.
   // Add a module here once "npx tsc" reports nothing for it.
   "extends": "./tsconfig.json",
-  "include": ["ts/types/*.d.ts", "ts/app/modules/Common/**/*.ts"],
+  "include": ["ts/types/*.d.ts", "ts/app/modules/Common/**/*.ts", "ts/app/modules/Quiz/**/*.ts"],
   "exclude": []
 }

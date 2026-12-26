@@ -16,9 +16,10 @@ enum Authorization: string
     case HomeDesigner = 'HomeDesigner';
     case KanbanDesigner = 'KanbanDesigner';
     case LoanDesigner = 'LoanDesigner';
-    case LoanManager  = 'LoanManager';
+    case LoanManager = 'LoanManager';
     case MenuDesigner = 'MenuDesigner';
     case PersonManager = 'PersonManager';
+    case QuizManager = 'QuizManager';
     case Redactor = 'Redactor';
     case Translator = 'Translator';
     case VisitorInsights = 'VisitorInsights';

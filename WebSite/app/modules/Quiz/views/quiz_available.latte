@@ -1,0 +1,22 @@
+{layout '../../Common/views/layout.latte'}
+
+{block content}
+<div class="container py-3">
+    <h2>❓ {='quiz.title'|translate}</h2>
+    {if empty($quizzes)}
+        <p class="text-muted">{='quiz.empty_available'|translate}</p>
+    {else}
+        <div class="list-group">
+            {foreach $quizzes as $quiz}
+                <a class="list-group-item list-group-item-action" href="/quiz/play/{$quiz->id}">
+                    <div class="d-flex justify-content-between gap-2">
+                        <strong>{$quiz->title}</strong>
+                        <span class="badge text-bg-secondary align-self-start">{=('quiz.mode.' . $quiz->mode->value)|translate}</span>
+                    </div>
+                    <div class="text-muted">{$quiz->description}</div>
+                </a>
+            {/foreach}
+        </div>
+    {/if}
+</div>
+{/block}

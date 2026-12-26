@@ -1,0 +1,36 @@
+{layout '../../Common/views/layout.latte'}
+
+{block content}
+<div class="container py-3">
+    <h2>❓ {$quiz->title}</h2>
+    <p class="text-muted">{$quiz->description}</p>
+    <div id="quizError" class="alert alert-danger d-none" role="alert"></div>
+    <div id="quizTimers" class="d-flex flex-wrap gap-2 mb-3"></div>
+    <div id="quiz" data-quiz-id="{$quiz->id}"></div>
+</div>
+{/block}
+
+{block scripts}
+<script>
+    window.i18n ??= {};
+    window.i18n['quiz.js.join'] = {='quiz.js.join'|translate};
+    window.i18n['quiz.js.name'] = {='quiz.js.name'|translate};
+    window.i18n['quiz.js.start'] = {='quiz.js.start'|translate};
+    window.i18n['quiz.js.wait_registration'] = {='quiz.js.wait_registration'|translate};
+    window.i18n['quiz.js.closed'] = {='quiz.js.closed'|translate};
+    window.i18n['quiz.js.waiting'] = {='quiz.js.waiting'|translate};
+    window.i18n['quiz.js.previous'] = {='quiz.js.previous'|translate};
+    window.i18n['quiz.js.next'] = {='quiz.js.next'|translate};
+    window.i18n['quiz.js.validate'] = {='quiz.js.validate'|translate};
+    window.i18n['quiz.js.finish'] = {='quiz.js.finish'|translate};
+    window.i18n['quiz.js.answered'] = {='quiz.js.answered'|translate};
+    window.i18n['quiz.js.several'] = {='quiz.js.several'|translate};
+    window.i18n['quiz.js.score'] = {='quiz.js.score'|translate};
+    window.i18n['quiz.js.question'] = {='quiz.js.question'|translate};
+    window.i18n['quiz.js.time_quiz'] = {='quiz.js.time_quiz'|translate};
+    window.i18n['quiz.js.time_question'] = {='quiz.js.time_question'|translate};
+    window.i18n['quiz.js.ranking'] = {='quiz.js.ranking'|translate};
+    window.i18n['quiz.js.error'] = {='quiz.js.error'|translate};
+</script>
+<script type="module" src="{='/app/modules/Quiz/js/quizPlay.js'|version}"></script>
+{/block}

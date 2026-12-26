@@ -1,0 +1,53 @@
+{extends '../../Designer/views/designer.latte'}
+
+{block content}
+<div class="container-fluid">
+    <h2>🏆 {$quiz->title}</h2>
+
+    {if $quiz->mode->value === 'live' && $quiz->startedAt === null}
+        <p>{='quiz.registered'|translate}: <strong>{$quiz->participantCount}</strong></p>
+        {if !empty($untimedQuestions)}
+            <div class="alert alert-danger" role="alert">
+                <p>{='quiz.error.untimed'|translate}</p>
+                <ul>
+                    {foreach $untimedQuestions as $number => $label}
+                        <li>{='quiz.field.question'|translate} {$number} : {$label}</li>
+                    {/foreach}
+                </ul>
+                <a href="/quiz/edit/{$quiz->id}" class="alert-link">{='quiz.action.edit'|translate}</a>
+            </div>
+        {/if}
+        <form method="post" action="/quiz/start/{$quiz->id}">
+            <button type="submit" class="btn btn-success" {if !$quiz->isActive || !empty($untimedQuestions)}disabled{/if}>
+                <i class="bi bi-play-fill"></i> {='quiz.action.start'|translate}
+            </button>
+            <a class="btn btn-outline-secondary" href="/quiz/results/{$quiz->id}"><i class="bi bi-arrow-clockwise"></i> {='quiz.action.refresh'|translate}</a>
+        </form>
+    {/if}
+
+    {if empty($ranking)}
+        <p class="text-muted mt-3">{='quiz.no_participant'|translate}</p>
+    {else}
+        <table class="table table-sm table-striped w-auto mt-3">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>{='quiz.col.participant'|translate}</th>
+                    <th>{='quiz.col.score'|translate}</th>
+                    <th>{='quiz.col.time'|translate}</th>
+                </tr>
+            </thead>
+            <tbody>
+                {foreach $ranking as $row}
+                    <tr>
+                        <td>{$iterator->counter}</td>
+                        <td>{$row->name}</td>
+                        <td>{$row->score}</td>
+                        <td>{if $row->seconds !== null}{$row->seconds} s{else}…{/if}</td>
+                    </tr>
+                {/foreach}
+            </tbody>
+        </table>
+    {/if}
+</div>
+{/block}

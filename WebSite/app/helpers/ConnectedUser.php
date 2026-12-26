@@ -141,6 +141,7 @@ final class ConnectedUser
                 'isMember' => true,
                 'isMenuDesigner' => $this->isMenuDesigner(),
                 'isPersonManager' => $this->isPersonManager(),
+                'isQuizManager' => $this->isQuizManager(),
                 'isRedactor' => $this->isRedactor(),
                 'isTranslator' => $this->isTranslator(),
                 'isVisitorInsights' => $this->isVisitorInsights(),
@@ -312,6 +313,11 @@ final class ConnectedUser
     public function isPersonManager(): bool
     {
         return $this->user?->isPersonManager() ?? false;
+    }
+
+    public function isQuizManager(): bool
+    {
+        return $this->user?->isQuizManager() ?? false;
     }
 
     public function isRedactor(): bool

@@ -23,7 +23,7 @@ final class CurrentWebSite
         'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==';
 
     /** Individuals owning a message with an image (see the "Messages per user" seed). */
-    private const MESSAGE_IMAGE_OWNER_IDS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 100];
+    private const MESSAGE_IMAGE_OWNER_IDS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 100];
 
     public static function backup(string $dbWebSitePath): bool
     {
@@ -221,6 +221,7 @@ INSERT INTO "Group" VALUES
  (15,'Exercice designer',0,0),
  (16,'Backup',0,0),
  (17,'Cipher',0,0),
+ (18,'Quiz manager',0,0),
  (99,'Deleteble group',0,0);
 
 INSERT INTO "GroupAuthorization" VALUES
@@ -239,7 +240,8 @@ INSERT INTO "GroupAuthorization" VALUES
  (14,14,14),
  (15,15,15),
  (16,16,16),
- (17,17,17);
+ (17,17,17),
+ (18,18,18);
  
 
 INSERT INTO "Individual" VALUES
@@ -259,6 +261,7 @@ INSERT INTO "Individual" VALUES
  (15,'Member','exercisedesigner@myclub.foo','Exercise','Designer',NULL,NULL,NULL,'2026-09-29 07:26:47'),
  (16,'Member','backup@myclub.foo','Backup','Manager',NULL,NULL,NULL,'2026-10-09 13:33:00'),
  (17,'Member','cipher@myclub.foo','Cipher','Manager',NULL,NULL,NULL,'2026-12-22 14:54:00'),
+ (18,'Member','quizmanager@myclub.foo','Quiz','Manager',NULL,NULL,NULL,'2026-12-26 10:00:00'),
  (99,'Member','foo@myclub.foo','fake','user',NULL,NULL,NULL,'2026-10-09 13:33:00');
 
 INSERT INTO "Member" VALUES
@@ -278,6 +281,7 @@ INSERT INTO "Member" VALUES
  (15,'a3ec9066e25deb463d5b90a2a87c364dfc89665bde799720b0d50177ed67d9c4',NULL,NULL,'no',NULL,NULL,NULL,0,0,NULL,'2026-09-29 07:26:47',0,NULL,'2026-09-29 07:29:39',NULL,NULL,'',0,0,'',NULL,NULL,'{}',0),
  (16,'0400cbf4ca27bf6a40c7c304d74e550c3ac09a89fdcf6aeac24df22cb97e58d4',NULL,NULL,'no',NULL,NULL,NULL,0,0,NULL,'2026-09-29 07:26:47',0,NULL,'2026-09-29 07:29:39',NULL,NULL,'',0,0,'',NULL,NULL,'{}',0),
  (17,'1670903845e10318c678b90586634fc3e67b9edbe3b80c415b5b3b3132b2819b',NULL,NULL,'no',NULL,NULL,NULL,0,0,NULL,'2026-09-29 07:26:47',0,NULL,'2026-09-29 07:29:39',NULL,NULL,'',0,0,'',NULL,NULL,'{}',0),
+ (18,'50de4bbf323e748fc5cc4eb1fedebbf72c8f500632bc188f09f36d735f7e3937',NULL,NULL,'no',NULL,NULL,NULL,0,0,NULL,'2026-09-29 07:26:47',0,NULL,'2026-09-29 07:29:39',NULL,NULL,'',0,0,'',NULL,NULL,'{}',0),
  (99,'?',NULL,NULL,'no',NULL,NULL,NULL,0,0,NULL,'2026-09-29 07:26:47',0,NULL,'2026-09-29 07:29:39',NULL,NULL,'',0,0,'',NULL,NULL,'{}',0);
 
 INSERT INTO "MemberGroup" VALUES
@@ -297,6 +301,7 @@ INSERT INTO "MemberGroup" VALUES
  (16,15,15),
  (17,16,16),
  (18,17,17),
+ (19,18,18),
  -- Member 99: remove tests (100, 101 = route tests, 102 = simulation)
  (100,99,15),
  (101,99,16),
@@ -362,7 +367,7 @@ VALUES
  (1,1,100,'2026-12-15','10:00','12:00',1,'active'),
  (2,1,2,'2030-01-15','14:00','16:00',1,'active')
 UNION ALL
-SELECT 1000 + Id, 1, Id, '2030-01-16', '10:00', '12:00', 1, 'active' FROM "Individual" WHERE Id BETWEEN 1 AND 17;
+SELECT 1000 + Id, 1, Id, '2030-01-16', '10:00', '12:00', 1, 'active' FROM "Individual" WHERE Id BETWEEN 1 AND 18;
 
 -- Breaking news, all in the future so that no page displays them: only the author can change one.
 -- redactor (4): 1 = edit tests, 2 = deletable (route tests)
@@ -372,6 +377,24 @@ INSERT INTO "BreakingNews" (Id, Title, Content, CreatedBy, StartTime, Duration) 
  (2,'News deletable','News content 2',4,'2030-01-01 00:00:00',86400),
  (3,'News title 3','News content 3',100,'2030-01-01 00:00:00',86400),
  (4,'News simulation deletable','News content 4',100,'2030-01-01 00:00:00',86400);
+
+-- Quizzes. quizManager (18): 1 = route tests (edit, play, API), 2 = deletable, 3 = live.
+-- user@myclub.foo (100): 4 = edit and play, 5 = deletable, 6 = live (simulations)
+INSERT INTO "Quiz"
+  (Id, Title, CreatedBy, Mode, Duration, OnlyForMembers, IsActive, RegistrationStart, RegistrationEnd)
+VALUES
+ (1,'Quiz 1',18,'deferred',3600,0,1,NULL,NULL),
+ (2,'Quiz deletable',18,'deferred',600,0,0,NULL,NULL),
+ (3,'Quiz live',18,'live',600,0,1,'2020-01-01 00:00:00','2099-01-01 00:00:00'),
+ (4,'Quiz 4',100,'deferred',3600,0,1,NULL,NULL),
+ (5,'Quiz simulation deletable',100,'deferred',600,0,0,NULL,NULL),
+ (6,'Quiz simulation live',100,'live',600,0,1,'2020-01-01 00:00:00','2099-01-01 00:00:00');
+INSERT INTO "QuizQuestion" (Id, IdQuiz, Position, Label, Duration)
+SELECT Id, Id, 0, 'Question', CASE WHEN Mode = 'live' THEN 30 ELSE 0 END FROM "Quiz";
+INSERT INTO "QuizAnswer" (Id, IdQuestion, Position, Label, IsCorrect)
+SELECT 2 * Id - 1, Id, 0, 'Right', 1 FROM "Quiz"
+UNION ALL
+SELECT 2 * Id, Id, 1, 'Wrong', 0 FROM "Quiz";
 
 -- Order and survey of article 1 (/api/order/reply/1 and /api/survey/reply/1)
 INSERT INTO "Order" (Id, Question, Options, IdArticle, ClosingDate, Visibility)
@@ -408,16 +431,16 @@ INSERT INTO "LoanRecord" (Id, ItemId, BorrowerId, LenderId, LoanDate, DueDate, Q
  (4,1,2,14,'2030-01-01','2030-12-31',1,'active');
 
 -- Participants on event 1 (updateSupply needs a registered user; /event/1/register is idempotent)
-INSERT INTO "Participant" (IdEvent, IdIndividual) SELECT 1, Id FROM "Individual" WHERE Id BETWEEN 1 AND 17;
+INSERT INTO "Participant" (IdEvent, IdIndividual) SELECT 1, Id FROM "Individual" WHERE Id BETWEEN 1 AND 18;
 
 -- Messages per member: 1000+Id (delete), 2000+Id (delete-image, with image), 3000+Id (update);
 -- 1100/2100/3100 for user 100
 INSERT INTO "Message" (Id, EventId, PersonId, Text, "From", ImagePath)
-SELECT 1000 + Id, 1, Id, 'To delete', 'User', NULL FROM "Individual" WHERE Id BETWEEN 1 AND 17
+SELECT 1000 + Id, 1, Id, 'To delete', 'User', NULL FROM "Individual" WHERE Id BETWEEN 1 AND 18
 UNION ALL
-SELECT 2000 + Id, 1, Id, 'With image', 'User', '/data/media/2026/12/message-image-' || Id || '.png' FROM "Individual" WHERE Id BETWEEN 1 AND 17
+SELECT 2000 + Id, 1, Id, 'With image', 'User', '/data/media/2026/12/message-image-' || Id || '.png' FROM "Individual" WHERE Id BETWEEN 1 AND 18
 UNION ALL
-SELECT 3000 + Id, 1, Id, 'To update', 'User', NULL FROM "Individual" WHERE Id BETWEEN 1 AND 17
+SELECT 3000 + Id, 1, Id, 'To update', 'User', NULL FROM "Individual" WHERE Id BETWEEN 1 AND 18
 UNION ALL
 VALUES
  (1100,1,100,'To delete','User',NULL),
@@ -430,7 +453,7 @@ INSERT INTO "SharedFile" (Id, Item, IdGroup, OnlyForMembers, Token) VALUES (1,'2
 -- Presentation page and setPassword tokens
 UPDATE "Member" SET InPresentationDirectory = 1 WHERE Id = 1;
 UPDATE "Member" SET Token = lower(printf('%032x', 4096 + Id)), TokenCreatedAt = CURRENT_TIMESTAMP
- WHERE Id BETWEEN 1 AND 17 OR Id = 99;
+ WHERE Id BETWEEN 1 AND 18 OR Id = 99;
 
 SQL);
 
