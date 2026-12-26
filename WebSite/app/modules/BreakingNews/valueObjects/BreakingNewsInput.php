@@ -17,6 +17,7 @@ final readonly class BreakingNewsInput
     private const MAX_PROBABILITY = 1000;
     private const MAX_DISPLAYS = 1000;
     private const MAX_DISPLAY_SECONDS = 120;
+    private const DEFAULT_DISPLAY_SECONDS = 60;
 
     public function __construct(
         public string $title,
@@ -47,7 +48,10 @@ final readonly class BreakingNewsInput
         $duration = self::intInRange($form['duration'] ?? null, self::MAX_DURATION);
         $probability = self::intInRange($form['probability'] ?? null, self::MAX_PROBABILITY);
         $maxDisplays = self::intInRange($form['maxDisplays'] ?? null, self::MAX_DISPLAYS);
-        $displaySeconds = self::intInRange($form['displaySeconds'] ?? null, self::MAX_DISPLAY_SECONDS);
+        $displaySeconds = self::intInRange(
+            $form['displaySeconds'] ?? self::DEFAULT_DISPLAY_SECONDS,
+            self::MAX_DISPLAY_SECONDS
+        );
 
         if (
             $title === '' || $content === '' || $start === false || $unit === null
