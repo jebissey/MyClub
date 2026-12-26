@@ -4,7 +4,7 @@ export const supportsSavePicker = 'showSaveFilePicker' in window;
  * Build a safe file name: trims, removes an existing extension
  * and replaces characters forbidden in file names.
  */
-export function sanitizeFileName(rawName, extension, fallbackBase) {
+export function sanitizeFileName(rawName: string, extension: string, fallbackBase: string): string {
     const base = rawName
         .trim()
         .replace(new RegExp(`\\.${extension}$`, 'i'), '')
@@ -12,7 +12,7 @@ export function sanitizeFileName(rawName, extension, fallbackBase) {
     return `${base || fallbackBase}.${extension}`;
 }
 
-function downloadWithAnchor(blob, fileName) {
+function downloadWithAnchor(blob: Blob, fileName: string): void {
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
@@ -21,6 +21,15 @@ function downloadWithAnchor(blob, fileName) {
     link.click();
     link.remove();
     URL.revokeObjectURL(url);
+}
+
+export interface SaveFileOptions {
+    fileName: string;
+    description: string;
+    mimeType: string;
+    extension: string;
+    getBlob: () => Promise<Blob>;
+    onPicked?: () => void;
 }
 
 /**
@@ -38,7 +47,7 @@ function downloadWithAnchor(blob, fileName) {
  * @param {function} options.getBlob     Async function returning the Blob to save
  * @param {function} [options.onPicked]  Called once the dialog is closed, before getBlob()
  */
-export async function saveFile({ fileName, description, mimeType, extension, getBlob, onPicked }) {
+export async function saveFile({ fileName, description, mimeType, extension, getBlob, onPicked }: SaveFileOptions): Promise<void> {
     const handle = supportsSavePicker
         ? await window.showSaveFilePicker({
             suggestedName: fileName,

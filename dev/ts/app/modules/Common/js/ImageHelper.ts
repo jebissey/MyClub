@@ -1,6 +1,6 @@
 export default class ImageHelper {
 
-    static resizeCanvas(canvas, maxPx) {
+    static resizeCanvas(canvas: HTMLCanvasElement, maxPx: number): HTMLCanvasElement {
         const { width, height } = canvas;
 
         if (width <= maxPx && height <= maxPx) {
@@ -13,7 +13,7 @@ export default class ImageHelper {
         out.width = Math.round(width * ratio);
         out.height = Math.round(height * ratio);
 
-        out.getContext('2d').drawImage(
+        out.getContext('2d')!.drawImage(
             canvas,
             0,
             0,
@@ -24,7 +24,7 @@ export default class ImageHelper {
         return out;
     }
 
-    static async fileToDataUrl(file, maxPx = 1200, quality = 0.9) {
+    static async fileToDataUrl(file: Blob, maxPx: number = 1200, quality: number = 0.9): Promise<string> {
         return new Promise((resolve, reject) => {
 
             const img = new Image();
@@ -36,7 +36,7 @@ export default class ImageHelper {
                 canvas.height = img.naturalHeight;
 
                 canvas
-                    .getContext('2d')
+                    .getContext('2d')!
                     .drawImage(img, 0, 0);
 
                 const resized = this.resizeCanvas(canvas, maxPx);

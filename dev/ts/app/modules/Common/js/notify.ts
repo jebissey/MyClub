@@ -1,4 +1,4 @@
-export function notify(message, type = "info") {
+export function notify(message: string, type: "success" | "error" | "warning" | "info" = "info"): void {
     const container = document.getElementById("toastContainer");
     if (!container || !window.bootstrap) return;
 

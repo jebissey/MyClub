@@ -1,5 +1,5 @@
 import PushPreferences from "./push-preferences.js";
-import { notify } from "../../Common/js/toast.js";
+import { notify } from "../../Common/js/notify.js";
 import { isSubscribed, subscribePush, unsubscribePush, getCurrentPushEndpoint } from "./push-subscription.js";
 document.addEventListener("DOMContentLoaded", async () => {
     const pushPrefs = new PushPreferences();

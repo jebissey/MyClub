@@ -1,4 +1,6 @@
-self.addEventListener('push', event => {
+declare const clients: Clients;
+
+(self as unknown as ServiceWorkerGlobalScope).addEventListener('push', event => {
     if (!event.data) {
         console.error('[SW] No payload received');
         return;
@@ -35,7 +37,7 @@ self.addEventListener('push', event => {
         : `notif-${Date.now()}`;
 
     event.waitUntil(
-        self.registration.showNotification(payload.title, {
+        (self as unknown as ServiceWorkerGlobalScope).registration.showNotification(payload.title, {
             body: payload.body,
             icon: payload.icon,
             badge: payload.badge,
@@ -44,11 +46,11 @@ self.addEventListener('push', event => {
             tag: tag,
             renotify: true,
             requireInteraction: false
-        })
+        } as NotificationOptions)
     );
 });
 
-self.addEventListener('notificationclick', event => {
+(self as unknown as ServiceWorkerGlobalScope).addEventListener('notificationclick', event => {
     event.notification.close();
 
     const url = event.notification.data?.url ?? '/';
@@ -57,9 +59,9 @@ self.addEventListener('notificationclick', event => {
         clients.matchAll({ type: 'window', includeUncontrolled: true })
             .then(windowClients => {
                 for (const client of windowClients) {
-                    if (client.url.includes(self.location.origin) && 'focus' in client) {
-                        client.focus();
-                        return client.navigate(url);
+                    if (client.url.includes((self as unknown as ServiceWorkerGlobalScope).location.origin) && 'focus' in client) {
+                        (client as WindowClient).focus();
+                        return (client as WindowClient).navigate(url);
                     }
                 }
                 return clients.openWindow(url);

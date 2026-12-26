@@ -1,5 +1,11 @@
 import ChartPanel from './ChartPanel.js';
 
+export interface DistributionEntry {
+    tranche: number;
+    count: number;
+    isHighlighted: boolean;
+}
+
 const COLORS = {
     orange:    { bg: 'rgba(255, 159, 64, 0.6)', border: 'rgba(255, 159, 64, 1)' },
     highlight: 'rgba(255, 99, 132, 1)',
@@ -9,7 +15,7 @@ const POINT = { default: 5, currentUser: 10, hover: 12 };
 
 export default class DistributionChart {
     #panel;
-    #instance = null;
+    #instance: InstanceType<typeof Chart> | null = null;
 
     constructor() {
         this.#panel = new ChartPanel(
@@ -24,10 +30,10 @@ export default class DistributionChart {
         this.#instance = null;
     }
 
-    setLoading(loading) { this.#panel.setLoading(loading); }
-    showError(message)  { this.#panel.showError(message);  }
+    setLoading(loading: boolean): void { this.#panel.setLoading(loading); }
+    showError(message: string): void  { this.#panel.showError(message);  }
 
-    render(rawData) {
+    render(rawData: DistributionEntry[]): void {
         const points = rawData.map(({ tranche, count, isHighlighted }) => ({
             x: tranche,
             y: count,
@@ -38,7 +44,7 @@ export default class DistributionChart {
         this.#panel.setLoading(false);
 
         this.#instance = new Chart(
-            document.getElementById('creationTimeChart').getContext('2d'),
+            (document.getElementById('creationTimeChart') as HTMLCanvasElement).getContext('2d')!,
             {
                 type: 'line',
                 data: {
@@ -58,15 +64,16 @@ export default class DistributionChart {
                 options: {
                     maintainAspectRatio: false,
                     scales: {
+                        // beginAtZero and stepSize are ignored by a logarithmic scale
                         y: {
                             beginAtZero: true,
                             type: 'logarithmic',
                             ticks: {
                                 stepSize: 1,
-                                callback: v => Number.isInteger(v) ? v : null,
+                                callback: (v: number | string) => Number.isInteger(v) ? v : null,
                             },
                             title: { display: true, text: 'Nombre de pages' },
-                        },
+                        } as object,
                         x: { title: { display: true, text: 'Temps de création (ms)' } },
                     },
                     plugins: { legend: { display: false } },

@@ -1,6 +1,6 @@
 import ApiClient from "../../Common/js/ApiClient.js";
 
-const api = new ApiClient("");
+const api = new ApiClient();
 
 export function hasPushSupport() {
     return "serviceWorker" in navigator && "PushManager" in window;
@@ -15,7 +15,7 @@ export async function isSubscribed() {
     return !!sub;
 }
 
-export async function subscribePush(vapidKey) {
+export async function subscribePush(vapidKey: string): Promise<void> {
     if (!hasPushSupport()) throw new Error("Push non supporté");
 
     const permission = await Notification.requestPermission();
@@ -33,8 +33,8 @@ export async function subscribePush(vapidKey) {
     const json = sub.toJSON();
     await api.post("/api/push-subscription", {
         endpoint: json.endpoint,
-        auth: json.keys.auth,
-        p256dh: json.keys.p256dh
+        auth: json.keys!.auth,
+        p256dh: json.keys!.p256dh
     });
 }
 
@@ -56,7 +56,7 @@ export async function getCurrentPushEndpoint() {
 }
 
 
-function urlBase64ToUint8Array(base64String) {
+function urlBase64ToUint8Array(base64String: string) {
     const padding = "=".repeat((4 - base64String.length % 4) % 4);
     const base64 = (base64String + padding).replace(/-/g, "+").replace(/_/g, "/");
     return Uint8Array.from(atob(base64), c => c.charCodeAt(0));

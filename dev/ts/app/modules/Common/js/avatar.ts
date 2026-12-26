@@ -1,13 +1,18 @@
 // Shared avatar rendering. The kind of avatar is decided by the server (AvatarInfo):
 // "image" (e.g. Gravatar), "emoji" or "placeholder".
 
-const HTML_ESCAPES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
-
-function escapeHtml(value) {
-    return String(value).replace(/[&<>"']/g, (character) => HTML_ESCAPES[character]);
+export interface AvatarInfo {
+    kind: 'image' | 'emoji' | 'placeholder';
+    value: string;
 }
 
-function placeholderHtml(size) {
+const HTML_ESCAPES: Record<string, string> = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+
+export function escapeHtml(value: unknown): string {
+    return String(value).replace(/[&<>"']/g, (character) => HTML_ESCAPES[character]!);
+}
+
+function placeholderHtml(size: number): string {
     return `<span class="d-inline-flex align-items-center justify-content-center rounded-circle bg-light"
         style="width: ${size}px; height: ${size}px;">
         <i class="bi bi-person-circle" style="font-size: ${Math.round(size * 0.75)}px; line-height: 1;"></i>
@@ -19,7 +24,7 @@ function placeholderHtml(size) {
  * @param {number} size Diameter in pixels
  * @returns {string}
  */
-export function avatarHtml(avatar, size) {
+export function avatarHtml(avatar: AvatarInfo, size: number): string {
     switch (avatar.kind) {
         case 'image':
             return `<img src="${escapeHtml(avatar.value)}" alt="" data-avatar-fallback data-avatar-size="${size}"
@@ -40,8 +45,8 @@ export function avatarHtml(avatar, size) {
  *
  * @param {ParentNode} [root=document]
  */
-export function watchAvatarFallbacks(root = document) {
-    root.querySelectorAll('img[data-avatar-fallback]').forEach((img) => {
+export function watchAvatarFallbacks(root: ParentNode = document): void {
+    root.querySelectorAll<HTMLImageElement>('img[data-avatar-fallback]').forEach((img) => {
         const size = Number(img.dataset.avatarSize);
         const replace = () => {
             img.outerHTML = placeholderHtml(size);

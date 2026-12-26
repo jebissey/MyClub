@@ -3,6 +3,11 @@
   "private": true,
   "description": "Development tooling for MyClub (TypeScript to JavaScript)",
   "devDependencies": {
+    "@types/bootstrap": "5.2.10",
+    "@types/leaflet": "1.9.12",
+    "@types/leaflet.markercluster": "1.5.4",
+    "chart.js": "3.9.1",
+    "tinymce": "7.5.1",
     "typescript": "5.9.3"
   }
 }

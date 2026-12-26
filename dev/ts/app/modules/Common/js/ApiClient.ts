@@ -1,6 +1,8 @@
+import type { ApiResponse } from '../../../../types/api';
+
 export default class ApiClient {
 
-    async get(endpoint) {
+    async get<T = unknown>(endpoint: string): Promise<ApiResponse<T>> {
         try {
             const response = await fetch(endpoint, {
                 headers: { "Accept": "application/json" },
@@ -23,11 +25,11 @@ export default class ApiClient {
             return await response.json();
         } catch (err) {
             console.error("GET error:", err);
-            return { success: false, message: err.message };
+            return { success: false, message: (err as Error).message };
         }
     }
 
-    async getBlob(endpoint) {
+    async getBlob(endpoint: string): Promise<Blob> {
         const response = await fetch(endpoint, { credentials: 'same-origin' });
         if (!response.ok) {
             throw new Error(`HTTP ${response.status}`);
@@ -35,7 +37,7 @@ export default class ApiClient {
         return await response.blob();
     }
 
-    async getHtml(endpoint) {
+    async getHtml(endpoint: string): Promise<string> {
         try {
             const response = await fetch(endpoint, {
                 headers: {
@@ -55,7 +57,7 @@ export default class ApiClient {
         }
     }
 
-    async post(endpoint, payload) {
+    async post<T = unknown>(endpoint: string, payload?: unknown): Promise<ApiResponse<T>> {
         try {
             const response = await fetch(endpoint, {
                 method: "POST",
@@ -82,11 +84,11 @@ export default class ApiClient {
 
         } catch (err) {
             console.error("POST error:", err);
-            return { success: false, message: err.message };
+            return { success: false, message: (err as Error).message };
         }
     }
 
-    async postFormData(endpoint, formData) {
+    async postFormData<T = unknown>(endpoint: string, formData: FormData): Promise<ApiResponse<T>> {
         try {
             const response = await fetch(endpoint, {
                 method: 'POST',
@@ -109,7 +111,7 @@ export default class ApiClient {
 
         } catch (err) {
             console.error('POST FormData error:', err);
-            return { success: false, message: err.message };
+            return { success: false, message: (err as Error).message };
         }
     }
 }

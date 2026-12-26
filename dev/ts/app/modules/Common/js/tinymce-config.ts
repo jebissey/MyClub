@@ -7,6 +7,23 @@
  *  - 'permissive' → all elements/attributes allowed (valid_elements: '*[*]')
  */
 
+import type { Editor, RawEditorOptions } from 'tinymce';
+
+export interface TinyMceOptions {
+    mode?: 'normal' | 'permissive';
+    height?: number | string;
+    imageMaxWidth?: number;
+    imageMaxHeight?: number;
+    imageQuality?: number;
+    extraPlugins?: string[];
+    extraToolbar?: string;
+    onInit?: (editor: Editor) => void;
+    onSave?: (editor: Editor) => void;
+    setup?: (editor: Editor) => void;
+    // Any other TinyMCE option is forwarded as is
+    [key: string]: unknown;
+}
+
 /** HTML restrictions applied in normal mode */
 const NORMAL_SECURITY = {
     valid_elements: [
@@ -63,16 +80,16 @@ const BASE_TOOLBAR =
  * @param {{ imageMaxWidth?: number, imageMaxHeight?: number, imageQuality?: number }} opts
  * @returns {Function}
  */
-function buildUploadHandler(opts) {
-    return function (blobInfo /*, progress */) {
-        return new Promise((resolve, reject) => {
+function buildUploadHandler(opts: TinyMceOptions) {
+    return function (blobInfo: { blob(): Blob } /*, progress */) {
+        return new Promise<string>((resolve, reject) => {
             const maxWidth = opts.imageMaxWidth ?? 1200;
             const maxHeight = opts.imageMaxHeight ?? 1200;
             const quality = opts.imageQuality ?? 0.85;
 
             const img = new Image();
             const canvas = document.createElement('canvas');
-            const ctx = canvas.getContext('2d');
+            const ctx = canvas.getContext('2d')!;
 
             img.onload = function () {
                 let { width, height } = img;
@@ -92,7 +109,7 @@ function buildUploadHandler(opts) {
                     if (!blob) { reject('Error while compressing the image'); return; }
 
                     const reader = new FileReader();
-                    reader.onloadend = () => resolve(reader.result);
+                    reader.onloadend = () => resolve(reader.result as string);
                     reader.onerror = () => reject('Error while reading the image');
                     reader.readAsDataURL(blob);
                 }, 'image/jpeg', quality);
@@ -118,11 +135,11 @@ function buildUploadHandler(opts) {
  * @param {Function} [options.onSave]            - Ctrl+S callback → onSave(editor)
  * @param {Function} [options.setup]             - Additional setup(editor) hook
  */
-export function initTinyMCE(selector, options = {}) {
+export function initTinyMCE(selector: string | null, options: TinyMceOptions = {}): void {
     const mode = options.mode ?? 'normal';
     const security = mode === 'permissive' ? PERMISSIVE_SECURITY : NORMAL_SECURITY;
 
-    const config = {
+    const config: RawEditorOptions & Record<string, unknown> = {
         selector: selector ?? '#tinymce',
         language: 'fr_FR',
         language_url: '/app/modules/Common/js/tinymce/langs/fr_FR.js',
@@ -188,13 +205,13 @@ export function initTinyMCE(selector, options = {}) {
         `,
 
         // ── Setup ──────────────────────────────────────────────────────────
-        setup(editor) {
+        setup(editor: Editor) {
             editor.on('init', () => {
                 options.onInit?.(editor);
             });
 
             if (options.onSave) {
-                editor.addShortcut('ctrl+s', 'Enregistrer', () => options.onSave(editor));
+                editor.addShortcut('ctrl+s', 'Enregistrer', () => options.onSave!(editor));
             }
 
             options.setup?.(editor);

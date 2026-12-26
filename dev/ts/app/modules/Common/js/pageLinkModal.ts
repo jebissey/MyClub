@@ -2,16 +2,16 @@
 // whether to follow it (the target page may be forbidden for this user).
 const modalElement = document.getElementById('pageLinkModal');
 const uriElement = document.getElementById('pageLinkModalUri');
-const openButton = document.getElementById('pageLinkModalOpen');
+const openButton = document.getElementById('pageLinkModalOpen') as HTMLAnchorElement | null;
 
 if (modalElement && uriElement && openButton) {
     const modal = new bootstrap.Modal(modalElement);
 
     // Only accept same-site absolute paths, never "//host" or "javascript:" URIs
-    const isSafeLocalPath = (uri) => uri.startsWith('/') && !uri.startsWith('//');
+    const isSafeLocalPath = (uri: string) => uri.startsWith('/') && !uri.startsWith('//');
 
     document.addEventListener('click', (event) => {
-        const trigger = event.target.closest('.page-link-trigger');
+        const trigger = (event.target as Element).closest<HTMLElement>('.page-link-trigger');
         if (!trigger) {
             return;
         }

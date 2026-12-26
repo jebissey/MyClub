@@ -35,7 +35,7 @@ php ../dev/test/CheckCodingStandards.php
 print_step "8/9 : js cache busting check (|version)"
 php ../dev/test/CheckJs.php
 
-print_step "9/9 : typescript build"
+print_step "9/9 : typescript type-check and build"
 make -C ../dev
 
 echo >&2

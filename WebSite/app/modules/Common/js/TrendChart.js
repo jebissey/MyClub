@@ -23,7 +23,7 @@ export default class TrendChart {
             label: d.label,
             count: d.count,
         }))
-            .filter(p => p.y !== null && p.y > 0);
+            .filter((p) => p.y !== null && p.y > 0);
         this.#panel.setLoading(false);
         this.#instance = new Chart(document.getElementById('creationTimeTrendChart').getContext('2d'), {
             type: 'bubble',

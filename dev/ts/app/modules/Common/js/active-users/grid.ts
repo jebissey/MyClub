@@ -1,11 +1,12 @@
 import { renderAvatar } from './avatar.js';
+import type { ActiveUser } from './avatar.js';
 import { ACTIVE_USERS_MAX } from './constants.js';
 
 const AVATAR_SIZE = 32;
 const AVATAR_OVERLAP = 10;
 const MIN_COLUMN_WIDTH = 85;
 
-function maxAvatarsForWidth(widthPx) {
+function maxAvatarsForWidth(widthPx: number): number {
     if (widthPx < MIN_COLUMN_WIDTH) {
         return 2;
     }
@@ -20,11 +21,11 @@ function maxAvatarsForWidth(widthPx) {
     return Math.min(theoretical, 6);
 }
 
-function colWidthPx(colCount) {
+function colWidthPx(colCount: number): number {
     return Math.max(50, Math.floor((window.innerWidth - 20) / colCount));
 }
 
-export function pickColumnCount(userCount) {
+export function pickColumnCount(userCount: number): number {
     const width = window.innerWidth;
 
     if (width < 480) return 2;
@@ -41,13 +42,13 @@ export function pickColumnCount(userCount) {
     return 1;
 }
 
-export function buildActiveUsersGrid(users, windowMinutes = 240) {
+export function buildActiveUsersGrid(users: ActiveUser[], windowMinutes: number = 240): string {
     const sorted = [...users].sort((a, b) => a.minutesAgo - b.minutesAgo);
     const truncated = sorted.length > ACTIVE_USERS_MAX;
     const visible = truncated ? sorted.slice(0, ACTIVE_USERS_MAX) : sorted;
 
     const effectiveWindow = truncated
-        ? Math.ceil(visible.at(-1).minutesAgo)
+        ? Math.ceil(visible.at(-1)!.minutesAgo)
         : windowMinutes;
 
     const colCount = pickColumnCount(visible.length);
@@ -56,14 +57,14 @@ export function buildActiveUsersGrid(users, windowMinutes = 240) {
     const bsCol = Math.floor(12 / colCount);
     const slotWidthMin = effectiveWindow / colCount;
 
-    const slots = Array.from({ length: colCount }, () => []);
+    const slots = Array.from({ length: colCount }, (): ActiveUser[] => []);
     for (const user of visible) {
         let idx = Math.floor(user.minutesAgo / slotWidthMin);
         idx = Math.min(colCount - 1, Math.max(0, idx));
-        slots[idx].push(user);
+        slots[idx]!.push(user);
     }
 
-    const slotLabel = (i) => {
+    const slotLabel = (i: number) => {
         const slotSize = Math.round(slotWidthMin);
         if (i === 0) return `< ${slotSize} min`;
         const from = Math.round(i * slotWidthMin);

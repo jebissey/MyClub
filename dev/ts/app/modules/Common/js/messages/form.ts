@@ -2,28 +2,28 @@ import ApiClient from '../ApiClient.js';
 import { getCurrentPushEndpoint } from '../../../User/js/push-subscription.js';
 import ImageHelper from '../ImageHelper.js';
 
-const api = new ApiClient('');
+const api = new ApiClient();
 
 export function initMessageForm() {
-    const form = document.getElementById('new-message-form');
-    const messageText = document.getElementById('message-text');
-    const articleId = document.getElementById('article-id').value;
-    const eventId = document.getElementById('event-id').value;
-    const groupId = document.getElementById('group-id').value;
-    const imageInput = document.getElementById('message-image');
-    const imagePreviewWrapper = document.getElementById('image-preview-wrapper');
-    const imagePreview = document.getElementById('image-preview');
-    const removeImageBtn = document.getElementById('remove-image-btn');
-    const privateConversationId = document.getElementById('private-conversation-id').value;
+    const form = document.getElementById('new-message-form') as HTMLFormElement;
+    const messageText = document.getElementById('message-text') as HTMLTextAreaElement;
+    const articleId = (document.getElementById('article-id') as HTMLInputElement).value;
+    const eventId = (document.getElementById('event-id') as HTMLInputElement).value;
+    const groupId = (document.getElementById('group-id') as HTMLInputElement).value;
+    const imageInput = document.getElementById('message-image') as HTMLInputElement;
+    const imagePreviewWrapper = document.getElementById('image-preview-wrapper') as HTMLElement;
+    const imagePreview = document.getElementById('image-preview') as HTMLImageElement;
+    const removeImageBtn = document.getElementById('remove-image-btn') as HTMLElement;
+    const privateConversationId = (document.getElementById('private-conversation-id') as HTMLInputElement).value;
 
     // ── Prévisualisation ──────────────────────────────────────────────────────
     imageInput.addEventListener('change', () => {
-        const file = imageInput.files[0];
+        const file = imageInput.files![0];
         if (!file) return;
 
         const reader = new FileReader();
         reader.onload = (e) => {
-            imagePreview.src = e.target.result;
+            imagePreview.src = e.target!.result as string;
             imagePreviewWrapper.classList.remove('d-none');
         };
         reader.readAsDataURL(file);
@@ -36,7 +36,7 @@ export function initMessageForm() {
     });
 
     // ── Lecture base64 ────────────────────────────────────────────────────────
-    function readAsBase64(file) {
+    function readAsBase64(file: Blob) {
         return new Promise((resolve, reject) => {
             const reader = new FileReader();
             reader.onload = () => resolve(reader.result); // "data:image/jpeg;base64,..."
@@ -50,7 +50,7 @@ export function initMessageForm() {
         e.preventDefault();
 
         const text = messageText.value.trim();
-        const file = imageInput.files[0] ?? null;
+        const file = imageInput.files![0] ?? null;
 
         if (!text && !file) return;
 

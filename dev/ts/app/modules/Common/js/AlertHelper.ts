@@ -1,11 +1,11 @@
 export class AlertHelper {
-    #placeholder;
+    #placeholder: HTMLElement | null;
 
-    constructor(placeholderId = 'liveAlertPlaceholder') {
+    constructor(placeholderId: string = 'liveAlertPlaceholder') {
         this.#placeholder = document.getElementById(placeholderId);
     }
 
-    append(message, type) {
+    append(message: string, type: string): void {
         if (!this.#placeholder) return;
 
         const wrapper = document.createElement('div');

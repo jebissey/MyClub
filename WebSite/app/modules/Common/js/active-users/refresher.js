@@ -3,7 +3,7 @@ import { buildActiveUsersGrid } from './grid.js';
 import { WindowAdapter } from './window-adapt.js';
 const REFRESH_INTERVAL_MS = 30_000;
 const INITIAL_WINDOW_MINUTES = 15;
-const api = new ApiClient('');
+const api = new ApiClient();
 const adapter = new WindowAdapter(INITIAL_WINDOW_MINUTES);
 async function refreshActiveUsers() {
     try {

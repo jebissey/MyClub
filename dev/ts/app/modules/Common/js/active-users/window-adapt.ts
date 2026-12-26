@@ -4,11 +4,11 @@ const ACTIVE_WINDOW_MINUTES_MIN = 1;
 const ACTIVE_WINDOW_MINUTES_MAX = 60 * 8;
 
 export class WindowAdapter {
-    #current;
-    #low;
-    #high;
+    #current: number;
+    #low: number;
+    #high: number;
 
-    constructor(initialMinutes = 15) {
+    constructor(initialMinutes: number = 15) {
         this.#current = initialMinutes;
         this.#low = ACTIVE_WINDOW_MINUTES_MIN;
         this.#high = ACTIVE_WINDOW_MINUTES_MAX;
@@ -21,12 +21,12 @@ export class WindowAdapter {
     /**
      * @param {Array<{minutesAgo: number}>} users
      */
-    update(users) {
+    update(users: { minutesAgo: number }[]): number {
         const count = users.length;
 
         if (count > ACTIVE_USERS_MAX) {
             const sorted = [...users].sort((a, b) => a.minutesAgo - b.minutesAgo);
-            const pivot = sorted[ACTIVE_USERS_MAX - 1].minutesAgo;
+            const pivot = sorted[ACTIVE_USERS_MAX - 1]!.minutesAgo;
 
             this.#current = Math.min(
                 ACTIVE_WINDOW_MINUTES_MAX,

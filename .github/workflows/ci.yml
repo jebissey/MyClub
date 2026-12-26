@@ -114,6 +114,31 @@ jobs:
         working-directory: WebSite
         run: php ../dev/test/CheckJs.php
 
+  typescript:
+    name: TypeScript (types and generated JavaScript)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: dev/package-lock.json
+
+      - name: Install dependencies
+        working-directory: dev
+        run: npm ci --no-audit --no-fund
+
+      - name: Type-check and rebuild
+        working-directory: dev
+        run: make -B
+
+      - name: Check that the committed JavaScript is up to date
+        run: |
+          git status --porcelain -- WebSite
+          test -z "$(git status --porcelain -- WebSite)"
+
   route-tests:
     name: FlightRouteTester
     runs-on: ubuntu-latest

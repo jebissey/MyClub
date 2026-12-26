@@ -1,0 +1,19 @@
+{
+  "compilerOptions": {
+    "target": "ESNext",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "lib": ["ESNext", "DOM", "DOM.Iterable"],
+    "types": [],
+    "strict": true,
+    "noEmit": true,
+    "verbatimModuleSyntax": true,
+    "isolatedModules": true,
+    "forceConsistentCasingInFileNames": true,
+    "allowUmdGlobalAccess": true,
+    "skipLibCheck": true,
+    "paths": { "/app/*": ["./ts/app/*"] }
+  },
+  "include": ["ts/**/*.ts"],
+  "exclude": ["ts/service-worker.ts"]
+}

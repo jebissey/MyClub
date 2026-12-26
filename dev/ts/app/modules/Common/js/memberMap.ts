@@ -3,11 +3,23 @@
 // Clustering requires Leaflet.markercluster to be loaded by the page.
 
 import { avatarHtml, watchAvatarFallbacks } from './avatar.js';
+import type { AvatarInfo } from './avatar.js';
 
-const DEFAULT_CENTER = [47.3220, 5.0415];
+/** Mirrors the PHP value object MemberMapMarker */
+export interface MemberMapMarker {
+    id: number;
+    name: string;
+    nickname: string | null;
+    avatar: AvatarInfo;
+    lat: string;
+    lng: string;
+    myPublicData: string | null;
+}
+
+const DEFAULT_CENTER: [number, number] = [47.3220, 5.0415];
 const DEFAULT_ZOOM = 10;
 
-const HTML_ESCAPES = {
+const HTML_ESCAPES: Record<string, string> = {
     '&': '&amp;',
     '<': '&lt;',
     '>': '&gt;',
@@ -15,11 +27,11 @@ const HTML_ESCAPES = {
     "'": '&#39;',
 };
 
-function escapeHtml(value) {
-    return String(value).replace(/[&<>"']/g, (character) => HTML_ESCAPES[character]);
+function escapeHtml(value: unknown): string {
+    return String(value).replace(/[&<>"']/g, (character) => HTML_ESCAPES[character]!);
 }
 
-function createPublicPopupContent(member) {
+function createPublicPopupContent(member: MemberMapMarker): string {
     // myPublicData is rich text edited by the member: it is intentionally not escaped
     const publicData = member.myPublicData
         ? `<div class="mt-2 text-start" style="max-width: 220px;">${member.myPublicData}</div>`
@@ -31,7 +43,7 @@ function createPublicPopupContent(member) {
     </div>`;
 }
 
-function createPrivatePopupContent(member) {
+function createPrivatePopupContent(member: MemberMapMarker): string {
     let content = `<div class="text-center mb-2">
         <strong>${escapeHtml(member.name)}</strong>`;
 
@@ -44,17 +56,17 @@ function createPrivatePopupContent(member) {
     return content + '</div>';
 }
 
-function createPopupContent(member, isPublic) {
+function createPopupContent(member: MemberMapMarker, isPublic: boolean): string {
     return isPublic ? createPublicPopupContent(member) : createPrivatePopupContent(member);
 }
 
-function createMarkerLayer(cluster) {
+function createMarkerLayer(cluster: boolean): L.LayerGroup {
     if (!cluster) {
         return L.layerGroup();
     }
 
     return L.markerClusterGroup({
-        iconCreateFunction(clusterGroup) {
+        iconCreateFunction(clusterGroup: { getChildCount(): number }) {
             const count = clusterGroup.getChildCount();
             return L.divIcon({
                 html: `<div style="font-size:36px; font-weight:bold;">${count}</div>`,
@@ -63,6 +75,14 @@ function createMarkerLayer(cluster) {
             });
         },
     });
+}
+
+export interface MemberMapOptions {
+    elementId: string;
+    members: MemberMapMarker[];
+    maxZoom: number;
+    isPublic?: boolean;
+    cluster?: boolean;
 }
 
 /**
@@ -76,7 +96,7 @@ function createMarkerLayer(cluster) {
  * @param {boolean} [options.cluster=false] Groups nearby markers (needs Leaflet.markercluster)
  * @returns {L.Map}
  */
-export function createMemberMap({ elementId, members, maxZoom, isPublic = false, cluster = false }) {
+export function createMemberMap({ elementId, members, maxZoom, isPublic = false, cluster = false }: MemberMapOptions): L.Map {
     const map = L.map(elementId, { maxZoom }).setView(DEFAULT_CENTER, DEFAULT_ZOOM);
 
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
@@ -85,10 +105,10 @@ export function createMemberMap({ elementId, members, maxZoom, isPublic = false,
     }).addTo(map);
 
     const markerLayer = createMarkerLayer(cluster);
-    const latLngs = [];
+    const latLngs: [number, number][] = [];
 
     members.forEach((member) => {
-        const position = [parseFloat(member.lat), parseFloat(member.lng)];
+        const position: [number, number] = [parseFloat(member.lat), parseFloat(member.lng)];
         L.marker(position)
             .bindPopup(createPopupContent(member, isPublic))
             .addTo(markerLayer);
@@ -102,7 +122,7 @@ export function createMemberMap({ elementId, members, maxZoom, isPublic = false,
     }
 
     // Images are only in the DOM once the popup is open
-    map.on('popupopen', (event) => watchAvatarFallbacks(event.popup.getElement()));
+    map.on('popupopen', (event) => watchAvatarFallbacks(event.popup.getElement()!));
 
     return map;
 }

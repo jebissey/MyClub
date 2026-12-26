@@ -15,7 +15,7 @@
  * @param {Object<string, string|number>} [params]  Optional placeholders.
  * @returns {string}  Translated string, or the key itself if missing.
  */
-export const t = (key, params = {}) =>
+export const t = (key: string, params: Record<string, string | number> = {}): string =>
     Object.entries(params).reduce(
         (text, [name, value]) => text.replaceAll(`{${name}}`, String(value)),
         window.i18n?.[key] ?? key

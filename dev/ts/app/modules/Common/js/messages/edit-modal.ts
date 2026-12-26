@@ -1,23 +1,23 @@
 import ApiClient from '../ApiClient.js';
 
-const api = new ApiClient('');
+const api = new ApiClient();
 
 export function initEditModal() {
-    const modalElement    = document.getElementById('edit-message-modal');
+    const modalElement    = document.getElementById('edit-message-modal')!;
     const modal           = new bootstrap.Modal(modalElement);
-    const editMessageId   = document.getElementById('edit-message-id');
-    const editMessageText = document.getElementById('edit-message-text');
-    const editImageWrapper  = document.getElementById('edit-image-wrapper');
-    const editImagePreview  = document.getElementById('edit-image-preview');
-    const deleteImageBtn    = document.getElementById('delete-image-btn');
+    const editMessageId   = document.getElementById('edit-message-id') as HTMLInputElement;
+    const editMessageText = document.getElementById('edit-message-text') as HTMLTextAreaElement;
+    const editImageWrapper  = document.getElementById('edit-image-wrapper')!;
+    const editImagePreview  = document.getElementById('edit-image-preview') as HTMLImageElement;
+    const deleteImageBtn    = document.getElementById('delete-image-btn')!;
 
     document.querySelectorAll('.edit-message').forEach(btn => {
-        btn.addEventListener('click', function () {
-            const container = this.closest('[data-message-id]');
-            editMessageId.value   = container.dataset.messageId;
-            editMessageText.value = container.querySelector('.card-text').textContent.trim();
+        btn.addEventListener('click', function (this: Element) {
+            const container = this.closest<HTMLElement>('[data-message-id]')!;
+            editMessageId.value   = container.dataset.messageId!;
+            editMessageText.value = container.querySelector('.card-text')!.textContent!.trim();
 
-            const img = container.querySelector('.message-image');
+            const img = container.querySelector<HTMLImageElement>('.message-image');
             if (img) {
                 editImagePreview.src = img.src;
                 editImageWrapper.classList.remove('d-none');
@@ -45,21 +45,21 @@ export function initEditModal() {
         }
     });
 
-    document.getElementById('save-edit-message-btn').addEventListener('click', async () => {
+    document.getElementById('save-edit-message-btn')!.addEventListener('click', async () => {
         const id   = editMessageId.value;
         const text = editMessageText.value.trim();
         if (!text) return;
 
         const data = await api.post('/api/message/update', { messageId: id, text });
         if (data.success) {
-            document.querySelector(`[data-message-id="${id}"] .card-text`).textContent = text;
+            document.querySelector(`[data-message-id="${id}"] .card-text`)!.textContent = text;
             modal.hide();
         } else {
             alert('Erreur : ' + data.message);
         }
     });
 
-    document.getElementById('delete-message-btn').addEventListener('click', async () => {
+    document.getElementById('delete-message-btn')!.addEventListener('click', async () => {
         if (!confirm('Supprimer ce message ?')) return;
 
         const id   = editMessageId.value;

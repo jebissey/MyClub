@@ -41,12 +41,13 @@ export default class DistributionChart {
             options: {
                 maintainAspectRatio: false,
                 scales: {
+                    // beginAtZero and stepSize are ignored by a logarithmic scale
                     y: {
                         beginAtZero: true,
                         type: 'logarithmic',
                         ticks: {
                             stepSize: 1,
-                            callback: v => Number.isInteger(v) ? v : null,
+                            callback: (v) => Number.isInteger(v) ? v : null,
                         },
                         title: { display: true, text: 'Nombre de pages' },
                     },

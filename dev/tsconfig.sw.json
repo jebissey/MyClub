@@ -1,0 +1,7 @@
+{
+  // The service worker runs outside the DOM.
+  "extends": "./tsconfig.json",
+  "compilerOptions": { "lib": ["ESNext", "WebWorker"] },
+  "include": ["ts/service-worker.ts"],
+  "exclude": []
+}

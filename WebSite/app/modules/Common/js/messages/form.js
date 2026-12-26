@@ -1,7 +1,7 @@
 import ApiClient from '../ApiClient.js';
 import { getCurrentPushEndpoint } from '../../../User/js/push-subscription.js';
 import ImageHelper from '../ImageHelper.js';
-const api = new ApiClient('');
+const api = new ApiClient();
 export function initMessageForm() {
     const form = document.getElementById('new-message-form');
     const messageText = document.getElementById('message-text');

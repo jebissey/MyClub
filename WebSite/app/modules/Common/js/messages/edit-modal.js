@@ -1,5 +1,5 @@
 import ApiClient from '../ApiClient.js';
-const api = new ApiClient('');
+const api = new ApiClient();
 export function initEditModal() {
     const modalElement = document.getElementById('edit-message-modal');
     const modal = new bootstrap.Modal(modalElement);

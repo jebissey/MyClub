@@ -6,7 +6,7 @@ export class Toast {
      * @param {string} message
      * @param {'success'|'danger'|'warning'|'info'} type
      */
-    show(message, type = 'success') {
+    show(message: string, type: 'success' | 'danger' | 'warning' | 'info' = 'success'): void {
         const el = document.createElement('div');
         el.className = [
             'toast align-items-center border-0',

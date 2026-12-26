@@ -1,5 +1,28 @@
+export interface DragDropOptions {
+    itemSelector?: string;
+    containerSelector?: string;
+    draggedItemClass?: string;
+    dragOverClass?: string;
+    debug?: boolean;
+    onDragStart?: ((item: HTMLElement, event: DragEvent) => void) | null;
+    onDragEnd?: ((item: HTMLElement | null, event: DragEvent) => void) | null;
+    onDrop?: ((item: HTMLElement, container: HTMLElement, event: DragEvent) => unknown) | null;
+    canDrop?: (item: HTMLElement | null, container: HTMLElement) => boolean;
+}
+
 export default class DragDropManager {
-    constructor(options = {}) {
+    declare itemSelector: string;
+    declare containerSelector: string;
+    declare draggedItemClass: string;
+    declare dragOverClass: string;
+    declare debug: boolean;
+    declare onDragStart: NonNullable<DragDropOptions['onDragStart']> | null;
+    declare onDragEnd: NonNullable<DragDropOptions['onDragEnd']> | null;
+    declare onDrop: NonNullable<DragDropOptions['onDrop']> | null;
+    declare canDrop: NonNullable<DragDropOptions['canDrop']>;
+    declare draggedItem: HTMLElement | null;
+
+    constructor(options: DragDropOptions = {}) {
         this.itemSelector = options.itemSelector || '.draggable-item';
         this.containerSelector = options.containerSelector || '.drop-container';
         this.draggedItemClass = options.draggedItemClass || 'dragging';
@@ -21,16 +44,16 @@ export default class DragDropManager {
         this.handleDragLeave = this.handleDragLeave.bind(this);
     }
 
-    init(root = document) {
+    init(root: ParentNode = document) {
         this.detach(root);
         this.attach(root);
         
         if (this.debug) console.log('DragDropManager initialized');
     }
 
-    attach(root = document) {
-        const items = root.querySelectorAll(this.itemSelector);
-        const containers = root.querySelectorAll(this.containerSelector);
+    attach(root: ParentNode = document) {
+        const items = root.querySelectorAll<HTMLElement>(this.itemSelector);
+        const containers = root.querySelectorAll<HTMLElement>(this.containerSelector);
 
         items.forEach(item => {
             item.draggable = true;
@@ -46,9 +69,9 @@ export default class DragDropManager {
         });
     }
 
-    detach(root = document) {
-        const items = root.querySelectorAll(this.itemSelector);
-        const containers = root.querySelectorAll(this.containerSelector);
+    detach(root: ParentNode = document) {
+        const items = root.querySelectorAll<HTMLElement>(this.itemSelector);
+        const containers = root.querySelectorAll<HTMLElement>(this.containerSelector);
 
         items.forEach(item => {
             item.removeEventListener('dragstart', this.handleDragStart);
@@ -63,11 +86,11 @@ export default class DragDropManager {
         });
     }
 
-    handleDragStart(e) {
-        this.draggedItem = e.currentTarget;
+    handleDragStart(e: DragEvent): void {
+        this.draggedItem = e.currentTarget as HTMLElement;
         this.draggedItem.classList.add(this.draggedItemClass);
-        e.dataTransfer.effectAllowed = 'move';
-        e.dataTransfer.setData('text/plain', this.draggedItem.dataset.id || '');
+        e.dataTransfer!.effectAllowed = 'move';
+        e.dataTransfer!.setData('text/plain', this.draggedItem.dataset.id || '');
 
         if (this.debug) {
             console.log('Drag start:', this.draggedItem);
@@ -77,7 +100,7 @@ export default class DragDropManager {
         }
     }
 
-        handleDragEnd(e) {
+        handleDragEnd(e: DragEvent): void {
         setTimeout(() => {
             if (this.draggedItem) {
                 this.draggedItem.classList.remove(this.draggedItemClass);
@@ -94,26 +117,26 @@ export default class DragDropManager {
         }, 50);
     }
 
-    handleDragOver(e) {
+    handleDragOver(e: DragEvent): void {
         e.preventDefault();
-        e.dataTransfer.dropEffect = 'move';
+        e.dataTransfer!.dropEffect = 'move';
 
-        const container = e.target.closest(this.containerSelector);
+        const container = (e.target as Element).closest<HTMLElement>(this.containerSelector);
         if (container && this.canDrop(this.draggedItem, container)) {
             container.classList.add(this.dragOverClass);
         }
     }
 
-    handleDragEnter(e) {
+    handleDragEnter(e: DragEvent): void {
         e.preventDefault();
-        const container = e.target.closest(this.containerSelector);
+        const container = (e.target as Element).closest<HTMLElement>(this.containerSelector);
         if (container && this.canDrop(this.draggedItem, container)) {
             container.classList.add(this.dragOverClass);
         }
     }
 
-    handleDragLeave(e) {
-        const container = e.target.closest(this.containerSelector);
+    handleDragLeave(e: DragEvent): void {
+        const container = (e.target as Element).closest<HTMLElement>(this.containerSelector);
         if (container) {
             const rect = container.getBoundingClientRect();
             if (
@@ -127,11 +150,11 @@ export default class DragDropManager {
         }
     }
 
-    handleDrop(e) {
+    handleDrop(e: DragEvent): void {
         e.preventDefault();
         e.stopPropagation();
 
-        const container = e.target.closest(this.containerSelector);
+        const container = (e.target as Element).closest<HTMLElement>(this.containerSelector);
         if (!container) {
             if (this.debug) console.log('Drop hors conteneur');
             return;
@@ -146,14 +169,14 @@ export default class DragDropManager {
             console.log('Drop:', this.draggedItem, '→', container);
         }
         if (this.onDrop) {
-            const result = this.onDrop(this.draggedItem, container, e);
+            const result = this.onDrop(this.draggedItem!, container, e);
             
             if (result === false) {
                 if (this.debug) console.log('Drop annulé par callback');
                 return;
             }
         }
-        container.appendChild(this.draggedItem);
+        container.appendChild(this.draggedItem!);
     }
 
     destroy() {

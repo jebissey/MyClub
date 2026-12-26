@@ -1,6 +1,6 @@
 export default class NotificationService {
 
-    static show(message, type = 'success') {
+    static show(message: string, type: string = 'success'): void {
         const alertClass = type === 'success' ? 'alert-success' : 'alert-danger';
 
         const html = `

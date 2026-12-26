@@ -1,24 +1,25 @@
 import ApiClient from '../ApiClient.js';
+import type { ActiveUser } from './avatar.js';
 import { buildActiveUsersGrid } from './grid.js';
 import { WindowAdapter } from './window-adapt.js';
 
 const REFRESH_INTERVAL_MS = 30_000;
 const INITIAL_WINDOW_MINUTES = 15;
 
-const api = new ApiClient('');
+const api = new ApiClient();
 const adapter = new WindowAdapter(INITIAL_WINDOW_MINUTES);
 
 async function refreshActiveUsers() {
     try {
         const currentMinutes = adapter.minutes;
-        const json = await api.get(`/api/chat/active-users?m=${currentMinutes}`);
+        const json = await api.get<{ users: ActiveUser[]; hasNewMessages: boolean }>(`/api/chat/active-users?m=${currentMinutes}`);
         if (!json.success) return;
 
         const container = document.getElementById('active-users-list');
         if (!container) return;
 
-        const users = json.data.users;
-        const hasNewMessages = json.data.hasNewMessages;
+        const users = json.data!.users;
+        const hasNewMessages = json.data!.hasNewMessages;
 
         adapter.update(users);
 

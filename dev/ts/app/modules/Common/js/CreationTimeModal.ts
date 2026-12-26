@@ -1,6 +1,8 @@
 import ApiClient from './ApiClient.js';
 import DistributionChart from './DistributionChart.js';
 import TrendChart from './TrendChart.js';
+import type { DistributionEntry } from './DistributionChart.js';
+import type { TrendEntry } from './TrendChart.js';
 
 const ERR_GENERIC = 'Une erreur est survenue.';
 const ERR_NO_DATA = 'Aucune donnée disponible pour cette page.';
@@ -10,40 +12,40 @@ export default class CreationTimeModal {
     #distribution = new DistributionChart();
     #trend = new TrendChart();
 
-    #modal = document.getElementById('creationTimeModal');
-    #uriLabel = document.getElementById('creationTimeModalUri');
-    #footer = document.getElementById('creationTimeModalFooter');
+    #modal = document.getElementById('creationTimeModal')!;
+    #uriLabel = document.getElementById('creationTimeModalUri')!;
+    #footer = document.getElementById('creationTimeModalFooter')!;
 
     bind() {
         document.addEventListener('click', e => {
-            const trigger = e.target.closest('.creation-time-trigger');
+            const trigger = (e.target as Element).closest<HTMLElement>('.creation-time-trigger');
             if (!trigger) return;
             this.#open(trigger.dataset);
         });
 
         this.#modal.addEventListener('hidden.bs.modal', () => this.#destroy());
 
-        document.getElementById('creationTimeTabs')
+        document.getElementById('creationTimeTabs')!
             .addEventListener('shown.bs.tab', e => {
-                const isDistribution = e.target.id === 'tab-distribution-btn';
+                const isDistribution = (e.target as Element).id === 'tab-distribution-btn';
                 this.#footer.classList.toggle('d-none', !isDistribution);
             });
     }
 
     // ── Private ────────────────────────────────────────────────────────
 
-    #open({ uri, from, to }) {
-        this.#uriLabel.textContent = uri;
+    #open({ uri, from, to }: DOMStringMap): void {
+        this.#uriLabel.textContent = uri!;
         this.#footer.classList.remove('d-none');
 
         bootstrap.Tab.getOrCreateInstance(
-            document.getElementById('tab-distribution-btn')
+            document.getElementById('tab-distribution-btn')!
         ).show();
 
         bootstrap.Modal.getOrCreateInstance(this.#modal).show();
 
-        this.#loadDistribution(uri, from, to);
-        this.#loadTrend(uri, from, to);
+        this.#loadDistribution(uri!, from!, to!);
+        this.#loadTrend(uri!, from!, to!);
     }
 
     #destroy() {
@@ -51,12 +53,12 @@ export default class CreationTimeModal {
         this.#trend.destroy();
     }
 
-    async #loadDistribution(uri, from, to) {
+    async #loadDistribution(uri: string, from: string, to: string) {
         this.#distribution.destroy();
         this.#distribution.setLoading(true);
 
         const params = new URLSearchParams({ uri, from, to });
-        const response = await this.#api.get(`/api/visitor-insights/creation-time-distribution?${params}`);
+        const response = await this.#api.get<DistributionEntry[]>(`/api/visitor-insights/creation-time-distribution?${params}`);
 
         if (response?.success === false) {
             this.#distribution.showError(response.error ?? ERR_GENERIC);
@@ -69,15 +71,15 @@ export default class CreationTimeModal {
             return;
         }
 
-        this.#distribution.render(data);
+        this.#distribution.render(data as DistributionEntry[]);
     }
 
-    async #loadTrend(uri, from, to) {
+    async #loadTrend(uri: string, from: string, to: string) {
         this.#trend.destroy();
         this.#trend.setLoading(true);
 
         const params = new URLSearchParams({ uri, from, to });
-        const response = await this.#api.get(`/api/visitor-insights/creation-time-trend?${params}`);
+        const response = await this.#api.get<TrendEntry[]>(`/api/visitor-insights/creation-time-trend?${params}`);
 
         if (response?.success === false) {
             this.#trend.showError(response.error ?? ERR_GENERIC);
@@ -90,6 +92,6 @@ export default class CreationTimeModal {
             return;
         }
 
-        this.#trend.render(data);
+        this.#trend.render(data as TrendEntry[]);
     }
 }

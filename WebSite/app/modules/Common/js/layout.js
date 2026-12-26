@@ -62,7 +62,7 @@ function initSidebar() {
         return;
     const topNavCollapse = document.querySelector('.navbar-collapse');
     const navbarToggler = document.querySelector('.navbar-toggler');
-    const cssVar = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    const cssVar = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
     const applyState = (open) => {
         if (open) {
             sidebar.classList.remove('d-none');

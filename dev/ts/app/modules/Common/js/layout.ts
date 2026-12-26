@@ -13,7 +13,7 @@ function initTooltips() {
     });
 
     document.querySelectorAll('[data-tooltip-id]').forEach(el => {
-        const content = document.getElementById(el.getAttribute('data-tooltip-id'));
+        const content = document.getElementById(el.getAttribute('data-tooltip-id')!);
         if (content) {
             new bootstrap.Tooltip(el, { html: true, title: content.innerHTML });
         }
@@ -70,12 +70,12 @@ function initSidebar() {
     if (!sidebar || !toggleBtn) return;
 
     const topNavCollapse = document.querySelector('.navbar-collapse');
-    const navbarToggler = document.querySelector('.navbar-toggler');
+    const navbarToggler = document.querySelector<HTMLElement>('.navbar-toggler');
 
-    const cssVar = name =>
+    const cssVar = (name: string) =>
         getComputedStyle(document.documentElement).getPropertyValue(name).trim();
 
-    const applyState = (open) => {
+    const applyState = (open: boolean) => {
         if (open) {
             sidebar.classList.remove('d-none');
             if (contentInner) contentInner.style.paddingLeft = cssVar('--content-padding-side');
@@ -104,9 +104,9 @@ function initSidebar() {
     });
 
     document.querySelectorAll('[data-bs-toggle="collapse"]').forEach(el => {
-        const chevron = el.querySelector('.bi-chevron-down');
+        const chevron = el.querySelector<HTMLElement>('.bi-chevron-down');
         if (!chevron) return;
-        const target = document.querySelector(el.getAttribute('href'));
+        const target = document.querySelector(el.getAttribute('href')!);
         if (!target) return;
         target.addEventListener('show.bs.collapse', () => chevron.style.transform = 'rotate(-180deg)');
         target.addEventListener('hide.bs.collapse', () => chevron.style.transform = 'rotate(0deg)');
@@ -163,14 +163,14 @@ function showIosInstallBanner() {
 
     document.body.appendChild(banner);
 
-    document.getElementById('ios-banner-close').addEventListener('click', () => {
+    document.getElementById('ios-banner-close')!.addEventListener('click', () => {
         banner.remove();
         sessionStorage.setItem('iosBannerDismissed', '1');
     });
 }
 
 // ─── Audio ───────────────────────────────────────────────────────────
-const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+const audioCtx = new (window.AudioContext || window.webkitAudioContext!)();
 
 function unlockAudio() {
     if (audioCtx.state === 'suspended') {
@@ -203,7 +203,7 @@ document.addEventListener('chat:newMessages', playNotificationSound);
 
 
 function syncNavbarHeight() {
-    const h = document.querySelector('.navbar')?.offsetHeight ?? 56;
+    const h = document.querySelector<HTMLElement>('.navbar')?.offsetHeight ?? 56;
     document.documentElement.style.setProperty('--navbar-height', h + 'px');
 }
 syncNavbarHeight();

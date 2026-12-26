@@ -170,7 +170,7 @@ final class HomeController extends AbstractController
         ]);
         $_SESSION[self::NEWS_JUST_SHOWN] = true;
 
-        $this->renderInfo($draw->news->content,$draw->news->displaySeconds * self::SECONDS_TO_MILLISECONDS);
+        $this->renderInfo($draw->news->content, $draw->news->displaySeconds * self::SECONDS_TO_MILLISECONDS);
         return true;
     }
 

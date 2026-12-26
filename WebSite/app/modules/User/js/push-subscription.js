@@ -1,5 +1,5 @@
 import ApiClient from "../../Common/js/ApiClient.js";
-const api = new ApiClient("");
+const api = new ApiClient();
 export function hasPushSupport() {
     return "serviceWorker" in navigator && "PushManager" in window;
 }
