@@ -82,6 +82,83 @@
                             </div>
                         </div>
 
+                        <div class="Events mb-4">
+                            <h6 class="fw-bold mb-3">{='user.notifications.group.events'|translate}</h6>
+
+                            <div class="d-flex align-items-center gap-2 mb-2">
+                                <div class="form-check mb-0">
+                                    <input type="checkbox" class="form-check-input" id="newEvent"
+                                        name="notifications[newEvent]"
+                                        {isset($currentNotifications['newEvent']) ? checked : ''}>
+                                    <label class="form-check-label" for="newEvent">
+                                        {='user.notifications.new_event'|translate}
+                                    </label>
+                                </div>
+                                <div class="form-check mb-0">
+                                    <input type="checkbox" class="form-check-input" id="newEventIfPreferences"
+                                        name="notifications[newEventIfPreferences]"
+                                        {isset($currentNotifications['newEventIfPreferences']) ? checked : ''}>
+                                    <label class="form-check-label" for="newEventIfPreferences">
+                                        {='user.notifications.if_in_preferences'|translate}
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="d-flex align-items-center gap-2 mb-2 flex-wrap">
+                                <div class="form-check mb-0">
+                                    <input type="checkbox" class="form-check-input" id="eventRegistration"
+                                        name="notifications[eventRegistration]"
+                                        {isset($currentNotifications['eventRegistration']) ? checked : ''}>
+                                    <label class="form-check-label" for="eventRegistration">
+                                        {='user.notifications.event_registration'|translate}
+                                    </label>
+                                </div>
+                                <div class="form-check mb-0">
+                                    <input type="checkbox" class="form-check-input" id="eventRegistrationIfPreferences"
+                                        name="notifications[eventRegistrationIfPreferences]"
+                                        {isset($currentNotifications['eventRegistrationIfPreferences']) ? checked : ''}>
+                                    <label class="form-check-label" for="eventRegistrationIfPreferences">
+                                        {='user.notifications.if_in_preferences'|translate}
+                                    </label>
+                                </div>
+                                <div class="form-check mb-0">
+                                    <input type="checkbox" class="form-check-input" id="eventRegistrationIfRegistered"
+                                        name="notifications[eventRegistrationIfRegistered]"
+                                        {isset($currentNotifications['eventRegistrationIfRegistered']) ? checked : ''}>
+                                    <label class="form-check-label" for="eventRegistrationIfRegistered">
+                                        {='user.notifications.if_registered'|translate}
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="d-flex align-items-center gap-2 mb-2">
+                                <div class="form-check mb-0">
+                                    <input type="checkbox" class="form-check-input" id="eventUnregistration"
+                                        name="notifications[eventUnregistration]"
+                                        {isset($currentNotifications['eventUnregistration']) ? checked : ''}>
+                                    <label class="form-check-label" for="eventUnregistration">
+                                        {='user.notifications.event_unregistration'|translate}
+                                    </label>
+                                </div>
+                                <div class="form-check mb-0">
+                                    <input type="checkbox" class="form-check-input" id="eventUnregistrationIfPreferences"
+                                        name="notifications[eventUnregistrationIfPreferences]"
+                                        {isset($currentNotifications['eventUnregistrationIfPreferences']) ? checked : ''}>
+                                    <label class="form-check-label" for="eventUnregistrationIfPreferences">
+                                        {='user.notifications.if_in_preferences'|translate}
+                                    </label>
+                                </div>
+                                <div class="form-check mb-0">
+                                    <input type="checkbox" class="form-check-input" id="eventUnregistrationIfRegistered"
+                                        name="notifications[eventUnregistrationIfRegistered]"
+                                        {isset($currentNotifications['eventUnregistrationIfRegistered']) ? checked : ''}>
+                                    <label class="form-check-label" for="eventUnregistrationIfRegistered">
+                                        {='user.notifications.if_registered'|translate}
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
                         <div class="Messages">
                             <h6 class="fw-bold mb-3">{='user.notifications.group.messages'|translate}</h6>
 

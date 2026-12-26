@@ -17,6 +17,7 @@ use app\models\EventParticipationDataHelper;
 use app\modules\Common\AbstractController;
 use app\modules\Event\services\ExternalContactRegistrationService;
 use app\modules\Event\viewModels\RegistrationSuccessViewModel;
+use app\modules\Notifications\services\EventNotificationService;
 
 final class EventRegistrationController extends AbstractController
 {
@@ -26,6 +27,7 @@ final class EventRegistrationController extends AbstractController
         private readonly EventDetailController $eventDetailController,
         private readonly EventParticipationDataHelper $eventParticipationDataHelper,
         private readonly ExternalContactRegistrationService $contactRegistration,
+        private readonly EventNotificationService $eventNotificationService,
     ) {
         parent::__construct($application);
     }
@@ -59,14 +61,20 @@ final class EventRegistrationController extends AbstractController
             $person = $this->application->getConnectedUser()->person;
             $contact = $this->application->getConnectedUser()->contact;
             if ($person !== null) {
-                // Logged-in member: direct (un)registration, without going through an Invitation.
                 $userId = $person->id;
+                $event = $this->eventDataHelper->getEvent($eventId);
+
                 if ($set) {
                     if ($eventId > 0 && !$this->eventParticipationDataHelper->isAlreadyRegistered($userId, $eventId)) {
                         $this->eventParticipationDataHelper->addConfirmedParticipant($userId, $eventId);
+                        $this->eventNotificationService->notifyRegistration($event, $userId);
                     }
                 } else {
+                    $wasRegistered = $this->eventParticipationDataHelper->isAlreadyRegistered($userId, $eventId);
                     $this->eventParticipationDataHelper->removeParticipantByIndividual($userId, $eventId);
+                    if ($wasRegistered) {
+                        $this->eventNotificationService->notifyUnregistration($event, $userId);
+                    }
                 }
             } elseif ($contact !== null) {
                 // Recognized contact: direct (un)registration to a public event, no email needed.

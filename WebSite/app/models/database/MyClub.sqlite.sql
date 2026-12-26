@@ -7254,8 +7254,6 @@ Jeśli konto istnieje, ale jest wyłączone, możesz je po prostu
  (1739,'user.notifications.message_on_article','on an article','sur un article','w artykule'),
  (1740,'user.notifications.if_posted','if I posted','si j''ai posté','jeśli pisałem(-am)'),
  (1741,'user.notifications.message_on_event','on an event','sur un événement','w wydarzeniu'),
- (1742,'user.notifications.if_registered','if I am registered','si je suis inscrit','jeśli jestem zapisany(-a)'),
- (1743,'user.notifications.if_in_preferences','if in my preferences','si dans mes préférences','jeśli jest w moich preferencjach'),
  (1744,'user.notifications.if_creator','if I am the creator','si je suis le créateur','jeśli jestem twórcą'),
  (1745,'user.notifications.on_group_subscribed','on a group I was subscribed to','sur un groupe où j''ai été inscrit','w grupie, do której zostałem(-am) zapisany(-a)'),
  (1746,'user.notifications.on_group_joined','on a group I joined','sur un groupe où je me suis inscrit','w grupie, do której dołączyłem(-am)'),
@@ -32077,10 +32075,22 @@ Aby zarządzać preferencjami powiadomień:
   save: the new settings apply immediately.</p></div>','<div class="container"><h2>Modifier une Breaking News</h2><p>Seul son auteur peut la modifier. Changez les champs
   puis enregistrez : les nouveaux réglages s’appliquent immédiatement.</p></div>','<div class="container"><h2>Edycja wiadomości z ostatniej chwili</h2><p>Tylko jej autor może ją zmienić. Zmień pola
   i zapisz: nowe ustawienia działają natychmiast.</p></div>'),
- (2953,'breaking_news.field.display_seconds','On screen (seconds)','Affichage à l’écran (secondes)','Czas na ekranie (sekundy)');
+ (2953,'breaking_news.field.display_seconds','On screen (seconds)','Affichage à l’écran (secondes)','Czas na ekranie (sekundy)'),
+ (2954,'user.notifications.group.events','Events','Événements','Wydarzenia'),
+ (2955,'user.notifications.new_event','New event','Nouvel événement','Nowe wydarzenie'),
+ (2956,'user.notifications.event_registration','Registration','Inscription','Rejestracja'),
+ (2957,'user.notifications.event_unregistration','Unregistration','Désinscription','Wypisanie'),
+ (2958,'user.notifications.if_in_preferences','if in my preferences','si dans mes préférences','jeśli w moich preferencjach'),
+ (2959,'user.notifications.if_registered','if I am registered','si je suis inscrit','jeśli jestem zapisany'),
+ (2960,'user.notifications.push.new_event.title','New event','Nouvel événement','Nowe wydarzenie'),
+ (2961,'user.notifications.push.new_event.body','A new event has been published: {summary}','Un nouvel événement a été publié : {summary}','Opublikowano nowe wydarzenie: {summary}'),
+ (2962,'user.notifications.push.event_registration.title','New registration','Nouvelle inscription','Nowa rejestracja'),
+ (2963,'user.notifications.push.event_registration.body','Someone registered for: {summary}','Quelqu’un s’est inscrit à : {summary}','Ktoś zapisał się na: {summary}'),
+ (2964,'user.notifications.push.event_unregistration.title','Unregistration','Désinscription','Wypisanie'),
+ (2965,'user.notifications.push.event_unregistration.body','Someone unregistered from: {summary}','Quelqu’un s’est désinscrit de : {summary}','Ktoś wypisał się z: {summary}');
 INSERT INTO "Member" VALUES (1,'e427c26faca947919b18b797bc143a35100e4de48c34b70b26202d3a7d8e51f7',NULL,NULL,'no',NULL,NULL,NULL,0,0,NULL,'2025-01-01',0,NULL,NULL,NULL,NULL,NULL,0,0,'',NULL,NULL,'{}',0);
 INSERT INTO "MemberGroup" VALUES (1,1,1);
-INSERT INTO "Metadata" VALUES (1,'MyClub',146,0,NULL,10,36,6,1000000,NULL,0,NULL,NULL);
+INSERT INTO "Metadata" VALUES (1,'MyClub',147,0,NULL,10,36,6,1000000,NULL,0,NULL,NULL);
 INSERT INTO "Settings" VALUES (1,'Title','title'),
  (2,'LegalNotices','LegalNotices'),
  (3,'SpotlightArticle',''),

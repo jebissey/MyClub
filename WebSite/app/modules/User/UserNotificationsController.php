@@ -55,10 +55,13 @@ final class UserNotificationsController extends AbstractController
 
         /** @var array<string, mixed>|null $decodedNotifications */
         $decodedNotifications = json_decode($notificationsJson, true);
+        if (!is_array($decodedNotifications)) {
+            $decodedNotifications = [];
+        }
 
         $viewModel = new UserNotificationsViewModel(
             navItems: $this->getNavItems($person->email),
-            currentNotifications: is_array($decodedNotifications) ? $decodedNotifications : [],
+            currentNotifications: $decodedNotifications,
             subscribedGroupIds: $this->checkedIds($decodedNotifications['groupsSubscribed'] ?? null),
             joinedGroupIds: $this->checkedIds($decodedNotifications['groupsJoined'] ?? null),
             groups: $this->groupDataHelper->getGroupsWithType($person->id),
@@ -84,15 +87,25 @@ final class UserNotificationsController extends AbstractController
         if (!is_array($notifications)) {
             $notifications = [];
         }
+
+        // Parent toggles for groups are driven by the child group lists;
+        // they must not be persisted as standalone flags.
         unset(
             $notifications['messageOnGroupSubscribed'],
             $notifications['messageOnGroupJoined']
         );
+
+        // Event keys (newEvent, eventRegistration, eventUnregistration, …)
+        // and article/message keys are stored as-is from the checkbox matrix.
+
         $person = $this->application->getConnectedUser(true)->person;
-        $this->dataHelper->set('Member', ['Notifications' => json_encode($notifications)], ['Id' => $person->id]);
+        $this->dataHelper->set(
+            'Member',
+            ['Notifications' => json_encode($notifications, JSON_UNESCAPED_UNICODE)],
+            ['Id' => $person->id]
+        );
         $this->redirect('/user');
     }
-
 
     /**
      * Turns a checkbox matrix ([groupId => 'on', ...]) into a set of checked group ids.

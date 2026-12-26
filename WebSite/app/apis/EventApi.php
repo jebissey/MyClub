@@ -26,8 +26,9 @@ use app\models\PersonDataHelper;
 use app\modules\Common\services\EmailService;
 use app\modules\Common\valueObjects\ApiResponse;
 use app\modules\Common\valueObjects\EmailMessage;
-use app\modules\Event\valueObjects\EventDetailRow;
+use app\modules\Common\valueObjects\EventDetailRow;
 use app\modules\Event\valueObjects\EventParticipant;
+use app\modules\Notifications\services\EventNotificationService;
 
 /**
  * @phpstan-import-type EventParticipantShape from EventParticipant
@@ -43,6 +44,7 @@ final class EventApi extends AbstractApi
         private readonly MessageWriteDataHelper $messageWriteDataHelper,
         private readonly EmailService $emailService,
         private readonly AlertRecipientDataHelper $alertRecipientDataHelper,
+        private readonly EventNotificationService $eventNotificationService,
         ConnectedUser $connectedUser,
         PersonDataHelper $personDataHelper,
         LanguagesDataHelper $languagesDataHelper
@@ -115,7 +117,17 @@ final class EventApi extends AbstractApi
         if ($this->userIsAllowedAndMethodIsGood('POST', fn($u) => $u->isEventManager(), __FILE__, __LINE__)) {
             try {
                 $data = $this->getJsonInput();
-                $this->eventDataHelper->update($data, $this->connectedUser->getUserId());
+                $isCreate = ($data['formMode'] ?? '') === 'create';
+                $eventId = $this->eventDataHelper->update($data, $this->connectedUser->getUserId());
+
+                if ($isCreate && $eventId > 0) {
+                    $event = $this->eventDataHelper->getEvent($eventId);
+                    $this->eventNotificationService->notifyNewEvent(
+                        $event,
+                        $this->connectedUser->getUserId()
+                    );
+                }
+
                 $this->renderJsonOk();
             } catch (QueryException $e) {
                 $this->renderJsonBadRequest($e->getMessage(), $e->getFile(), $e->getLine());

@@ -18,7 +18,7 @@ use app\helpers\To;
 use app\modules\Common\valueObjects\ApiResponse;
 use app\modules\Event\valueObjects\EventAudienceRow;
 use app\modules\Common\valueObjects\EventChatRow;
-use app\modules\Event\valueObjects\EventDetailRow;
+use app\modules\Common\valueObjects\EventDetailRow;
 use app\modules\Event\valueObjects\EventExternalRow;
 use app\modules\Event\valueObjects\EventFullRow;
 use app\modules\Event\valueObjects\RegistrationEventInfo;
@@ -220,9 +220,8 @@ final class EventDataHelper extends Data
         }
     }
 
-
     /** @param array<string, mixed> $data */
-    public function update(array $data, int $personId): void
+    public function update(array $data, int $personId): int
     {
         $values = [
             'Summary'         => $data['summary'] ?? '',
@@ -245,11 +244,11 @@ final class EventDataHelper extends Data
                 }
                 $eventId = $newId;
             } elseif ($data['formMode'] == 'update') {
-                $eventId = To::int($data['id'] ?? null);
-                if (!$this->get('Event', ['Id' => $eventId], 'Id')) {
+                $eventId = To::int($data['id'] ?? 0);
+                if ($eventId <= 0 || !$this->get('Event', ['Id' => $eventId], 'Id')) {
                     throw new QueryException("Event {$eventId} doesn't exist");
                 }
-                $this->set('Event', $values, ['Id' => $data['id']]);
+                $this->set('Event', $values, ['Id' => $eventId]);
                 $this->delete('EventAttribute', ['IdEvent' => $eventId]);
                 $this->delete('EventNeed', ['IdEvent' => $eventId]);
             } else {
@@ -258,6 +257,8 @@ final class EventDataHelper extends Data
             $this->insertEventAttributes($eventId, $this->normalizeAttributeIds($data['attributes'] ?? null));
             $this->insertEventNeeds($eventId, $this->normalizeNeeds($data['needs'] ?? null));
             $this->pdo->commit();
+
+            return $eventId;
         } catch (Throwable $e) {
             $this->pdo->rollBack();
             throw $e;

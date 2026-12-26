@@ -7,7 +7,7 @@ namespace app\modules\Event\viewModels;
 use app\modules\Common\viewModels\LayoutViewModel;
 use app\modules\Common\valueObjects\MemberMapMarker;
 use app\modules\Common\valueObjects\EventAttributeRow;
-use app\modules\Event\valueObjects\EventDetailRow;
+use app\modules\Common\valueObjects\EventDetailRow;
 use app\modules\Event\valueObjects\EventParticipantRow;
 use app\modules\Event\valueObjects\EventNeedRow;
 use app\modules\Event\valueObjects\UserSupplyRow;
