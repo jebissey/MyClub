@@ -146,6 +146,7 @@ export function initTinyMCE(selector: string | null, options: TinyMceOptions = {
 
         base_url: '/app/modules/Common/js/tinymce',
         suffix: '.min',
+        license_key: 'gpl',
 
         // ✅ Fix URLs relatives MyClub
         relative_urls: false,

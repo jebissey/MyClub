@@ -115,6 +115,7 @@ export function initTinyMCE(selector, options = {}) {
         language_url: '/app/modules/Common/js/tinymce/langs/fr_FR.js',
         base_url: '/app/modules/Common/js/tinymce',
         suffix: '.min',
+        license_key: 'gpl',
         // ✅ Fix URLs relatives MyClub
         relative_urls: false,
         remove_script_host: true,
