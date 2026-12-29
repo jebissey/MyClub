@@ -27,7 +27,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const end = info.endStr.slice(0, 10);
             const json = await api.get(`/api/loan/calendar?start=${start}&end=${end}`);
             if (json.success) {
-                successCb(json.data);
+                successCb(json.data.events);
             }
             else {
                 failureCb(json.error ?? json.message);

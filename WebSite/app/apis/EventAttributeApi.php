@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace app\apis;
 
+use app\modules\Event\valueObjects\AttributesPayload;
 use Throwable;
 use app\helpers\Application;
 use app\helpers\ConnectedUser;
@@ -11,6 +12,7 @@ use app\helpers\To;
 use app\models\AttributeDataHelper;
 use app\models\LanguagesDataHelper;
 use app\models\PersonDataHelper;
+use app\modules\Event\viewModels\AttributesListViewModel;
 
 final class EventAttributeApi extends AbstractApi
 {
@@ -41,7 +43,7 @@ final class EventAttributeApi extends AbstractApi
             ];
 
             [$response, $statusCode] = $this->attributeDataHelper->insert($data);
-            $this->renderJson($response, true, $statusCode);
+            $this->renderJsonResult(null, $response['success'], $statusCode, $response['message'] ?? '');
         } catch (Throwable $e) {
             $this->renderJsonError($e->getMessage(), $e->getFile(), $e->getLine());
         }
@@ -55,7 +57,7 @@ final class EventAttributeApi extends AbstractApi
 
         try {
             [$response, $statusCode] = $this->attributeDataHelper->deleteAttribute($id);
-            $this->renderJson($response, true, $statusCode);
+            $this->renderJsonResult(null, $response['success'], $statusCode, $response['message'] ?? '');
         } catch (Throwable $e) {
             $this->renderJsonError($e->getMessage(), $e->getFile(), $e->getLine());
         }
@@ -70,7 +72,7 @@ final class EventAttributeApi extends AbstractApi
         try {
             $this->render(
                 'Event/views/attributes-list_partial.latte',
-                ['attributes' => $this->attributeDataHelper->getAttributes()]
+                new AttributesListViewModel($this->attributeDataHelper->getAttributes())
             );
         } catch (Throwable $e) {
             http_response_code(500);
@@ -89,7 +91,7 @@ final class EventAttributeApi extends AbstractApi
             return;
         }
         try {
-            $this->renderJsonOk(['attributes' => $this->attributeDataHelper->getAttributesOf($eventTypeId)]);
+            $this->renderJsonPayload(new AttributesPayload($this->attributeDataHelper->getAttributesOf($eventTypeId)));
         } catch (Throwable $e) {
             $this->renderJsonError($e->getMessage(), $e->getFile(), $e->getLine());
         }

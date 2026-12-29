@@ -12,6 +12,8 @@ use app\helpers\MediaManager;
 use app\helpers\To;
 use app\models\LanguagesDataHelper;
 use app\models\PersonDataHelper;
+use app\modules\Common\valueObjects\MediaOperationResult;
+use app\modules\Common\valueObjects\MediaUploadPayload;
 use app\modules\Common\valueObjects\UploadedFileInput;
 
 final class MediaApi extends AbstractApi
@@ -32,7 +34,7 @@ final class MediaApi extends AbstractApi
             $result = $this->mediaManager->deleteFile($year, $month, $filename);
 
             if ($result->success) {
-                $this->renderJsonOk(['message' => $result->message]);
+                $this->renderJsonOk();
             } else {
                 $this->renderJsonBadRequest(
                     $result->message ?? '',
@@ -123,7 +125,7 @@ final class MediaApi extends AbstractApi
                 $this->renderJsonBadRequest('Fichier manquant', __FILE__, __LINE__);
                 return;
             }
-            $this->renderJsonOk($this->mediaManager->isShared($filePath)->toArray());
+            $this->renderJsonPayload($this->mediaManager->isShared($filePath));
         }
     }
 
@@ -137,10 +139,11 @@ final class MediaApi extends AbstractApi
                 return;
             }
             $response = $this->mediaManager->removeFileShare($filePath);
-            $this->renderJson(
-                ['message' => $response->message],
+            $this->renderJsonResult(
+                null,
                 $response->success,
-                $response->success ? ApplicationError::Ok->value : ApplicationError::BadRequest->value
+                $response->success ? ApplicationError::Ok->value : ApplicationError::BadRequest->value,
+                $response->message ?? ''
             );
         }
     }
@@ -173,11 +176,11 @@ final class MediaApi extends AbstractApi
                 To::int($data['membersOnly'] ?? 0)
             );
 
-            $this->renderJson(
-                $response->toArray(),
-                true,
-                ApplicationError::Ok->value
-            );
+            if ($response instanceof MediaOperationResult) {
+                $this->renderJsonResult(null, false, ApplicationError::Ok->value, $response->message ?? '');
+                return;
+            }
+            $this->renderJsonPayload($response);
         }
     }
 
@@ -185,7 +188,7 @@ final class MediaApi extends AbstractApi
     {
         if ($this->userIsAllowedAndMethodIsGood('POST', fn($u) => $u->isRedactor(), __FILE__, __LINE__)) {
             if (empty($_FILES['file']) || !is_array($_FILES['file'])) {
-                $this->renderJson(['message' => 'Aucun fichier sélectionné'], false, ApplicationError::Ok->value);
+                $this->renderJsonResult(null, false, ApplicationError::Ok->value, 'Aucun fichier sélectionné');
                 return;
             }
 
@@ -221,7 +224,8 @@ final class MediaApi extends AbstractApi
 
             foreach ($files as $file) {
                 if ($file['error'] !== UPLOAD_ERR_OK) {
-                    $this->renderJsonOk(['message' => "Erreur lors de l'upload: " . $this->getUploadErrorMessage($file['error'])]);
+                    $message = "Erreur lors de l'upload: " . $this->getUploadErrorMessage($file['error']);
+                    $this->renderJsonResult(null, false, ApplicationError::Ok->value, $message);
                     return;
                 }
             }
@@ -231,9 +235,12 @@ final class MediaApi extends AbstractApi
                     fn($file) => $this->mediaManager->uploadFile(UploadedFileInput::fromArray($file)),
                     $files
                 );
-                $this->renderJsonOk(['files' => array_column($uploaded, 'file')], 'Fichier(s) uploadé(s) avec succès');
+                $this->renderJsonPayload(
+                    new MediaUploadPayload(array_column($uploaded, 'file')),
+                    'Fichier(s) uploadé(s) avec succès'
+                );
             } catch (Throwable $e) {
-                $this->renderJson([], false, ApplicationError::Error->value, $e->getMessage());
+                $this->renderJsonResult(null, false, ApplicationError::Error->value, $e->getMessage());
             }
         }
     }

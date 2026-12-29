@@ -33,7 +33,7 @@ export default class QuotaManager {
     async refresh(bccCount = 0) {
         const data = await api.get(`/api/communication/quota?bcc=${bccCount}`);
         if (data.success)
-            this.#update(data);
+            this.#update(data.data);
     }
     /**
      * Apply API response after sending email
@@ -44,8 +44,11 @@ export default class QuotaManager {
     /**
      * Build quota line displayed in confirmation modal
      */
+    // @phpContract quota: QuotaStats
     buildConfirmQuotaLine() {
-        const { dailyLimit, dailyRemaining, monthlyLimit, monthlyRemaining, nextCount } = this.#state;
+        const { nextCount } = this.#state;
+        const quota = this.#state;
+        const { dailyLimit, dailyRemaining, monthlyLimit, monthlyRemaining, } = quota;
         const daily = dailyLimit !== null
             ? `${window.t('quotaDailyLabel')} : <strong>${dailyRemaining}</strong> ${window.t('quotaRemaining')} (${window.t('quotaThisSend')} : ${nextCount})`
             : '';
@@ -65,8 +68,11 @@ export default class QuotaManager {
     /**
      * Render quota bars and alert messages
      */
+    // @phpContract quota: QuotaStats
     #render() {
-        const { dailySent, dailyLimit, monthlySent, monthlyLimit, dailyRemaining, monthlyRemaining, nextCount } = this.#state;
+        const { nextCount } = this.#state;
+        const quota = this.#state;
+        const { dailySent, dailyLimit, monthlySent, monthlyLimit, dailyRemaining, monthlyRemaining, } = quota;
         const dp = dailyLimit
             ? Math.min(100, Math.round((dailySent / dailyLimit) * 100))
             : 0;

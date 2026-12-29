@@ -26,6 +26,7 @@ export default class NeedManager {
             await loadNeedsByNeedType(needTypeId);
         };
 
+        // @phpContract need: NeedOptionRow
         const loadNeedsByNeedType = async needTypeId => {
             this.availableNeedsSelect.innerHTML = `<option value="">Chargement...</option>`;
             const response = await this.api.get(`/api/needs-by-need-type/${needTypeId}`);
@@ -38,10 +39,10 @@ export default class NeedManager {
 
             response.data.needs.forEach(need => {
                 const option = document.createElement('option');
-                option.value = need.Id;
-                option.textContent = need.Name;
-                option.dataset.needLabel = need.Label;
-                option.dataset.needParticipantDependent = need.ParticipantDependent;
+                option.value = need.id;
+                option.textContent = need.name;
+                option.dataset.needLabel = need.label;
+                option.dataset.needParticipantDependent = need.participantDependent;
                 this.availableNeedsSelect.appendChild(option);
             });
         };
@@ -131,6 +132,7 @@ export default class NeedManager {
         this._createNeedElement = createNeedElement;
     }
 
+    // @phpContract need: EventNeedDetailRow
     async loadForEvent(eventId) {
         const response = await this.api.get(`/api/event/needs/${eventId}`);
 
@@ -141,20 +143,20 @@ export default class NeedManager {
 
         response.data.needs.forEach(need => {
             const element = this._createNeedElement(
-                String(need.IdNeed),
-                need.Label,
-                need.Name,
-                need.ParticipantDependent,
-                need.Counter
+                String(need.idNeed),
+                need.label,
+                need.name,
+                need.participantDependent,
+                need.counter
             );
 
             this.needsList.appendChild(element);
             this.selectedNeeds.push({
-                id: String(need.IdNeed),
-                name: need.Name,
-                label: need.Label,
-                participantDependent: need.ParticipantDependent,
-                counter: need.Counter
+                id: String(need.idNeed),
+                name: need.name,
+                label: need.label,
+                participantDependent: need.participantDependent,
+                counter: need.counter
             });
         });
     }

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace app\models;
 
+use app\modules\Event\valueObjects\EventNeedDetailRow;
 use stdClass;
 use PDO;
 use app\helpers\Application;
@@ -121,9 +122,7 @@ final class EventNeedDataHelper extends Data
         );
     }
 
-    /**
-     * @return array<int, stdClass>
-     */
+    /** @return list<EventNeedDetailRow> */
     public function needsForEvent(int $eventId): array
     {
         $sql = "
@@ -140,7 +139,7 @@ final class EventNeedDataHelper extends Data
         ";
         $stmt = $this->pdo->prepare($sql);
         $stmt->execute([':eventId' => $eventId]);
-        return $this->fetchObjects($stmt);
+        return array_map(EventNeedDetailRow::fromStdClass(...), $this->fetchObjects($stmt));
     }
 
     public function updateUserSupply(int $eventId, string $userEmail, int $needId, int $supply): bool

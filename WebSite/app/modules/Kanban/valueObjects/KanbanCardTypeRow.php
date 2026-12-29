@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace app\modules\Kanban\valueObjects;
 
+use app\modules\Common\valueObjects\JsonPayload;
+
 /**
  * @phpstan-type KanbanCardTypeRowShape object{
  *     Id: int|string,
@@ -12,7 +14,7 @@ namespace app\modules\Kanban\valueObjects;
  *     Color: string,
  * }
  */
-final readonly class KanbanCardTypeRow
+final readonly class KanbanCardTypeRow implements JsonPayload
 {
     public function __construct(
         public int $id,

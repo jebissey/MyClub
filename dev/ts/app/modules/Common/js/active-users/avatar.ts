@@ -10,7 +10,9 @@ export interface ActiveUser {
     os: string;
 }
 
-export function renderAvatar({ useGravatar, userImg, displayName, timeAgo, browser, os }: ActiveUser): string {
+// @phpContract user: ActiveUser
+export function renderAvatar(user: ActiveUser): string {
+    const { useGravatar, userImg, displayName, timeAgo, browser, os } = user;
     const tooltip = escapeHtml(`${displayName} — ${timeAgo}\n${browser} / ${os}`);
     const size    = 'width:36px;height:36px;cursor:default';
 

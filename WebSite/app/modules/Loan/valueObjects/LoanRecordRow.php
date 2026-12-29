@@ -5,16 +5,19 @@ declare(strict_types=1);
 namespace app\modules\Loan\valueObjects;
 
 use app\helpers\To;
+use app\modules\Common\valueObjects\JsonPayload;
 
 /**
  * A loan record, with the item, borrower and lender names resolved.
  */
-final readonly class LoanRecordRow
+final readonly class LoanRecordRow implements JsonPayload
 {
     public function __construct(
         public int $id,
         public int $itemId,
         public string $itemName,
+        public int $borrowerId,
+        public int $lenderId,
         public string $borrowerName,
         public string $lenderName,
         public string $loanDate,
@@ -35,6 +38,8 @@ final readonly class LoanRecordRow
             id: To::int($row['Id'] ?? 0),
             itemId: To::int($row['ItemId'] ?? 0),
             itemName: To::str($row['ItemName'] ?? ''),
+            borrowerId: To::int($row['BorrowerId'] ?? 0),
+            lenderId: To::int($row['LenderId'] ?? 0),
             borrowerName: To::str($row['BorrowerName'] ?? ''),
             lenderName: To::str($row['LenderName'] ?? ''),
             loanDate: To::str($row['LoanDate'] ?? ''),

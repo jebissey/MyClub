@@ -11,6 +11,8 @@ use app\helpers\ConnectedUser;
 use app\helpers\WebApp;
 use app\models\LanguagesDataHelper;
 use app\models\PersonDataHelper;
+use app\modules\Common\valueObjects\GroupMember;
+use app\modules\Common\valueObjects\GroupMembersPayload;
 
 final class GroupApi extends AbstractApi
 {
@@ -47,7 +49,7 @@ final class GroupApi extends AbstractApi
                 return;
             }
             $success = $this->dataHelper->set('MemberGroup', ['IdMember' => $personId, 'IdGroup' => $groupId]) !== false;
-            $this->renderJson([], $success, $success ? ApplicationError::Ok->value : ApplicationError::BadRequest->value);
+            $this->renderJsonResult(null, $success, $success ? ApplicationError::Ok->value : ApplicationError::BadRequest->value);
         } catch (Throwable $e) {
             $this->renderJsonError($e->getMessage(), $e->getFile(), $e->getLine());
         }
@@ -60,7 +62,10 @@ final class GroupApi extends AbstractApi
         }
 
         try {
-            $this->renderJsonOk(['items' => $this->personDataHelper->getPersonsInGroup($id)]);
+            $this->renderJsonPayload(new GroupMembersPayload(array_map(
+                GroupMember::fromStdClass(...),
+                $this->personDataHelper->getPersonsInGroup($id)
+            )));
         } catch (Throwable $e) {
             $this->renderJsonError($e->getMessage(), $e->getFile(), $e->getLine());
         }
@@ -86,7 +91,7 @@ final class GroupApi extends AbstractApi
         }
         try {
             $success = $this->dataHelper->delete('MemberGroup', ['IdMember' => $personId, 'IdGroup' => $groupId]) === 1;
-            $this->renderJson([], $success, $success ? ApplicationError::Ok->value : ApplicationError::BadRequest->value);
+            $this->renderJsonResult(null, $success, $success ? ApplicationError::Ok->value : ApplicationError::BadRequest->value);
         } catch (Throwable $e) {
             $this->renderJsonError($e->getMessage(), $e->getFile(), $e->getLine());
         }

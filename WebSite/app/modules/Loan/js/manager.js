@@ -13,6 +13,7 @@ function showAlert(msg, type = 'danger') {
     alertEl.innerHTML += '<button type="button" class="btn-close" data-bs-dismiss="alert"></button>';
 }
 // ── Availability check ─────────────────────────────────────────────────────
+// @phpContract data: LoanAvailabilityPayload
 async function checkAvailability() {
     const itemId = document.getElementById('loanItem').value;
     const date = document.getElementById('loanDate').value;
@@ -50,18 +51,19 @@ function openAddLoan() {
     document.getElementById('loanItemAvail').textContent = '';
     modalLoan.show();
 }
+// @phpContract loan: LoanRecordRow
 async function openEditLoan(id) {
     try {
         const loan = await api(`/api/loan/record/${id}`);
         document.getElementById('modalLoanLabel').textContent = t('loan.record.title');
-        document.getElementById('loanId').value = loan.Id;
-        document.getElementById('loanItem').value = loan.ItemId;
-        document.getElementById('loanQty').value = loan.QuantityLent;
-        document.getElementById('loanBorrower').value = loan.BorrowerId;
-        document.getElementById('loanLender').value = loan.LenderId;
-        document.getElementById('loanDate').value = loan.LoanDate;
-        document.getElementById('loanDue').value = loan.DueDate;
-        document.getElementById('loanNotes').value = loan.Notes;
+        document.getElementById('loanId').value = loan.id;
+        document.getElementById('loanItem').value = loan.itemId;
+        document.getElementById('loanQty').value = loan.quantityLent;
+        document.getElementById('loanBorrower').value = loan.borrowerId;
+        document.getElementById('loanLender').value = loan.lenderId;
+        document.getElementById('loanDate').value = loan.loanDate;
+        document.getElementById('loanDue').value = loan.dueDate;
+        document.getElementById('loanNotes').value = loan.notes;
         await checkAvailability();
         modalLoan.show();
     }

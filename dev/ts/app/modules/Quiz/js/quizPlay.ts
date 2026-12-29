@@ -44,12 +44,14 @@ function send(request: () => Promise<any>): void {
 
 const refresh = (): void => send(() => api.get(url));
 
+// @phpContract state: QuizQuestionState
 function answer(move: string): void {
     const questionId = state.questionId;
     const answerIds = Array.from(root.querySelectorAll<HTMLInputElement>('input:checked'), (box) => Number(box.value));
     send(() => api.post(`${url}/answer`, { questionId, answerIds, move }));
 }
 
+// @phpContract state: QuizJoinState
 function renderJoin(): void {
     if (!state.canJoin) {
         root.append(element('p', 'alert alert-info', t(state.live ? 'quiz.js.wait_registration' : 'quiz.js.closed')));
@@ -70,6 +72,8 @@ function renderJoin(): void {
     }));
 }
 
+// @phpContract state: QuizQuestionState
+// @phpContract item: QuizAnswerOption
 function renderQuestion(): void {
     root.append(element('p', 'text-muted mb-1', `${t('quiz.js.question')} ${state.index} / ${state.total}`));
     root.append(element('h4', '', state.label));
@@ -102,6 +106,8 @@ function renderQuestion(): void {
     root.append(button(t(state.isLast ? 'quiz.js.finish' : 'quiz.js.next'), 'btn-primary', () => answer('next')));
 }
 
+// @phpContract state: QuizFinalState
+// @phpContract row: RankingRow
 function renderFinished(): void {
     root.append(element('div', 'alert alert-success fs-4', `${t('quiz.js.score')} : ${state.score} / ${state.maxScore}`));
     if (state.ranking) {
@@ -142,6 +148,7 @@ function remaining(seconds: number): number {
     return Math.max(0, seconds - Math.floor((Date.now() - receivedAt) / 1000));
 }
 
+// @phpContract state: QuizQuestionState
 function renderTimers(): void {
     timers.replaceChildren();
     if (state?.phase !== 'question') {

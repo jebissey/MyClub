@@ -63,7 +63,12 @@ final class MessageApi extends AbstractApi
                 $target->privateConversationId !== null
                 && !$this->privateConversationDataHelper->canPost($target->privateConversationId, $this->currentPersonId())
             ) {
-                $this->renderJson([], false, ApplicationError::Forbidden->value, 'Not allowed to post in this private conversation');
+                $this->renderJsonResult(
+                    null,
+                    false,
+                    ApplicationError::Forbidden->value,
+                    'Not allowed to post in this private conversation'
+                );
                 return;
             }
 
@@ -90,7 +95,7 @@ final class MessageApi extends AbstractApi
                 );
             }
 
-            $this->renderJson($apiResponse->data, $apiResponse->success, $apiResponse->responseCode);
+            $this->renderJsonResult(null, $apiResponse->success, $apiResponse->responseCode);
         } catch (Throwable $e) {
             $this->renderJsonError($e->getMessage(), $e->getFile(), $e->getLine());
         }
@@ -105,7 +110,7 @@ final class MessageApi extends AbstractApi
         try {
             $data = $this->getJsonInput();
             $apiResponse = $this->doDeleteMessage(To::int($data['messageId']), $this->currentPersonId());
-            $this->renderJson($apiResponse->data, $apiResponse->success, $apiResponse->responseCode);
+            $this->renderJsonResult(null, $apiResponse->success, $apiResponse->responseCode);
         } catch (Throwable $e) {
             $this->renderJsonError($e->getMessage(), $e->getFile(), $e->getLine());
         }
@@ -126,13 +131,13 @@ final class MessageApi extends AbstractApi
 
             $failure = $this->ownershipFailure($messageId, $this->currentPersonId());
             if ($failure !== null) {
-                $this->renderJson($failure->data, $failure->success, $failure->responseCode);
+                $this->renderJsonResult(null, $failure->success, $failure->responseCode);
                 return;
             }
 
             $result = $this->messageImageService->deleteForMessage($messageId);
 
-            $this->renderJson([], $result['success'], $result['success'] ? 200 : 400, $result['message']);
+            $this->renderJsonResult(null, $result['success'], $result['success'] ? 200 : 400, $result['message']);
         } catch (Throwable $e) {
             $this->renderJsonError($e->getMessage(), $e->getFile(), $e->getLine());
         }
@@ -157,7 +162,7 @@ final class MessageApi extends AbstractApi
                 return;
             }
             $apiResponse = $this->doUpdateMessage($messageId, $this->currentPersonId(), To::str($data['text']));
-            $this->renderJson($apiResponse->data, $apiResponse->success, $apiResponse->responseCode);
+            $this->renderJsonResult(null, $apiResponse->success, $apiResponse->responseCode);
         } catch (Throwable $e) {
             $this->renderJsonError($e->getMessage(), $e->getFile(), $e->getLine());
         }
@@ -206,7 +211,7 @@ final class MessageApi extends AbstractApi
 
         try {
             if ($this->dataHelper->delete('Message', ['Id' => $messageId]) > 0) {
-                return new ApiResponse(true, ApplicationError::Ok->value, ['data' => ['messageId' => $messageId]], 'Message supprimé');
+                return new ApiResponse(true, ApplicationError::Ok->value, [], 'Message supprimé');
             }
             return new ApiResponse(false, ApplicationError::BadRequest->value);
         } catch (Throwable $e) {
@@ -243,7 +248,7 @@ final class MessageApi extends AbstractApi
             return new ApiResponse(
                 true,
                 ApplicationError::Ok->value,
-                ['data' => ['messageId' => $messageId, 'text' => $text]],
+                [],
                 'Message mis à jour'
             );
         } catch (Throwable $e) {

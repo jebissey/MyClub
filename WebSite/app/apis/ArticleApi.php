@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace app\apis;
 
+use app\modules\Article\valueObjects\SurveyReplyPayload;
+use app\modules\Article\valueObjects\ReplyForm;
+use app\modules\Article\valueObjects\OrderReplyPayload;
 use Exception;
 use Throwable;
 use app\helpers\Application;
@@ -195,14 +198,12 @@ final class ArticleApi extends AbstractApi
                 /** @var object{Answers: string} $previousReplyData */
                 $previousAnswers = json_decode($previousReplyData->Answers, true);
             }
-            $this->renderJsonOk([
-                'order' => [
-                    'id' => $order->id,
-                    'question' => $order->question,
-                    'options' => $options,
-                    'previousAnswers' => $previousAnswers
-                ]
-            ]);
+            $this->renderJsonPayload(new OrderReplyPayload(new ReplyForm(
+                id: $order->id,
+                question: $order->question,
+                options: is_array($options) ? array_values($options) : [],
+                previousAnswers: is_array($previousAnswers) ? $previousAnswers : null,
+            )));
         } catch (Throwable $e) {
             $this->renderJsonError($e->getMessage(), $e->getFile(), $e->getLine());
         }
@@ -238,14 +239,12 @@ final class ArticleApi extends AbstractApi
                 /** @var object{Answers: string} $previousReplyData */
                 $previousAnswers = json_decode($previousReplyData->Answers, true);
             }
-            $this->renderJsonOk([
-                'survey' => [
-                    'id' => $survey->id,
-                    'question' => $survey->question,
-                    'options' => $options,
-                    'previousAnswers' => $previousAnswers
-                ]
-            ]);
+            $this->renderJsonPayload(new SurveyReplyPayload(new ReplyForm(
+                id: $survey->id,
+                question: $survey->question,
+                options: is_array($options) ? array_values($options) : [],
+                previousAnswers: is_array($previousAnswers) ? $previousAnswers : null,
+            )));
         } catch (Throwable $e) {
             $this->renderJsonError($e->getMessage(), $e->getFile(), $e->getLine());
         }

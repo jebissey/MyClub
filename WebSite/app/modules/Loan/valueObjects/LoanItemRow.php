@@ -5,11 +5,12 @@ declare(strict_types=1);
 namespace app\modules\Loan\valueObjects;
 
 use app\helpers\To;
+use app\modules\Common\valueObjects\JsonPayload;
 
 /**
  * An item that can be lent or reserved, as shown in the loan designer.
  */
-final readonly class LoanItemRow
+final readonly class LoanItemRow implements JsonPayload
 {
     public function __construct(
         public int $id,

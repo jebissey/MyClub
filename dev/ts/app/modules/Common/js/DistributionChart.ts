@@ -1,7 +1,7 @@
 import ChartPanel from './ChartPanel.js';
 
 export interface DistributionEntry {
-    tranche: number;
+    tranche: string;
     count: number;
     isHighlighted: boolean;
 }
@@ -33,13 +33,18 @@ export default class DistributionChart {
     setLoading(loading: boolean): void { this.#panel.setLoading(loading); }
     showError(message: string): void  { this.#panel.showError(message);  }
 
+    // @phpContract entry: DurationBucket
     render(rawData: DistributionEntry[]): void {
-        const points = rawData.map(({ tranche, count, isHighlighted }) => ({
-            x: tranche,
-            y: count,
-            isHighlighted,
-            radius: isHighlighted ? POINT.currentUser : POINT.default,
-        }));
+        const points = rawData.map((entry) => {
+            const { tranche, count, isHighlighted } = entry;
+
+            return {
+                x: tranche,
+                y: count,
+                isHighlighted,
+                radius: isHighlighted ? POINT.currentUser : POINT.default,
+            };
+        });
 
         this.#panel.setLoading(false);
 

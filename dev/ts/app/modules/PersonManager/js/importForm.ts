@@ -104,6 +104,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
+    // @phpContract data: CsvHeadersPayload
     async function updateHeaders() {
         if (csvFileInput.files.length === 0) return;
 
@@ -119,11 +120,12 @@ document.addEventListener('DOMContentLoaded', () => {
         try {
             const response = await api.postFormData('/api/import/headers', formData);
 
-            if (!response || response.error) {
-                throw new Error(response?.error || t('import.js.unknown_error'));
+            if (!response?.success) {
+                throw new Error(response?.message || t('import.js.unknown_error'));
             }
 
-            const headers = response.data.headers;
+            const data = response.data;
+            const headers = data.headers;
             currentHeaders = headers;
 
             ['emailColumn', 'firstNameColumn', 'lastNameColumn', 'phoneColumn'].forEach(selectId => {

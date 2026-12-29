@@ -16,6 +16,8 @@ use app\models\LogDataHelper;
 use app\models\MemberDataHelper;
 use app\models\MessageDataHelper;
 use app\models\PersonDataHelper;
+use app\modules\Common\valueObjects\ActiveUser;
+use app\modules\Common\valueObjects\ActiveUsersPayload;
 use app\modules\Common\valueObjects\Person;
 
 final class ChatApi extends AbstractApi
@@ -52,27 +54,24 @@ final class ChatApi extends AbstractApi
                 avatar: To::nullableStr($visit->avatar),
             );
 
-            $result[] = [
-                'personId'      => $visit->personId,
-                'displayName'   => $visit->nickName !== null && $visit->nickName !== '' ? $visit->nickName : $visit->fullName,
-                'timeAgo'       => $visit->timeAgo,
-                'minutesAgo'    => $visit->minutesAgo,
-                'formattedDate' => $visit->formattedDate,
-                'useGravatar'   => $visit->useGravatar,
-                'userImg'       => WebApp::getUserImg(
+            $result[] = new ActiveUser(
+                personId: $visit->personId,
+                displayName: $visit->nickName !== null && $visit->nickName !== '' ? $visit->nickName : $visit->fullName,
+                timeAgo: $visit->timeAgo,
+                minutesAgo: $visit->minutesAgo,
+                formattedDate: $visit->formattedDate,
+                useGravatar: $visit->useGravatar,
+                userImg: WebApp::getUserImg(
                     $visitPerson->useGravatar,
                     $visitPerson->email,
                     $visitPerson->avatar,
                     $this->gravatarHandler
                 ),
-                'os'            => $visit->os,
-                'browser'       => $visit->browser,
-            ];
+                os: $visit->os,
+                browser: $visit->browser,
+            );
         }
         $hasNew = $this->messageDataHelper->hasNewMessages($this->connectedUser->person->id ?? 0, $previousLogId);
-        $this->renderJsonOk([
-            'users'          => $result,
-            'hasNewMessages' => $hasNew,
-        ]);
+        $this->renderJsonPayload(new ActiveUsersPayload($result, $hasNew));
     }
 }

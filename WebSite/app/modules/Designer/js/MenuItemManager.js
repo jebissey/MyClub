@@ -37,6 +37,7 @@ export default class MenuItemManager {
         });
         this.preview.bindControls();
     }
+    // @phpContract item: MenuItemDetail
     async _handleEdit(e) {
         const id = e.currentTarget.closest('tr').dataset.id;
         const data = await this.crud.get(id);
@@ -44,7 +45,12 @@ export default class MenuItemManager {
             alert(`${window.t('error')} ${data.message}`);
             return;
         }
-        window.openMenuItemModal(data.data.item, data.data.item.What);
+        const item = data.data.item;
+        if (!item) {
+            alert(window.t('error'));
+            return;
+        }
+        window.openMenuItemModal(item, item.what);
     }
     async _handleDelete(e) {
         const row = e.currentTarget.closest('tr');

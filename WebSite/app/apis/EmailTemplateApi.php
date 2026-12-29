@@ -10,6 +10,7 @@ use app\helpers\ConnectedUser;
 use app\helpers\To;
 use app\models\LanguagesDataHelper;
 use app\models\PersonDataHelper;
+use app\modules\Common\valueObjects\EmailTemplatesPayload;
 use app\modules\Common\services\EmailTemplateService;
 
 final class EmailTemplateApi extends AbstractApi
@@ -31,10 +32,10 @@ final class EmailTemplateApi extends AbstractApi
         }
 
         try {
-            $this->renderJsonOk([
-                'templates'    => $this->emailTemplateService->getTemplates(),
-                'placeholders' => $this->emailTemplateService->getPlaceholders(),
-            ]);
+            $this->renderJsonPayload(new EmailTemplatesPayload(
+                templates: $this->emailTemplateService->getTemplates(),
+                placeholders: $this->emailTemplateService->getPlaceholders(),
+            ));
         } catch (Throwable $e) {
             $this->renderJsonError($e->getMessage(), $e->getFile(), $e->getLine());
         }

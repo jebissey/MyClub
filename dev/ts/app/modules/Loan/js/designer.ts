@@ -29,16 +29,17 @@ function openAdd() {
     modal.show();
 }
 
+// @phpContract item: LoanItemRow
 async function openEdit(id) {
     try {
         const item = await api(`/api/loan/item/${id}`);
         document.getElementById('modalItemLabel').textContent = t('loan.item.edit');
-        document.getElementById('itemId').value          = item.Id;
-        document.getElementById('itemName').value        = item.Name;
-        document.getElementById('itemDescription').value = item.Description;
-        document.getElementById('itemType').value        = item.Type;
-        document.getElementById('itemQuantity').value    = item.Quantity;
-        document.getElementById('itemActive').checked    = item.IsActive == 1;
+        document.getElementById('itemId').value          = item.id;
+        document.getElementById('itemName').value        = item.name;
+        document.getElementById('itemDescription').value = item.description;
+        document.getElementById('itemType').value        = item.type;
+        document.getElementById('itemQuantity').value    = item.quantity;
+        document.getElementById('itemActive').checked    = item.isActive;
         modal.show();
     } catch (e) {
         showAlert(e.message);

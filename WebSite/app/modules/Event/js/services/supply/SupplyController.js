@@ -35,6 +35,7 @@ export default class SupplyController {
         const handleClick = async () => {
             const { eventId, needId } = button.dataset;
             const input = document.querySelector(`.user-supply-input[data-need-id="${needId}"]`);
+            // @phpContract updatedNeed: UpdatedNeed
             const updateUI = (needId, updatedNeed) => {
                 if (!updatedNeed)
                     return;

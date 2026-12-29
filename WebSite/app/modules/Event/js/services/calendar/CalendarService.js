@@ -1,10 +1,13 @@
 export default class CalendarService {
+    // @phpContract event: EventDetailRow
     constructor(event) {
         this.event = event;
-        this.startTime = new Date(event.StartTime);
-        this.endTime = new Date(this.startTime.getTime() + event.Duration * 1000);
+        this.startTime = new Date(event.startTime);
+        this.endTime = new Date(this.startTime.getTime() + event.duration * 1000);
     }
+    // @phpContract event: EventDetailRow
     getDetailsText() {
-        return `${this.event.Description}\n\nPlus d'infos : ${window.location.href}`;
+        const event = this.event;
+        return `${event.description}\n\nPlus d'infos : ${window.location.href}`;
     }
 }

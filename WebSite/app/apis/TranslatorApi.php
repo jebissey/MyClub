@@ -74,11 +74,7 @@ final class TranslatorApi extends AbstractApi
                 return;
             }
 
-            $this->renderJsonOk([
-                'message' => 'Traduction sauvegardée',
-                'id' => $id,
-                'lang' => $lang
-            ]);
+            $this->renderJsonOk();
         } catch (QueryException $e) {
             $this->renderJsonBadRequest(
                 $e->getMessage(),

@@ -42,7 +42,7 @@ final class Quiz implements RouteInterface
 
         $this->routes[] = new Route('GET  /quiz/results/help', $target, 'help');
         $this->routes[] = new Route('GET  /quiz/results/@id:[0-9]+', $target, 'results');
-        
+
         $this->routes[] = new Route('POST /quiz/start/@id:[0-9]+', $target, 'start');
         $this->routes[] = new Route('POST /quiz/reset/@id:[0-9]+', $target, 'reset');
 

@@ -28,6 +28,7 @@ export default class TrendChart {
     setLoading(loading: boolean): void { this.#panel.setLoading(loading); }
     showError(message: string): void  { this.#panel.showError(message);  }
 
+    // @phpContract d: DurationTrendPoint
     render(rawData: TrendEntry[]): void {
         const labels   = rawData.map(d => d.label);
         const maxCount = Math.max(...rawData.map(d => d.count), 1);

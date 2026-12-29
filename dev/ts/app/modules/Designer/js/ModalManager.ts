@@ -21,21 +21,22 @@ export default class ModalManager {
             });
     }
 
+    // @phpContract item: MenuItemDetail
     populate(item = null, what = 'navbar') {
-        document.getElementById('itemId').value = item?.Id ?? '';
+        document.getElementById('itemId').value = item?.id ?? '';
         document.getElementById('itemWhat').value = what;
-        document.getElementById('itemType').value = item?.Type ?? 'link';
-        document.getElementById('itemLabel').value = item?.Label ?? '';
-        document.getElementById('itemIcon').value = item?.Icon ?? '';
-        document.getElementById('itemUrl').value = item?.Url ?? '';
-        document.getElementById('itemParent').value = item?.ParentId ?? '';
-        document.getElementById('itemGroup').value = item?.IdGroup ?? '';
-        document.getElementById('forMembers').checked = !!item?.ForMembers;
-        document.getElementById('forContacts').checked = !!item?.ForContacts;
-        document.getElementById('forAnonymous').checked = !!item?.ForAnonymous;
+        document.getElementById('itemType').value = item?.type ?? 'link';
+        document.getElementById('itemLabel').value = item?.label ?? '';
+        document.getElementById('itemIcon').value = item?.icon ?? '';
+        document.getElementById('itemUrl').value = item?.url ?? '';
+        document.getElementById('itemParent').value = item?.parentId ?? '';
+        document.getElementById('itemGroup').value = item?.idGroup ?? '';
+        document.getElementById('forMembers').checked = !!item?.forMembers;
+        document.getElementById('forContacts').checked = !!item?.forContacts;
+        document.getElementById('forAnonymous').checked = !!item?.forAnonymous;
 
         document.getElementById('iconPreview').className =
-            'bi ' + (item?.Icon ?? '');
+            'bi ' + (item?.icon ?? '');
         document.getElementById('editModalTitle').textContent =
             item ? window.t('edit_item') : window.t('add_item');
     }

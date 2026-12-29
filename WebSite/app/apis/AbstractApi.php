@@ -19,6 +19,7 @@ use app\models\DataHelper;
 use app\models\LanguagesDataHelper;
 use app\models\LogWriterDataHelper;
 use app\models\PersonDataHelper;
+use app\modules\Common\valueObjects\JsonPayload;
 
 abstract class AbstractApi
 {
@@ -87,35 +88,28 @@ abstract class AbstractApi
     }
 
     /**
-     * @param array<int|string, mixed> $data
+     * Single exit of a JSON answer. Data can only be typed: pass a JsonPayload, never an array.
      */
-    protected function renderJson(array $data, bool $success, int $statusCode, string $message = ''): void
+    protected function renderJsonResult(?JsonPayload $payload, bool $success, int $statusCode, string $message = ''): void
     {
-        $this->sendJson($data, $success, $statusCode, $message);
+        $this->sendJson($payload, $success, $statusCode, $message);
         $this->logWriterDataHelper->add((string) $statusCode, $message);
         exit;
     }
 
-    /**
-     * Successful answer of an endpoint polled too often to be logged.
-     *
-     * @param array<string, mixed> $data
-     */
-    protected function renderJsonUnlogged(array $data): void
+    /** Answer of an endpoint polled too often to be logged. */
+    protected function renderUnloggedJson(JsonPayload $payload): void
     {
-        $this->sendJson($data, true, ApplicationError::Ok->value, 'OK');
+        $this->sendJson($payload, true, ApplicationError::Ok->value, 'OK');
         exit;
     }
 
-    /**
-     * @param array<int|string, mixed> $data
-     */
-    private function sendJson(array $data, bool $success, int $statusCode, string $message): void
+    private function sendJson(?JsonPayload $payload, bool $success, int $statusCode, string $message): void
     {
         $response = [
             'success' => $success,
             'message' => $message,
-            'data' => $data,
+            'data' => $payload ?? [],
         ];
 
         try {
@@ -139,25 +133,17 @@ abstract class AbstractApi
 
     protected function renderJsonBadRequest(string $message, string $file, int $line): void
     {
-        $this->renderJson(
-            [],
+        $this->renderJsonResult(
+            null,
             false,
             ApplicationError::BadRequest->value,
             "Bad request: {$message} in file {$file} at line {$line}"
         );
     }
 
-    /**
-     * @param array<string, mixed> $data
-     */
-    protected function renderJsonCreated(array $data = [], string $message = 'Created'): void
+    protected function renderJsonCreated(): void
     {
-        $this->renderJson(
-            $data,
-            true,
-            ApplicationError::Created->value,
-            $message
-        );
+        $this->renderJsonResult(null, true, ApplicationError::Created->value, 'Created');
     }
 
     protected function renderJsonError(string $message, string $file, int $line): void
@@ -165,8 +151,8 @@ abstract class AbstractApi
         Flight::set('code', ApplicationError::Error->value);
         Flight::set('message', $message);
 
-        $this->renderJson(
-            [],
+        $this->renderJsonResult(
+            null,
             false,
             ApplicationError::Error->value,
             "{$message} in file {$file} at line {$line}"
@@ -175,8 +161,8 @@ abstract class AbstractApi
 
     protected function renderJsonForbidden(string $file, int $line): void
     {
-        $this->renderJson(
-            [],
+        $this->renderJsonResult(
+            null,
             false,
             ApplicationError::Forbidden->value,
             "User not allowed in file {$file} at line {$line}"
@@ -187,8 +173,8 @@ abstract class AbstractApi
     {
         $method = WebApp::getRequestMethod();
 
-        $this->renderJson(
-            [],
+        $this->renderJsonResult(
+            null,
             false,
             ApplicationError::MethodNotAllowed->value,
             "Method {$method} not allowed in file {$file} at line {$line}"
@@ -196,24 +182,17 @@ abstract class AbstractApi
     }
 
     /**
-     * @param array<int|string, mixed> $data
+     * Successful answer with typed data. Unlike an array, a JsonPayload can be checked against the JavaScript.
      */
-    protected function renderJsonOk(array $data = [], string $message = 'OK'): void
+    protected function renderJsonPayload(JsonPayload $payload, string $message = 'OK'): void
     {
-        $this->renderJson(
-            $data,
-            true,
-            ApplicationError::Ok->value,
-            $message
-        );
+        $this->renderJsonResult($payload, true, ApplicationError::Ok->value, $message);
     }
 
-    /**
-     * @param array<string, mixed> $params
-     */
-    protected function renderPartial(string $template, array $params = []): void
+    /** Successful answer without data. */
+    protected function renderJsonOk(): void
     {
-        $this->latte->render($template, $params);
+        $this->renderJsonResult(null, true, ApplicationError::Ok->value, 'OK');
     }
 
     /**
@@ -239,11 +218,13 @@ abstract class AbstractApi
     }
 
     /**
-     * @param object|array<string, mixed> $params
+     * Only view models are accepted so that PHPStan can check the template against their properties.
+     *
+     * @phpstan-latte-ignore
      */
-    protected function render(string $templateLatteName, object|array $params = []): void
+    protected function render(string $templateLatteName, object $viewModel): void
     {
-        $content = $this->latte->renderToString($templateLatteName, $params);
+        $content = $this->latte->renderToString($templateLatteName, $viewModel);
 
         echo $content;
 

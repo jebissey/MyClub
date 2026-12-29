@@ -10,6 +10,7 @@ export class SyncManager {
         this.statusInterval = null;
         this.isActive = false;
     }
+    // @phpContract session: KaraokeRegisterPayload
     async activate() {
         if (this.isActive)
             return { success: true };
@@ -17,7 +18,8 @@ export class SyncManager {
             const result = await this.api.register();
             if (!result.success)
                 throw new Error(result.error || 'Registration failed');
-            this.isHost = result.isHost || false;
+            const session = result.data;
+            this.isHost = session.isHost;
             this.isActive = true;
             this.startHeartbeat();
             this.startStatusPolling();
@@ -76,6 +78,7 @@ export class SyncManager {
             console.error('Heartbeat error:', error);
         }
     }
+    // @phpContract state: KaraokeStatusPayload
     async updateStatus() {
         try {
             const status = await this.api.getStatus();
@@ -84,17 +87,19 @@ export class SyncManager {
                     this.handleCriticalError('Status check failed');
                 return;
             }
-            if (status.serverTime) {
-                this.serverTimeOffset = status.serverTime - (Date.now() / 1000);
+            const state = status.data;
+            if (state.serverTime) {
+                this.serverTimeOffset = state.serverTime - (Date.now() / 1000);
             }
-            this.isHost = status.isHost || false;
-            this.clientsCount = status.clientsCount || 0;
-            this.callbacks.onStatusUpdate?.(status);
+            this.isHost = state.isHost;
+            this.clientsCount = state.clientsCount;
+            this.callbacks.onStatusUpdate?.(state);
         }
         catch (error) {
             console.error('Status update error:', error);
         }
     }
+    // @phpContract countdown: KaraokeCountdownPayload
     async initiateCountdown() {
         if (!this.isHost)
             return { success: false };
@@ -102,10 +107,11 @@ export class SyncManager {
             const result = await this.api.startCountdown(SYNC_CONFIG.COUNTDOWN_DURATION_S);
             if (!result.success)
                 throw new Error(result.error || 'Countdown failed');
-            if (result.serverTime) {
-                this.serverTimeOffset = result.serverTime - (Date.now() / 1000);
+            const countdown = result.data;
+            if (countdown.serverTime) {
+                this.serverTimeOffset = countdown.serverTime - (Date.now() / 1000);
             }
-            return { success: true, playStartTime: result.playStartTime };
+            return { success: true, playStartTime: countdown.playStartTime };
         }
         catch (error) {
             console.error('Countdown initiation error:', error);

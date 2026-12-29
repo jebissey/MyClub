@@ -39,6 +39,7 @@ export default class EmailTemplatesManager {
         this.#saveBtn?.addEventListener('click', () => this.#save());
     }
 
+    // @phpContract a, b: EmailTemplateItem
     async #open() {
         try {
             const response = await api.get('/api/communication/email-templates');
@@ -61,6 +62,7 @@ export default class EmailTemplatesManager {
         }
     }
 
+    // @phpContract tpl: EmailTemplateItem
     #fillSelect() {
         if (!this.#select) return;
         this.#select.innerHTML = '';
@@ -78,15 +80,19 @@ export default class EmailTemplatesManager {
         if (tpl) this.#fillForm(tpl);
     }
 
+    // @phpContract tpl: EmailTemplateItem
     #fillForm(tpl) {
         if (this.#subjectInput) this.#subjectInput.value = tpl.subject ?? '';
         if (this.#bodyInput) this.#bodyInput.value = tpl.body ?? '';
         this.#fillPlaceholders(tpl);
     }
 
+    // @phpContract tpl: EmailTemplateItem
+    // @phpContract placeholder: EmailPlaceholder
     #fillPlaceholders(tpl) {
         if (!this.#placeholdersEl) return;
-        this.#placeholdersEl.replaceChildren(...this.#placeholders.map(({ name, description }) => {
+        this.#placeholdersEl.replaceChildren(...this.#placeholders.map((placeholder) => {
+            const { name, description } = placeholder;
             const row = document.createElement('tr');
             if (!tpl.placeholders?.includes(name)) row.className = 'opacity-50';
 

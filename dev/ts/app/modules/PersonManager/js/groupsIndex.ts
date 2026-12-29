@@ -26,13 +26,14 @@ function showMessage(container, text, cssClass = '') {
     container.replaceChildren(p);
 }
 
+// @phpContract user: GroupMember
 function renderUsers(container, users) {
     const list = document.createElement('ul');
     list.className = 'list-unstyled mb-0';
     for (const user of users) {
         const item = document.createElement('li');
         // textContent: user data is never interpreted as HTML
-        item.textContent = `${user.FirstName} ${user.LastName} (${user.Email})`;
+        item.textContent = `${user.firstName} ${user.lastName} (${user.email})`;
         list.appendChild(item);
     }
     container.replaceChildren(list);

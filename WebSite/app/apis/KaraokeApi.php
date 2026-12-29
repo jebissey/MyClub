@@ -13,6 +13,9 @@ use app\helpers\WebApp;
 use app\models\LanguagesDataHelper;
 use app\models\PersonDataHelper;
 use app\models\KaraokeDataHelper;
+use app\modules\Games\Karaoke\valueObjects\KaraokeCountdownPayload;
+use app\modules\Games\Karaoke\valueObjects\KaraokeRegisterPayload;
+use app\modules\Games\Karaoke\valueObjects\KaraokeStatusPayload;
 
 final class KaraokeApi extends AbstractApi
 {
@@ -91,32 +94,32 @@ final class KaraokeApi extends AbstractApi
         $isHost = ($count == 0);
         $this->karaokeDataHelper->registerClient($clientId, $sessionDbId, $isHost);
 
-        $this->renderJsonOk([
-            'serverTime' => time(),
-            'isHost' => $isHost,
-            'clientsCount' => $count + 1
-        ]);
+        $this->renderJsonPayload(new KaraokeRegisterPayload(
+            serverTime: time(),
+            isHost: $isHost,
+            clientsCount: $count + 1,
+        ));
     }
 
     private function handleHeartbeat(string $clientId): void
     {
         $this->karaokeDataHelper->updateHeartbeat($clientId);
-        $this->renderJsonOk(['serverTime' => time()]);
+        $this->renderJsonOk();
     }
 
     private function handleGetStatus(string $clientId): void
     {
         $session = $this->karaokeDataHelper->getSessionBySessionId($this->sessionId);
         if (!$session) {
-            $this->renderJsonOk([
-                'serverTime' => time(),
-                'isHost' => false,
-                'clientsCount' => 0,
-                'hasActiveSession' => false,
-                'status' => 'waiting',
-                'countdownStart' => null,
-                'playStartTime' => null
-            ]);
+            $this->renderJsonPayload(new KaraokeStatusPayload(
+                serverTime: time(),
+                isHost: false,
+                clientsCount: 0,
+                hasActiveSession: false,
+                status: 'waiting',
+                countdownStart: null,
+                playStartTime: null,
+            ));
             return;
         }
 
@@ -124,15 +127,15 @@ final class KaraokeApi extends AbstractApi
         $isHost = $this->karaokeDataHelper->isClientHost($clientId, $sessionDbId);
         $clientsCount = $this->karaokeDataHelper->countActiveClients($sessionDbId);
 
-        $this->renderJsonOk([
-            'serverTime' => time(),
-            'isHost' => $isHost,
-            'clientsCount' => $clientsCount,
-            'hasActiveSession' => $clientsCount > 0,
-            'status' => $session->status,
-            'countdownStart' => $session->countdownStart,
-            'playStartTime' => $session->playStartTime
-        ]);
+        $this->renderJsonPayload(new KaraokeStatusPayload(
+            serverTime: time(),
+            isHost: $isHost,
+            clientsCount: $clientsCount,
+            hasActiveSession: $clientsCount > 0,
+            status: $session->status,
+            countdownStart: $session->countdownStart,
+            playStartTime: $session->playStartTime,
+        ));
     }
 
     private function handleStartCountdown(string $clientId): void
@@ -152,11 +155,11 @@ final class KaraokeApi extends AbstractApi
         $this->karaokeDataHelper->startCountdown($sessionDbId);
         $updatedSession = $this->karaokeDataHelper->getSessionById($sessionDbId);
 
-        $this->renderJsonOk([
-            'serverTime' => time(),
-            'countdownStart' => $updatedSession?->countdownStart,
-            'playStartTime' => $updatedSession?->playStartTime
-        ]);
+        $this->renderJsonPayload(new KaraokeCountdownPayload(
+            serverTime: time(),
+            countdownStart: $updatedSession?->countdownStart,
+            playStartTime: $updatedSession?->playStartTime,
+        ));
     }
 
     private function handleDisconnect(string $clientId): void
@@ -169,12 +172,12 @@ final class KaraokeApi extends AbstractApi
             $this->karaokeDataHelper->deleteSessionIfEmpty($sessionDbId);
         }
 
-        $this->renderJsonOk(['serverTime' => time()]);
+        $this->renderJsonOk();
     }
 
     private function handleCleanup(): void
     {
         $this->karaokeDataHelper->cleanup();
-        $this->renderJsonOk(['serverTime' => time()]);
+        $this->renderJsonOk();
     }
 }

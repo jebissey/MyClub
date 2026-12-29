@@ -12,8 +12,10 @@ use Efabrica\PHPStanLatte\Template\Template;
 use Efabrica\PHPStanLatte\Template\TemplateContext;
 use Efabrica\PHPStanLatte\Template\Variable;
 use PhpParser\Node;
+use PhpParser\Node\Expr;
 use PhpParser\Node\Expr\MethodCall;
 use PhpParser\Node\Expr\PropertyFetch;
+use PhpParser\Node\Expr\Variable as Variable_;
 use PhpParser\Node\Identifier;
 use PhpParser\Node\Scalar\String_;
 use PHPStan\Analyser\Scope;
@@ -21,7 +23,9 @@ use PHPStan\Reflection\ReflectionProvider;
 use ReflectionProperty;
 
 /**
- * Resolves templates rendered through: $this->views->render('Module/views/x.latte', $viewModel)
+ * Resolves templates rendered through:
+ * - $this->views->render('Module/views/x.latte', $viewModel)
+ * - $this->render('Module/views/x.latte', $viewModel) in subclasses of AbstractApi
  * Template variables are the public properties of the ViewModel.
  */
 final class ViewsRenderTemplateResolver implements NodeLatteTemplateResolverInterface
@@ -29,6 +33,7 @@ final class ViewsRenderTemplateResolver implements NodeLatteTemplateResolverInte
     private const PARAM_TEMPLATE = 'template';
     private const PARAM_VIEW_MODEL = 'viewModel';
     private const PARAM_CONTROLLER = 'controller';
+    private const API_BASE_CLASS = 'app\\apis\\AbstractApi';
 
     public function __construct(
         private readonly ReflectionProvider $reflectionProvider,
@@ -37,7 +42,7 @@ final class ViewsRenderTemplateResolver implements NodeLatteTemplateResolverInte
     }
 
     /**
-     * Runs on every parsed node: keeps only `->views->render('literal', $viewModel)` calls.
+     * Runs on every parsed node: keeps only the render('literal', $viewModel) calls described above.
      *
      * @return list<CollectedResolvedNode>
      */
@@ -46,9 +51,7 @@ final class ViewsRenderTemplateResolver implements NodeLatteTemplateResolverInte
         if (!$node instanceof MethodCall
             || !$node->name instanceof Identifier
             || $node->name->toString() !== 'render'
-            || !$node->var instanceof PropertyFetch
-            || !$node->var->name instanceof Identifier
-            || $node->var->name->toString() !== 'views'
+            || !($this->isViewsRenderer($node->var) || $this->isApiItself($node->var, $scope))
         ) {
             return [];
         }
@@ -84,6 +87,20 @@ final class ViewsRenderTemplateResolver implements NodeLatteTemplateResolverInte
                 ]
             ),
         ];
+    }
+
+    private function isViewsRenderer(Expr $target): bool
+    {
+        return $target instanceof PropertyFetch
+            && $target->name instanceof Identifier
+            && $target->name->toString() === 'views';
+    }
+
+    private function isApiItself(Expr $target, Scope $scope): bool
+    {
+        return $target instanceof Variable_
+            && $target->name === 'this'
+            && in_array(self::API_BASE_CLASS, $scope->getClassReflection()?->getParentClassesNames() ?? [], true);
     }
 
     /**

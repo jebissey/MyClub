@@ -77,6 +77,8 @@ Security is based on **groups**. There are three types:
 
 | Authorization           | Description                                                                  |
 | ----------------------- | ---------------------------------------------------------------------------- |
+| **BackupManager**       | Can create backup                                                            |
+| **CipherManager**       | Can create cipher                                                            |
 | **CommunicationManager**| Manage sending emails                                                        |
 | **Editor**              | Can publish public articles.                                                 |
 | **EventDesigner**       | Define event types and their attributes, assign to groups.                   |
@@ -88,6 +90,7 @@ Security is based on **groups**. There are three types:
 | **LoanManager**         | Manage loans.                                                                |
 | **MenuDesigner**        | Define navigation bars and sidebars.                                         |
 | **PersonManager**       | Manage members and their groups without authorization (CRUD, import/export). |
+| **QuizDesigner**        | Can create and manage quizs.                                                 |
 | **Redactor**            | Write content and publish for restricted audiences (not public).             |
 | **Translator**          | Manage translations.                                                         |
 | **VisitorInsights**     | Access visitor statistics and analytics.                                     |
@@ -97,8 +100,8 @@ Security is based on **groups**. There are three types:
 
 ## 🧪 Automated Route Testing  
 
-- **380+ routes** are automatically discovered.
-- **8500+ routes** are simuled to test each route with each authorization.
+- **400+ routes** are automatically discovered.
+- **9000+ routes** are simuled to test each route with each authorization.
 - All routes must have a row in the test database.  
 - For **POST** routes, the **JsonPostParameters** column must be filled.  
 - **Authentication** can be simulated via the **JsonConnectedUser** column.  

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace app\models;
 
+use app\modules\Event\valueObjects\SlotEventRow;
 use DateTimeImmutable;
 use RuntimeException;
 use app\enums\TimeOfDay;
@@ -89,7 +90,7 @@ final class AvailabilityDataHelper extends Data
     }
 
     /**
-     * @return array<int, array{id:int,date:string,startTime:string,durationMinutes:int,summary:string,participantCount:int}>
+     * @return list<SlotEventRow>
      */
     public function getEventsForSlot(DateTimeImmutable $start, DateTimeImmutable $end, int $day, string $slot): array
     {
@@ -134,14 +135,14 @@ final class AvailabilityDataHelper extends Data
                 continue;
             }
 
-            $events[] = [
-                'id'               => To::int($row['Id'] ?? null),
-                'date'             => $startTime->format('Y-m-d'),
-                'startTime'        => $startTime->format('H:i'),
-                'durationMinutes'  => intdiv(To::int($row['Duration'] ?? null), 60),
-                'summary'          => To::str($row['Summary'] ?? null),
-                'participantCount' => To::int($row['ParticipantCount'] ?? null),
-            ];
+            $events[] = new SlotEventRow(
+                id: To::int($row['Id'] ?? null),
+                date: $startTime->format('Y-m-d'),
+                startTime: $startTime->format('H:i'),
+                durationMinutes: intdiv(To::int($row['Duration'] ?? null), 60),
+                summary: To::str($row['Summary'] ?? null),
+                participantCount: To::int($row['ParticipantCount'] ?? null),
+            );
         }
 
         return $events;

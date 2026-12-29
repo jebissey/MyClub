@@ -66,8 +66,7 @@ final class LoanReservationDataHelper extends Data
         return array_map(LoanReservationRow::fromArray(...), $this->fetchAllOrFail($stmt));
     }
 
-    /** @return array<string, mixed>|null */
-    public function getReservation(int $id): ?array
+    public function getReservation(int $id): ?LoanReservationRow
     {
         $base = $this->selectBase();
         $stmt = $this->pdo->prepare("$base WHERE res.Id = :id");
@@ -77,7 +76,7 @@ final class LoanReservationDataHelper extends Data
             return null;
         }
         /** @var array<string, mixed> $row */
-        return $row;
+        return LoanReservationRow::fromArray($row);
     }
 
     /**

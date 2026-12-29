@@ -10,6 +10,7 @@ use Throwable;
 use app\enums\ApplicationError;
 use app\exceptions\QueryException;
 use app\helpers\Application;
+use app\modules\Common\valueObjects\EventAttributeRow;
 use app\modules\Common\valueObjects\EventTypeAttributeRow;
 
 final class AttributeDataHelper extends Data
@@ -92,9 +93,7 @@ final class AttributeDataHelper extends Data
         }
     }
 
-    /**
-     * @return list<stdClass>
-     */
+    /** @return list<EventAttributeRow> */
     public function getAttributes(): array
     {
         $sql = '
@@ -106,8 +105,10 @@ final class AttributeDataHelper extends Data
         $stmt = $this->pdo->prepare($sql);
         $stmt->execute([]);
 
-        /** @var list<stdClass> */
-        return $stmt->fetchAll(PDO::FETCH_OBJ);
+        /** @var list<stdClass> $rows */
+        $rows = $stmt->fetchAll(PDO::FETCH_OBJ);
+
+        return array_map(EventAttributeRow::fromStdClass(...), $rows);
     }
 
     /**
@@ -164,7 +165,7 @@ final class AttributeDataHelper extends Data
     }
 
 
-    /** @return array<int, stdClass> */
+    /** @return list<EventAttributeRow> */
     public function getEventAttributes(int $eventId): array
     {
         if ($this->eventDataHelper->eventExists($eventId)) {
@@ -173,16 +174,16 @@ final class AttributeDataHelper extends Data
                     Attribute.Name AS Name, 
                     Attribute.Detail AS Detail, 
                     Attribute.Color AS Color, 
-                    Attribute.Id AS AttributeId
+                    Attribute.Id AS Id
                 FROM EventAttribute
                 JOIN Attribute ON EventAttribute.IdAttribute = Attribute.Id
                 WHERE EventAttribute.IdEvent = :eventId
             ";
             $stmt = $this->pdo->prepare($sql);
             $stmt->execute(['eventId' => $eventId]);
-            /** @var array<int, stdClass> $result */
-            $result = $stmt->fetchAll(PDO::FETCH_OBJ);
-            return $result;
+            /** @var list<stdClass> $rows */
+            $rows = $stmt->fetchAll(PDO::FETCH_OBJ);
+            return array_map(EventAttributeRow::fromStdClass(...), $rows);
         }
         throw new QueryException("Event ({$eventId}) doesn't exist");
     }

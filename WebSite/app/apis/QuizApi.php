@@ -17,6 +17,7 @@ use app\models\QuizDataHelper;
 use app\models\QuizParticipationDataHelper;
 use app\modules\Quiz\services\QuizGame;
 use app\modules\Quiz\valueObjects\AnswerSubmission;
+use app\modules\Quiz\valueObjects\QuizJoinState;
 use app\modules\Quiz\valueObjects\QuizRow;
 
 /**
@@ -146,18 +147,17 @@ final class QuizApi extends AbstractApi
         if ($participation !== null) {
             $state = $this->game->state($quiz, $participation, time());
         } else {
-            $state = [
-                'phase' => 'join',
-                'needName' => $this->application->getConnectedUser()->person === null,
-                'canJoin' => $quiz->questionCount > 0
+            $state = new QuizJoinState(
+                needName: $this->application->getConnectedUser()->person === null,
+                canJoin: $quiz->questionCount > 0
                     && ($quiz->mode === QuizMode::Deferred
                         || $quiz->isRegistrationOpen(MyClubDateTime::nowLocal())),
-                'live' => $quiz->mode === QuizMode::Live,
-            ];
+                live: $quiz->mode === QuizMode::Live,
+            );
         }
 
         // Not logged: every participant polls this every few seconds
-        $this->renderJsonUnlogged($state);
+        $this->renderUnloggedJson($state);
     }
     #endregion
 }

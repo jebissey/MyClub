@@ -8,6 +8,8 @@ use PDO;
 use Throwable;
 use app\enums\KanbanStatusChange;
 use app\helpers\Application;
+use app\modules\Kanban\valueObjects\KanbanProjectRow;
+use app\modules\Kanban\valueObjects\KanbanHistoryRow;
 use app\modules\Kanban\valueObjects\KanbanProjectCardRow;
 use app\modules\Kanban\valueObjects\KanbanCardTypeRow;
 
@@ -80,7 +82,7 @@ final class KanbanDataHelper extends Data
         }
     }
 
-    public function getKanbanProject(int $id): object|false
+    public function getKanbanProject(int $id): ?KanbanProjectRow
     {
         $sql = "
             SELECT 
@@ -92,9 +94,8 @@ final class KanbanDataHelper extends Data
         $stmt = $this->pdo->prepare($sql);
         $stmt->execute([':id' => $id]);
 
-        /** @var object{Id: int, Title: string, Detail: string}|false $result */
         $result = $stmt->fetch(PDO::FETCH_OBJ);
-        return $result;
+        return is_object($result) ? KanbanProjectRow::fromStdClass($result) : null;
     }
 
     /**
@@ -180,9 +181,7 @@ final class KanbanDataHelper extends Data
         ]);
     }
 
-    /**
-     * @return list<object{Id: int, Status: string, Remark: string, LastUpdate: string}>
-     */
+    /** @return list<KanbanHistoryRow> */
     public function getKanbanHistory(int $idKanbanCard): array
     {
         $sql = "
@@ -205,10 +204,10 @@ final class KanbanDataHelper extends Data
         $stmt = $this->pdo->prepare($sql);
         $stmt->execute([':idKanbanCard' => $idKanbanCard]);
 
-        /** @var list<object{Id: int, Status: string, Remark: string, LastUpdate: string}> $rows */
+        /** @var list<object> $rows */
         $rows = $stmt->fetchAll(PDO::FETCH_OBJ);
 
-        return $rows;
+        return array_map(KanbanHistoryRow::fromStdClass(...), $rows);
     }
 
     #region Project

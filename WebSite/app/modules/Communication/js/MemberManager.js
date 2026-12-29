@@ -63,6 +63,7 @@ export default class MemberManager {
         const val = document.querySelector(`input[name="${name}"]:checked`)?.value;
         return val === '' || val === undefined ? null : val === '1';
     }
+    // @phpContract m: CommunicationMember
     #buildItem(m) {
         return `
             <li class="list-group-item list-group-item-action d-flex align-items-center gap-2 py-1 px-2" data-id="${m.id}">

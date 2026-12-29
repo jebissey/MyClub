@@ -148,10 +148,12 @@ export class KaraokeApp {
         window.addEventListener('beforeunload', () => this.destroy());
     }
 
+    // @phpContract state: KaraokeStatusPayload
     async checkForActiveSync() {
         try {
             const status = await this.api.getStatus();
-            if (status.success && status.hasActiveSession) {
+            const state = status.success ? status.data : null;
+            if (state?.hasActiveSession) {
                 this.elements.syncCheckbox.checked = true;
                 await this.toggleSyncMode(true);
             }
@@ -331,6 +333,7 @@ export class KaraokeApp {
         // The FSM transition is already done in deactivateSync()
     }
 
+    // @phpContract status: KaraokeStatusPayload
     onSyncStatusUpdate(status) {
         // Update the UI
         this.ui.updateSyncStatus(this.sync.isHost, this.sync.clientsCount);
@@ -346,6 +349,7 @@ export class KaraokeApp {
         }
     }
 
+    // @phpContract status: KaraokeStatusPayload
     handleServerCountdown(status) {
         const remaining = status.playStartTime - this.sync.getServerNow();
 

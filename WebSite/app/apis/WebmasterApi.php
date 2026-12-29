@@ -15,6 +15,8 @@ use app\models\LanguagesDataHelper;
 use app\models\LogWriterDataHelper;
 use app\models\PersonDataHelper;
 use app\modules\Common\services\CredentialService;
+use app\modules\Webmaster\valueObjects\LastVersionPayload;
+use app\modules\Webmaster\valueObjects\NotificationSentPayload;
 
 final class WebmasterApi extends AbstractApi
 {
@@ -49,7 +51,7 @@ final class WebmasterApi extends AbstractApi
         $userAgentRaw = $_SERVER['HTTP_USER_AGENT'] ?? null;
         $userAgent = is_string($userAgentRaw) ? $userAgentRaw : 'HTTP_USER_AGENT not defined';
         $this->logWriterDataHelper->add((string)ApplicationError::Ok->value, $userAgent);
-        $this->renderJsonOk(['lastVersion' => Application::VERSION]);
+        $this->renderJsonPayload(new LastVersionPayload(Application::VERSION));
     }
 
     public function sendNotification(): void
@@ -59,10 +61,11 @@ final class WebmasterApi extends AbstractApi
             return;
         }
         if (empty($this->vapid['publicKey']) || empty($this->vapid['privateKey'])) {
-            $this->renderJson(
-                ['message' => $this->languagesDataHelper->translate('webmaster.notification.vapid_not_configured')],
+            $this->renderJsonResult(
+                null,
                 false,
-                ApplicationError::ServiceUnavailable->value
+                ApplicationError::ServiceUnavailable->value,
+                $this->languagesDataHelper->translate('webmaster.notification.vapid_not_configured')
             );
             return;
         }
@@ -100,6 +103,6 @@ final class WebmasterApi extends AbstractApi
                 );
             }
         }
-        $this->renderJsonOk(['sent' => $sent]);
+        $this->renderJsonPayload(new NotificationSentPayload($sent));
     }
 }

@@ -46,6 +46,7 @@ export default class EventDetailModal {
         this.#setLoading(false);
         this.#list.innerHTML = `<li class="list-group-item ${cssClass}">${message}</li>`;
     }
+    // @phpContract ev: SlotEventRow
     #render(events) {
         this.#setLoading(false);
         this.#list.innerHTML = events.map(ev => {

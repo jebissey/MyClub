@@ -165,7 +165,7 @@ export default class KanbanBoard {
         if (!cardType) return alert('Veuillez sélectionner un type de carte');
 
         const response = await cardManager.create(title, detail, cardType);
-        if (!response.success) return alert(data.error || 'Create card failed');
+        if (!response.success) return alert(response.message || 'Create card failed');
         location.reload();
     }
 
@@ -173,7 +173,7 @@ export default class KanbanBoard {
         if (!confirm('Êtes-vous sûr de vouloir supprimer cette carte ?')) return;
 
         const response = await cardManager.delete(cardId);
-        if (!response.success) return alert(data.error || 'Delete card failed');
+        if (!response.success) return alert(response.message || 'Delete card failed');
         document.querySelector(`.kanban-card[data-id="${cardId}"]`)?.remove();
     }
 
@@ -189,6 +189,7 @@ export default class KanbanBoard {
         new bootstrap.Modal(document.getElementById('editCardModal')).show();
     }
 
+    // @phpContract entry: KanbanHistoryRow
     async openViewModal(cardId) {
         const result = await cardManager.history(cardId);
         if (result.success) {
@@ -203,22 +204,23 @@ export default class KanbanBoard {
                 li.innerHTML = `
                     <div class="d-flex justify-content-between align-items-start mb-2">
                         <div>
-                            <span class="fs-5 me-2">${entry.Status}</span>
-                            <small class="text-muted">${new Date(entry.LastUpdate).toLocaleString('fr-FR')}</small>
+                            <span class="fs-5 me-2">${entry.status}</span>
+                            <small class="text-muted">${new Date(entry.lastUpdate).toLocaleString('fr-FR')}</small>
                         </div>
                     </div>
                     <div class="input-group input-group-sm">
-                        <input type="text" class="form-control" id="${remarkId}" value="${entry.Remark || ''}" placeholder="Ajouter une remarque..."
+                        <input type="text" class="form-control" id="${remarkId}" placeholder="Ajouter une remarque..."
                             ${this.isOwner ? '' : 'disabled'}>
                         ${this.isOwner
                         ? `<button class="btn btn-primary save-remark"
-                                data-status-id="${entry.Id}"
+                                data-status-id="${entry.id}"
                                 data-input-id="${remarkId}">
                                 <i class="bi bi-save"></i>
                             </button>`
                         : ''}
                     </div>
                 `;
+                li.querySelector('input').value = entry.remark;
                 historyList.appendChild(li);
 
                 if (this.isOwner) {
@@ -238,7 +240,7 @@ export default class KanbanBoard {
         const remark = input.value;
 
         const response = await cardManager.updateStatus(statusId, remark);
-        if (!response.success) return alert(data.error || 'Update card status failed');
+        if (!response.success) return alert(response.message || 'Update card status failed');
 
         const modalEl = document.getElementById('viewCardModal');
         const modalInstance = bootstrap.Modal.getInstance(modalEl);
@@ -254,7 +256,7 @@ export default class KanbanBoard {
 
         try {
             const data = await apiClient.post('/api/kanban/card/update', { id: Number(cardId), title, detail });
-            if (!data.success) return alert(data.error || 'Erreur inconnue');
+            if (!data.success) return alert(data.message || 'Erreur inconnue');
 
             this.updateCardInDOM(cardId, title, detail);
 

@@ -13,15 +13,4 @@ final readonly class MediaOperationResult
         public ?int $line = null,
     ) {
     }
-
-    /**
-     * @return array{success: bool, message: string|null}
-     */
-    public function toArray(): array
-    {
-        return [
-            'success' => $this->success,
-            'message' => $this->message,
-        ];
-    }
 }

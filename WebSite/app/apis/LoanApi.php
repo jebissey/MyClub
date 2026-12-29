@@ -16,6 +16,11 @@ use app\models\LoanReservationDataHelper;
 use app\models\PersonDataHelper;
 use app\modules\Loan\services\LoanAvailabilityService;
 use app\modules\Loan\services\LoanCalendarService;
+use app\modules\Loan\valueObjects\LoanAvailabilityPayload;
+use app\modules\Loan\valueObjects\LoanCalendarPayload;
+use app\modules\Loan\valueObjects\LoanReservationsPayload;
+use app\modules\Loan\valueObjects\LoanRecordsPayload;
+use app\modules\Loan\valueObjects\LoanItemsPayload;
 
 final class LoanApi extends AbstractApi
 {
@@ -37,7 +42,7 @@ final class LoanApi extends AbstractApi
     public function getItems(): void
     {
         if ($this->userIsAllowedAndMethodIsGood('GET', fn($u) => $u->isLoanDesigner(), __FILE__, __LINE__)) {
-            $this->renderJsonOk($this->loanItemDataHelper->getAllItems());
+            $this->renderJsonPayload(new LoanItemsPayload($this->loanItemDataHelper->getAllItems()));
         }
     }
 
@@ -45,11 +50,11 @@ final class LoanApi extends AbstractApi
     {
         if ($this->userIsAllowedAndMethodIsGood('GET', fn($u) => $u->isLoanDesigner(), __FILE__, __LINE__)) {
             $item = $this->loanItemDataHelper->getItem($id);
-            if (!$item) {
+            if ($item === null) {
                 $this->renderJsonBadRequest("Item {$id} not found", __FILE__, __LINE__);
                 return;
             }
-            $this->renderJsonOk($item);
+            $this->renderJsonPayload($item);
         }
     }
 
@@ -63,8 +68,8 @@ final class LoanApi extends AbstractApi
                 return;
             }
 
-            $id = $this->loanItemDataHelper->saveItem($data);
-            $this->renderJsonOk(['id' => $id]);
+            $this->loanItemDataHelper->saveItem($data);
+            $this->renderJsonOk();
         }
     }
 
@@ -76,7 +81,7 @@ final class LoanApi extends AbstractApi
                 $this->renderJsonBadRequest('Cannot delete: active loans or reservations exist for this item.', __FILE__, __LINE__);
                 return;
             }
-            $this->renderJsonOk([]);
+            $this->renderJsonOk();
         }
     }
 
@@ -93,7 +98,7 @@ final class LoanApi extends AbstractApi
             );
 
             // Missing or invalid status means "no filter"
-            $this->renderJsonOk($this->loanRecordDataHelper->getAllLoans(is_string($status) ? $status : ''));
+            $this->renderJsonPayload(new LoanRecordsPayload($this->loanRecordDataHelper->getAllLoans(is_string($status) ? $status : '')));
         }
     }
 
@@ -101,11 +106,11 @@ final class LoanApi extends AbstractApi
     {
         if ($this->userIsAllowedAndMethodIsGood('GET', fn($u) => $u->isLoanDesigner(), __FILE__, __LINE__)) {
             $loan = $this->loanRecordDataHelper->getLoan($id);
-            if (!$loan) {
+            if ($loan === null) {
                 $this->renderJsonBadRequest("Loan {$id} not found", __FILE__, __LINE__);
                 return;
             }
-            $this->renderJsonOk($loan);
+            $this->renderJsonPayload($loan);
         }
     }
 
@@ -130,8 +135,8 @@ final class LoanApi extends AbstractApi
                 return;
             }
 
-            $id = $this->loanRecordDataHelper->saveLoan($data);
-            $this->renderJsonOk(['id' => $id]);
+            $this->loanRecordDataHelper->saveLoan($data);
+            $this->renderJsonOk();
         }
     }
 
@@ -152,7 +157,7 @@ final class LoanApi extends AbstractApi
                 $this->renderJsonBadRequest("Loan {$id} not found", __FILE__, __LINE__);
                 return;
             }
-            $this->renderJsonOk([]);
+            $this->renderJsonOk();
         }
     }
 
@@ -164,7 +169,7 @@ final class LoanApi extends AbstractApi
                 $this->renderJsonBadRequest("Loan {$id} not found", __FILE__, __LINE__);
                 return;
             }
-            $this->renderJsonOk([]);
+            $this->renderJsonOk();
         }
     }
 
@@ -178,7 +183,7 @@ final class LoanApi extends AbstractApi
             $user = $this->application->getConnectedUser();
             // A manager sees everything, a regular user only sees their own
             $userId = $user->isLoanManager() ? 0 : $user->person->id ?? 0;
-            $this->renderJsonOk($this->loanReservationDataHelper->getAllReservations($userId));
+            $this->renderJsonPayload(new LoanReservationsPayload($this->loanReservationDataHelper->getAllReservations($userId)));
         }
     }
 
@@ -186,11 +191,12 @@ final class LoanApi extends AbstractApi
     {
         if ($this->userIsAllowedAndMethodIsGood('GET', fn($u) => $u->isConnected(), __FILE__, __LINE__)) {
             $res = $this->loanReservationDataHelper->getReservation($id);
-            if (!$res) {
+            // Same answer for a missing and a foreign reservation, so that ids cannot be probed
+            if ($res === null || !$this->canAccessReservationOf($res->userId)) {
                 $this->renderJsonBadRequest("Reservation {$id} not found", __FILE__, __LINE__);
                 return;
             }
-            $this->renderJsonOk($res);
+            $this->renderJsonPayload($res);
         }
     }
 
@@ -202,6 +208,17 @@ final class LoanApi extends AbstractApi
             foreach (['itemId', 'reservationDate', 'startTime', 'endTime', 'quantity'] as $field) {
                 if (empty($data[$field])) {
                     $this->renderJsonBadRequest("Field '{$field}' is required", __FILE__, __LINE__);
+                    return;
+                }
+            }
+
+            // The data helper must receive exactly the id whose ownership is checked
+            $reservationId = To::int($data['id'] ?? null);
+            $data['id'] = $reservationId;
+            if ($reservationId > 0) {
+                $existing = $this->loanReservationDataHelper->getReservation($reservationId);
+                if ($existing === null || !$this->canAccessReservationOf($existing->userId)) {
+                    $this->renderJsonBadRequest("Reservation {$reservationId} not found", __FILE__, __LINE__);
                     return;
                 }
             }
@@ -229,8 +246,8 @@ final class LoanApi extends AbstractApi
                 return;
             }
 
-            $id = $this->loanReservationDataHelper->saveReservation($data);
-            $this->renderJsonOk(['id' => $id]);
+            $this->loanReservationDataHelper->saveReservation($data);
+            $this->renderJsonOk();
         }
     }
 
@@ -245,7 +262,7 @@ final class LoanApi extends AbstractApi
                 $this->renderJsonBadRequest("Reservation {$id} not found", __FILE__, __LINE__);
                 return;
             }
-            $this->renderJsonOk([]);
+            $this->renderJsonOk();
         }
     }
 
@@ -265,7 +282,7 @@ final class LoanApi extends AbstractApi
             $start = is_string($input['start']) ? $input['start'] : date('Y-m-01');
             $end   = is_string($input['end']) ? $input['end'] : date('Y-m-t');
 
-            $this->renderJsonOk($this->loanCalendarService->getEvents($start, $end));
+            $this->renderJsonPayload(new LoanCalendarPayload($this->loanCalendarService->getEvents($start, $end)));
         }
     }
 
@@ -292,7 +309,17 @@ final class LoanApi extends AbstractApi
             } else {
                 $qty = $this->loanAvailabilityService->getAvailableQtyForReservation($itemId, $date, $start, $end);
             }
-            $this->renderJsonOk(['available' => $qty]);
+            $this->renderJsonPayload(new LoanAvailabilityPayload($qty));
         }
     }
+
+    #region Private functions
+    /** A loan manager handles every reservation, any other user only their own. */
+    private function canAccessReservationOf(int $ownerId): bool
+    {
+        $user = $this->application->getConnectedUser();
+
+        return $user->isLoanManager() || $ownerId === ($user->person->id ?? 0);
+    }
+    #endregion
 }

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace app\apis;
 
+use app\modules\Event\valueObjects\NeedOptionsPayload;
 use Throwable;
 use app\enums\ApplicationError;
 use app\helpers\Application;
@@ -37,7 +38,7 @@ final class EventNeedTypeApi extends AbstractApi
 
         try {
             $apiResponse = $this->doDeleteNeedType($id);
-            $this->renderJson([], $apiResponse->success, $apiResponse->responseCode);
+            $this->renderJsonResult(null, $apiResponse->success, $apiResponse->responseCode, $apiResponse->message ?? '');
         } catch (Throwable $e) {
             $this->renderJsonError($e->getMessage(), $e->getFile(), $e->getLine());
         }
@@ -56,10 +57,11 @@ final class EventNeedTypeApi extends AbstractApi
             return;
         }
         try {
-            $this->renderJson(['Id' => $this->needTypeDataHelper->insertOrUpdate(
+            $this->needTypeDataHelper->insertOrUpdate(
                 To::int($data['id'] ?? null),
                 $name
-            )], true, ApplicationError::Ok->value);
+            );
+            $this->renderJsonOk();
         } catch (Throwable $e) {
             $this->renderJsonError($e->getMessage(), $e->getFile(), $e->getLine());
         }
@@ -69,7 +71,7 @@ final class EventNeedTypeApi extends AbstractApi
     {
         try {
             $needs = $this->needDataHelper->needsforNeedType($id);
-            $this->renderJsonOk(['needs' => $needs]);
+            $this->renderJsonPayload(new NeedOptionsPayload($needs));
         } catch (Throwable $e) {
             $this->renderJsonError($e->getMessage(), $e->getFile(), $e->getLine());
         }

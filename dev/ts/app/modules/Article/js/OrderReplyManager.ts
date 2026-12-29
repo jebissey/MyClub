@@ -49,6 +49,7 @@ export default class OrderReplyManager {
         this.modalInstance.show();
     }
 
+    // @phpContract order: ReplyForm
     buildOrderForm(order) {
         const previousQuantities = order.previousAnswers ?? {};
         const optionsHtml = order.options.map(option => {

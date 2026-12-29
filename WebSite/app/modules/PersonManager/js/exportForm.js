@@ -93,6 +93,7 @@ function initOdsImport() {
             processFile(file);
         }
     });
+    // @phpContract preview: OdsImportPayload
     async function processFile(file) {
         resultsBox.replaceChildren();
         if (!file.name.toLowerCase().endsWith('.ods')) {
@@ -151,6 +152,7 @@ function initOdsImport() {
         box.textContent = message;
         resultsBox.appendChild(box);
     }
+    // @phpContract data: OdsImportPayload
     function renderResults(data, applied) {
         resultsBox.replaceChildren();
         const box = document.createElement('div');

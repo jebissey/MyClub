@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace app\apis;
 
+use app\modules\Event\valueObjects\EventNeedsPayload;
 use Throwable;
 use app\enums\ApplicationError;
 use app\helpers\Application;
@@ -52,12 +53,7 @@ final class EventNeedApi extends AbstractApi
         }
         if ($this->userIsAllowedAndMethodIsGood('GET', fn($u) => $u->isEventDesigner(), __FILE__, __LINE__)) {
             try {
-                $apiResponse = new ApiResponse(
-                    true,
-                    ApplicationError::Ok->value,
-                    ['needs' => $this->eventNeedDataHelper->needsForEvent($id)]
-                );
-                $this->renderJson($apiResponse->data, $apiResponse->success, $apiResponse->responseCode);
+                $this->renderJsonPayload(new EventNeedsPayload($this->eventNeedDataHelper->needsForEvent($id)));
             } catch (Throwable $e) {
                 $this->renderJsonError($e->getMessage(), $e->getFile(), $e->getLine());
             }
@@ -69,8 +65,8 @@ final class EventNeedApi extends AbstractApi
         if ($this->userIsAllowedAndMethodIsGood('POST', fn($u) => $u->isEventDesigner(), __FILE__, __LINE__)) {
             $data = $this->getJsonInput();
             try {
-                $this->doSaveNeed($data);
-                $this->renderJsonOk();
+                $response = $this->doSaveNeed($data);
+                $this->renderJsonResult(null, $response->success, $response->responseCode, $response->message ?? '');
             } catch (Throwable $e) {
                 $this->renderJsonError($e->getMessage(), $e->getFile(), $e->getLine());
             }

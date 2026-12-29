@@ -56,6 +56,7 @@ function clearStatus() {
     shareStatus.innerHTML = '';
 }
 
+// @phpContract data: ShareStatus
 async function loadShareState(path) {
     const response = await api.get(`/api/media/isShared?path=${encodeURIComponent(path)}`);
     if (response.success === false) {
@@ -100,6 +101,7 @@ document.querySelectorAll('.share-file-btn').forEach((btn) => {
 });
 
 // ── Create Share ─────────────────────────────────────────────────────────────
+// @phpContract data: ShareStatus
 createShareBtn.addEventListener('click', async () => {
     const response = await api.post('/api/media/shareFile', {
         path: currentPath,
@@ -110,7 +112,8 @@ createShareBtn.addEventListener('click', async () => {
         setStatus(t('media.manager.share.error'), 'danger');
         return;
     }
-    shareLinkInput.value = response.data.link;
+    const data = response.data;
+    shareLinkInput.value = data.link ?? '';
     shareLinkBox.classList.remove('d-none');
     deleteShareBtn.classList.remove('d-none');
     createShareBtn.classList.add('d-none');

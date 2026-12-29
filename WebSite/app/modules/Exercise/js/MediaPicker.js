@@ -67,6 +67,7 @@ export class MediaPicker {
      * @param {HTMLInputElement}    inputEl
      * @param {'image'|'sound'}     type
      */
+    // @phpContract media: UploadedMedia
     async #handleUpload(inputEl, type) {
         // Guard: open() must have been called before a file can be selected
         if (!this.#currentTarget)
@@ -87,7 +88,8 @@ export class MediaPicker {
             if (!json.success) {
                 throw new Error(json.message || 'Upload failed');
             }
-            const path = json.data?.path;
+            const media = json.data?.files?.[0];
+            const path = media?.path;
             if (!path) {
                 throw new Error(`Server response is missing the path field. ` +
                     `Received: ${JSON.stringify(json.data)}`);

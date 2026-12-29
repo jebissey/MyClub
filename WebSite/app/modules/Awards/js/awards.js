@@ -36,17 +36,18 @@ document.addEventListener('DOMContentLoaded', function () {
         }
         const data = await api.get(`/api/personsInGroup/${groupId}`);
         // ApiClient never throws: failures come back as { success: false, error }
-        if (!Array.isArray(data)) {
+        if (!data.success || !Array.isArray(data.data?.items)) {
             const reason = data.error ?? data.message ?? '';
             appendAlert(`${t('awards.js.load_persons_error')} ${reason}`, 'danger');
             personSelect.disabled = true;
             return;
         }
         resetPersonSelect();
-        data.forEach(person => {
+        // @phpContract person: GroupMember
+        data.data.items.forEach(person => {
             const option = document.createElement('option');
-            option.value = person.Id;
-            option.textContent = `${person.FirstName} ${person.LastName}`;
+            option.value = person.id;
+            option.textContent = `${person.firstName} ${person.lastName}`;
             personSelect.appendChild(option);
         });
         personSelect.disabled = false;

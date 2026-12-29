@@ -42,6 +42,7 @@ export function pickColumnCount(userCount: number): number {
     return 1;
 }
 
+// @phpContract a, b, user: ActiveUser
 export function buildActiveUsersGrid(users: ActiveUser[], windowMinutes: number = 240): string {
     const sorted = [...users].sort((a, b) => a.minutesAgo - b.minutesAgo);
     const truncated = sorted.length > ACTIVE_USERS_MAX;

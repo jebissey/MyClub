@@ -23,6 +23,7 @@ export default class AttributeManager {
             await loadAttributesByEventType(eventTypeId);
             reset();
         };
+        // @phpContract attr: EventTypeAttributeRow
         const loadAttributesByEventType = async (eventTypeId) => {
             this.availableAttributesSelect.innerHTML = `<option value="">Chargement...</option>`;
             const response = await this.api.get(`/api/attributes/eventType/${eventTypeId}`);

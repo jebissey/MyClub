@@ -14,6 +14,7 @@ use app\models\LanguagesDataHelper;
 use app\models\MembershipDataHelper;
 use app\models\PersonDataHelper;
 use app\modules\HelloAsso\services\HelloAssoService;
+use app\modules\HelloAsso\valueObjects\CheckoutPayload;
 
 final class HelloAssoApi extends AbstractApi
 {
@@ -83,7 +84,7 @@ final class HelloAssoApi extends AbstractApi
                 $result['checkoutIntentId']
             );
 
-            $this->renderJsonOk(['redirectUrl' => $result['redirectUrl']]);
+            $this->renderJsonPayload(new CheckoutPayload($result['redirectUrl']));
         } catch (RuntimeException $e) {
             $this->membershipDataHelper->cancel($membershipId);
             $this->renderJsonBadRequest($e->getMessage(), __FILE__, __LINE__);

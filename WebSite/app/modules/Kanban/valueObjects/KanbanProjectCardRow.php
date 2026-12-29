@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace app\modules\Kanban\valueObjects;
 
 use JsonSerializable;
+use app\modules\Common\valueObjects\JsonPayload;
 
 /**
  * @phpstan-type KanbanProjectCardRowShape object{
@@ -16,7 +17,7 @@ use JsonSerializable;
  *     CurrentStatus: string,
  * }
  */
-final readonly class KanbanProjectCardRow implements JsonSerializable
+final readonly class KanbanProjectCardRow implements JsonSerializable, JsonPayload
 {
     public function __construct(
         public int $id,

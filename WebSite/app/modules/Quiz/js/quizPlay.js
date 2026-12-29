@@ -37,11 +37,13 @@ function send(request) {
     });
 }
 const refresh = () => send(() => api.get(url));
+// @phpContract state: QuizQuestionState
 function answer(move) {
     const questionId = state.questionId;
     const answerIds = Array.from(root.querySelectorAll('input:checked'), (box) => Number(box.value));
     send(() => api.post(`${url}/answer`, { questionId, answerIds, move }));
 }
+// @phpContract state: QuizJoinState
 function renderJoin() {
     if (!state.canJoin) {
         root.append(element('p', 'alert alert-info', t(state.live ? 'quiz.js.wait_registration' : 'quiz.js.closed')));
@@ -61,6 +63,8 @@ function renderJoin() {
         send(() => api.post(`${url}/join`, { name: name.value }));
     }));
 }
+// @phpContract state: QuizQuestionState
+// @phpContract item: QuizAnswerOption
 function renderQuestion() {
     root.append(element('p', 'text-muted mb-1', `${t('quiz.js.question')} ${state.index} / ${state.total}`));
     root.append(element('h4', '', state.label));
@@ -91,6 +95,8 @@ function renderQuestion() {
     }
     root.append(button(t(state.isLast ? 'quiz.js.finish' : 'quiz.js.next'), 'btn-primary', () => answer('next')));
 }
+// @phpContract state: QuizFinalState
+// @phpContract row: RankingRow
 function renderFinished() {
     root.append(element('div', 'alert alert-success fs-4', `${t('quiz.js.score')} : ${state.score} / ${state.maxScore}`));
     if (state.ranking) {
@@ -130,6 +136,7 @@ function render() {
 function remaining(seconds) {
     return Math.max(0, seconds - Math.floor((Date.now() - receivedAt) / 1000));
 }
+// @phpContract state: QuizQuestionState
 function renderTimers() {
     timers.replaceChildren();
     if (state?.phase !== 'question') {

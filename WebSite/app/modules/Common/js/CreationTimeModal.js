@@ -37,6 +37,7 @@ export default class CreationTimeModal {
         this.#distribution.destroy();
         this.#trend.destroy();
     }
+    // @phpContract payload: CreationTimeDistributionPayload
     async #loadDistribution(uri, from, to) {
         this.#distribution.destroy();
         this.#distribution.setLoading(true);
@@ -46,13 +47,15 @@ export default class CreationTimeModal {
             this.#distribution.showError(response.error ?? ERR_GENERIC);
             return;
         }
-        const data = response?.data ?? response;
+        const payload = response.data;
+        const data = payload?.distribution;
         if (!Array.isArray(data) || data.length === 0) {
             this.#distribution.showError(ERR_NO_DATA);
             return;
         }
         this.#distribution.render(data);
     }
+    // @phpContract payload: CreationTimeTrendPayload
     async #loadTrend(uri, from, to) {
         this.#trend.destroy();
         this.#trend.setLoading(true);
@@ -62,7 +65,8 @@ export default class CreationTimeModal {
             this.#trend.showError(response.error ?? ERR_GENERIC);
             return;
         }
-        const data = response?.data ?? response;
+        const payload = response.data;
+        const data = payload?.trend;
         if (!Array.isArray(data) || data.length === 0) {
             this.#trend.showError(ERR_NO_DATA);
             return;

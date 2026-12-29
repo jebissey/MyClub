@@ -7,7 +7,7 @@ namespace app\modules\Common\valueObjects;
 use stdClass;
 use app\helpers\To;
 
-final readonly class EventTypeAttributeRow
+final readonly class EventTypeAttributeRow implements JsonPayload
 {
     public function __construct(
         public int $id,

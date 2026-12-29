@@ -12,7 +12,7 @@ use app\helpers\To;
  *
  * @phpstan-type CarouselItemRowShape object{Id: int|string, IdArticle: int|string, Item: string}
  */
-final readonly class CarouselItemRow extends AbstractValueObject
+final readonly class CarouselItemRow extends AbstractValueObject implements JsonPayload
 {
     public function __construct(
         public int $id,

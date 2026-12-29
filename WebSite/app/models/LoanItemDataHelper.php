@@ -59,8 +59,7 @@ final class LoanItemDataHelper extends Data
         return array_map(LoanItemRow::fromArray(...), $this->fetchAllOrFail($stmt));
     }
 
-    /** @return array<string, mixed>|null */
-    public function getItem(int $id): ?array
+    public function getItem(int $id): ?LoanItemRow
     {
         $stmt = $this->pdo->prepare(
             "SELECT " . self::COLUMNS . " FROM LoanItem WHERE Id = :id"
@@ -71,7 +70,7 @@ final class LoanItemDataHelper extends Data
             return null;
         }
         /** @var array<string, mixed> $row */
-        return $row;
+        return LoanItemRow::fromArray($row);
     }
 
     /** Total quantity owned for an item, or null if the item does not exist. */

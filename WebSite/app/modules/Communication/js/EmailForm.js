@@ -31,6 +31,7 @@ export default class EmailForm {
         }
         return { subject, content };
     }
+    // @phpContract data: CommunicationSendPayload
     async #onTestClick() {
         const fields = this.#validateForm();
         if (!fields)
@@ -74,6 +75,7 @@ export default class EmailForm {
         `;
         bootstrap.Modal.getOrCreateInstance(document.getElementById('modal-confirm')).show();
     }
+    // @phpContract data: CommunicationSendPayload
     async #onConfirmSend() {
         bootstrap.Modal.getInstance(document.getElementById('modal-confirm')).hide();
         showOverlay();
@@ -86,7 +88,8 @@ export default class EmailForm {
             };
             const response = await api.post('/api/communication/send', payload);
             const data = response.data ?? {};
-            this.#quota.applyResponse(data);
+            if (data.quota)
+                this.#quota.applyResponse(data.quota);
             if (data.quotaHit) {
                 showToast(`✗ ${data.toast}`, false);
             }

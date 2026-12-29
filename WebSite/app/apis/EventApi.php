@@ -27,6 +27,7 @@ use app\modules\Common\services\EmailService;
 use app\modules\Common\valueObjects\ApiResponse;
 use app\modules\Common\valueObjects\EmailMessage;
 use app\modules\Common\valueObjects\EventDetailRow;
+use app\modules\Event\valueObjects\EventDetailPayload;
 use app\modules\Event\valueObjects\EventParticipant;
 use app\modules\Notifications\services\EventNotificationService;
 
@@ -61,8 +62,7 @@ final class EventApi extends AbstractApi
         if ($this->userIsAllowedAndMethodIsGood('POST', fn($u) => $u->isEventManager(), __FILE__, __LINE__)) {
             try {
                 $this->eventDataHelper->removeParticipant($id, $this->connectedUser->getUserId());
-                $apiResponse = new ApiResponse(true, ApplicationError::Ok->value);
-                $this->renderJson($apiResponse->data, $apiResponse->success, $apiResponse->responseCode);
+                $this->renderJsonOk();
             } catch (Throwable $e) {
                 $this->renderJsonError($e->getMessage(), $e->getFile(), $e->getLine());
             }
@@ -86,7 +86,7 @@ final class EventApi extends AbstractApi
                     $this->application->getConnectedUser()->person->id ?? 0,
                     Period::from($modeString)
                 );
-                $this->renderJson($apiResponse->data, $apiResponse->success, $apiResponse->responseCode);
+                $this->renderJsonResult(null, $apiResponse->success, $apiResponse->responseCode, $apiResponse->message ?? '');
             } catch (Throwable $e) {
                 $this->renderJsonError($e->getMessage(), $e->getFile(), $e->getLine());
             }
@@ -101,11 +101,10 @@ final class EventApi extends AbstractApi
         }
         if ($this->userIsAllowedAndMethodIsGood('GET', fn($u) => $u->isEventManager(), __FILE__, __LINE__)) {
             try {
-                $apiResponse = new ApiResponse(true, ApplicationError::Ok->value, [
-                    'event' => $this->eventDataHelper->getEvent($id),
-                    'attributes' => $this->attributeDataHelper->getEventAttributes($id),
-                ]);
-                $this->renderJson($apiResponse->data, $apiResponse->success, $apiResponse->responseCode, $apiResponse->message ?? '');
+                $this->renderJsonPayload(new EventDetailPayload(
+                    event: $this->eventDataHelper->getEvent($id),
+                    attributes: $this->attributeDataHelper->getEventAttributes($id),
+                ));
             } catch (Throwable $e) {
                 $this->renderJsonError($e->getMessage(), $e->getFile(), $e->getLine());
             }
@@ -154,7 +153,7 @@ final class EventApi extends AbstractApi
                     To::str($data['Body'] ?? null),
                     To::str($data['Recipients'] ?? null)
                 );
-                $this->renderJson($apiResponse->data, $apiResponse->success, $apiResponse->responseCode, $apiResponse->message ?? '');
+                $this->renderJsonResult(null, $apiResponse->success, $apiResponse->responseCode, $apiResponse->message ?? '');
             } catch (QueryException $e) {
                 $this->renderJsonBadRequest($e->getMessage(), $e->getFile(), $e->getLine());
             } catch (Throwable $e) {

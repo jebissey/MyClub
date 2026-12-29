@@ -71,8 +71,7 @@ final class LoanRecordDataHelper extends Data
         return array_map(LoanRecordRow::fromArray(...), $this->fetchAllOrFail($stmt));
     }
 
-    /** @return array<string, mixed>|null */
-    public function getLoan(int $id): ?array
+    public function getLoan(int $id): ?LoanRecordRow
     {
         $base = $this->selectBase();
         $stmt = $this->pdo->prepare("$base WHERE lr.Id = :id");
@@ -82,7 +81,7 @@ final class LoanRecordDataHelper extends Data
             return null;
         }
         /** @var array<string, mixed> $row */
-        return $row;
+        return LoanRecordRow::fromArray($row);
     }
 
     /**

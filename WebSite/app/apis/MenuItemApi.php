@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace app\apis;
 
+use stdClass;
 use Throwable;
 use app\enums\ApplicationError;
 use app\helpers\Application;
@@ -13,6 +14,8 @@ use app\models\Data;
 use app\models\LanguagesDataHelper;
 use app\models\MenuItemDataHelper;
 use app\models\PersonDataHelper;
+use app\modules\Designer\valueObjects\MenuItemDetail;
+use app\modules\Designer\valueObjects\MenuItemPayload;
 
 final class MenuItemApi extends AbstractApi
 {
@@ -34,7 +37,7 @@ final class MenuItemApi extends AbstractApi
 
         try {
             $result = $this->menuItemDataHelper->del($id);
-            $this->renderJson([], $result >= 1, ApplicationError::Ok->value);
+            $this->renderJsonResult(null, $result >= 1, ApplicationError::Ok->value);
         } catch (Throwable $e) {
             $this->renderJsonError($e->getMessage(), $e->getFile(), $e->getLine());
         }
@@ -47,11 +50,12 @@ final class MenuItemApi extends AbstractApi
         }
 
         try {
-            $this->renderJsonOk(['item' => $this->dataHelper->get(
+            $item = $this->dataHelper->get(
                 'MenuItem',
                 ['Id' => $id],
                 'Id, What, Type, Label, Icon, Url, ParentId, Position, IdGroup, ForMembers, ForContacts, ForAnonymous'
-            )]);
+            );
+            $this->renderJsonPayload(new MenuItemPayload($item instanceof stdClass ? MenuItemDetail::fromStdClass($item) : null));
         } catch (Throwable $e) {
             $this->renderJsonError($e->getMessage(), $e->getFile(), $e->getLine());
         }

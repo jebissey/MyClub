@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace app\models;
 
+use app\modules\Event\valueObjects\NeedOptionRow;
 use RuntimeException;
 use stdClass;
 use app\helpers\Application;
@@ -42,9 +43,7 @@ final class NeedDataHelper extends Data
         );
     }
 
-    /**
-     * @return stdClass[]
-     */
+    /** @return list<NeedOptionRow> */
     public function needsforNeedType(int $needTypeId): array
     {
         $sql = "
@@ -57,7 +56,7 @@ final class NeedDataHelper extends Data
         $stmt = $this->pdo->prepare($sql);
         $stmt->execute([':needTypeId' => $needTypeId]);
 
-        return $this->fetchObjects($stmt);
+        return array_map(NeedOptionRow::fromStdClass(...), $this->fetchObjects($stmt));
     }
 
     public function countForNeedType(int $needTypeid): int

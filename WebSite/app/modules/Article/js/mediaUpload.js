@@ -9,6 +9,8 @@ document.addEventListener('DOMContentLoaded', () => {
         console.warn('uploadForm introuvable');
         return;
     }
+    // @phpContract payload: MediaUploadPayload
+    // @phpContract f: UploadedMedia
     uploadForm.addEventListener('submit', async (e) => {
         e.preventDefault();
         const formData = new FormData(uploadForm);
@@ -19,12 +21,8 @@ document.addEventListener('DOMContentLoaded', () => {
             const data = await api.postFormData('/api/media/upload', formData);
             let files = [];
             if (data.success) {
-                if (data.data.files?.length) {
-                    files = data.data.files;
-                }
-                else if (data.data.file) {
-                    files = [data.data.file];
-                }
+                const payload = data.data;
+                files = payload.files;
             }
             if (files.length) {
                 uploadStatus.innerHTML = `<div class="alert alert-success">${t('uploadSuccess')}</div>`;

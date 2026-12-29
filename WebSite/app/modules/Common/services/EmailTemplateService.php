@@ -6,6 +6,8 @@ namespace app\modules\Common\services;
 
 use app\models\LanguagesDataHelper;
 use app\modules\Common\valueObjects\EmailMessage;
+use app\modules\Common\valueObjects\EmailPlaceholder;
+use app\modules\Common\valueObjects\EmailTemplateItem;
 
 /**
  * Builds EmailMessage instances from Languages templates (email.{key}.subject / .body)
@@ -58,20 +60,20 @@ final class EmailTemplateService
     /**
      * Templates in the current language, for the editor.
      *
-     * @return list<array{key: string, label: string, subject: string, body: string, placeholders: list<string>, required: string}>
+     * @return list<EmailTemplateItem>
      */
     public function getTemplates(): array
     {
         $templates = [];
         foreach (self::TEMPLATES as $key => $definition) {
-            $templates[] = [
-                'key'          => $key,
-                'label'        => $this->languagesDataHelper->translate("communication.email_templates.{$key}"),
-                'subject'      => $this->languagesDataHelper->translate("email.{$key}.subject"),
-                'body'         => $this->languagesDataHelper->translate("email.{$key}.body"),
-                'placeholders' => $definition['placeholders'],
-                'required'     => $definition['required'],
-            ];
+            $templates[] = new EmailTemplateItem(
+                key: $key,
+                label: $this->languagesDataHelper->translate("communication.email_templates.{$key}"),
+                subject: $this->languagesDataHelper->translate("email.{$key}.subject"),
+                body: $this->languagesDataHelper->translate("email.{$key}.body"),
+                placeholders: $definition['placeholders'],
+                required: $definition['required'],
+            );
         }
 
         return $templates;
@@ -80,17 +82,17 @@ final class EmailTemplateService
     /**
      * Every placeholder used by at least one template, with its explanation, sorted by name.
      *
-     * @return list<array{name: string, description: string}>
+     * @return list<EmailPlaceholder>
      */
     public function getPlaceholders(): array
     {
         $names = array_unique(array_merge(...array_column(self::TEMPLATES, 'placeholders')));
         sort($names);
 
-        return array_map(fn(string $name): array => [
-            'name'        => $name,
-            'description' => $this->languagesDataHelper->translate("communication.email_templates.placeholder.{$name}"),
-        ], $names);
+        return array_map(fn(string $name): EmailPlaceholder => new EmailPlaceholder(
+            name: $name,
+            description: $this->languagesDataHelper->translate("communication.email_templates.placeholder.{$name}"),
+        ), $names);
     }
 
     /**

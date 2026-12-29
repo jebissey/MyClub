@@ -13,6 +13,8 @@ use app\helpers\WebApp;
 use app\models\LanguagesDataHelper;
 use app\models\LogDataHelper;
 use app\models\PersonDataHelper;
+use app\modules\VisitorInsights\valueObjects\CreationTimeDistributionPayload;
+use app\modules\VisitorInsights\valueObjects\CreationTimeTrendPayload;
 
 final class VisitorInsightsApi extends AbstractApi
 {
@@ -51,7 +53,7 @@ final class VisitorInsightsApi extends AbstractApi
         }
 
         $distribution = $this->logDataHelper->getCreationTimeDistribution($uri, $dateFrom, $dateTo);
-        $this->renderJsonOk($distribution);
+        $this->renderJsonPayload(new CreationTimeDistributionPayload($distribution));
     }
 
     public function getCreationTimeTrend(): void
@@ -79,9 +81,8 @@ final class VisitorInsightsApi extends AbstractApi
             return;
         }
 
-        // Returns Array<{label: string, avgDuration: int|null, count: int}>
         $trend = $this->logDataHelper->getCreationTimeTrend($uri, $dateFrom, $dateTo);
 
-        $this->renderJsonOk($trend);
+        $this->renderJsonPayload(new CreationTimeTrendPayload($trend));
     }
 }

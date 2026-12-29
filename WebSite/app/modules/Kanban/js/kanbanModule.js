@@ -116,13 +116,15 @@ export default class KanbanModule {
         }
         location.reload();
     }
+    // @phpContract project: KanbanProjectRow
     async loadProjectForEdit(projectId) {
         const response = await this.projectManager.load(projectId);
         if (!response.success || !response.data.project) {
             this.handleError("Projet invalide", response);
             return;
         }
-        const { id, title, detail } = response.data.project;
+        const project = response.data.project;
+        const { id, title, detail } = project;
         this.dom.editProjectId.value = id;
         this.dom.editProjectTitle.value = title;
         this.dom.editProjectDescription.value = detail;

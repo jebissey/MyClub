@@ -18,6 +18,7 @@ function showAlert(msg, type = 'danger') {
 
 // ── Availability ───────────────────────────────────────────────────────────
 
+// @phpContract data: LoanAvailabilityPayload
 async function checkResAvailability() {
     const itemId = document.getElementById('resItem').value;
     const date   = document.getElementById('resDate').value;
@@ -60,21 +61,22 @@ function openAdd() {
     modalRes.show();
 }
 
+// @phpContract res: LoanReservationRow
 async function openEdit(id) {
     try {
         const res = await api(`/api/loan/reservation/${id}`);
         document.getElementById('modalResLabel').textContent = t('loan.reservation.title');
-        document.getElementById('resId').value    = res.Id;
-        document.getElementById('resItem').value  = res.ItemId;
-        document.getElementById('resQty').value   = res.QuantityReserved;
-        document.getElementById('resDate').value  = res.ReservationDate;
-        document.getElementById('resStart').value = res.StartTime;
-        document.getElementById('resEnd').value   = res.EndTime;
-        document.getElementById('resNotes').value = res.Notes;
+        document.getElementById('resId').value    = res.id;
+        document.getElementById('resItem').value  = res.itemId;
+        document.getElementById('resQty').value   = res.quantityReserved;
+        document.getElementById('resDate').value  = res.reservationDate;
+        document.getElementById('resStart').value = res.startTime;
+        document.getElementById('resEnd').value   = res.endTime;
+        document.getElementById('resNotes').value = res.notes;
 
         if (window.isManager) {
             const sel = document.getElementById('resUser');
-            if (sel) sel.value = res.UserId;
+            if (sel) sel.value = res.userId;
         }
         await checkResAvailability();
         modalRes.show();

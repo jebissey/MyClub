@@ -123,6 +123,9 @@ final readonly class UnusedPublicMembersRule implements RuleInterface
             // feeds them to a consumer outside the analysed code (template engine).
             $exportsProperties = str_contains($class->sourceCode, 'get_object_vars($this)');
 
+            // Properties of a JSON payload are read by the JavaScript once serialized.
+            $isJsonPayload = preg_match('/\bimplements\b[^{]*\bJsonPayload\b/', $class->sourceCode) === 1;
+
             $isViewModel = $this->paths->inSubpath($class, SourcePaths::VIEW_MODELS);
 
             foreach ($this->publicMembers(token_get_all($class->sourceCode)) as $member) {
@@ -136,7 +139,7 @@ final readonly class UnusedPublicMembersRule implements RuleInterface
                     continue;
                 }
 
-                if ($exportsProperties && $member['type'] === 'property') {
+                if (($exportsProperties || $isJsonPayload) && $member['type'] === 'property') {
                     continue;
                 }
 

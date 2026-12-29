@@ -7,6 +7,14 @@ namespace app\modules\Quiz\services;
 use app\enums\QuizMode;
 use app\models\QuizDataHelper;
 use app\models\QuizParticipationDataHelper;
+use app\modules\Quiz\valueObjects\QuestionStatus;
+use app\modules\Quiz\valueObjects\RankingRow;
+use app\modules\Quiz\valueObjects\QuizWaitingState;
+use app\modules\Quiz\valueObjects\QuizState;
+use app\modules\Quiz\valueObjects\QuizQuestionState;
+use app\modules\Quiz\valueObjects\QuizFinalState;
+use app\modules\Quiz\valueObjects\QuizAnswerOption;
+use app\modules\Quiz\valueObjects\AnswerData;
 use app\modules\Quiz\valueObjects\AnswerSubmission;
 use app\modules\Quiz\valueObjects\ParticipationRow;
 use app\modules\Quiz\valueObjects\QuestionData;
@@ -26,10 +34,7 @@ final class QuizGame
     ) {
     }
 
-    /**
-     * @return array<string, mixed>
-     */
-    public function state(QuizRow $quiz, ParticipationRow $participation, int $now): array
+    public function state(QuizRow $quiz, ParticipationRow $participation, int $now): QuizState
     {
         $questions = $this->quizDataHelper->getQuestions($quiz->id);
 
@@ -47,8 +52,8 @@ final class QuizGame
         // Applies the time limits first
         $state = $this->state($quiz, $participation, $now);
         if (
-            ($state['phase'] ?? '') !== 'question' || ($state['questionId'] ?? 0) !== $submission->idQuestion
-            || ($state['answered'] ?? false) === true
+            !$state instanceof QuizQuestionState || $state->questionId !== $submission->idQuestion
+            || $state->answered
         ) {
             return;
         }
@@ -116,7 +121,6 @@ final class QuizGame
 
     /**
      * @param list<QuestionData> $questions
-     * @return array<string, mixed>
      */
     private function deferredState(
         int $idQuiz,
@@ -124,7 +128,7 @@ final class QuizGame
         ParticipationRow $participation,
         array $questions,
         int $now
-    ): array {
+    ): QuizState {
         $deadline = $participation->startedAt + $duration;
         if ($participation->finishedAt !== null) {
             return $this->finalState($idQuiz, $participation->id, $questions);
@@ -137,16 +141,21 @@ final class QuizGame
             $expired = $question->duration > 0 && $now >= $response->shownAt + $question->duration;
 
             if (!$response->isClosed && !$expired) {
-                return $this->questionState($questions, $index, $response->answerIds, [
-                    'quizRemaining' => $deadline - $now,
-                    'questionRemaining' => $question->duration > 0
-                        ? $response->shownAt + $question->duration - $now
-                        : null,
-                    'canPrevious' => $this->findOpenQuestion($idQuiz, $participation->id, $questions, $index, -1) !== null,
-                    'isLast' => $this->findOpenQuestion($idQuiz, $participation->id, $questions, $index, 1) === null,
-                    'answered' => false,
-                    'live' => false,
-                ]);
+                return $this->questionState(
+                    $questions,
+                    $index,
+                    $response->answerIds,
+                    new QuestionStatus(
+                        quizRemaining: $deadline - $now,
+                        questionRemaining: $question->duration > 0
+                            ? $response->shownAt + $question->duration - $now
+                            : null,
+                        canPrevious: $this->findOpenQuestion($idQuiz, $participation->id, $questions, $index, -1) !== null,
+                        isLast: $this->findOpenQuestion($idQuiz, $participation->id, $questions, $index, 1) === null,
+                        answered: false,
+                        live: false
+                    )
+                );
             }
 
             $this->participationDataHelper->close($participation->id, $question->id);
@@ -162,7 +171,6 @@ final class QuizGame
 
     /**
      * @param list<QuestionData> $questions
-     * @return array<string, mixed>
      */
     private function liveState(
         QuizRow $quiz,
@@ -170,9 +178,9 @@ final class QuizGame
         bool $hasFinished,
         array $questions,
         int $now
-    ): array {
+    ): QuizState {
         if ($quiz->startedAt === null) {
-            return ['phase' => 'waiting', 'participants' => $quiz->participantCount];
+            return new QuizWaitingState($quiz->participantCount);
         }
 
         $quiz = $this->advance($quiz, $questions, $now);
@@ -181,24 +189,28 @@ final class QuizGame
                 $this->participationDataHelper->finish($idParticipation, $quiz->finishedAt ?? $now);
             }
 
-            return $this->finalState($quiz->id, $idParticipation, $questions)
-                + ['ranking' => $this->ranking->get($quiz->id)];
+            return $this->finalState($quiz->id, $idParticipation, $questions, $this->ranking->get($quiz->id));
         }
 
         $index = $quiz->currentQuestion;
         $question = $questions[$index];
         $response = $this->participationDataHelper->show($idParticipation, $question->id, $now);
 
-        return $this->questionState($questions, $index, $response->answerIds, [
-            'quizRemaining' => max(0, ($quiz->startedAt ?? $now) + $quiz->duration - $now),
-            'questionRemaining' => $question->duration > 0
-                ? max(0, $quiz->questionStartedAt + $question->duration - $now)
-                : null,
-            'canPrevious' => false,
-            'isLast' => false,
-            'answered' => $response->isClosed,
-            'live' => true,
-        ]);
+        return $this->questionState(
+            $questions,
+            $index,
+            $response->answerIds,
+            new QuestionStatus(
+                quizRemaining: max(0, ($quiz->startedAt ?? $now) + $quiz->duration - $now),
+                questionRemaining: $question->duration > 0
+                    ? max(0, $quiz->questionStartedAt + $question->duration - $now)
+                    : null,
+                canPrevious: false,
+                isLast: false,
+                answered: $response->isClosed,
+                live: true
+            )
+        );
     }
 
     /**
@@ -233,33 +245,39 @@ final class QuizGame
     /**
      * @param list<QuestionData> $questions
      * @param list<int> $selected
-     * @param array<string, int|bool|null> $timing
-     * @return array<string, mixed>
      */
-    private function questionState(array $questions, int $index, array $selected, array $timing): array
-    {
+    private function questionState(
+        array $questions,
+        int $index,
+        array $selected,
+        QuestionStatus $status
+    ): QuizQuestionState {
         $question = $questions[$index];
-        $answers = [];
-        foreach ($question->answers as $answer) {
-            $answers[] = ['id' => $answer->id, 'label' => $answer->label];
-        }
 
-        return $timing + [
-            'phase' => 'question',
-            'questionId' => $question->id,
-            'index' => $index + 1,
-            'total' => count($questions),
-            'label' => $question->label,
-            'answers' => $answers,
-            'selected' => $selected,
-        ];
+        return new QuizQuestionState(
+            questionId: $question->id,
+            index: $index + 1,
+            total: count($questions),
+            label: $question->label,
+            answers: array_map(
+                static fn(AnswerData $answer): QuizAnswerOption => new QuizAnswerOption($answer->id, $answer->label),
+                $question->answers
+            ),
+            selected: $selected,
+            quizRemaining: $status->quizRemaining,
+            questionRemaining: $status->questionRemaining,
+            canPrevious: $status->canPrevious,
+            isLast: $status->isLast,
+            answered: $status->answered,
+            live: $status->live,
+        );
     }
 
     /**
      * @param list<QuestionData> $questions
-     * @return array<string, mixed>
+     * @param list<RankingRow>|null $ranking
      */
-    private function finalState(int $idQuiz, int $idParticipation, array $questions): array
+    private function finalState(int $idQuiz, int $idParticipation, array $questions, ?array $ranking = null): QuizFinalState
     {
         $responses = $this->participationDataHelper->getResponses($idQuiz)[$idParticipation] ?? [];
 
@@ -269,10 +287,6 @@ final class QuizGame
             $score += $this->scorer->points($response->answerIds ?? [], $question->correctIds());
         }
 
-        return [
-            'phase' => 'finished',
-            'score' => $score,
-            'maxScore' => count($questions) * QuizScorer::MAX_POINTS,
-        ];
+        return new QuizFinalState($score, count($questions) * QuizScorer::MAX_POINTS, $ranking);
     }
 }

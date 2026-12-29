@@ -15,6 +15,10 @@ use app\models\LanguagesDataHelper;
 use app\models\PersonDataHelper;
 use app\modules\Common\services\EmailService;
 use app\modules\Common\valueObjects\EmailMessage;
+use app\modules\Communication\valueObjects\QuotaStats;
+use app\modules\Communication\valueObjects\CommunicationSendPayload;
+use app\modules\Communication\valueObjects\CommunicationMembersPayload;
+use app\modules\Communication\valueObjects\CommunicationMember;
 
 final class CommunicationApi extends AbstractApi
 {
@@ -33,7 +37,7 @@ final class CommunicationApi extends AbstractApi
     {
         if ($this->userIsAllowedAndMethodIsGood('GET', fn($u) => $u->isCommunicationManager(), __FILE__, __LINE__)) {
             try {
-                $this->renderJsonOk($this->buildQuotaStats());
+                $this->renderJsonPayload($this->buildQuotaStats());
             } catch (Throwable $e) {
                 $this->renderJsonError($e->getMessage(), $e->getFile(), $e->getLine());
             }
@@ -61,13 +65,14 @@ final class CommunicationApi extends AbstractApi
                 desactivated: $desactivated,
             );
 
-            $this->renderJsonOk([
-                'members' => array_values(array_map(fn($m) => [
-                    'id'    => $m->Id,
-                    'name'  => trim(To::str($m->FirstName ?? null) . ' ' . To::str($m->LastName ?? null)),
-                    'email' => To::str($m->Email ?? null),
-                ], $members)),
-            ]);
+            $this->renderJsonPayload(new CommunicationMembersPayload(array_values(array_map(
+                static fn(object $member): CommunicationMember => new CommunicationMember(
+                    id: To::int($member->Id ?? null),
+                    name: trim(To::str($member->FirstName ?? null) . ' ' . To::str($member->LastName ?? null)),
+                    email: To::str($member->Email ?? null),
+                ),
+                $members
+            ))));
         } catch (Throwable $e) {
             $this->renderJsonError($e->getMessage(), $e->getFile(), $e->getLine());
         }
@@ -130,19 +135,19 @@ final class CommunicationApi extends AbstractApi
                 $count  = count($bcc);
 
                 if ($config->dailyLimit !== 0 && ($this->quotaTracker?->getDailySent() ?? 0) + $count > $config->dailyLimit) {
-                    $this->renderJsonOk([
-                        ...$this->buildQuotaStats(),
-                        'quotaHit' => true,
-                        'toast'    => $this->languagesDataHelper->translate('communication.api.quota_daily_exceeded'),
-                    ]);
+                    $this->renderJsonPayload(new CommunicationSendPayload(
+                        quota: $this->buildQuotaStats(),
+                        toast: $this->languagesDataHelper->translate('communication.api.quota_daily_exceeded'),
+                        quotaHit: true,
+                    ));
                     return;
                 }
                 if ($config->monthlyLimit !== 0 && ($this->quotaTracker?->getMonthlySent() ?? 0) + $count > $config->monthlyLimit) {
-                    $this->renderJsonOk([
-                        ...$this->buildQuotaStats(),
-                        'quotaHit' => true,
-                        'toast'    => $this->languagesDataHelper->translate('communication.api.quota_monthly_exceeded'),
-                    ]);
+                    $this->renderJsonPayload(new CommunicationSendPayload(
+                        quota: $this->buildQuotaStats(),
+                        toast: $this->languagesDataHelper->translate('communication.api.quota_monthly_exceeded'),
+                        quotaHit: true,
+                    ));
                     return;
                 }
 
@@ -163,13 +168,10 @@ final class CommunicationApi extends AbstractApi
                 $this->quotaTracker?->increment($count);
 
                 if ($emailSent) {
-                    $this->renderJsonOk([
-                        ...$this->buildQuotaStats(),
-                        'toast' => sprintf(
-                            $this->languagesDataHelper->translate('communication.api.send_success'),
-                            $count
-                        ),
-                    ]);
+                    $this->renderJsonPayload(new CommunicationSendPayload(
+                        quota: $this->buildQuotaStats(),
+                        toast: sprintf($this->languagesDataHelper->translate('communication.api.send_success'), $count),
+                    ));
                 } else {
                     $this->renderJsonError(
                         $this->languagesDataHelper->translate('communication.api.send_failed'),
@@ -242,33 +244,24 @@ final class CommunicationApi extends AbstractApi
     }
 
     #region Private methods
-    /**
-     * @return array{
-     *     dailySent: int,
-     *     dailyLimit: ?int,
-     *     dailyRemaining: ?int,
-     *     monthlySent: int,
-     *     monthlyLimit: ?int,
-     *     monthlyRemaining: ?int
-     * }
-     */
-    private function buildQuotaStats(): array
+    private function buildQuotaStats(): QuotaStats
     {
         $dailySent   = $this->quotaTracker?->getDailySent() ?? 0;
         $monthlySent = $this->quotaTracker?->getMonthlySent() ?? 0;
         $config      = $this->emailService->getSmtpConfig();
 
-        $dailyLimit   = $config?->dailyLimit;
-        $monthlyLimit = $config?->monthlyLimit;
+        // A limit of 0 means unlimited, which the JavaScript expects as null
+        $dailyLimit   = ($config->dailyLimit ?? 0) ?: null;
+        $monthlyLimit = ($config->monthlyLimit ?? 0) ?: null;
 
-        return [
-            'dailySent'        => $dailySent,
-            'dailyLimit'       => $dailyLimit,
-            'dailyRemaining'   => $dailyLimit   !== null ? max(0, $dailyLimit   - $dailySent)   : null,
-            'monthlySent'      => $monthlySent,
-            'monthlyLimit'     => $monthlyLimit,
-            'monthlyRemaining' => $monthlyLimit !== null ? max(0, $monthlyLimit - $monthlySent) : null,
-        ];
+        return new QuotaStats(
+            dailySent: $dailySent,
+            dailyLimit: $dailyLimit,
+            dailyRemaining: $dailyLimit !== null ? max(0, $dailyLimit - $dailySent) : null,
+            monthlySent: $monthlySent,
+            monthlyLimit: $monthlyLimit,
+            monthlyRemaining: $monthlyLimit !== null ? max(0, $monthlyLimit - $monthlySent) : null,
+        );
     }
 
     private function resolveReplyTo(?string $mode, string $smtpFrom, string $userEmail): ?string

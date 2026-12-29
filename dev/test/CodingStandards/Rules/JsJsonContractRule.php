@@ -128,7 +128,7 @@ final readonly class JsJsonContractRule implements RuleInterface
 
         foreach ($classes as $class) {
             $relative = $this->paths->rel($class);
-            if (preg_match('#^modules/(\w+)/valueObjects/#', $relative, $match) !== 1) {
+            if (preg_match('#^modules/([\w/]+)/valueObjects/#', $relative, $match) !== 1) {
                 continue;
             }
 

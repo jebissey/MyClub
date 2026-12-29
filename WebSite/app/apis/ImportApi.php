@@ -13,6 +13,8 @@ use app\helpers\MemberCustomFields;
 use app\models\LanguagesDataHelper;
 use app\models\PersonDataHelper;
 use app\modules\PersonManager\services\MemberOdsImporter;
+use app\modules\PersonManager\valueObjects\CsvHeadersPayload;
+use app\modules\PersonManager\valueObjects\OdsImportPayload;
 
 final class ImportApi extends AbstractApi
 {
@@ -35,11 +37,12 @@ final class ImportApi extends AbstractApi
             return;
         }
 
-        $this->renderJsonOk(
-            $this->doGetHeadersFromCSV(
-                $this->getFormInt('headerRow', 1)
-            )
-        );
+        $result = $this->doGetHeadersFromCSV($this->getFormInt('headerRow', 1));
+        if (is_string($result)) {
+            $this->renderJsonResult(null, false, ApplicationError::Ok->value, $result);
+            return;
+        }
+        $this->renderJsonPayload(new CsvHeadersPayload($result));
     }
 
     /**
@@ -67,10 +70,15 @@ final class ImportApi extends AbstractApi
                 $this->t,
                 dryRun: $dryRun
             );
-            $this->renderJsonOk($data);
+            $this->renderJsonPayload(new OdsImportPayload(...$data));
         } catch (RuntimeException $e) {
             // Unreadable or invalid file (not an ODS, too many rows, ...)
-            $this->renderJson([], false, ApplicationError::UnprocessableEntity->value, ($this->t)('export.import.error.wrong_type'));
+            $this->renderJsonResult(
+                null,
+                false,
+                ApplicationError::UnprocessableEntity->value,
+                ($this->t)('export.import.error.wrong_type')
+            );
         } catch (Throwable $e) {
             $this->renderJsonError(($this->t)('export.import.error.generic'), __FILE__, __LINE__);
         }
@@ -79,15 +87,15 @@ final class ImportApi extends AbstractApi
     #region Private functions
 
     /**
-     * @return array{error: string}|array{headers: array<int, string|null>}
+     * @return array<int, string|null>|string the headers, or the reason they cannot be read
      */
-    private function doGetHeadersFromCSV(int $headerRow): array
+    private function doGetHeadersFromCSV(int $headerRow): array|string
     {
         /** @var array{name: string, type: string, tmp_name: string, error: int, size: int}|null $csvFile */
         $csvFile = $_FILES['csvFile'] ?? null;
 
         if ($csvFile === null || $csvFile['error'] !== UPLOAD_ERR_OK) {
-            return ['error' => 'Fichier non valide'];
+            return 'Fichier non valide';
         }
 
         $headers = [];
@@ -95,7 +103,7 @@ final class ImportApi extends AbstractApi
         $file = fopen($csvFile['tmp_name'], 'r');
 
         if ($file === false) {
-            return ['error' => 'Impossible d\'ouvrir le fichier'];
+            return 'Impossible d\'ouvrir le fichier';
         }
 
         $currentRow = 0;
@@ -114,7 +122,7 @@ final class ImportApi extends AbstractApi
 
         fclose($file);
 
-        return ['headers' => $headers];
+        return $headers;
     }
 
     /** Returns the temporary path of a valid uploaded .ods file, or null. */

@@ -16,13 +16,17 @@ export default class DistributionChart {
     }
     setLoading(loading) { this.#panel.setLoading(loading); }
     showError(message) { this.#panel.showError(message); }
+    // @phpContract entry: DurationBucket
     render(rawData) {
-        const points = rawData.map(({ tranche, count, isHighlighted }) => ({
-            x: tranche,
-            y: count,
-            isHighlighted,
-            radius: isHighlighted ? POINT.currentUser : POINT.default,
-        }));
+        const points = rawData.map((entry) => {
+            const { tranche, count, isHighlighted } = entry;
+            return {
+                x: tranche,
+                y: count,
+                isHighlighted,
+                radius: isHighlighted ? POINT.currentUser : POINT.default,
+            };
+        });
         this.#panel.setLoading(false);
         this.#instance = new Chart(document.getElementById('creationTimeChart').getContext('2d'), {
             type: 'line',

@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace app\models;
 
+use app\modules\VisitorInsights\valueObjects\DurationBucket;
+use app\modules\VisitorInsights\valueObjects\DurationTrendPoint;
 use DateTimeImmutable;
 use Envms\FluentPDO\Queries\Select;
 use PDO;
@@ -380,7 +382,7 @@ final class LogDataHelper extends Data
      * `isHighlighted` est positionné à true sur la tranche qui contient
      * la médiane, afin de la mettre en évidence dans le graphique.
      *
-     * @return array<int, array{tranche: string, count: int, isHighlighted: bool}>
+     * @return list<DurationBucket>
      */
     public function getCreationTimeDistribution(
         string $uri,
@@ -440,11 +442,11 @@ final class LogDataHelper extends Data
             $toMs    = $fromMs + $stepSize - 1;
             $tranche = $fromMs . '–' . $toMs . ' ms';
 
-            $result[] = [
-                'tranche'       => $tranche,
-                'count'         => $count,
-                'isHighlighted' => ($index === $medianBucket),
-            ];
+            $result[] = new DurationBucket(
+                tranche: $tranche,
+                count: $count,
+                isHighlighted: $index === $medianBucket,
+            );
         }
 
         return $result;
@@ -453,7 +455,7 @@ final class LogDataHelper extends Data
     private const CREATION_TIME_TREND_STEP_SIZE = 12;
 
     /**
-     * @return array<int, array{label: string, avgDuration: int|null, count: int}>
+     * @return list<DurationTrendPoint>
      */
     public function getCreationTimeTrend(
         string $uri,
@@ -545,13 +547,13 @@ final class LogDataHelper extends Data
 
             $count = $bucket['count'];
 
-            $result[] = [
-                'label'       => $label,
-                'avgDuration' => $count > 0
+            $result[] = new DurationTrendPoint(
+                label: $label,
+                avgDuration: $count > 0
                     ? (int) round($bucket['total'] / $count)
                     : null,
-                'count'       => $count,
-            ];
+                count: $count,
+            );
         }
 
         return $result;

@@ -106,6 +106,7 @@ function initOdsImport() {
         }
     });
 
+    // @phpContract preview: OdsImportPayload
     async function processFile(file) {
         resultsBox.replaceChildren();
 
@@ -171,6 +172,7 @@ function initOdsImport() {
         resultsBox.appendChild(box);
     }
 
+    // @phpContract data: OdsImportPayload
     function renderResults(data, applied) {
         resultsBox.replaceChildren();
 

@@ -20,19 +20,19 @@
                                         {foreach $participantSupplies as $supply}
                                         <tr>
                                             <td>
-                                                {$supply->FirstName} {$supply->LastName}
-                                                {if $supply->NickName != ''}
-                                                    ({$supply->NickName})
+                                                {$supply->firstName} {$supply->lastName}
+                                                {if $supply->nickName != ''}
+                                                    ({$supply->nickName})
                                                 {/if}
                                             </td>
                                             <td>
-                                                {$supply->NeedLabel}
-                                                {if $supply->NeedName != $supply->NeedLabel}
-                                                    <br><small class="text-muted">{$supply->NeedName}</small>
+                                                {$supply->needLabel}
+                                                {if $supply->needName != $supply->needLabel}
+                                                    <br><small class="text-muted">{$supply->needName}</small>
                                                 {/if}
                                             </td>
                                             <td class="text-end">
-                                                <span class="badge bg-success">{$supply->Supply}</span>
+                                                <span class="badge bg-success">{$supply->supply}</span>
                                             </td>
                                         </tr>
                                         {/foreach}

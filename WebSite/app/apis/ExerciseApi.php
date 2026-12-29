@@ -9,6 +9,7 @@ use app\helpers\ConnectedUser;
 use app\helpers\To;
 use app\models\LanguagesDataHelper;
 use app\models\PersonDataHelper;
+use app\modules\Exercise\valueObjects\ExercisePayload;
 use app\modules\Exercise\valueObjects\ExerciseRow;
 
 final class ExerciseApi extends AbstractApi
@@ -34,8 +35,11 @@ final class ExerciseApi extends AbstractApi
         }
         /** @var object{Id: int|string, Content: string, Title: string, LastUpdate: string} $row */
         $exercise = ExerciseRow::fromStdClass($row);
-        $exercises = json_decode($exercise->content, true) ?? [];
-        $this->renderJsonOk(['exercises' => $exercises, 'title' => $exercise->title]);
+        $exercises = json_decode($exercise->content, true);
+        $this->renderJsonPayload(new ExercisePayload(
+            exercises: is_array($exercises) ? $exercises : [],
+            title: $exercise->title,
+        ));
     }
 
     public function save(int $id): void
@@ -52,7 +56,7 @@ final class ExerciseApi extends AbstractApi
                 'LastUpdate' => date('Y-m-d H:i:s'),
             ], ['Id' => $id]);
 
-            $this->renderJsonOk(['id' => $id]);
+            $this->renderJsonOk();
         }
     }
 
@@ -86,6 +90,6 @@ final class ExerciseApi extends AbstractApi
             'LastUpdate' => date('Y-m-d H:i:s'),
         ], ['Id' => $id]);
 
-        $this->renderJsonOk([]);
+        $this->renderJsonOk();
     }
 }

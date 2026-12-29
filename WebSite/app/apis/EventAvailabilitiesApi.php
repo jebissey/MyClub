@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace app\apis;
 
+use app\modules\Event\valueObjects\SlotEventsPayload;
 use DateTimeImmutable;
 use Exception;
 use app\enums\FilterInputRule;
@@ -75,6 +76,6 @@ final class EventAvailabilitiesApi extends AbstractApi
 
         $events = $this->availabilityDataHelper->getEventsForSlot($start, $end, $day, $slot);
 
-        $this->renderJsonOk(['events' => $events]);
+        $this->renderJsonPayload(new SlotEventsPayload($events));
     }
 }

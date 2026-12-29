@@ -42,6 +42,7 @@ export default class SurveyReplyManager {
         this.modalInstance = new bootstrap.Modal(modalElement);
         this.modalInstance.show();
     }
+    // @phpContract survey: ReplyForm
     buildSurveyForm(survey) {
         const optionsHtml = survey.options.map(option => {
             const isChecked = survey.previousAnswers &&

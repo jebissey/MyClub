@@ -1,5 +1,7 @@
 import { escapeHtml } from '../avatar.js';
-export function renderAvatar({ useGravatar, userImg, displayName, timeAgo, browser, os }) {
+// @phpContract user: ActiveUser
+export function renderAvatar(user) {
+    const { useGravatar, userImg, displayName, timeAgo, browser, os } = user;
     const tooltip = escapeHtml(`${displayName} — ${timeAgo}\n${browser} / ${os}`);
     const size = 'width:36px;height:36px;cursor:default';
     if (useGravatar === 'yes' && userImg) {

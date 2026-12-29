@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 namespace app\modules\Quiz\valueObjects;
 
-final readonly class RankingRow
+use app\modules\Common\valueObjects\JsonPayload;
+
+final readonly class RankingRow implements JsonPayload
 {
     public function __construct(
         public string $name,

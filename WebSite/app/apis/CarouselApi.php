@@ -17,6 +17,7 @@ use app\models\LanguagesDataHelper;
 use app\models\PersonDataHelper;
 use app\modules\Article\services\ArticleAuthorizationService;
 use app\modules\Article\valueObjects\ArticleAuthorizationRow;
+use app\modules\Article\valueObjects\CarouselItemsPayload;
 
 final class CarouselApi extends AbstractApi
 {
@@ -57,7 +58,7 @@ final class CarouselApi extends AbstractApi
         }
         try {
             $this->dataHelper->delete('Carousel', ['Id' => $id]);
-            $this->renderJsonOk(['message' => 'Élément supprimé avec succès']);
+            $this->renderJsonOk();
         } catch (Throwable $e) {
             $this->renderJsonError('error' . $e->getMessage(), $e->getFile(), $e->getLine());
         }
@@ -82,11 +83,7 @@ final class CarouselApi extends AbstractApi
                 return;
             }
 
-            $this->renderJsonOk(['items' => $this->dataHelper->gets(
-                'Carousel',
-                ['IdArticle' => $idArticle],
-                'Id, IdArticle, Item'
-            )]);
+            $this->renderJsonPayload(new CarouselItemsPayload($this->carouselDataHelper->getCarouselItems($idArticle)));
         } catch (QueryException $e) {
             $this->renderJsonBadRequest($e->getMessage(), $e->getFile(), $e->getLine());
         } catch (Throwable $e) {
@@ -128,7 +125,7 @@ final class CarouselApi extends AbstractApi
         if (isset($data['id'])) {
             /** @var object{IdArticle: int|string}|false $existing */
             $existing = $this->dataHelper->get('Carousel', ['Id' => To::int($data['id'])], 'IdArticle');
-            if ($existing !== false && To::int($existing->IdArticle !== $idArticle)) {
+            if ($existing !== false && To::int($existing->IdArticle) !== $idArticle) {
                 $this->renderJsonForbidden(__FILE__, __LINE__);
                 return;
             }
@@ -142,8 +139,8 @@ final class CarouselApi extends AbstractApi
                 $payload['id'] = To::int($data['id']);
             }
 
-            $message = $this->carouselDataHelper->addOrUpdate($payload, $item);
-            $this->renderJsonOk(['message' => $message]);
+            $this->carouselDataHelper->addOrUpdate($payload, $item);
+            $this->renderJsonOk();
         } catch (Throwable $e) {
             $this->renderJsonError('error' . $e->getMessage(), $e->getFile(), $e->getLine());
         }

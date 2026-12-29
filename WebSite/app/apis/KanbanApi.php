@@ -6,12 +6,17 @@ namespace app\apis;
 
 use JsonException;
 use Throwable;
+use app\enums\ApplicationError;
 use app\helpers\Application;
 use app\helpers\ConnectedUser;
 use app\helpers\To;
 use app\models\KanbanDataHelper;
 use app\models\LanguagesDataHelper;
 use app\models\PersonDataHelper;
+use app\modules\Kanban\valueObjects\KanbanCardsPayload;
+use app\modules\Kanban\valueObjects\KanbanCardTypesPayload;
+use app\modules\Kanban\valueObjects\KanbanHistoryPayload;
+use app\modules\Kanban\valueObjects\KanbanProjectPayload;
 
 final class KanbanApi extends AbstractApi
 {
@@ -52,11 +57,8 @@ final class KanbanApi extends AbstractApi
         }
 
         try {
-            $kanbanId = $this->kanbanDataHelper->createKanbanCard($kanbanCardId, $title, $detail);
-            $this->renderJsonOk([
-                'id' => $kanbanId,
-                'message' => 'Card created successfully'
-            ]);
+            $this->kanbanDataHelper->createKanbanCard($kanbanCardId, $title, $detail);
+            $this->renderJsonOk();
         } catch (Throwable $e) {
             $this->renderJsonError(
                 'Failed to create card: ' . $e->getMessage(),
@@ -86,7 +88,7 @@ final class KanbanApi extends AbstractApi
         try {
             $success = $this->kanbanDataHelper->deleteKanbanCard($id, $this->connectedUser->person->id ?? 0);
             if ($success) {
-                $this->renderJsonOk([], 'Card deleted successfully');
+                $this->renderJsonResult(null, true, ApplicationError::Ok->value, 'Card deleted successfully');
             } else {
                 $this->renderJsonBadRequest('Card not found or unauthorized', __FILE__, __LINE__);
             }
@@ -105,9 +107,7 @@ final class KanbanApi extends AbstractApi
             return;
         }
 
-        $this->renderJsonOk([
-            'history' => $this->kanbanDataHelper->getKanbanHistory($id)
-        ]);
+        $this->renderJsonPayload(new KanbanHistoryPayload($this->kanbanDataHelper->getKanbanHistory($id)));
     }
 
     public function moveCard(): void
@@ -136,7 +136,7 @@ final class KanbanApi extends AbstractApi
 
         $success = $this->kanbanDataHelper->moveKanbanCard($id, $what, $remark);
         if ($success) {
-            $this->renderJsonOk([], 'Card moved successfully');
+            $this->renderJsonResult(null, true, ApplicationError::Ok->value, 'Card moved successfully');
         } else {
             $this->renderJsonBadRequest('Card not found', __FILE__, __LINE__);
         }
@@ -171,7 +171,7 @@ final class KanbanApi extends AbstractApi
             $success = $this->kanbanDataHelper->updateKanbanCard($id, $this->connectedUser->person->id ?? 0, $title, $detail);
 
             if ($success) {
-                $this->renderJsonOk([], 'Card updated successfully');
+                $this->renderJsonResult(null, true, ApplicationError::Ok->value, 'Card updated successfully');
             } else {
                 $this->renderJsonBadRequest('Card not found or unauthorized', __FILE__, __LINE__);
             }
@@ -207,7 +207,7 @@ final class KanbanApi extends AbstractApi
             $success = $this->kanbanDataHelper->updateKanbanCardStatus($id, $this->connectedUser->person->id ?? 0, $remark);
 
             if ($success) {
-                $this->renderJsonOk([], 'Card status updated successfully');
+                $this->renderJsonResult(null, true, ApplicationError::Ok->value, 'Card status updated successfully');
             } else {
                 $this->renderJsonBadRequest('Card status not found or unauthorized', __FILE__, __LINE__);
             }
@@ -243,12 +243,9 @@ final class KanbanApi extends AbstractApi
         }
 
         try {
-            $kanbanProjectId = $this->kanbanDataHelper->createKanbanProject($this->connectedUser->person->id ?? 0, $title, $detail);
+            $this->kanbanDataHelper->createKanbanProject($this->connectedUser->person->id ?? 0, $title, $detail);
 
-            $this->renderJsonOk([
-                'id' => $kanbanProjectId,
-                'message' => 'Project created successfully'
-            ]);
+            $this->renderJsonOk();
         } catch (Throwable $e) {
             $this->renderJsonError(
                 'Failed to create project: ' . $e->getMessage(),
@@ -299,11 +296,11 @@ final class KanbanApi extends AbstractApi
 
         try {
             $kanbanProject = $this->kanbanDataHelper->getKanbanProject($id);
-            if ($kanbanProject === false) {
+            if ($kanbanProject === null) {
                 $this->renderJsonBadRequest("Project {$id} not found", __FILE__, __LINE__);
                 return;
             }
-            $this->renderJsonOk(['project' => $kanbanProject], 'Project loaded successfully');
+            $this->renderJsonPayload(new KanbanProjectPayload($kanbanProject), 'Project loaded successfully');
         } catch (Throwable $e) {
             $this->renderJsonError(
                 'Failed to get project : ' . $e->getMessage(),
@@ -339,7 +336,7 @@ final class KanbanApi extends AbstractApi
         try {
             $success = $this->kanbanDataHelper->updateKanbanProject($id, $title, $detail, $this->connectedUser->person->id ?? 0);
             if ($success) {
-                $this->renderJsonOk([], 'Project updated successfully');
+                $this->renderJsonResult(null, true, ApplicationError::Ok->value, 'Project updated successfully');
             } else {
                 $this->renderJsonBadRequest('Project not found or unauthorized', __FILE__, __LINE__);
             }
@@ -381,11 +378,8 @@ final class KanbanApi extends AbstractApi
         }
 
         try {
-            $kanbanCardTypeId = $this->kanbanDataHelper->createKanbanCardType($projectId, $label, $detail, $color);
-            $this->renderJsonOk([
-                'id' => $kanbanCardTypeId,
-                'message' => 'KabanCardType created successfully'
-            ]);
+            $this->kanbanDataHelper->createKanbanCardType($projectId, $label, $detail, $color);
+            $this->renderJsonOk();
         } catch (Throwable $e) {
             $this->renderJsonError(
                 'Failed to create project' . $e->getMessage(),
@@ -416,11 +410,8 @@ final class KanbanApi extends AbstractApi
         }
 
         try {
-            $kanbanCardTypeId = $this->kanbanDataHelper->deleteKanbanCardType($id);
-            $this->renderJsonOk([
-                'id' => $kanbanCardTypeId,
-                'message' => 'KabanCardType deleted successfully'
-            ]);
+            $this->kanbanDataHelper->deleteKanbanCardType($id);
+            $this->renderJsonOk();
         } catch (Throwable $e) {
             $this->renderJsonError(
                 'Failed to delete cardType' . $e->getMessage(),
@@ -441,7 +432,9 @@ final class KanbanApi extends AbstractApi
             $ct = filter_var($query['ct'] ?? null, FILTER_VALIDATE_INT, FILTER_NULL_ON_FAILURE);
             $title  = isset($query['title']) && is_string($query['title']) ? $query['title'] : null;
             $detail = isset($query['detail']) && is_string($query['detail']) ? $query['detail'] : null;
-            $this->renderJsonOk(['cards' => $this->kanbanDataHelper->getProjectCards($id, $ct, $title, $detail)]);
+            $this->renderJsonPayload(new KanbanCardsPayload(
+                $this->kanbanDataHelper->getProjectCards($id, $ct, $title, $detail)
+            ));
         } catch (Throwable $e) {
             $this->renderJsonError(
                 "Failed to get project's cards : " . $e->getMessage(),
@@ -458,7 +451,7 @@ final class KanbanApi extends AbstractApi
         }
 
         try {
-            $this->renderJsonOk(['cardTypes' => $this->kanbanDataHelper->getProjectCardTypes($id)]);
+            $this->renderJsonPayload(new KanbanCardTypesPayload($this->kanbanDataHelper->getProjectCardTypes($id)));
         } catch (Throwable $e) {
             $this->renderJsonError(
                 "Failed to get project's card types : " . $e->getMessage(),
@@ -496,11 +489,8 @@ final class KanbanApi extends AbstractApi
         }
 
         try {
-            $kanbanCardTypeId = $this->kanbanDataHelper->updateKanbanCardType($id, $label, $detail, $color);
-            $this->renderJsonOk([
-                'id' => $kanbanCardTypeId,
-                'message' => 'KabanCardType updated successfully'
-            ]);
+            $this->kanbanDataHelper->updateKanbanCardType($id, $label, $detail, $color);
+            $this->renderJsonOk();
         } catch (Throwable $e) {
             $this->renderJsonError(
                 'Failed to update cardType' . $e->getMessage(),

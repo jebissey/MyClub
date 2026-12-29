@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace app\modules\Event;
 
-use stdClass;
 use app\enums\ApplicationError;
 use app\enums\EventAudience;
 use app\enums\FilterInputRule;
@@ -22,7 +21,6 @@ use app\models\MessageStatisticsDataHelper;
 use app\models\ParticipantDataHelper;
 use app\modules\Common\AbstractController;
 use app\modules\Common\services\MemberMapService;
-use app\modules\Common\valueObjects\EventAttributeRow;
 use app\modules\Common\viewModels\ChatViewModel;
 use app\modules\Event\viewModels\EventDetailViewModel;
 
@@ -93,15 +91,7 @@ final class EventDetailController extends AbstractController
         $viewModel = new EventDetailViewModel(
             eventId: $eventId,
             event: $event,
-            attributes: array_map(
-                static fn(stdClass $row): EventAttributeRow => new EventAttributeRow(
-                    id: To::str($row->AttributeId),
-                    name: To::str($row->Name),
-                    detail: To::str($row->Detail),
-                    color: To::str($row->Color),
-                ),
-                array_values($this->attributeDataHelper->getEventAttributes($eventId))
-            ),
+            attributes: $this->attributeDataHelper->getEventAttributes($eventId),
             participants: $participants,
             isRegistered: $isRegistered,
             countOfMessages: $this->messageStatisticsDataHelper->countUserMessagesForEvent($eventId),
