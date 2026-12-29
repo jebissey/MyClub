@@ -94,24 +94,24 @@ final class VisitorInsightsController extends TableController
         $filterValues = $this->readFilterValues($schema);
 
         $filterConfig = [
-            ['name' => 'Type',    'label' => 'Type'],
-            ['name' => 'Browser', 'label' => 'Navigateur'],
-            ['name' => 'Os',      'label' => 'OS'],
-            ['name' => 'Uri',     'label' => 'Page visitée'],
-            ['name' => 'Who',     'label' => 'Visiteur (email)'],
-            ['name' => 'Code',    'label' => 'Code'],
-            ['name' => 'Message', 'label' => 'Message'],
+            ['name' => 'Type',    'label' => ($this->t)('visitor_insights.col.type')],
+            ['name' => 'Browser', 'label' => ($this->t)('visitor_insights.col.browser')],
+            ['name' => 'Os',      'label' => ($this->t)('visitor_insights.col.os')],
+            ['name' => 'Uri',     'label' => ($this->t)('visitor_insights.col.page')],
+            ['name' => 'Who',     'label' => ($this->t)('visitor_insights.col.visitor')],
+            ['name' => 'Code',    'label' => ($this->t)('visitor_insights.col.code')],
+            ['name' => 'Message', 'label' => ($this->t)('visitor_insights.col.message')],
         ];
         $columns = [
-            ['field' => 'CreatedAt', 'label' => 'Date'],
-            ['field' => 'Duration', 'label' => 'Durée (ms)'],
-            ['field' => 'Type',      'label' => 'Type'],
-            ['field' => 'Browser',   'label' => 'Navigateur'],
-            ['field' => 'Os',        'label' => 'OS'],
-            ['field' => 'Uri',       'label' => 'Page visitée'],
-            ['field' => 'Who',       'label' => 'Visiteur (email)'],
-            ['field' => 'Code',      'label' => 'Code'],
-            ['field' => 'Message',   'label' => 'Message'],
+            ['field' => 'CreatedAt', 'label' => ($this->t)('visitor_insights.col.date')],
+            ['field' => 'Duration', 'label' => ($this->t)('visitor_insights.col.duration')],
+            ['field' => 'Type',      'label' => ($this->t)('visitor_insights.col.type')],
+            ['field' => 'Browser',   'label' => ($this->t)('visitor_insights.col.browser')],
+            ['field' => 'Os',        'label' => ($this->t)('visitor_insights.col.os')],
+            ['field' => 'Uri',       'label' => ($this->t)('visitor_insights.col.page')],
+            ['field' => 'Who',       'label' => ($this->t)('visitor_insights.col.visitor')],
+            ['field' => 'Code',      'label' => ($this->t)('visitor_insights.col.code')],
+            ['field' => 'Message',   'label' => ($this->t)('visitor_insights.col.message')],
         ];
 
         $query = $this->logDataHelper->getVisitedPages();
@@ -205,19 +205,6 @@ final class VisitorInsightsController extends TableController
             currentOffset: $offset,
             data: $data,
             chartData: $this->logDataHelper->formatDataForChart($data),
-            periodLabel: $this->logDataAnalyticsHelper->getPeriodLabel($periodType),
-            i18n: [
-                'uniqueVisitors' => ($this->t)('visitor_insights.statistics.unique_visitors'),
-                'pageViews'      => ($this->t)('visitor_insights.statistics.page_views'),
-                's2xx'           => ($this->t)('visitor_insights.statistics.chart.2xx'),
-                's3xx'           => ($this->t)('visitor_insights.statistics.chart.3xx'),
-                's4xx'           => ($this->t)('visitor_insights.statistics.chart.4xx'),
-                's5xx'           => ($this->t)('visitor_insights.statistics.chart.5xx'),
-                'minMaxAvg'      => ($this->t)('visitor_insights.statistics.chart.min_max_avg'),
-                'tooltipMax'     => ($this->t)('visitor_insights.statistics.tooltip.max_per_day'),
-                'tooltipAvg'     => ($this->t)('visitor_insights.statistics.tooltip.avg_per_day'),
-                'tooltipMin'     => ($this->t)('visitor_insights.statistics.tooltip.min_per_day'),
-            ],
             layoutParams: $this->getAllParams([
                 'page' => $this->application->getConnectedUser()->getPage(),
             ]),
@@ -239,12 +226,9 @@ final class VisitorInsightsController extends TableController
             browserData: $this->logDataStatisticsHelper->getBrowserDistribution($period, $currentDate),
             screenResolutionData: $this->logDataStatisticsHelper->getScreenResolutionDistribution($period, $currentDate),
             typeData: $this->logDataStatisticsHelper->getTypeDistribution($period, $currentDate),
-            title: ($this->t)('visitor_insights.analytics.title'),
+            hourlyTraffic: $this->logDataStatisticsHelper->getHourlyTraffic($period, $currentDate),
             period: $period,
             nav: $this->logDataAnalyticsHelper->getReferentNavigation($period, $currentDate),
-            i18n: [
-                'visits' => ($this->t)('visitor_insights.analytics.visits'),
-            ],
             layoutParams: $this->getAllParams([
                 'page' => $this->application->getConnectedUser()->getPage(),
             ]),
@@ -262,7 +246,6 @@ final class VisitorInsightsController extends TableController
         $period = $this->getValidPeriod();
 
         $viewModel = new TopPagesViewModel(
-            title: ($this->t)('visitor_insights.top_pages.card_title'),
             period: $period->value,
             periodFrom: $period->getStart()->format('Y-m-d H:i:s'),
             periodTo: $period->getEnd()->format('Y-m-d H:i:s'),
@@ -306,7 +289,6 @@ final class VisitorInsightsController extends TableController
         );
 
         $viewModel = new CrossTabViewModel(
-            title: ($this->t)('visitor_insights.cross_tab.title'),
             period: $period->value,
             uris: $sortedCrossTabData,
             persons: $this->logDataHelper->getPersons($filteredPersons),
@@ -316,10 +298,6 @@ final class VisitorInsightsController extends TableController
             uriFilter: $uriFilter,
             emailFilter: $emailFilter,
             groupFilter: $groupFilter,
-            i18n: [
-                'tableHide' => ($this->t)('visitor_insights.cross_tab.table.hide'),
-                'tableShow' => ($this->t)('visitor_insights.cross_tab.table.show'),
-            ],
             layoutParams: $this->getAllParams([
                 'page' => $this->application->getConnectedUser()->getPage(),
             ]),

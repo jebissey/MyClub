@@ -15,7 +15,6 @@ final readonly class TopPagesViewModel extends LayoutViewModel
      * @param array<string, mixed> $layoutParams Full output of Params::getAll().
      */
     public function __construct(
-        public string $title,
         public string $period,
         public string $periodFrom,
         public string $periodTo,

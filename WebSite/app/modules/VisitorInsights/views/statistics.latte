@@ -51,14 +51,14 @@
         
         <div class="card">
             <div class="card-header">
-                <h5 class="mb-0">{='visitor_insights.statistics.details_of'|translate} {$periodLabel}</h5>
+                <h5 class="mb-0">{='visitor_insights.statistics.details_of'|translate} {include periodLabel}</h5>
             </div>
             <div class="card-body">
                 <div class="table-responsive">
                     <table class="table table-striped">
                         <thead>
                             <tr>
-                                <th>{$periodLabel}</th>
+                                <th>{include periodLabel}</th>
                                 <th class="text-end">{='visitor_insights.statistics.unique_visitors'|translate}</th>
                                 <th class="text-end">{='visitor_insights.statistics.page_views'|translate}</th>
                                 <th class="text-end">{='visitor_insights.statistics.pages_per_visitor'|translate}</th>
@@ -90,7 +90,28 @@
 {block scripts}
     <script>
         window.chartData = {$chartData};
-    Object.assign(window.i18n, {=$i18n});
+    window.i18n ??= {};
+    window.i18n['visitor_insights.statistics.unique_visitors'] = {='visitor_insights.statistics.unique_visitors'|translate};
+    window.i18n['visitor_insights.statistics.page_views'] = {='visitor_insights.statistics.page_views'|translate};
+    window.i18n['visitor_insights.statistics.chart.2xx'] = {='visitor_insights.statistics.chart.2xx'|translate};
+    window.i18n['visitor_insights.statistics.chart.3xx'] = {='visitor_insights.statistics.chart.3xx'|translate};
+    window.i18n['visitor_insights.statistics.chart.4xx'] = {='visitor_insights.statistics.chart.4xx'|translate};
+    window.i18n['visitor_insights.statistics.chart.5xx'] = {='visitor_insights.statistics.chart.5xx'|translate};
+    window.i18n['visitor_insights.statistics.chart.min_max_avg'] = {='visitor_insights.statistics.chart.min_max_avg'|translate};
+    window.i18n['visitor_insights.statistics.tooltip.max_per_day'] = {='visitor_insights.statistics.tooltip.max_per_day'|translate};
+    window.i18n['visitor_insights.statistics.tooltip.avg_per_day'] = {='visitor_insights.statistics.tooltip.avg_per_day'|translate};
+    window.i18n['visitor_insights.statistics.tooltip.min_per_day'] = {='visitor_insights.statistics.tooltip.min_per_day'|translate};
     </script>
     <script type="module" src="{='/app/modules/VisitorInsights/js/statistics.js'|version}"></script>
 {/block}
+{define periodLabel}
+    {if $currentPeriodType === 'day'}
+        {='visitor_insights.statistics.days'|translate}
+    {elseif $currentPeriodType === 'week'}
+        {='visitor_insights.statistics.weeks'|translate}
+    {elseif $currentPeriodType === 'month'}
+        {='visitor_insights.statistics.months'|translate}
+    {else}
+        {='visitor_insights.statistics.years'|translate}
+    {/if}
+{/define}

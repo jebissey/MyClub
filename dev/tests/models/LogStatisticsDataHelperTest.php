@@ -18,6 +18,11 @@ class LogStatisticsDataHelperTest extends DataHelperTestCase
             'ScreenResolution',
             'Type',
             'CreatedAt',
+            'IpAddress',
+            'Who',
+            'Uri',
+            'Code',
+            'Count',
         ]);
     }
 

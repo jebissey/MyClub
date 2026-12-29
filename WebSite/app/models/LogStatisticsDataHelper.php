@@ -10,9 +10,22 @@ use stdClass;
 use app\helpers\Application;
 use app\helpers\MyClubDateTime;
 use app\helpers\To;
+use app\modules\VisitorInsights\valueObjects\HourlyTrafficRow;
 
 final class LogStatisticsDataHelper extends Data
 {
+    /** Failed requests on these paths are vulnerability scans: the application never links to them */
+    private const PROBE_URI_PATTERNS = [
+        '%.php%', '%/wp-%', '%wordpress%', '%phpmyadmin%', '%/.env%', '%/.git%', '%/.aws%',
+        '%/cgi-bin%', '%/vendor/%', '%../%', '%..\%2f%', '%.sql%',
+    ];
+
+    /** Browser families of declared crawlers and scripted clients ("Other" and "Unknown" have no usable user agent) */
+    private const BOT_BROWSER_PATTERNS = [
+        '%bot%', '%crawl%', '%spider%', '%indexer%', 'curl%', 'wget%', 'python%', 'go-http%',
+        'wordpress%', 'other%', 'unknown%',
+    ];
+
     public function __construct(Application $application)
     {
         parent::__construct(
@@ -214,7 +227,70 @@ final class LogStatisticsDataHelper extends Data
         return ['labels' => $labels, 'data' => $data];
     }
 
+    /**
+     * Requests per UTC hour, split by kind of visitor. Compacted rows are ignored: they have lost both
+     * the time of day and the user agent. An address which has probed the site during the period is
+     * counted as a probe for all its anonymous requests.
+     *
+     * @return list<HourlyTrafficRow>
+     */
+    public function getHourlyTraffic(string $period, string $currentDate): array
+    {
+        $date = new DateTime($currentDate);
+        [$startDate, $endDate] = MyClubDateTime::getPeriodStartEnd($period, $date);
+
+        $isProbe = $this->likeAny('LOWER(Uri)', self::PROBE_URI_PATTERNS);
+        $isBot = $this->likeAny('LOWER(Browser)', self::BOT_BROWSER_PATTERNS);
+
+        $sql = "
+            WITH Hits AS (
+                SELECT IpAddress, Who, Type, Browser, Count, CreatedAt,
+                    (CAST(Code AS INTEGER) >= 400 AND $isProbe) AS isProbe
+                FROM Log
+                WHERE CreatedAt BETWEEN :startDate AND :endDate
+                AND Browser <> ''
+            ),
+            Scanners AS (
+                SELECT DISTINCT IpAddress FROM Hits WHERE isProbe
+            ),
+            Classified AS (
+                SELECT strftime('%Y-%m-%d %H', CreatedAt) AS utcHour, Count,
+                    CASE
+                        WHEN isProbe OR (Who = '' AND IpAddress IN (SELECT IpAddress FROM Scanners)) THEN 'probe'
+                        WHEN Who = '' AND (Type = 'Spider' OR $isBot) THEN 'bot'
+                        ELSE 'human'
+                    END AS kind
+                FROM Hits
+            )
+            SELECT utcHour,
+                SUM(CASE WHEN kind = 'human' THEN Count ELSE 0 END) AS humans,
+                SUM(CASE WHEN kind = 'bot' THEN Count ELSE 0 END) AS indexingBots,
+                SUM(CASE WHEN kind = 'probe' THEN Count ELSE 0 END) AS securityProbes
+            FROM Classified
+            GROUP BY utcHour
+            ORDER BY utcHour
+        ";
+        $stmt = $this->pdoForLog->prepare($sql);
+        $stmt->execute([
+            ':startDate' => $startDate->format('Y-m-d H:i:s'),
+            ':endDate'   => $endDate->format('Y-m-d H:i:s'),
+        ]);
+
+        /** @var list<stdClass> $results */
+        $results = $stmt->fetchAll(PDO::FETCH_OBJ);
+
+        return array_map(HourlyTrafficRow::fromStdClass(...), $results);
+    }
+
     #region Private helper methods
+
+    /** @param list<string> $patterns Constant patterns only: they are inlined in the SQL */
+    private function likeAny(string $column, array $patterns): string
+    {
+        $conditions = array_map(static fn(string $pattern): string => "$column LIKE '$pattern'", $patterns);
+
+        return '(' . implode(' OR ', $conditions) . ')';
+    }
 
     /** @param array<int, string> $resolutions */
     private function getResolutionRange(array $resolutions): string

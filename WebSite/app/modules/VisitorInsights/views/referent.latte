@@ -2,15 +2,15 @@
 
 {block content}
     <div class="container-fluid">
-        <h2>Referents</h2>
+        <h2>{='navbar.visitor_insights.referents'|translate}</h2>
         
         <div class="row mb-4">
             <div class="col">
                 <div class="btn-group">
-                    <a href="{buildUrl(['period' => 'day'])}" class="btn btn-outline-primary {if $period === 'day'}active{/if}">Jour</a>
-                    <a href="{buildUrl(['period' => 'week'])}" class="btn btn-outline-primary {if $period === 'week'}active{/if}">Semaine</a>
-                    <a href="{buildUrl(['period' => 'month'])}" class="btn btn-outline-primary {if $period === 'month'}active{/if}">Mois</a>
-                    <a href="{buildUrl(['period' => 'year'])}" class="btn btn-outline-primary {if $period === 'year'}active{/if}">Année</a>
+                    <a href="{buildUrl(['period' => 'day'])}" class="btn btn-outline-primary {if $period === 'day'}active{/if}">{='period.day'|translate}</a>
+                    <a href="{buildUrl(['period' => 'week'])}" class="btn btn-outline-primary {if $period === 'week'}active{/if}">{='period.week'|translate}</a>
+                    <a href="{buildUrl(['period' => 'month'])}" class="btn btn-outline-primary {if $period === 'month'}active{/if}">{='period.month'|translate}</a>
+                    <a href="{buildUrl(['period' => 'year'])}" class="btn btn-outline-primary {if $period === 'year'}active{/if}">{='period.year'|translate}</a>
                 </div>
             </div>
         </div>
@@ -32,14 +32,22 @@
                 <table class="table table-striped">
                     <thead>
                         <tr>
-                            <th>Source</th>
-                            <th class="text-end">Visites</th>
+                            <th>{='visitor_insights.referents.source'|translate}</th>
+                            <th class="text-end">{='visitor_insights.analytics.visits'|translate}</th>
                         </tr>
                     </thead>
                     <tbody>
                     {foreach $rows as $row}
                         <tr>
-                            <td>{$row->source ?? ''}</td>
+                            <td>
+                                {if $row->source === 'direct'}
+                                    {='visitor_insights.referents.direct'|translate}
+                                {elseif $row->source === 'interne'}
+                                    {='visitor_insights.referents.internal'|translate}
+                                {else}
+                                    {='visitor_insights.referents.external'|translate}
+                                {/if}
+                            </td>
                             <td class="text-end">{number_format($row->count, 0, ',', ' ')}</td>
                         </tr>
                     {/foreach}

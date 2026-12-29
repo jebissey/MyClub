@@ -1,16 +1,16 @@
 {extends 'visitorInsights.latte'}
 
 {block content}
-        <h1>Alertes demandées par les membres</h1>
+        <h1>{='visitor_insights.members_alerts.title'|translate}</h1>
         <div class="row mt-3">
             <div class="col-md-12">
                 <table class="table table-striped">
                     <thead>
                         <tr>
-                            <th>Membre</th>
-                            <th>Aucune alerte</th>
-                            <th>Evénement</th>
-                            <th>Article</th>
+                            <th>{='visitor_insights.members_alerts.member'|translate}</th>
+                            <th>{='visitor_insights.members_alerts.no_alert'|translate}</th>
+                            <th>{='visitor_insights.members_alerts.event'|translate}</th>
+                            <th>{='visitor_insights.members_alerts.article'|translate}</th>
                         </tr>
                     </thead>
                     <tbody>

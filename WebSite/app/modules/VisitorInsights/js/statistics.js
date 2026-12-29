@@ -1,4 +1,5 @@
 import Chart from 'https://cdn.jsdelivr.net/npm/chart.js@3.9.1/auto/+esm';
+import { t } from "/app/modules/Common/js/i18n.js";
 const chartData = window.chartData;
 // ─── Plugin: Min / Avg / Max stock-style overlay ─────────────────────────────
 const minMaxPlugin = {
@@ -51,7 +52,7 @@ const minMaxPlugin = {
 };
 // ─── Ghost dataset for legend ────────────────────────────────────────────────
 const minMaxLegendDataset = chartData.showMinMaxAvg ? [{
-        label: window.t('minMaxAvg'),
+        label: t('visitor_insights.statistics.chart.min_max_avg'),
         data: [],
         type: 'line',
         borderColor: 'rgb(0, 0, 0)',
@@ -70,7 +71,7 @@ new Chart(document.getElementById('visitorStatsChart').getContext('2d'), {
         labels: chartData.labels,
         datasets: [
             {
-                label: window.t('uniqueVisitors'),
+                label: t('visitor_insights.statistics.unique_visitors'),
                 data: chartData.uniqueVisitors,
                 type: 'line',
                 borderColor: 'rgba(54, 162, 235, 0.35)',
@@ -85,7 +86,7 @@ new Chart(document.getElementById('visitorStatsChart').getContext('2d'), {
             },
             ...minMaxLegendDataset,
             {
-                label: window.t('s2xx'),
+                label: t('visitor_insights.statistics.chart.2xx'),
                 data: chartData.views2xx,
                 backgroundColor: 'rgba(40, 167, 69, 0.8)',
                 borderColor: 'rgba(40, 167, 69, 1)',
@@ -95,7 +96,7 @@ new Chart(document.getElementById('visitorStatsChart').getContext('2d'), {
                 order: 1
             },
             {
-                label: window.t('s3xx'),
+                label: t('visitor_insights.statistics.chart.3xx'),
                 data: chartData.views3xx,
                 backgroundColor: 'rgba(255, 193, 7, 0.8)',
                 borderColor: 'rgba(255, 193, 7, 1)',
@@ -105,7 +106,7 @@ new Chart(document.getElementById('visitorStatsChart').getContext('2d'), {
                 order: 1
             },
             {
-                label: window.t('s4xx'),
+                label: t('visitor_insights.statistics.chart.4xx'),
                 data: chartData.views4xx,
                 backgroundColor: 'rgba(255, 120, 0, 0.8)',
                 borderColor: 'rgba(255, 120, 0, 1)',
@@ -115,7 +116,7 @@ new Chart(document.getElementById('visitorStatsChart').getContext('2d'), {
                 order: 1
             },
             {
-                label: window.t('s5xx'),
+                label: t('visitor_insights.statistics.chart.5xx'),
                 data: chartData.views5xx,
                 backgroundColor: 'rgba(220, 53, 69, 0.8)',
                 borderColor: 'rgba(220, 53, 69, 1)',
@@ -136,13 +137,13 @@ new Chart(document.getElementById('visitorStatsChart').getContext('2d'), {
             },
             y: {
                 position: 'left',
-                title: { display: true, text: window.t('uniqueVisitors') },
+                title: { display: true, text: t('visitor_insights.statistics.unique_visitors') },
                 beginAtZero: true
             },
             y1: {
                 position: 'right',
                 stacked: true,
-                title: { display: true, text: window.t('pageViews') },
+                title: { display: true, text: t('visitor_insights.statistics.page_views') },
                 beginAtZero: true,
                 grid: { drawOnChartArea: false }
             }
@@ -162,9 +163,9 @@ new Chart(document.getElementById('visitorStatsChart').getContext('2d'), {
                         if (i === undefined)
                             return [];
                         return [
-                            `↑ ${window.t('tooltipMax')} : ${chartData.maxVisitors[i]}`,
-                            `● ${window.t('tooltipAvg')} : ${chartData.avgVisitors[i]}`,
-                            `↓ ${window.t('tooltipMin')} : ${chartData.minVisitors[i]}`
+                            `↑ ${t('visitor_insights.statistics.tooltip.max_per_day')} : ${chartData.maxVisitors[i]}`,
+                            `● ${t('visitor_insights.statistics.tooltip.avg_per_day')} : ${chartData.avgVisitors[i]}`,
+                            `↓ ${t('visitor_insights.statistics.tooltip.min_per_day')} : ${chartData.minVisitors[i]}`
                         ];
                     }
                 }

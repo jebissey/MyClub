@@ -1,3 +1,4 @@
+import { t } from "/app/modules/Common/js/i18n.js";
 document.addEventListener('DOMContentLoaded', function () {
     initColumnHighlight();
     initToggleButton();
@@ -34,7 +35,7 @@ function initToggleButton() {
         tbody.style.display = visible ? 'none' : '';
         document.getElementById('toggleIcon').textContent = visible ? '▼' : '▲';
         document.getElementById('toggleLabel').textContent = visible
-            ? window.t('tableShow')
-            : window.t('tableHide');
+            ? t('visitor_insights.cross_tab.table.show')
+            : t('visitor_insights.cross_tab.table.hide');
     });
 }

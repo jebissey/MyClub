@@ -113,17 +113,6 @@ final class LogAnalyticsDataHelper extends Data
         return $result;
     }
 
-    public function getPeriodLabel(string $periodType): string
-    {
-        return match ($periodType) {
-            'day'   => 'Jours',
-            'week'  => 'Semaines',
-            'month' => 'Mois',
-            'year'  => 'Années',
-            default => '',
-        };
-    }
-
     /** @return ReferentNavigation */
     public function getReferentNavigation(string $period, string $currentDate): array
     {

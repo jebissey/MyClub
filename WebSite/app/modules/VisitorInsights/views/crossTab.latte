@@ -12,7 +12,7 @@
 
 {block content}
 <div class="container-fluid mt-4">
-    <h1>{$title}</h1>
+    <h1>{='visitor_insights.cross_tab.title'|translate}</h1>
 
     <div class="card mb-4">
         <div class="card-header bg-primary text-white">
@@ -62,7 +62,7 @@
         <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
             <h5 class="card-title mb-0">{='visitor_insights.cross_tab.table.title'|translate}</h5>
             <button id="toggleBody" class="btn btn-sm btn-light" onclick="toggleTableBody()">
-                <span id="toggleIcon">▲</span> <span id="toggleLabel">{$i18n['tableHide']}</span>
+                <span id="toggleIcon">▲</span> <span id="toggleLabel">{='visitor_insights.cross_tab.table.hide'|translate}</span>
             </button>
         </div>
         <div class="card-body">
@@ -125,7 +125,9 @@
 
 {block scripts}
     <script>
-    Object.assign(window.i18n, {=$i18n});
+    window.i18n ??= {};
+    window.i18n['visitor_insights.cross_tab.table.hide'] = {='visitor_insights.cross_tab.table.hide'|translate};
+    window.i18n['visitor_insights.cross_tab.table.show'] = {='visitor_insights.cross_tab.table.show'|translate};
     </script>
     <script type="module" src="{='/app/modules/VisitorInsights/js/crossTab.js'|version}"></script>
 {/block}

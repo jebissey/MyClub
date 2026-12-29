@@ -2,7 +2,7 @@
 
 {block content}
     <div class="container-fluid">
-        <h1>{$title}</h1>
+        <h1>{='visitor_insights.top_pages.card_title'|translate}</h1>
         {include '../../Common/views/TopXTable.latte',
             topPages:  $topPages,
             period:    $period,

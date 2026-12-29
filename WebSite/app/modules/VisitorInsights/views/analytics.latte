@@ -4,7 +4,7 @@
 {varType array<string, array<int, int|string> > $browserData}
 {varType array<string, array<int, int|string> > $screenResolutionData}
 {varType array<string, array<int, int|string> > $typeData}
-{varType array<string, string> $i18n}
+{varType list<app\modules\VisitorInsights\valueObjects\HourlyTrafficRow> $hourlyTraffic}
 
 {extends 'visitorInsights.latte'}
 
@@ -41,6 +41,15 @@
         </div>
     </div>
 
+    <div class="card mb-4">
+        <div class="card-header">
+            <h5 class="card-title">{='visitor_insights.analytics.peak_hours'|translate}</h5>
+        </div>
+        <div class="card-body" style="height: 400px;">
+            <canvas id="peakHoursChart"></canvas>
+        </div>
+    </div>
+
     <div class="row mb-4">
     {foreach [
         'osChart' => 'visitor_insights.analytics.os',
@@ -69,10 +78,15 @@
             'os' => $osData,
             'browser' => $browserData,
             'resolution' => $screenResolutionData,
-            'type' => $typeData
+            'type' => $typeData,
+            'hourly' => $hourlyTraffic
         ])|noescape};
 
-    Object.assign(window.i18n, {=$i18n});
+    window.i18n ??= {};
+    window.i18n['visitor_insights.analytics.visits'] = {='visitor_insights.analytics.visits'|translate};
+    window.i18n['visitor_insights.analytics.humans'] = {='visitor_insights.analytics.humans'|translate};
+    window.i18n['visitor_insights.analytics.indexing_bots'] = {='visitor_insights.analytics.indexing_bots'|translate};
+    window.i18n['visitor_insights.analytics.security_probes'] = {='visitor_insights.analytics.security_probes'|translate};
     </script>
     <script type="module" src="{='/app/modules/VisitorInsights/js/analytics.js'|version}"></script>
 {/block}

@@ -1,27 +1,27 @@
 {extends 'visitorInsights.latte'}
 
-{block title}Dernières visites{/block}
+{block title}{='visitor_insights.last_visits.title'|translate}{/block}
 
 {block content}
     <div class="container-fluid">
         <div class="container mt-4 d-flex justify-content-between align-items-center mb-3">
             <h1>
-                Dernières visites
-                <span class="badge bg-primary fs-6">{count($lastVisits)} visiteurs</span>
+                {='visitor_insights.last_visits.title'|translate}
+                <span class="badge bg-primary fs-6">{count($lastVisits)} {='visitor_insights.last_visits.visitors'|translate}</span>
             </h1>
             <div>
-                <span class="badge bg-secondary fs-6">{$totalActiveUsers} utilisateurs actifs</span>
+                <span class="badge bg-secondary fs-6">{$totalActiveUsers} {='visitor_insights.last_visits.active_users'|translate}</span>
             </div>
         </div>
         <div class="table-responsive">
             <table class="table table-hover">
                 <thead class="table-dark">
                     <tr>
-                        <th>Membre</th>
-                        <th>Email</th>
-                        <th>Dernière activité</th>
-                        <th>OS</th>
-                        <th>Navigateur</th>
+                        <th>{='visitor_insights.last_visits.member'|translate}</th>
+                        <th>{='visitor_insights.last_visits.email'|translate}</th>
+                        <th>{='visitor_insights.last_visits.last_activity'|translate}</th>
+                        <th>{='visitor_insights.col.os'|translate}</th>
+                        <th>{='visitor_insights.col.browser'|translate}</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -65,7 +65,7 @@
                 <div class="text-center py-4">
                     <div class="text-muted">
                         <i class="bi bi-people fs-1 mb-3"></i>
-                        <p>Aucune activité récente trouvée.</p>
+                        <p>{='visitor_insights.last_visits.empty'|translate}</p>
                     </div>
                 </div>
             {/if}
@@ -79,7 +79,7 @@
         location.reload();
     }, 600000);
     
-    // Initialiser les tooltips si nécessaire
+    // Initialize tooltips if needed
     var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
     var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
         return new bootstrap.Tooltip(tooltipTriggerEl);

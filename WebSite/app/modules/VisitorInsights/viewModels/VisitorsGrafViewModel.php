@@ -16,7 +16,6 @@ final readonly class VisitorsGrafViewModel extends LayoutViewModel
      * @param list<string> $periodTypes
      * @param list<StatisticsPeriod> $data
      * @param array<string, mixed> $chartData
-     * @param array<string, string> $i18n
      * @param array<string, mixed> $layoutParams Full output of Params::getAll().
      */
     public function __construct(
@@ -25,8 +24,6 @@ final readonly class VisitorsGrafViewModel extends LayoutViewModel
         public int $currentOffset,
         public array $data,
         public array $chartData,
-        public string $periodLabel,
-        public array $i18n,
         array $layoutParams = []
     ) {
         parent::__construct(
