@@ -33,7 +33,7 @@ final class EventAvailabilitiesController extends AbstractController
 
     public function help(): void
     {
-        $this->renderHelp('Help_Availabilies', fn($u) => $u->isEventManager(), __FILE__, __LINE__);
+        $this->renderHelp('Help_/availabilities', fn($u) => $u->isEventManager(), __FILE__, __LINE__);
     }
 
     public function showAvailabilityStats(): void
