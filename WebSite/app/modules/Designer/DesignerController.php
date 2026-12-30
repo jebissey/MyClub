@@ -41,7 +41,7 @@ final class DesignerController extends TableController
 
     public function routesHelp(): void
     {
-        $this->renderHelp('Help_Routes', fn($u) => $u->isAnybody(), __FILE__, __LINE__);
+        $this->renderHelp('Help_/routes', fn($u) => $u->isAnybody(), __FILE__, __LINE__);
     }
 
     public function showRoutes(): void
