@@ -178,12 +178,27 @@ final class AuthorizationDataHelper extends Data
 
     private function canReadEventById(int $eventId, ConnectedUser $connectedUser): bool
     {
+        return $this->isEventVisibleTo($eventId, $connectedUser, true);
+    }
+
+    /**
+     * Event pages and chats: same visibility rule as the event lists, but an event of an inactive type stays reachable.
+     * Event managers see every event they manage.
+     */
+    public function canViewEvent(int $eventId, ConnectedUser $connectedUser): bool
+    {
+        return $connectedUser->isEventManager() || $this->isEventVisibleTo($eventId, $connectedUser, false);
+    }
+
+    private function isEventVisibleTo(int $eventId, ConnectedUser $connectedUser, bool $activeTypeOnly): bool
+    {
+        $typeFilter = $activeTypeOnly ? 'AND et.Inactivated = 0' : '';
         if (!($connectedUser->person ?? false)) {
             $stmt = $this->pdo->prepare("
                 SELECT e.Id FROM Event e
                 JOIN EventType et ON et.Id = e.IdEventType
                 WHERE e.Id = :id
-                  AND et.Inactivated = 0
+                  {$typeFilter}
                   AND et.IdGroup IS NULL
                   AND e.Audience = :audience
             ");
@@ -196,7 +211,7 @@ final class AuthorizationDataHelper extends Data
                 SELECT e.Id FROM Event e
                 JOIN EventType et ON et.Id = e.IdEventType
                 WHERE e.Id = :id
-                  AND et.Inactivated = 0
+                  {$typeFilter}
                   AND (
                       et.IdGroup IS NULL
                       OR et.IdGroup IN (

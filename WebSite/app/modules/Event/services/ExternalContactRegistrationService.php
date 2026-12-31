@@ -19,6 +19,18 @@ final class ExternalContactRegistrationService
     }
 
     /**
+     * Whether the token belongs to an unexpired invitation to this very event.
+     */
+    public function isInvitationValid(int $eventId, string $token): bool
+    {
+        $invitation = $this->eventInvitationDataHelper->findInvitationByToken($token);
+
+        return $invitation !== null
+            && $invitation->idEvent === $eventId
+            && !$this->isExpired($invitation->invitedAt);
+    }
+
+    /**
      * Registers or unregisters an external contact identified by an invitation token.
      */
     public function handle(int $eventId, string $token, bool $set): ContactRegistrationResult
@@ -28,9 +40,7 @@ final class ExternalContactRegistrationService
             return new ContactRegistrationResult(ContactRegistrationOutcome::UnknownToken);
         }
 
-        // An invitation token is only valid for one day
-        $interval = (new DateTime())->diff(new DateTime($invitation->invitedAt));
-        if ($interval->days >= 1) {
+        if ($this->isExpired($invitation->invitedAt)) {
             return new ContactRegistrationResult(ContactRegistrationOutcome::ExpiredToken);
         }
 
@@ -78,5 +88,15 @@ final class ExternalContactRegistrationService
             $invitation->email,
             $invitation->nickName,
         );
+    }
+
+    /**
+     * An invitation token is only valid for one day.
+     */
+    private function isExpired(string $invitedAt): bool
+    {
+        $interval = (new DateTime())->diff(new DateTime($invitedAt));
+
+        return $interval->days >= 1;
     }
 }

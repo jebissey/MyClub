@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace app\modules\Event;
 
 use app\enums\ApplicationError;
-use app\enums\EventAudience;
 use app\enums\FilterInputRule;
 use app\helpers\Application;
 use app\helpers\To;
@@ -22,6 +21,7 @@ use app\models\ParticipantDataHelper;
 use app\modules\Common\AbstractController;
 use app\modules\Common\services\MemberMapService;
 use app\modules\Common\viewModels\ChatViewModel;
+use app\modules\Event\services\ExternalContactRegistrationService;
 use app\modules\Event\viewModels\EventDetailViewModel;
 
 final class EventDetailController extends AbstractController
@@ -33,6 +33,7 @@ final class EventDetailController extends AbstractController
         private readonly EventDataHelper $eventDataHelper,
         private readonly EventNeedDataHelper $eventNeedDataHelper,
         private readonly EventParticipationDataHelper $eventParticipationDataHelper,
+        private readonly ExternalContactRegistrationService $externalContactRegistration,
         private readonly MemberDirectoryDataHelper $memberDirectoryDataHelper,
         private readonly MemberMapService $memberMapService,
         private readonly MessageDataHelper $messageDataHelper,
@@ -53,9 +54,17 @@ final class EventDetailController extends AbstractController
         $contact = $this->application->getConnectedUser()->contact;
         $rawToken = WebApp::getFiltered('t', FilterInputRule::Token->value, $this->flight->request()->query->getData()) ?? false;
         $token = is_string($rawToken) ? $rawToken : false;
+        // A token is only trusted when it belongs to an unexpired invitation to this event
+        if ($token !== false && !$this->externalContactRegistration->isInvitationValid($eventId, $token)) {
+            $token = false;
+        }
         $event = $this->eventDataHelper->getEvent($eventId);
 
-        if ($person === false && !$token && $event->audience !== EventAudience::ForAll) {
+        if ($token === false && !$this->authorizationDataHelper->canViewEvent($eventId, $this->application->getConnectedUser())) {
+            if ($person !== false) {
+                $this->errors->forbidden(__FILE__, __LINE__);
+                return;
+            }
             $result = $this->application->getAuthenticationService()->handleRememberMeLogin($this->getRememberMeToken());
             if ($result && $result->isSuccess()) {
                 $this->application->getConnectedUser()->get();
@@ -118,6 +127,10 @@ final class EventDetailController extends AbstractController
         $eventChatRow = $this->eventDataHelper->findChatRow($eventId);
         if ($eventChatRow === null) {
             $this->errors->badRequest("Unknown event {$eventId}", __FILE__, __LINE__);
+            return;
+        }
+        if (!$this->authorizationDataHelper->canViewEvent($eventId, $this->application->getConnectedUser())) {
+            $this->errors->forbidden(__FILE__, __LINE__);
             return;
         }
         $person = $this->application->getConnectedUser(true)->person;
