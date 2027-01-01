@@ -18,63 +18,31 @@ CREATE TABLE IF NOT EXISTS "Log" (
 	PRIMARY KEY("Id")
 );
 CREATE VIEW installation_list_view AS
-    SELECT
-        Host,
-        webappVersions,
-        phpVersions,
-        status,
-        MAX(lastCheck) AS lastCheck,
-        SUM(checkCount) AS checkCount
-    FROM (
-        SELECT
-            COALESCE(
-                (SELECT
-                    CASE
-                        WHEN INSTR(l2.Uri, 'url=') > 0 THEN
-                            CASE
-                                WHEN INSTR(SUBSTR(l2.Uri, INSTR(l2.Uri, 'url=') + 4), '&') > 0 THEN
-                                    SUBSTR(
-                                        SUBSTR(l2.Uri, INSTR(l2.Uri, 'url=') + 4),
-                                        1,
-                                        INSTR(SUBSTR(l2.Uri, INSTR(l2.Uri, 'url=') + 4), '&') - 1
-                                    )
-                                ELSE SUBSTR(l2.Uri, INSTR(l2.Uri, 'url=') + 4)
-                            END
-                    END
-                 FROM Log l2
-                 WHERE l2.IpAddress = Log.IpAddress
-                   AND l2.Uri LIKE '/api/lastVersion%'
-                   AND INSTR(l2.Uri, 'url=') > 0
-                 LIMIT 1),
-                IpAddress
-            ) AS Host,
-            MAX(CreatedAt) AS lastCheck,
-            COUNT(*) AS checkCount,
-            GROUP_CONCAT(DISTINCT
-                CASE
-                    WHEN INSTR(Uri, 'cv=') > 0 THEN
-                        CASE
-                            WHEN INSTR(SUBSTR(Uri, INSTR(Uri, 'cv=') + 3), '&') > 0 THEN
-                                SUBSTR(
-                                    SUBSTR(Uri, INSTR(Uri, 'cv=') + 3),
-                                    1,
-                                    INSTR(SUBSTR(Uri, INSTR(Uri, 'cv=') + 3), '&') - 1
-                                )
-                            ELSE SUBSTR(Uri, INSTR(Uri, 'cv=') + 3)
-                        END
-                END
-            ) AS webappVersions,
-            GROUP_CONCAT(DISTINCT Message) AS phpVersions,
-            CASE
-                WHEN julianday('now') - julianday(MAX(CreatedAt)) < 7  THEN 'active'
-                WHEN julianday('now') - julianday(MAX(CreatedAt)) < 30 THEN 'recent'
-                ELSE 'inactive'
-            END AS status
-        FROM Log
-        WHERE Uri LIKE '/api/lastVersion%'
-        GROUP BY IpAddress
-    )
-    GROUP BY Host, webappVersions, phpVersions, status;
+WITH calls AS (
+    SELECT IpAddress, CreatedAt, Message,
+        CASE WHEN INSTR(Uri, 'url=') > 0 THEN SUBSTR(Uri, INSTR(Uri, 'url=') + 4) END AS urlTail,
+        CASE WHEN INSTR(Uri, 'cv=') > 0 THEN SUBSTR(Uri, INSTR(Uri, 'cv=') + 3) END AS cvTail
+    FROM Log
+    WHERE Uri LIKE '/api/lastVersion%'
+      AND IFNULL(Message, '') <> 'OK' -- each call is logged twice
+), parsed AS (
+    SELECT IpAddress, CreatedAt, Message,
+        COALESCE(SUBSTR(urlTail, 1, INSTR(urlTail || '&', '&') - 1), IpAddress) AS Host,
+        SUBSTR(cvTail, 1, INSTR(cvTail || '&', '&') - 1) AS version
+    FROM calls
+)
+SELECT Host,
+    GROUP_CONCAT(DISTINCT version) AS webappVersions,
+    GROUP_CONCAT(DISTINCT Message) AS phpVersions,
+    CASE
+        WHEN julianday('now') - julianday(MAX(CreatedAt)) < 7  THEN 'active'
+        WHEN julianday('now') - julianday(MAX(CreatedAt)) < 30 THEN 'recent'
+        ELSE 'inactive'
+    END AS status,
+    MAX(CreatedAt) AS lastCheck,
+    COUNT(*) AS checkCount
+FROM parsed
+GROUP BY Host, CASE WHEN Host LIKE '%localhost%' THEN IpAddress ELSE '' END;
 CREATE VIEW leapfrog_statistics AS
             WITH Parsed AS (
                 SELECT 
