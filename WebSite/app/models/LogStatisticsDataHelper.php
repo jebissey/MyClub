@@ -258,12 +258,14 @@ final class LogStatisticsDataHelper extends Data
                     CASE
                         WHEN isProbe OR (Who = '' AND IpAddress IN (SELECT IpAddress FROM Scanners)) THEN 'probe'
                         WHEN Who = '' AND (Type = 'Spider' OR $isBot) THEN 'bot'
-                        ELSE 'human'
+                        WHEN Who <> '' THEN 'connected'
+                        ELSE 'anonymous'
                     END AS kind
                 FROM Hits
             )
             SELECT utcHour,
-                SUM(CASE WHEN kind = 'human' THEN Count ELSE 0 END) AS humans,
+                SUM(CASE WHEN kind = 'connected' THEN Count ELSE 0 END) AS connectedVisitors,
+                SUM(CASE WHEN kind = 'anonymous' THEN Count ELSE 0 END) AS anonymousVisitors,
                 SUM(CASE WHEN kind = 'bot' THEN Count ELSE 0 END) AS indexingBots,
                 SUM(CASE WHEN kind = 'probe' THEN Count ELSE 0 END) AS securityProbes
             FROM Classified

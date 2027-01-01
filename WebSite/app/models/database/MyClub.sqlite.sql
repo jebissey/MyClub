@@ -31799,7 +31799,6 @@ Aby zarządzać preferencjami powiadomień:
  (3055,'designer.routes.help.QuizApi.join','<div class="card my-4"><div class="card-header bg-primary text-white">QuizApi::join</div><div class="card-body"><p>Starts a self-paced quiz or registers for a live one. A visitor sends a name.</p><p class="mb-0">Open to everybody, according to the visibility of each quiz.</p></div></div>','<div class="card my-4"><div class="card-header bg-primary text-white">QuizApi::join</div><div class="card-body"><p>Démarre un quiz en différé ou inscrit à un quiz en direct. Un visiteur envoie un nom.</p><p class="mb-0">Ouvert à tous, selon la visibilité de chaque quiz.</p></div></div>','<div class="card my-4"><div class="card-header bg-primary text-white">QuizApi::join</div><div class="card-body"><p>Rozpoczyna quiz lub zapisuje na quiz na żywo. Odwiedzający podaje imię.</p><p class="mb-0">Dostępne dla wszystkich zgodnie z widocznością quizu.</p></div></div>'),
  (3056,'designer.routes.help.QuizApi.answer','<div class="card my-4"><div class="card-header bg-primary text-white">QuizApi::answer</div><div class="card-body"><p>Saves the checked answers: questionId, answerIds, move (stay, previous, next).</p><p class="mb-0">Open to everybody, according to the visibility of each quiz.</p></div></div>','<div class="card my-4"><div class="card-header bg-primary text-white">QuizApi::answer</div><div class="card-body"><p>Enregistre les cases cochées : questionId, answerIds, move (stay, previous, next).</p><p class="mb-0">Ouvert à tous, selon la visibilité de chaque quiz.</p></div></div>','<div class="card my-4"><div class="card-header bg-primary text-white">QuizApi::answer</div><div class="card-body"><p>Zapisuje zaznaczone odpowiedzi: questionId, answerIds, move (stay, previous, next).</p><p class="mb-0">Dostępne dla wszystkich zgodnie z widocznością quizu.</p></div></div>'),
  (3057,'visitor_insights.analytics.peak_hours','Peak hours','Heures d’affluence','Godziny szczytu'),
- (3058,'visitor_insights.analytics.humans','Human visitors','Visiteurs humains','Odwiedzający (ludzie)'),
  (3059,'visitor_insights.analytics.indexing_bots','Bots (indexing)','Bots (indexation)','Boty (indeksowanie)'),
  (3060,'visitor_insights.analytics.security_probes','Bots (vulnerability scans)','Bots (recherche de failles)','Boty (szukanie luk)'),
  (3061,'visitor_insights.col.date','Date','Date','Data'),
@@ -32841,10 +32840,12 @@ Aby zarządzać preferencjami powiadomień:
         href="/routes/help/MessageApi::addMessage">POST /api/message/add</a></li></ul>
     </div>
   </div>
-</div>');
+</div>'),
+ (3101,'visitor_insights.analytics.connected_visitors','Signed-in visitors','Visiteurs connectés','Zalogowani odwiedzający'),
+ (3102,'visitor_insights.analytics.anonymous_visitors','Anonymous visitors','Visiteurs anonymes','Anonimowi odwiedzający');
 INSERT INTO "Member" VALUES (1,'e427c26faca947919b18b797bc143a35100e4de48c34b70b26202d3a7d8e51f7',NULL,NULL,'no',NULL,NULL,NULL,0,0,NULL,'2025-01-01',0,NULL,NULL,NULL,NULL,NULL,0,0,'',NULL,NULL,'{}',0);
 INSERT INTO "MemberGroup" VALUES (1,1,1);
-INSERT INTO "Metadata" VALUES (1,'MyClub',152,0,NULL,10,36,6,1000000,NULL,0,NULL,NULL);
+INSERT INTO "Metadata" VALUES (1,'MyClub',153,0,NULL,10,36,6,1000000,NULL,0,NULL,NULL);
 INSERT INTO "Settings" VALUES (1,'Title','title'),
  (2,'LegalNotices','LegalNotices'),
  (3,'SpotlightArticle',''),

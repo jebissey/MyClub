@@ -15,7 +15,8 @@ final readonly class HourlyTrafficRow implements JsonPayload
      */
     public function __construct(
         public string $utcHour,
-        public int $humans,
+        public int $connectedVisitors,
+        public int $anonymousVisitors,
         public int $indexingBots,
         public int $securityProbes,
     ) {
@@ -25,7 +26,8 @@ final readonly class HourlyTrafficRow implements JsonPayload
     {
         return new self(
             utcHour: To::str($row->utcHour ?? null),
-            humans: To::int($row->humans ?? 0),
+            connectedVisitors: To::int($row->connectedVisitors ?? 0),
+            anonymousVisitors: To::int($row->anonymousVisitors ?? 0),
             indexingBots: To::int($row->indexingBots ?? 0),
             securityProbes: To::int($row->securityProbes ?? 0),
         );

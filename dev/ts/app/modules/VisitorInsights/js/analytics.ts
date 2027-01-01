@@ -61,9 +61,26 @@ const createBarChart = (id, data) => {
 // Rows are in UTC: hours are shown in the time zone of the browser
 const createPeakHoursChart = (id, rows) => {
     const series = [
-        { key: 'humans', label: t('visitor_insights.analytics.humans'), color: 'rgba(40, 167, 69, 0.8)' },
-        { key: 'indexingBots', label: t('visitor_insights.analytics.indexing_bots'), color: 'rgba(54, 162, 235, 0.8)' },
-        { key: 'securityProbes', label: t('visitor_insights.analytics.security_probes'), color: 'rgba(220, 53, 69, 0.8)' }
+        {
+            key: 'connectedVisitors',
+            label: t('visitor_insights.analytics.connected_visitors'),
+            color: 'rgba(40, 167, 69, 0.8)'
+        },
+        {
+            key: 'anonymousVisitors',
+            label: t('visitor_insights.analytics.anonymous_visitors'),
+            color: 'rgba(54, 162, 235, 0.8)'
+        },
+        {
+            key: 'indexingBots',
+            label: t('visitor_insights.analytics.indexing_bots'),
+            color: 'rgba(253, 126, 20, 0.8)'
+        },
+        {
+            key: 'securityProbes',
+            label: t('visitor_insights.analytics.security_probes'),
+            color: 'rgba(220, 53, 69, 0.8)'
+        }
     ];
     const totals = series.map(() => new Array(24).fill(0));
     rows.forEach(row => {
@@ -71,12 +88,12 @@ const createPeakHoursChart = (id, rows) => {
         series.forEach(({ key }, i) => totals[i][hour] += row[key]);
     });
 
-    // Joins the tops of the human bars, which are at the bottom of the stack
-    const humansLine = {
+    // Joins the tops of the connected visitor bars, which are at the bottom of the stack
+    const connectedLine = {
         type: 'line',
-        label: t('visitor_insights.analytics.humans'),
+        label: t('visitor_insights.analytics.connected_visitors'),
         data: totals[0],
-        stack: 'humansLine',
+        stack: 'connectedLine',
         order: -1,
         borderColor: 'rgb(20, 108, 67)',
         backgroundColor: 'rgb(20, 108, 67)',
@@ -96,7 +113,7 @@ const createPeakHoursChart = (id, rows) => {
                     data: totals[i],
                     backgroundColor: color
                 })),
-                humansLine
+                connectedLine
             ]
         },
         options: {
@@ -104,7 +121,7 @@ const createPeakHoursChart = (id, rows) => {
             maintainAspectRatio: false,
             interaction: { mode: 'index', intersect: false },
             plugins: {
-                // The line repeats the human bars: it has no legend entry and no tooltip line
+                // The line repeats the connected visitor bars: it has no legend entry and no tooltip line
                 legend: { labels: { filter: item => isBar(item.datasetIndex) } },
                 tooltip: { filter: item => isBar(item.datasetIndex) }
             },
