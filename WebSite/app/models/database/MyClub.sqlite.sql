@@ -32905,10 +32905,11 @@ Aby zarządzać preferencjami powiadomień:
   </div>
 </div>'),
  (3101,'visitor_insights.analytics.connected_visitors','Signed-in visitors','Visiteurs connectés','Zalogowani odwiedzający'),
- (3102,'visitor_insights.analytics.anonymous_visitors','Anonymous visitors','Visiteurs anonymes','Anonimowi odwiedzający');
+ (3102,'visitor_insights.analytics.anonymous_visitors','Anonymous visitors','Visiteurs anonymes','Anonimowi odwiedzający'),
+ (3103,'chat.private.not_accepting','This member no longer accepts private messages. You can still read your previous messages, but you can no longer write to them.','Ce membre n’accepte plus les messages privés. Vous pouvez relire vos échanges, mais vous ne pouvez plus lui écrire.','Ten członek nie akceptuje już prywatnych wiadomości. Możesz nadal czytać poprzednie wiadomości, ale nie możesz już do niego pisać.');
 INSERT INTO "Member" VALUES (1,'e427c26faca947919b18b797bc143a35100e4de48c34b70b26202d3a7d8e51f7',NULL,NULL,'no',NULL,NULL,NULL,0,0,NULL,'2025-01-01',0,NULL,NULL,NULL,NULL,NULL,0,0,'',NULL,NULL,'{}',0);
 INSERT INTO "MemberGroup" VALUES (1,1,1);
-INSERT INTO "Metadata" VALUES (1,'MyClub',154,0,NULL,10,36,6,1000000,NULL,0,NULL,NULL);
+INSERT INTO "Metadata" VALUES (1,'MyClub',156,0,NULL,10,36,6,1000000,NULL,0,NULL,NULL);
 INSERT INTO "Settings" VALUES (1,'Title','title'),
  (2,'LegalNotices','LegalNotices'),
  (3,'SpotlightArticle',''),

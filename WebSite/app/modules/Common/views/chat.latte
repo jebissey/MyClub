@@ -138,6 +138,7 @@
                         </div>
                     </div>
 
+                    {if $canWrite}
                     <form id="new-message-form" class="d-flex flex-wrap gap-2 align-items-end p-3">
                         <input type="hidden" id="article-id" value="{$article->id ?? null}">
                         <input type="hidden" id="event-id"   value="{$event->id ?? null}">
@@ -173,6 +174,11 @@
 
                         <button type="submit" class="btn btn-primary flex-shrink-0">{='chat.send'|translate}</button>
                     </form>
+                    {else}
+                    <div class="alert alert-warning m-3">
+                        <i class="bi bi-lock"></i> {='chat.private.not_accepting'|translate}
+                    </div>
+                    {/if}
                 </div>
 
             </div>

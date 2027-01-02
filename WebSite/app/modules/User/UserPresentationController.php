@@ -142,22 +142,22 @@ final class UserPresentationController extends AbstractController
 
         $person = $this->application->getConnectedUser(true)->person;
 
-    // Same answer for yourself, an unknown member or a member refusing MP: don't reveal which
-        if (
-            $id === $person->id
-            || $this->dataHelper->get('Member', [
-            'Id' => $id,
-            'Inactivated' => 0,
-            'InPresentationDirectory' => 1,
-            'AcceptPrivateMessages' => 1,
-            ], 'Id') === false
-        ) {
-            $this->renderInfo(($this->t)('Error403PrivateChat'), 15000);
+        // Same answer for yourself, an unknown member or a member refusing a new conversation: don't reveal which
+        if ($id === $person->id) {
+            $this->renderPrivateChatRefused();
             return;
         }
 
-        // Idempotent: returns the existing conversation or creates it
-        $conversationId = $this->privateConversationDataHelper->findOrCreate($person->id, $id);
+        // An existing conversation stays readable by both members, even if the other one no longer accepts private messages
+        $conversationId = $this->privateConversationDataHelper->findExisting($person->id, $id);
+        $accepts = $this->privateConversationDataHelper->acceptsPrivateMessages($id);
+        if ($conversationId === null) {
+            if (!$accepts) {
+                $this->renderPrivateChatRefused();
+                return;
+            }
+            $conversationId = $this->privateConversationDataHelper->findOrCreate($person->id, $id);
+        }
         $lastLogId = isset($_SESSION['last_log_id']) && is_int($_SESSION['last_log_id'])
             ? $_SESSION['last_log_id']
             : 0;
@@ -174,8 +174,14 @@ final class UserPresentationController extends AbstractController
             newMessages: $this->messageDataHelper->hasNewMessages($person->id, $lastLogId),
             btnParent: "/user/presentation/{$id}",
             layoutParams: $this->getAllParams([]),
+            canWrite: $accepts,
         );
 
         $this->views->render('Common/views/chat.latte', $viewModel);
+    }
+
+    private function renderPrivateChatRefused(): void
+    {
+        $this->renderInfo(($this->t)('Error403PrivateChat'), 15000);
     }
 }

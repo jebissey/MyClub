@@ -4,6 +4,9 @@ import ImageHelper from '../ImageHelper.js';
 const api = new ApiClient();
 export function initMessageForm() {
     const form = document.getElementById('new-message-form');
+    // No form when the other member of a private conversation no longer accepts private messages
+    if (!form)
+        return;
     const messageText = document.getElementById('message-text');
     const articleId = document.getElementById('article-id').value;
     const eventId = document.getElementById('event-id').value;

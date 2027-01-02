@@ -51,19 +51,33 @@ final class PrivateConversationDataHelper extends Data
         return $other === false ? null : To::int($other);
     }
 
-    /** The sender must belong to the conversation and the other member must still accept private messages. */
-    public function canPost(int $conversationId, int $personId): bool
+    /** Returns the conversation between the two members, or null if none exists yet. */
+    public function findExisting(int $personId, int $otherId): ?int
     {
-        $otherId = $this->getOtherParticipantId($conversationId, $personId);
-        if ($otherId === null) {
-            return false;
-        }
+        [$a, $b] = $personId < $otherId ? [$personId, $otherId] : [$otherId, $personId];
 
+        $stmt = $this->pdo->prepare('SELECT Id FROM PrivateConversation WHERE PersonIdA = ? AND PersonIdB = ?');
+        $stmt->execute([$a, $b]);
+        $id = $stmt->fetchColumn();
+
+        return $id === false ? null : To::int($id);
+    }
+
+    public function acceptsPrivateMessages(int $personId): bool
+    {
         return $this->get('Member', [
-            'Id' => $otherId,
+            'Id' => $personId,
             'Inactivated' => 0,
             'AcceptPrivateMessages' => 1,
         ], 'Id') !== false;
+    }
+
+    /** The sender must belong to the conversation and the other member must currently accept private messages. */
+    public function canPost(int $conversationId, int $personId): bool
+    {
+        $otherId = $this->getOtherParticipantId($conversationId, $personId);
+
+        return $otherId !== null && $this->acceptsPrivateMessages($otherId);
     }
 
     /** @return list<PrivateConversationSummary> */

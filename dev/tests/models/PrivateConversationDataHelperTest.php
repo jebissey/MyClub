@@ -10,7 +10,7 @@ class PrivateConversationDataHelperTest extends DataHelperTestCase
     {
         $pdo = $this->openDatabaseCopyOrSkip();
 
-        // findOrCreate(), getOtherParticipantId(), getConversationsOf()
+        // findOrCreate(), findExisting(), getOtherParticipantId(), getConversationsOf()
         $this->assertColumnsExist($pdo, 'PrivateConversation', [
             'Id',
             'PersonIdA',
@@ -18,7 +18,7 @@ class PrivateConversationDataHelperTest extends DataHelperTestCase
             'CreatedAt',
         ]);
 
-        // canPost()
+        // acceptsPrivateMessages(), canPost()
         $this->assertColumnsExist($pdo, 'Member', [
             'Id',
             'Inactivated',

@@ -31,6 +31,7 @@ final readonly class ChatViewModel extends LayoutViewModel
         array $layoutParams = [],
         public ?LocatedMemberRow $correspondent = null,
         public ?int $privateConversationId = null,
+        public bool $canWrite = true,
     ) {
         parent::__construct(
             ...self::baseArgsFrom($layoutParams),
