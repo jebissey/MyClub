@@ -7,6 +7,7 @@ namespace app\models;
 use app\helpers\Application;
 use app\helpers\NewArticleAlertPreference;
 use app\helpers\PersonPreferences;
+use app\helpers\VirtualEmail;
 
 /**
  * Resolves who must be alerted (new events, new articles).
@@ -28,14 +29,14 @@ final class AlertRecipientDataHelper extends Data
     }
 
     /**
-     * @return string[]
+     * @return string[] virtual addresses excluded
      */
     public function getEmailsOfInterestedPeople(?int $idGroup, ?int $idEventType, ?int $dayOfWeek, string $timeOfDay): array
     {
         $persons = $this->getInterestedPeople($idGroup, $idEventType, $dayOfWeek, $timeOfDay);
         $filteredEmails = [];
         foreach ($persons as $person) {
-            if ($person->Email !== null) {
+            if ($person->Email !== null && !VirtualEmail::isVirtual($person->Email)) {
                 $filteredEmails[] = $person->Email;
             }
         }
@@ -70,7 +71,7 @@ final class AlertRecipientDataHelper extends Data
 
     /**
      * Returns the emails of the members who want to be alerted about the article
-     * and records one Message per recipient.
+     * and records one Message per recipient. Virtual addresses are excluded.
      *
      * @return list<string>
      */
@@ -90,7 +91,7 @@ final class AlertRecipientDataHelper extends Data
 
         $filteredEmails = [];
         foreach ($this->personDataHelper->getPersonsInGroup($idGroup) as $person) {
-            if ($person->Email === null) {
+            if ($person->Email === null || VirtualEmail::isVirtual($person->Email)) {
                 continue;
             }
             if (!NewArticleAlertPreference::wantsAlert($person->Preferences, $hasSurvey, $hasOrder)) {
