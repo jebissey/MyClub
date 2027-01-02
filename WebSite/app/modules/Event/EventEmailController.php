@@ -101,7 +101,7 @@ final class EventEmailController extends AbstractController
 
     public function help(): void
     {
-        $this->renderHelp('Help_Event_Email', fn($u) => $u->isEventManager(), __FILE__, __LINE__);
+        $this->renderHelp('Help_/emails', fn($u) => $u->isEventManager(), __FILE__, __LINE__);
     }
 
 
