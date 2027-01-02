@@ -17,6 +17,7 @@ class ExerciseApiTest extends DataHelperTestCase
             'Content',
             'Title',
             'LastUpdate',
+            'CreatedBy',
         ]);
     }
 }

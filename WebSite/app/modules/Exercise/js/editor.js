@@ -66,6 +66,9 @@ document.getElementById('btnSaveAll').addEventListener('click', async () => {
     const json = await api.post(`/api/exercise/save/${window.articleId}`, {
         exercises: state.getAll(),
         title,
+        detail: document.getElementById('setDetail').value.trim(),
+        idGroup: document.getElementById('setGroup').value,
+        onlyForMembers: document.getElementById('setMembersOnly').checked,
     });
     if (json.success) {
         toast.show(window.t('msg.saved'), 'success');

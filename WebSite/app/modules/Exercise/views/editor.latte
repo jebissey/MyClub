@@ -22,7 +22,28 @@
 
 <div class="mb-3">
     <input type="text" class="form-control" id="setTitle"
-           placeholder="Titre de l'ensemble" value="{$title}">
+           placeholder="{='exercise.set.title'|translate}" value="{$title}">
+</div>
+<div class="mb-3">
+    <label class="form-label fw-semibold" for="setDetail">{='exercise.column.detail'|translate}</label>
+    <textarea class="form-control" id="setDetail" rows="2">{$detail}</textarea>
+</div>
+<div class="row g-3 mb-3 align-items-end">
+    <div class="col-md-6">
+        <label class="form-label fw-semibold" for="setGroup">{='exercise.column.group'|translate}</label>
+        <select class="form-select" id="setGroup">
+            <option value="">{='exercise.set.no_group'|translate}</option>
+            {foreach $groups as $group}
+                <option value="{$group->Id}" {if (int)$group->Id === $idGroup}selected{/if}>{$group->Name}</option>
+            {/foreach}
+        </select>
+    </div>
+    <div class="col-md-6">
+        <div class="form-check form-switch">
+            <input class="form-check-input" type="checkbox" id="setMembersOnly" {if $onlyForMembers}checked{/if}>
+            <label class="form-check-label" for="setMembersOnly">{='exercise.set.members_only'|translate}</label>
+        </div>
+    </div>
 </div>
 
 <div id="exerciseList" class="d-flex flex-column gap-3"></div>
@@ -37,10 +58,10 @@
 <template id="tplExercise">
     <div class="card shadow-sm exercise-card" data-index="">
         <div class="card-header d-flex justify-content-between align-items-center bg-primary text-white">
-            <span class="fw-semibold exercise-label">Exercice #<span class="idx"></span></span>
+            <span class="fw-semibold exercise-label">{='exercise.card.label'|translate} #<span class="idx"></span></span>
             <div class="d-flex gap-1">
-                <button class="btn btn-sm btn-light btn-move-up"   title="Monter">↑</button>
-                <button class="btn btn-sm btn-light btn-move-down" title="Descendre">↓</button>
+                <button class="btn btn-sm btn-light btn-move-up"   title="{='exercise.card.up'|translate}">↑</button>
+                <button class="btn btn-sm btn-light btn-move-down" title="{='exercise.card.down'|translate}">↓</button>
                 <button class="btn btn-sm btn-danger btn-del-exercise">
                     <i class="bi bi-trash"></i>
                 </button>
@@ -50,7 +71,7 @@
             <div class="row g-3">
 
                 {* ── Préparation ── *}
-                <div class="col-12"><h6 class="text-muted text-uppercase small">Préparation</h6></div>
+                <div class="col-12"><h6 class="text-muted text-uppercase small">{='exercise.card.preparation'|translate}</h6></div>
 
                 <div class="col-md-6">
                     <label class="form-label fw-semibold">{='exercise.prep.title'|translate}</label>
@@ -69,7 +90,7 @@
                 <div class="col-md-6">
                     <label class="form-label fw-semibold">{='exercise.prep.image'|translate}</label>
                     <div class="input-group">
-                        <input type="text" class="form-control ex-prep-image" placeholder="chemin/image.jpg" readonly>
+                        <input type="text" class="form-control ex-prep-image" readonly>
                         <button class="btn btn-outline-secondary btn-pick-image" type="button">
                             <i class="bi bi-image"></i>
                         </button>
@@ -84,7 +105,7 @@
                 <div class="col-md-6">
                     <label class="form-label fw-semibold">{='exercise.prep.sound'|translate}</label>
                     <div class="input-group">
-                        <input type="text" class="form-control ex-prep-sound" placeholder="chemin/son.mp3" readonly>
+                        <input type="text" class="form-control ex-prep-sound" readonly>
                         <button class="btn btn-outline-secondary btn-pick-sound" type="button">
                             <i class="bi bi-music-note"></i>
                         </button>
@@ -96,7 +117,7 @@
                 </div>
 
                 {* ── Exercice ── *}
-                <div class="col-12"><hr><h6 class="text-muted text-uppercase small">Exercice</h6></div>
+                <div class="col-12"><hr><h6 class="text-muted text-uppercase small">{='exercise.card.label'|translate}</h6></div>
                 <div class="col-md-4">
                     <label class="form-label fw-semibold">{='exercise.ex.duration'|translate}</label>
                     <input type="number" class="form-control ex-ex-duration" min="1" value="60">
@@ -114,7 +135,7 @@
 {block scripts}
 <script>
     window.articleId  = {$articleId};
-    window.exercises  = {=json_encode($exercises)|noescape};
+    window.exercises  = {$exercises};
     
     Object.assign(window.i18n, {=$i18n});
 </script>

@@ -186,7 +186,7 @@ final class MediaApi extends AbstractApi
 
     public function uploadFile(): void
     {
-        if ($this->userIsAllowedAndMethodIsGood('POST', fn($u) => $u->isRedactor(), __FILE__, __LINE__)) {
+        if ($this->userIsAllowedAndMethodIsGood('POST', fn($u) => $u->isRedactor() || $u->isExerciseDesigner(), __FILE__, __LINE__)) {
             if (empty($_FILES['file']) || !is_array($_FILES['file'])) {
                 $this->renderJsonResult(null, false, ApplicationError::Ok->value, 'Aucun fichier sélectionné');
                 return;

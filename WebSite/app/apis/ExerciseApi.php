@@ -7,6 +7,7 @@ namespace app\apis;
 use app\helpers\Application;
 use app\helpers\ConnectedUser;
 use app\helpers\To;
+use app\models\ExerciseTableDataHelper;
 use app\models\LanguagesDataHelper;
 use app\models\PersonDataHelper;
 use app\modules\Exercise\valueObjects\ExercisePayload;
@@ -19,18 +20,23 @@ final class ExerciseApi extends AbstractApi
         ConnectedUser $connectedUser,
         LanguagesDataHelper $languagesDataHelper,
         PersonDataHelper $personDataHelper,
+        private readonly ExerciseTableDataHelper $exerciseTableDataHelper,
     ) {
         parent::__construct($application, $connectedUser, $personDataHelper, $languagesDataHelper);
     }
 
     public function get(int $id): void
     {
-        if (!$this->userIsAllowedAndMethodIsGood('GET', fn($u) => $u->isConnected(), __FILE__, __LINE__)) {
+        if (!$this->userIsAllowedAndMethodIsGood('GET', fn($u) => $u->isAnybody(), __FILE__, __LINE__)) {
             return;
         }
         $row = $this->dataHelper->get('Exercise', ['Id' =>  $id], 'Id, Content, Title, LastUpdate');
         if (!$row) {
             $this->renderJsonBadRequest("Exercise {$id} not found", __FILE__, __LINE__);
+            return;
+        }
+        if (!$this->exerciseTableDataHelper->isReadable($id, $this->application->getConnectedUser())) {
+            $this->renderJsonForbidden(__FILE__, __LINE__);
             return;
         }
         /** @var object{Id: int|string, Content: string, Title: string, LastUpdate: string} $row */
@@ -50,11 +56,28 @@ final class ExerciseApi extends AbstractApi
                 $this->renderJsonBadRequest('Invalid exercises payload', __FILE__, __LINE__);
                 return;
             }
-            $this->dataHelper->set('Exercise', [
+            if (!$this->isOwner($id)) {
+                $this->renderJsonForbidden(__FILE__, __LINE__);
+                return;
+            }
+            $title = trim(To::str($data['title'] ?? ''));
+            $values = [
                 'Content'    => json_encode($data['exercises'], JSON_UNESCAPED_UNICODE),
-                'Title'      => $data['title'] ?? '??',
+                'Title'      => $title ?: $this->languagesDataHelper->translate('exercise.default_title'),
                 'LastUpdate' => date('Y-m-d H:i:s'),
-            ], ['Id' => $id]);
+            ];
+            // Settings are only written when they are sent
+            if (array_key_exists('detail', $data)) {
+                $values['Detail'] = trim(To::str($data['detail']));
+            }
+            if (array_key_exists('idGroup', $data)) {
+                $idGroup = To::int($data['idGroup'] ?? 0);
+                $values['IdGroup'] = $idGroup > 0 ? $idGroup : null;
+            }
+            if (array_key_exists('onlyForMembers', $data)) {
+                $values['OnlyForMembers'] = empty($data['onlyForMembers']) ? 0 : 1;
+            }
+            $this->dataHelper->set('Exercise', $values, ['Id' => $id]);
 
             $this->renderJsonOk();
         }
@@ -63,6 +86,10 @@ final class ExerciseApi extends AbstractApi
     public function delete(int $id): void
     {
         if (!$this->userIsAllowedAndMethodIsGood('POST', fn($u) => $u->isExerciseDesigner(), __FILE__, __LINE__)) {
+            return;
+        }
+        if (!$this->isOwner($id)) {
+            $this->renderJsonForbidden(__FILE__, __LINE__);
             return;
         }
         $data = $this->getJsonInput();
@@ -91,5 +118,13 @@ final class ExerciseApi extends AbstractApi
         ], ['Id' => $id]);
 
         $this->renderJsonOk();
+    }
+
+    /** A missing exercise has no owner. */
+    private function isOwner(int $id): bool
+    {
+        $row = $this->dataHelper->get('Exercise', ['Id' => $id], 'CreatedBy');
+        /** @var object{CreatedBy: int|string}|false $row */
+        return $row !== false && (int)$row->CreatedBy === ($this->application->getConnectedUser()->person->id ?? 0);
     }
 }

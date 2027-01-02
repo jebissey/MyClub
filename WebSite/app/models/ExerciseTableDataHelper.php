@@ -26,8 +26,18 @@ final class ExerciseTableDataHelper extends Data
             ->select('Id, CreatedBy, Title, Detail, LastUpdate, PersonName, GroupName,  ForMembers');
         if ($connectedUser->person === null) {
             $query = $query->where('(IdGroup IS NULL AND OnlyForMembers = 0)');
+        } else {
+            $idMember = (int)$connectedUser->person->id;
+            $query = $query->where('(CreatedBy = ' . $idMember . ' OR IdGroup IS NULL
+                OR IdGroup IN (SELECT IdGroup FROM MemberGroup WHERE IdMember = ' . $idMember . '))');
         }
         $query = $query->orderBy('LastUpdate DESC');
         return $query;
+    }
+
+    /** Same visibility rule as the list. */
+    public function isReadable(int $id, ConnectedUser $connectedUser): bool
+    {
+        return $this->getQuery($connectedUser)->where('Id', $id)->fetch() !== false;
     }
 }

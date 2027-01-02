@@ -10,19 +10,22 @@ use app\helpers\Application;
 use app\helpers\To;
 use app\helpers\WebApp;
 use app\models\ExerciseTableDataHelper;
+use app\models\GroupDataHelper;
 use app\modules\Common\TableController;
+use app\modules\Exercise\valueObjects\ExerciseEditRow;
 use app\modules\Exercise\viewModels\ExerciseEditorViewModel;
 use app\modules\Exercise\viewModels\ExercisePlayerViewModel;
 use app\modules\Exercise\viewModels\ExercisesIndexViewModel;
 
 final class ExerciseController extends TableController
 {
-    private const EXERCISE_COLUMNS = 'Content, Title, CreatedBy';
+    private const EXERCISE_COLUMNS = 'Content, Title, Detail, CreatedBy, IdGroup, OnlyForMembers';
     private const EXERCISE_EDIT_URL = '/exercise/edit/';
 
     public function __construct(
         Application $application,
         private readonly ExerciseTableDataHelper $exerciseTableDataHelper,
+        private readonly GroupDataHelper $groupDataHelper,
     ) {
         parent::__construct($application);
     }
@@ -31,7 +34,7 @@ final class ExerciseController extends TableController
     {
         if ($this->userIsAllowedAndMethodIsGood('GET', fn($u) => $u->isExerciseDesigner(), __FILE__, __LINE__)) {
             $exerciseId = $this->dataHelper->set('Exercise', [
-                'Title' => '',
+                'Title' => $this->translate('exercise.default_title'),
                 'Detail' => '',
                 'Content' => '[]',
                 'CreatedBy' => $this->application->getConnectedUser()->person->id ?? 0,
@@ -43,17 +46,21 @@ final class ExerciseController extends TableController
     public function edit(int $id): void
     {
         if ($this->userIsAllowedAndMethodIsGood('GET', fn($u) => $u->isExerciseDesigner(), __FILE__, __LINE__)) {
-            /** @var object{Content: string|null, Title: string|null, CreatedBy: int}|false $exercise */
-            $exercise = $this->dataHelper->get('Exercise', ['Id' => $id], self::EXERCISE_COLUMNS);
-            if (!$exercise) {
+            $row = $this->dataHelper->get('Exercise', ['Id' => $id], self::EXERCISE_COLUMNS);
+            $exercise = $row === false ? null : ExerciseEditRow::fromStdClass($row);
+            if ($exercise === null || $this->application->getConnectedUser()->person?->id !== $exercise->createdBy) {
                 $this->errors->forbidden(__FILE__, __LINE__);
                 return;
             }
 
             $viewModel = new ExerciseEditorViewModel(
                 articleId: $id,
-                title: $exercise->Title ?? '',
-                exercises: $this->decodeExerciseContent($exercise->Content),
+                title: $exercise->title,
+                detail: $exercise->detail,
+                idGroup: $exercise->idGroup,
+                onlyForMembers: $exercise->onlyForMembers,
+                groups: $this->groupDataHelper->getActiveGroups(),
+                exercises: $this->decodeExerciseContent($exercise->content),
                 i18n: $this->doTranslations(),
                 layoutParams: $this->getAllParams([]),
             );
@@ -117,7 +124,7 @@ final class ExerciseController extends TableController
 
     public function play(int $id): void
     {
-        if (!$this->userIsAllowedAndMethodIsGood('GET', fn($u) => $u->isConnected(), __FILE__, __LINE__)) {
+        if (!$this->userIsAllowedAndMethodIsGood('GET', fn($u) => $u->isAnybody(), __FILE__, __LINE__)) {
             return;
         }
 
@@ -125,6 +132,10 @@ final class ExerciseController extends TableController
         $exercise = $this->dataHelper->get('Exercise', ['Id' => $id], self::EXERCISE_COLUMNS);
         if (!$exercise) {
             $this->errors->badRequest("Exercise ({$id}) not found", __FILE__, __LINE__);
+            return;
+        }
+        if (!$this->exerciseTableDataHelper->isReadable($id, $this->application->getConnectedUser())) {
+            $this->errors->forbidden(__FILE__, __LINE__);
             return;
         }
 
@@ -198,6 +209,13 @@ final class ExerciseController extends TableController
             'save',
             'msg.saved',
             'msg.error',
+            'sound_duration',
+            'play.start',
+            'play.tap',
+            'play.done',
+            'play.restart',
+            'play.empty',
+            'play.quit',
         ];
         return $this->translations($keys, 'exercise.');
     }

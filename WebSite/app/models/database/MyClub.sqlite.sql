@@ -4302,7 +4302,6 @@ Jeśli konto istnieje, ale jest wyłączone, możesz je po prostu
  (945,'exercise.nav.designer','Exercise Designer','Concepteur d''exercices','Projektant ćwiczeń'),
  (946,'exercise.nav.player','Play','Lancer','Uruchom'),
  (947,'exercise.title','Exercises','Exercices','Ćwiczenia'),
- (948,'exercise.add','New exercise set','Nouvel ensemble','Nowy zestaw'),
  (949,'exercise.prep.title','Preparation title','Titre de préparation','Tytuł przygotowania'),
  (950,'exercise.prep.text','Instructions','Instructions','Instrukcje'),
  (951,'exercise.prep.image','Image (optional)','Image (optionnelle)','Obraz (opcjonalny)'),
@@ -14098,202 +14097,6 @@ Jeśli konto istnieje, ale jest wyłączone, możesz je po prostu
     </div>
   </div>
 </div>'),
- (2308,'designer.routes.help.ExerciseController.create','<div class="container mt-4" style="max-width: 720px;">
-  <div class="card shadow-sm border-0">
-    <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
-      <i class="bi bi-info-circle fs-4"></i>
-      <span class="fw-semibold">Route help</span>
-    </div>
-    <div class="card-body">
-      <div class="d-flex flex-wrap gap-2 mb-3">
-        <span class="badge bg-info text-dark">HTML</span>
-        <span class="badge bg-secondary">depends on the connected user</span>
-        <span class="badge bg-success">read-only</span>
-      </div>
-      <h6 class="text-muted text-uppercase small mb-2">Description</h6>
-      <p class="mb-0">Exercise creation page.</p>
-    </div>
-  </div>
-</div>','<div class="container mt-4" style="max-width: 720px;">
-  <div class="card shadow-sm border-0">
-    <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
-      <i class="bi bi-info-circle fs-4"></i>
-      <span class="fw-semibold">Aide de la route</span>
-    </div>
-    <div class="card-body">
-      <div class="d-flex flex-wrap gap-2 mb-3">
-        <span class="badge bg-info text-dark">HTML</span>
-        <span class="badge bg-secondary">dépend de l''utilisateur connecté</span>
-        <span class="badge bg-success">lecture seule</span>
-      </div>
-      <h6 class="text-muted text-uppercase small mb-2">Description</h6>
-      <p class="mb-0">Page de création d''un exercice.</p>
-    </div>
-  </div>
-</div>','<div class="container mt-4" style="max-width: 720px;">
-  <div class="card shadow-sm border-0">
-    <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
-      <i class="bi bi-info-circle fs-4"></i>
-      <span class="fw-semibold">Pomoc trasy</span>
-    </div>
-    <div class="card-body">
-      <div class="d-flex flex-wrap gap-2 mb-3">
-        <span class="badge bg-info text-dark">HTML</span>
-        <span class="badge bg-secondary">zależy od zalogowanego użytkownika</span>
-        <span class="badge bg-success">tylko odczyt</span>
-      </div>
-      <h6 class="text-muted text-uppercase small mb-2">Description</h6>
-      <p class="mb-0">Exercise creation page.</p>
-    </div>
-  </div>
-</div>'),
- (2309,'designer.routes.help.ExerciseController.edit','<div class="container mt-4" style="max-width: 720px;">
-  <div class="card shadow-sm border-0">
-    <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
-      <i class="bi bi-info-circle fs-4"></i>
-      <span class="fw-semibold">Route help</span>
-    </div>
-    <div class="card-body">
-      <div class="d-flex flex-wrap gap-2 mb-3">
-        <span class="badge bg-info text-dark">HTML</span>
-        <span class="badge bg-secondary">depends on the connected user</span>
-        <span class="badge bg-success">read-only</span>
-      </div>
-      <h6 class="text-muted text-uppercase small mb-2">Description</h6>
-      <p class="mb-0">Exercise edit page.</p>
-    </div>
-  </div>
-</div>','<div class="container mt-4" style="max-width: 720px;">
-  <div class="card shadow-sm border-0">
-    <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
-      <i class="bi bi-info-circle fs-4"></i>
-      <span class="fw-semibold">Aide de la route</span>
-    </div>
-    <div class="card-body">
-      <div class="d-flex flex-wrap gap-2 mb-3">
-        <span class="badge bg-info text-dark">HTML</span>
-        <span class="badge bg-secondary">dépend de l''utilisateur connecté</span>
-        <span class="badge bg-success">lecture seule</span>
-      </div>
-      <h6 class="text-muted text-uppercase small mb-2">Description</h6>
-      <p class="mb-0">Page de modification d''un exercice.</p>
-    </div>
-  </div>
-</div>','<div class="container mt-4" style="max-width: 720px;">
-  <div class="card shadow-sm border-0">
-    <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
-      <i class="bi bi-info-circle fs-4"></i>
-      <span class="fw-semibold">Pomoc trasy</span>
-    </div>
-    <div class="card-body">
-      <div class="d-flex flex-wrap gap-2 mb-3">
-        <span class="badge bg-info text-dark">HTML</span>
-        <span class="badge bg-secondary">zależy od zalogowanego użytkownika</span>
-        <span class="badge bg-success">tylko odczyt</span>
-      </div>
-      <h6 class="text-muted text-uppercase small mb-2">Description</h6>
-      <p class="mb-0">Exercise edit page.</p>
-    </div>
-  </div>
-</div>'),
- (2310,'designer.routes.help.ExerciseController.play','<div class="container mt-4" style="max-width: 720px;">
-  <div class="card shadow-sm border-0">
-    <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
-      <i class="bi bi-info-circle fs-4"></i>
-      <span class="fw-semibold">Route help</span>
-    </div>
-    <div class="card-body">
-      <div class="d-flex flex-wrap gap-2 mb-3">
-        <span class="badge bg-info text-dark">HTML</span>
-        <span class="badge bg-secondary">depends on the connected user</span>
-        <span class="badge bg-success">read-only</span>
-      </div>
-      <h6 class="text-muted text-uppercase small mb-2">Description</h6>
-      <p class="mb-0">Page to play an exercise.</p>
-    </div>
-  </div>
-</div>','<div class="container mt-4" style="max-width: 720px;">
-  <div class="card shadow-sm border-0">
-    <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
-      <i class="bi bi-info-circle fs-4"></i>
-      <span class="fw-semibold">Aide de la route</span>
-    </div>
-    <div class="card-body">
-      <div class="d-flex flex-wrap gap-2 mb-3">
-        <span class="badge bg-info text-dark">HTML</span>
-        <span class="badge bg-secondary">dépend de l''utilisateur connecté</span>
-        <span class="badge bg-success">lecture seule</span>
-      </div>
-      <h6 class="text-muted text-uppercase small mb-2">Description</h6>
-      <p class="mb-0">Page pour jouer un exercice.</p>
-    </div>
-  </div>
-</div>','<div class="container mt-4" style="max-width: 720px;">
-  <div class="card shadow-sm border-0">
-    <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
-      <i class="bi bi-info-circle fs-4"></i>
-      <span class="fw-semibold">Pomoc trasy</span>
-    </div>
-    <div class="card-body">
-      <div class="d-flex flex-wrap gap-2 mb-3">
-        <span class="badge bg-info text-dark">HTML</span>
-        <span class="badge bg-secondary">zależy od zalogowanego użytkownika</span>
-        <span class="badge bg-success">tylko odczyt</span>
-      </div>
-      <h6 class="text-muted text-uppercase small mb-2">Description</h6>
-      <p class="mb-0">Page to play an exercise.</p>
-    </div>
-  </div>
-</div>'),
- (2311,'designer.routes.help.ExerciseController.index','<div class="container mt-4" style="max-width: 720px;">
-  <div class="card shadow-sm border-0">
-    <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
-      <i class="bi bi-info-circle fs-4"></i>
-      <span class="fw-semibold">Route help</span>
-    </div>
-    <div class="card-body">
-      <div class="d-flex flex-wrap gap-2 mb-3">
-        <span class="badge bg-info text-dark">HTML</span>
-        <span class="badge bg-secondary">depends on the connected user</span>
-        <span class="badge bg-success">read-only</span>
-      </div>
-      <h6 class="text-muted text-uppercase small mb-2">Description</h6>
-      <p class="mb-0">List of exercises.</p>
-    </div>
-  </div>
-</div>','<div class="container mt-4" style="max-width: 720px;">
-  <div class="card shadow-sm border-0">
-    <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
-      <i class="bi bi-info-circle fs-4"></i>
-      <span class="fw-semibold">Aide de la route</span>
-    </div>
-    <div class="card-body">
-      <div class="d-flex flex-wrap gap-2 mb-3">
-        <span class="badge bg-info text-dark">HTML</span>
-        <span class="badge bg-secondary">dépend de l''utilisateur connecté</span>
-        <span class="badge bg-success">lecture seule</span>
-      </div>
-      <h6 class="text-muted text-uppercase small mb-2">Description</h6>
-      <p class="mb-0">Liste des exercices.</p>
-    </div>
-  </div>
-</div>','<div class="container mt-4" style="max-width: 720px;">
-  <div class="card shadow-sm border-0">
-    <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
-      <i class="bi bi-info-circle fs-4"></i>
-      <span class="fw-semibold">Pomoc trasy</span>
-    </div>
-    <div class="card-body">
-      <div class="d-flex flex-wrap gap-2 mb-3">
-        <span class="badge bg-info text-dark">HTML</span>
-        <span class="badge bg-secondary">zależy od zalogowanego użytkownika</span>
-        <span class="badge bg-success">tylko odczyt</span>
-      </div>
-      <h6 class="text-muted text-uppercase small mb-2">Description</h6>
-      <p class="mb-0">List of exercises.</p>
-    </div>
-  </div>
-</div>'),
  (2312,'designer.routes.help.SolfegeController.learn','<div class="container mt-4" style="max-width: 720px;">
   <div class="card shadow-sm border-0">
     <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
@@ -14340,55 +14143,6 @@ Jeśli konto istnieje, ale jest wyłączone, możesz je po prostu
       </div>
       <h6 class="text-muted text-uppercase small mb-2">Description</h6>
       <p class="mb-0">Solfège learning page.</p>
-    </div>
-  </div>
-</div>'),
- (2313,'designer.routes.help.ExerciseController.save','<div class="container mt-4" style="max-width: 720px;">
-  <div class="card shadow-sm border-0">
-    <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
-      <i class="bi bi-info-circle fs-4"></i>
-      <span class="fw-semibold">Route help</span>
-    </div>
-    <div class="card-body">
-      <div class="d-flex flex-wrap gap-2 mb-3">
-        <span class="badge bg-info text-dark">HTML</span>
-        <span class="badge bg-secondary">depends on the connected user</span>
-        <span class="badge bg-success">update</span>
-      </div>
-      <h6 class="text-muted text-uppercase small mb-2">Description</h6>
-      <p class="mb-0">Saves an exercise.</p>
-    </div>
-  </div>
-</div>','<div class="container mt-4" style="max-width: 720px;">
-  <div class="card shadow-sm border-0">
-    <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
-      <i class="bi bi-info-circle fs-4"></i>
-      <span class="fw-semibold">Aide de la route</span>
-    </div>
-    <div class="card-body">
-      <div class="d-flex flex-wrap gap-2 mb-3">
-        <span class="badge bg-info text-dark">HTML</span>
-        <span class="badge bg-secondary">dépend de l''utilisateur connecté</span>
-        <span class="badge bg-success">mise à jour</span>
-      </div>
-      <h6 class="text-muted text-uppercase small mb-2">Description</h6>
-      <p class="mb-0">Enregistre un exercice.</p>
-    </div>
-  </div>
-</div>','<div class="container mt-4" style="max-width: 720px;">
-  <div class="card shadow-sm border-0">
-    <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
-      <i class="bi bi-info-circle fs-4"></i>
-      <span class="fw-semibold">Pomoc trasy</span>
-    </div>
-    <div class="card-body">
-      <div class="d-flex flex-wrap gap-2 mb-3">
-        <span class="badge bg-info text-dark">HTML</span>
-        <span class="badge bg-secondary">zależy od zalogowanego użytkownika</span>
-        <span class="badge bg-success">aktualizacja</span>
-      </div>
-      <h6 class="text-muted text-uppercase small mb-2">Description</h6>
-      <p class="mb-0">Saves an exercise.</p>
     </div>
   </div>
 </div>'),
@@ -25066,84 +24820,6 @@ Jeśli konto istnieje, ale jest wyłączone, możesz je po prostu
     </div>
   </div>
 </div>'),
- (2719,'Help_/exercises','<div class="mt-4">
-  <div class="card shadow-sm border-0">
-    <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
-      <i class="bi bi-info-circle fs-4"></i>
-      <span class="fw-semibold">Exercises</span>
-    </div>
-    <div class="card-body">
-      <p>This page lists the exercises you are allowed to see. What you can do depends on your authorizations.</p>
-      <dl class="mb-0">
-        <dt>Columns</dt>
-        <dd>Creator, title, detail, last update, group and &ldquo;club&rdquo; (the exercise is reserved to the members of the
-          club).</dd>
-        <dt>Filters</dt>
-        <dd>Open the <strong>Filters</strong> panel to search. A filter keeps the rows that contain the typed text, whatever the
-          case; when several filters are filled in, a row must match all of them. The filters are part of the address of the page,
-          so a filtered list can be bookmarked.</dd>
-        <dt>Buttons of a row</dt>
-        <dd><i class="bi bi-eye"></i> plays the exercise. Redactors also get <i class="bi bi-pencil"></i> to edit it. Editors
-          get <i class="bi bi-arrow-left-right"></i> to change the owner and <i class="bi bi-globe"></i> to publish it, both in a
-          window.</dd>
-        <dt>New exercise</dt>
-        <dd>The <strong>+</strong> button creates an exercise; it is offered to redactors and to editors who are exercise
-          designers.</dd>
-      </dl>
-    </div>
-  </div>
-</div>','<div class="mt-4">
-  <div class="card shadow-sm border-0">
-    <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
-      <i class="bi bi-info-circle fs-4"></i>
-      <span class="fw-semibold">Exercices</span>
-    </div>
-    <div class="card-body">
-      <p>Cette page liste les exercices que vous avez le droit de voir. Ce que vous pouvez faire dépend de vos autorisations.</p>
-      <dl class="mb-0">
-        <dt>Colonnes</dt>
-        <dd>Créateur, titre, détail, dernière mise à jour, groupe et « club » (l’exercice est réservé aux membres du club).</dd>
-        <dt>Filtres</dt>
-        <dd>Ouvrez le panneau <strong>Filtres</strong> pour chercher. Un filtre conserve les lignes qui contiennent le texte
-          saisi, sans tenir compte de la casse ; si plusieurs filtres sont renseignés, une ligne doit tous les respecter. Les
-          filtres font partie de l’adresse de la page : une liste filtrée peut donc être mise en favori.</dd>
-        <dt>Boutons d’une ligne</dt>
-        <dd><i class="bi bi-eye"></i> joue l’exercice. Les rédacteurs ont aussi <i class="bi bi-pencil"></i> pour le modifier.
-          Les éditeurs ont <i class="bi bi-arrow-left-right"></i> pour changer le propriétaire et <i class="bi bi-globe"></i> pour
-          le publier, tous deux dans une fenêtre.</dd>
-        <dt>Nouvel exercice</dt>
-        <dd>Le bouton <strong>+</strong> crée un exercice ; il est proposé aux rédacteurs et aux éditeurs concepteurs
-          d’exercices.</dd>
-      </dl>
-    </div>
-  </div>
-</div>','<div class="mt-4">
-  <div class="card shadow-sm border-0">
-    <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
-      <i class="bi bi-info-circle fs-4"></i>
-      <span class="fw-semibold">Ćwiczenia</span>
-    </div>
-    <div class="card-body">
-      <p>Ta strona wyświetla ćwiczenia, które możesz zobaczyć. To, co możesz robić, zależy od Twoich uprawnień.</p>
-      <dl class="mb-0">
-        <dt>Kolumny</dt>
-        <dd>Twórca, tytuł, szczegóły, ostatnia aktualizacja, grupa i „klub” (ćwiczenie jest zarezerwowane dla członków
-          klubu).</dd>
-        <dt>Filtry</dt>
-        <dd>Otwórz panel <strong>Filtry</strong>, aby szukać. Filtr zachowuje wiersze zawierające wpisany tekst, bez względu na
-          wielkość liter; gdy wypełnionych jest kilka filtrów, wiersz musi spełniać wszystkie. Filtry są częścią adresu strony,
-          więc przefiltrowaną listę można dodać do zakładek.</dd>
-        <dt>Przyciski wiersza</dt>
-        <dd><i class="bi bi-eye"></i> odtwarza ćwiczenie. Redaktorzy mają też <i class="bi bi-pencil"></i>, aby je edytować.
-          Redaktorzy naczelni mają <i class="bi bi-arrow-left-right"></i>, aby zmienić właściciela, i <i class="bi bi-globe"></i>,
-          aby je opublikować, oba w oknie.</dd>
-        <dt>Nowe ćwiczenie</dt>
-        <dd>Przycisk <strong>+</strong> tworzy ćwiczenie; jest oferowany redaktorom i redaktorom naczelnym, którzy są
-          projektantami ćwiczeń.</dd>
-      </dl>
-    </div>
-  </div>
-</div>'),
  (2721,'designer.routes.help.GameManagerController.games','<div class="mt-4">
   <div class="card shadow-sm border-0">
     <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
@@ -25604,96 +25280,6 @@ Jeśli konto istnieje, ale jest wyłączone, możesz je po prostu
         pomocy”.</p>
       <h6 class="text-muted text-uppercase small mt-4 mb-2">Zobacz też</h6>
       <ul class="mb-0"><li><a href="/routes/help/SolfegeController::learn">Nauka solfeżu (/game/solfege/learn)</a></li></ul>
-    </div>
-  </div>
-</div>'),
- (2726,'designer.routes.help.ExerciseController.indexHelp','<div class="mt-4">
-  <div class="card shadow-sm border-0">
-    <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
-      <i class="bi bi-info-circle fs-4"></i>
-      <span class="fw-semibold">Route help</span>
-    </div>
-    <div class="card-body">
-      <div class="d-flex flex-wrap gap-2 mb-3">
-        <span class="badge bg-info text-dark">HTML</span>
-        <span class="badge bg-secondary">none (isAnybody)</span>
-        <span class="badge bg-success">read-only</span>
-      </div>
-      <h6 class="text-muted text-uppercase small mt-4 mb-2">Description</h6>
-      <p class="mb-0">Shows the contextual help article of the page <code>/exercises</code>, in the language of the current
-        user.</p>
-      <h6 class="text-muted text-uppercase small mt-4 mb-2">Who can use it</h6>
-      <p class="mb-0">Everybody, including a visitor who is not signed in: no authorization is required (GET only, otherwise
-        <em>405 Method Not Allowed</em>).</p>
-      <h6 class="text-muted text-uppercase small mt-4 mb-2">Parameters</h6>
-      <p class="mb-0">None: no URL parameter, no query string, no form field is read by the server.</p>
-      <h6 class="text-muted text-uppercase small mt-4 mb-2">Result and behavior</h6>
-      <p class="mb-0">An information page with the text of the translation <code>Help_/exercises</code> and a back button that
-        returns to the previous page. Nothing is written.</p>
-      <h6 class="text-muted text-uppercase small mt-4 mb-2">Special cases and errors</h6>
-      <p class="mb-0">If the article does not exist in the current language, the message &ldquo;Help article not found&rdquo; is
-        shown instead.</p>
-      <h6 class="text-muted text-uppercase small mt-4 mb-2">See also</h6>
-      <ul class="mb-0"><li><a href="/routes/help/ExerciseController::index">Exercises (/exercises)</a></li></ul>
-    </div>
-  </div>
-</div>','<div class="mt-4">
-  <div class="card shadow-sm border-0">
-    <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
-      <i class="bi bi-info-circle fs-4"></i>
-      <span class="fw-semibold">Aide de la route</span>
-    </div>
-    <div class="card-body">
-      <div class="d-flex flex-wrap gap-2 mb-3">
-        <span class="badge bg-info text-dark">HTML</span>
-        <span class="badge bg-secondary">aucune (isAnybody)</span>
-        <span class="badge bg-success">lecture seule</span>
-      </div>
-      <h6 class="text-muted text-uppercase small mt-4 mb-2">Description</h6>
-      <p class="mb-0">Affiche l’article d’aide contextuelle de la page <code>/exercises</code>, dans la langue de l’utilisateur
-        courant.</p>
-      <h6 class="text-muted text-uppercase small mt-4 mb-2">Qui peut l’utiliser</h6>
-      <p class="mb-0">Tout le monde, y compris un visiteur non connecté : aucune autorisation n’est requise (GET uniquement,
-        sinon <em>405 Méthode non autorisée</em>).</p>
-      <h6 class="text-muted text-uppercase small mt-4 mb-2">Paramètres</h6>
-      <p class="mb-0">Aucun : le serveur ne lit ni paramètre d’URL, ni chaîne de requête, ni champ de formulaire.</p>
-      <h6 class="text-muted text-uppercase small mt-4 mb-2">Résultat et comportement</h6>
-      <p class="mb-0">Une page d’information avec le texte de la traduction <code>Help_/exercises</code> et un bouton de retour
-        vers la page précédente. Rien n’est écrit.</p>
-      <h6 class="text-muted text-uppercase small mt-4 mb-2">Cas particuliers et erreurs</h6>
-      <p class="mb-0">Si l’article n’existe pas dans la langue courante, le message « Article d’aide introuvable » est affiché à
-        la place.</p>
-      <h6 class="text-muted text-uppercase small mt-4 mb-2">Voir aussi</h6>
-      <ul class="mb-0"><li><a href="/routes/help/ExerciseController::index">Exercices (/exercises)</a></li></ul>
-    </div>
-  </div>
-</div>','<div class="mt-4">
-  <div class="card shadow-sm border-0">
-    <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
-      <i class="bi bi-info-circle fs-4"></i>
-      <span class="fw-semibold">Pomoc trasy</span>
-    </div>
-    <div class="card-body">
-      <div class="d-flex flex-wrap gap-2 mb-3">
-        <span class="badge bg-info text-dark">HTML</span>
-        <span class="badge bg-secondary">brak (isAnybody)</span>
-        <span class="badge bg-success">tylko odczyt</span>
-      </div>
-      <h6 class="text-muted text-uppercase small mt-4 mb-2">Opis</h6>
-      <p class="mb-0">Wyświetla artykuł pomocy kontekstowej strony <code>/exercises</code> w języku bieżącego użytkownika.</p>
-      <h6 class="text-muted text-uppercase small mt-4 mb-2">Kto może z tego korzystać</h6>
-      <p class="mb-0">Wszyscy, również niezalogowany odwiedzający: nie jest wymagane żadne uprawnienie (tylko GET, w przeciwnym
-        razie <em>405 Method Not Allowed</em>).</p>
-      <h6 class="text-muted text-uppercase small mt-4 mb-2">Parametry</h6>
-      <p class="mb-0">Brak: serwer nie odczytuje żadnego parametru URL, żadnych parametrów zapytania ani pól formularza.</p>
-      <h6 class="text-muted text-uppercase small mt-4 mb-2">Wynik i działanie</h6>
-      <p class="mb-0">Strona informacyjna z tekstem tłumaczenia <code>Help_/exercises</code> i przyciskiem powrotu do
-        poprzedniej strony. Nic nie jest zapisywane.</p>
-      <h6 class="text-muted text-uppercase small mt-4 mb-2">Przypadki szczególne i błędy</h6>
-      <p class="mb-0">Jeśli artykuł nie istnieje w bieżącym języku, wyświetlany jest komunikat „Nie znaleziono artykułu
-        pomocy”.</p>
-      <h6 class="text-muted text-uppercase small mt-4 mb-2">Zobacz też</h6>
-      <ul class="mb-0"><li><a href="/routes/help/ExerciseController::index">Ćwiczenia (/exercises)</a></li></ul>
     </div>
   </div>
 </div>'),
@@ -33169,10 +32755,611 @@ Aby zarządzać preferencjami powiadomień:
         href="/routes/help/EventManagerController::home">Strona główna menedżera wydarzeń (/eventManager)</a></li></ul>
     </div>
   </div>
+</div>'),
+ (3156,'exercise.add','Add an exercise','Ajouter un exercice','Dodaj ćwiczenie'),
+ (3157,'exercise.set.title','Set title','Titre de l’ensemble','Tytuł zestawu'),
+ (3158,'exercise.set.no_group','No group (everyone)','Aucun groupe (tout le monde)','Bez grupy (wszyscy)'),
+ (3159,'exercise.set.members_only','Reserved for club members','Réservé aux membres du club','Tylko dla członków klubu'),
+ (3160,'exercise.card.label','Exercise','Exercice','Ćwiczenie'),
+ (3161,'exercise.card.preparation','Preparation','Préparation','Przygotowanie'),
+ (3162,'exercise.card.up','Move up','Monter','W górę'),
+ (3163,'exercise.card.down','Move down','Descendre','W dół'),
+ (3164,'exercise.media.pick_image','Choose an image','Choisir une image','Wybierz obraz'),
+ (3165,'exercise.media.pick_sound','Choose a sound','Choisir un son','Wybierz dźwięk'),
+ (3166,'exercise.sound_duration','Duration:','Durée :','Czas trwania:'),
+ (3167,'exercise.play.start','Tap to start','Touchez pour commencer','Dotknij, aby rozpocząć'),
+ (3168,'exercise.play.tap','Tap to continue','Touchez pour continuer','Dotknij, aby kontynuować'),
+ (3169,'exercise.play.done','✅ Done!','✅ Terminé !','✅ Koniec!'),
+ (3170,'exercise.play.restart','Tap to start again','Touchez pour recommencer','Dotknij, aby zacząć od nowa'),
+ (3171,'exercise.play.empty','This set has no exercise yet.','Cet ensemble n’a pas encore d’exercice.','Ten zestaw nie ma jeszcze ćwiczeń.'),
+ (3172,'exercise.play.quit','Quit','Quitter','Zamknij'),
+ (3173,'Help_/exercises','<div class="mt-4">
+  <div class="card shadow-sm border-0">
+    <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
+      <i class="bi bi-info-circle fs-4"></i>
+      <span class="fw-semibold">Exercises</span>
+    </div>
+    <div class="card-body">
+      <p>This page lists the exercise sets you are allowed to see.</p>
+      <dl class="mb-0">
+        <dt>Who sees what</dt>
+        <dd>Your own sets, those without a group and those of your groups. A visitor who is not signed in only sees the sets without
+        a group and not reserved for members.</dd>
+        <dt>Buttons</dt>
+        <dd><i class="bi bi-eye"></i> plays the set. Exercise designers also have <i class="bi bi-pencil"></i> to edit their own
+        sets and <strong>+</strong> to create one.</dd>
+        <dt>Editing</dt>
+        <dd>Title, detail, group and members restriction apply to the whole set. Add exercises one by one, then save.</dd>
+      </dl>
+    </div>
+  </div>
+</div>','<div class="mt-4">
+  <div class="card shadow-sm border-0">
+    <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
+      <i class="bi bi-info-circle fs-4"></i>
+      <span class="fw-semibold">Exercices</span>
+    </div>
+    <div class="card-body">
+      <p>Cette page liste les ensembles d’exercices que vous avez le droit de voir.</p>
+      <dl class="mb-0">
+        <dt>Qui voit quoi</dt>
+        <dd>Vos propres ensembles, ceux sans groupe et ceux de vos groupes. Un visiteur non connecté ne voit que les ensembles sans
+        groupe et non réservés aux membres.</dd>
+        <dt>Boutons</dt>
+        <dd><i class="bi bi-eye"></i> lance l’ensemble. Les concepteurs d’exercices ont aussi <i class="bi bi-pencil"></i> pour
+        modifier leurs ensembles et <strong>+</strong> pour en créer un.</dd>
+        <dt>Édition</dt>
+        <dd>Titre, détail, groupe et restriction aux membres concernent tout l’ensemble. Ajoutez les exercices un à un, puis
+        enregistrez.</dd>
+      </dl>
+    </div>
+  </div>
+</div>','<div class="mt-4">
+  <div class="card shadow-sm border-0">
+    <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
+      <i class="bi bi-info-circle fs-4"></i>
+      <span class="fw-semibold">Ćwiczenia</span>
+    </div>
+    <div class="card-body">
+      <p>Ta strona zawiera zestawy ćwiczeń, które możesz zobaczyć.</p>
+      <dl class="mb-0">
+        <dt>Kto co widzi</dt>
+        <dd>Własne zestawy, zestawy bez grupy i zestawy Twoich grup. Niezalogowany gość widzi tylko zestawy bez grupy i
+        nieograniczone do członków.</dd>
+        <dt>Przyciski</dt>
+        <dd><i class="bi bi-eye"></i> uruchamia zestaw. Projektanci ćwiczeń mają też <i class="bi bi-pencil"></i> do edycji własnych
+        zestawów i <strong>+</strong> do tworzenia nowych.</dd>
+        <dt>Edycja</dt>
+        <dd>Tytuł, opis, grupa i ograniczenie do członków dotyczą całego zestawu. Dodawaj ćwiczenia po kolei, a potem zapisz.</dd>
+      </dl>
+    </div>
+  </div>
+</div>'),
+ (3174,'designer.routes.help.ExerciseController.create','<div class="mt-4">
+  <div class="card shadow-sm border-0">
+    <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
+      <i class="bi bi-info-circle fs-4"></i>
+      <span class="fw-semibold">Route help</span>
+    </div>
+    <div class="card-body">
+      <div class="d-flex flex-wrap gap-2 mb-3">
+        <span class="badge bg-info text-dark">HTML</span>
+        <span class="badge bg-secondary">ExerciseDesigner (isExerciseDesigner)</span>
+      </div>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Description</h6>
+      <p class="mb-0">Creates an empty exercise set.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Who can use it</h6>
+      <p class="mb-0">Members with the <strong>ExerciseDesigner</strong> authorization (otherwise <em>403</em>). The HTTP method is
+        checked first (GET only, otherwise <em>405</em>).</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Parameters</h6>
+      <p class="mb-0">None.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Result and behavior</h6>
+      <p class="mb-0">A set owned by the visitor, with a default title, is written to the database; the browser is redirected to its
+        editor.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Special cases and errors</h6>
+      <p class="mb-0">Each visit creates a new set, even if nothing is saved afterwards.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">See also</h6>
+      <ul class="mb-0"><li><a href="/routes/help/ExerciseController::edit">GET /exercise/edit/@id</a></li><li><a
+        href="/routes/help/ExerciseController::index">GET /exercises</a></li></ul>
+    </div>
+  </div>
+</div>','<div class="mt-4">
+  <div class="card shadow-sm border-0">
+    <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
+      <i class="bi bi-info-circle fs-4"></i>
+      <span class="fw-semibold">Aide de la route</span>
+    </div>
+    <div class="card-body">
+      <div class="d-flex flex-wrap gap-2 mb-3">
+        <span class="badge bg-info text-dark">HTML</span>
+        <span class="badge bg-secondary">ExerciseDesigner (isExerciseDesigner)</span>
+      </div>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Description</h6>
+      <p class="mb-0">Crée un ensemble d’exercices vide.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Qui peut l’utiliser</h6>
+      <p class="mb-0">Les membres disposant de l’autorisation <strong>ExerciseDesigner</strong> (sinon <em>403</em>). La méthode
+        HTTP est vérifiée en premier (GET uniquement, sinon <em>405</em>).</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Paramètres</h6>
+      <p class="mb-0">Aucun.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Résultat / comportement</h6>
+      <p class="mb-0">Un ensemble appartenant au visiteur, avec un titre par défaut, est écrit dans la base ; le navigateur est
+        redirigé vers son éditeur.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Cas particuliers et erreurs</h6>
+      <p class="mb-0">Chaque visite crée un nouvel ensemble, même si rien n’est enregistré ensuite.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Voir aussi</h6>
+      <ul class="mb-0"><li><a href="/routes/help/ExerciseController::edit">GET /exercise/edit/@id</a></li><li><a
+        href="/routes/help/ExerciseController::index">GET /exercises</a></li></ul>
+    </div>
+  </div>
+</div>','<div class="mt-4">
+  <div class="card shadow-sm border-0">
+    <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
+      <i class="bi bi-info-circle fs-4"></i>
+      <span class="fw-semibold">Pomoc trasy</span>
+    </div>
+    <div class="card-body">
+      <div class="d-flex flex-wrap gap-2 mb-3">
+        <span class="badge bg-info text-dark">HTML</span>
+        <span class="badge bg-secondary">ExerciseDesigner (isExerciseDesigner)</span>
+      </div>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Opis</h6>
+      <p class="mb-0">Tworzy pusty zestaw ćwiczeń.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Kto może z tego korzystać</h6>
+      <p class="mb-0">Członkowie z uprawnieniem <strong>ExerciseDesigner</strong> (w przeciwnym razie <em>403</em>). Najpierw
+        sprawdzana jest metoda HTTP (tylko GET, w przeciwnym razie <em>405</em>).</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Parametry</h6>
+      <p class="mb-0">Brak.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Wynik i działanie</h6>
+      <p class="mb-0">Zestaw należący do odwiedzającego, z domyślnym tytułem, jest zapisywany w bazie; przeglądarka przechodzi do
+        jego edytora.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Przypadki szczególne i błędy</h6>
+      <p class="mb-0">Każde wejście tworzy nowy zestaw, nawet jeśli potem nic nie zostanie zapisane.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Zobacz też</h6>
+      <ul class="mb-0"><li><a href="/routes/help/ExerciseController::edit">GET /exercise/edit/@id</a></li><li><a
+        href="/routes/help/ExerciseController::index">GET /exercises</a></li></ul>
+    </div>
+  </div>
+</div>'),
+ (3175,'designer.routes.help.ExerciseController.edit','<div class="mt-4">
+  <div class="card shadow-sm border-0">
+    <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
+      <i class="bi bi-info-circle fs-4"></i>
+      <span class="fw-semibold">Route help</span>
+    </div>
+    <div class="card-body">
+      <div class="d-flex flex-wrap gap-2 mb-3">
+        <span class="badge bg-info text-dark">HTML</span>
+        <span class="badge bg-secondary">ExerciseDesigner, owner</span>
+        <span class="badge bg-success">read only</span>
+      </div>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Description</h6>
+      <p class="mb-0">Editor of an exercise set.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Who can use it</h6>
+      <p class="mb-0">Members with the <strong>ExerciseDesigner</strong> authorization, and only for the sets they created
+        (otherwise <em>403</em>). The HTTP method is checked first (GET only, otherwise <em>405</em>).</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Parameters</h6>
+      <p class="mb-0"><code>id</code> (URL, digits): identifier of the exercise set.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Result and behavior</h6>
+      <p class="mb-0">Title, detail, group, members restriction and the list of exercises (preparation title, text, image, sound,
+        durations). <em>Save</em> sends everything to <code>POST /api/exercise/save/@id</code>.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Special cases and errors</h6>
+      <p class="mb-0">An unknown set answers <em>403</em>. Changes are lost if you leave without saving.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">See also</h6>
+      <ul class="mb-0"><li><a href="/routes/help/ExerciseController::play">GET /exercise/play/@id</a></li><li><a
+        href="/routes/help/ExerciseController::index">GET /exercises</a></li></ul>
+    </div>
+  </div>
+</div>','<div class="mt-4">
+  <div class="card shadow-sm border-0">
+    <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
+      <i class="bi bi-info-circle fs-4"></i>
+      <span class="fw-semibold">Aide de la route</span>
+    </div>
+    <div class="card-body">
+      <div class="d-flex flex-wrap gap-2 mb-3">
+        <span class="badge bg-info text-dark">HTML</span>
+        <span class="badge bg-secondary">ExerciseDesigner, owner</span>
+        <span class="badge bg-success">lecture seule</span>
+      </div>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Description</h6>
+      <p class="mb-0">Éditeur d’un ensemble d’exercices.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Qui peut l’utiliser</h6>
+      <p class="mb-0">Les membres disposant de l’autorisation <strong>ExerciseDesigner</strong>, uniquement pour les ensembles
+        qu’ils ont créés (sinon <em>403</em>). La méthode HTTP est vérifiée en premier (GET uniquement, sinon <em>405</em>).</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Paramètres</h6>
+      <p class="mb-0"><code>id</code> (URL, chiffres) : identifiant de l’ensemble d’exercices.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Résultat / comportement</h6>
+      <p class="mb-0">Titre, détail, groupe, restriction aux membres et liste des exercices (titre de préparation, texte, image,
+        son, durées). <em>Enregistrer</em> envoie le tout à <code>POST /api/exercise/save/@id</code>.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Cas particuliers et erreurs</h6>
+      <p class="mb-0">Un ensemble inconnu répond <em>403</em>. Les modifications sont perdues si vous quittez sans enregistrer.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Voir aussi</h6>
+      <ul class="mb-0"><li><a href="/routes/help/ExerciseController::play">GET /exercise/play/@id</a></li><li><a
+        href="/routes/help/ExerciseController::index">GET /exercises</a></li></ul>
+    </div>
+  </div>
+</div>','<div class="mt-4">
+  <div class="card shadow-sm border-0">
+    <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
+      <i class="bi bi-info-circle fs-4"></i>
+      <span class="fw-semibold">Pomoc trasy</span>
+    </div>
+    <div class="card-body">
+      <div class="d-flex flex-wrap gap-2 mb-3">
+        <span class="badge bg-info text-dark">HTML</span>
+        <span class="badge bg-secondary">ExerciseDesigner, owner</span>
+        <span class="badge bg-success">tylko odczyt</span>
+      </div>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Opis</h6>
+      <p class="mb-0">Edytor zestawu ćwiczeń.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Kto może z tego korzystać</h6>
+      <p class="mb-0">Członkowie z uprawnieniem <strong>ExerciseDesigner</strong>, tylko dla zestawów, które sami utworzyli (w
+        przeciwnym razie <em>403</em>). Najpierw sprawdzana jest metoda HTTP (tylko GET, w przeciwnym razie <em>405</em>).</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Parametry</h6>
+      <p class="mb-0"><code>id</code> (URL, cyfry): identyfikator zestawu ćwiczeń.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Wynik i działanie</h6>
+      <p class="mb-0">Tytuł, opis, grupa, ograniczenie do członków i lista ćwiczeń (tytuł przygotowania, tekst, obraz, dźwięk,
+        czasy). <em>Zapisz</em> wysyła całość do <code>POST /api/exercise/save/@id</code>.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Przypadki szczególne i błędy</h6>
+      <p class="mb-0">Nieznany zestaw zwraca <em>403</em>. Zmiany przepadają, jeśli wyjdziesz bez zapisania.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Zobacz też</h6>
+      <ul class="mb-0"><li><a href="/routes/help/ExerciseController::play">GET /exercise/play/@id</a></li><li><a
+        href="/routes/help/ExerciseController::index">GET /exercises</a></li></ul>
+    </div>
+  </div>
+</div>'),
+ (3176,'designer.routes.help.ExerciseController.save','<div class="mt-4">
+  <div class="card shadow-sm border-0">
+    <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
+      <i class="bi bi-info-circle fs-4"></i>
+      <span class="fw-semibold">Route help</span>
+    </div>
+    <div class="card-body">
+      <div class="d-flex flex-wrap gap-2 mb-3">
+        <span class="badge bg-info text-dark">HTML</span>
+        <span class="badge bg-secondary">ExerciseDesigner, owner</span>
+      </div>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Description</h6>
+      <p class="mb-0">Saves the title and the exercises sent by a form. The editor does not use this route: it saves through
+        <code>POST /api/exercise/save/@id</code>.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Who can use it</h6>
+      <p class="mb-0">Members with the <strong>ExerciseDesigner</strong> authorization, and only for the sets they created
+        (otherwise <em>403</em>). The HTTP method is checked first (POST only, otherwise <em>405</em>).</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Parameters</h6>
+      <p class="mb-0"><code>id</code> (URL, digits): identifier of the exercise set. Form fields: <code>title</code> and
+        <code>exercises</code> (JSON).</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Result and behavior</h6>
+      <p class="mb-0">The title and exercises are written, then the browser is redirected to the editor with a message.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Special cases and errors</h6>
+      <p class="mb-0">A missing <code>exercises</code> field empties the list. Invalid JSON is rejected with a message. An empty
+        title is replaced by the default title.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">See also</h6>
+      <ul class="mb-0"><li><a href="/routes/help/ExerciseController::edit">GET /exercise/edit/@id</a></li></ul>
+    </div>
+  </div>
+</div>','<div class="mt-4">
+  <div class="card shadow-sm border-0">
+    <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
+      <i class="bi bi-info-circle fs-4"></i>
+      <span class="fw-semibold">Aide de la route</span>
+    </div>
+    <div class="card-body">
+      <div class="d-flex flex-wrap gap-2 mb-3">
+        <span class="badge bg-info text-dark">HTML</span>
+        <span class="badge bg-secondary">ExerciseDesigner, owner</span>
+      </div>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Description</h6>
+      <p class="mb-0">Enregistre le titre et les exercices envoyés par un formulaire. L’éditeur n’utilise pas cette route : il
+        enregistre via <code>POST /api/exercise/save/@id</code>.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Qui peut l’utiliser</h6>
+      <p class="mb-0">Les membres disposant de l’autorisation <strong>ExerciseDesigner</strong>, uniquement pour les ensembles
+        qu’ils ont créés (sinon <em>403</em>). La méthode HTTP est vérifiée en premier (POST uniquement, sinon <em>405</em>).</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Paramètres</h6>
+      <p class="mb-0"><code>id</code> (URL, chiffres) : identifiant de l’ensemble d’exercices. Champs de formulaire :
+        <code>title</code> et <code>exercises</code> (JSON).</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Résultat / comportement</h6>
+      <p class="mb-0">Le titre et les exercices sont écrits, puis le navigateur est redirigé vers l’éditeur avec un message.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Cas particuliers et erreurs</h6>
+      <p class="mb-0">Un champ <code>exercises</code> absent vide la liste. Un JSON invalide est refusé avec un message. Un titre
+        vide est remplacé par le titre par défaut.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Voir aussi</h6>
+      <ul class="mb-0"><li><a href="/routes/help/ExerciseController::edit">GET /exercise/edit/@id</a></li></ul>
+    </div>
+  </div>
+</div>','<div class="mt-4">
+  <div class="card shadow-sm border-0">
+    <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
+      <i class="bi bi-info-circle fs-4"></i>
+      <span class="fw-semibold">Pomoc trasy</span>
+    </div>
+    <div class="card-body">
+      <div class="d-flex flex-wrap gap-2 mb-3">
+        <span class="badge bg-info text-dark">HTML</span>
+        <span class="badge bg-secondary">ExerciseDesigner, owner</span>
+      </div>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Opis</h6>
+      <p class="mb-0">Zapisuje tytuł i ćwiczenia wysłane formularzem. Edytor nie używa tej trasy: zapisuje przez <code>POST
+        /api/exercise/save/@id</code>.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Kto może z tego korzystać</h6>
+      <p class="mb-0">Członkowie z uprawnieniem <strong>ExerciseDesigner</strong>, tylko dla zestawów, które sami utworzyli (w
+        przeciwnym razie <em>403</em>). Najpierw sprawdzana jest metoda HTTP (tylko POST, w przeciwnym razie <em>405</em>).</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Parametry</h6>
+      <p class="mb-0"><code>id</code> (URL, cyfry): identyfikator zestawu ćwiczeń. Pola formularza: <code>title</code> i
+        <code>exercises</code> (JSON).</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Wynik i działanie</h6>
+      <p class="mb-0">Tytuł i ćwiczenia są zapisywane, po czym przeglądarka wraca do edytora z komunikatem.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Przypadki szczególne i błędy</h6>
+      <p class="mb-0">Brak pola <code>exercises</code> czyści listę. Nieprawidłowy JSON jest odrzucany z komunikatem. Pusty tytuł
+        jest zastępowany domyślnym.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Zobacz też</h6>
+      <ul class="mb-0"><li><a href="/routes/help/ExerciseController::edit">GET /exercise/edit/@id</a></li></ul>
+    </div>
+  </div>
+</div>'),
+ (3177,'designer.routes.help.ExerciseController.play','<div class="mt-4">
+  <div class="card shadow-sm border-0">
+    <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
+      <i class="bi bi-info-circle fs-4"></i>
+      <span class="fw-semibold">Route help</span>
+    </div>
+    <div class="card-body">
+      <div class="d-flex flex-wrap gap-2 mb-3">
+        <span class="badge bg-info text-dark">HTML</span>
+        <span class="badge bg-secondary">isReadable</span>
+        <span class="badge bg-success">read only</span>
+      </div>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Description</h6>
+      <p class="mb-0">Plays an exercise set in full screen.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Who can use it</h6>
+      <p class="mb-0">Anyone allowed to see the set: its creator; members of its group; every member if it has no group; visitors if
+        it has no group and is not reserved for members. Otherwise <em>403</em>. The HTTP method is checked first (GET only,
+        otherwise <em>405</em>).</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Parameters</h6>
+      <p class="mb-0"><code>id</code> (URL, digits): identifier of the exercise set.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Result and behavior</h6>
+      <p class="mb-0">After a first tap, each exercise shows its preparation (title, text, image, sound), then a countdown. A
+        preparation duration of 0 waits for a tap. The Space and Enter keys act as a tap. Nothing is written.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Special cases and errors</h6>
+      <p class="mb-0">An unknown set answers <em>400</em>. An empty set says so.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">See also</h6>
+      <ul class="mb-0"><li><a href="/routes/help/ExerciseController::index">GET /exercises</a></li></ul>
+    </div>
+  </div>
+</div>','<div class="mt-4">
+  <div class="card shadow-sm border-0">
+    <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
+      <i class="bi bi-info-circle fs-4"></i>
+      <span class="fw-semibold">Aide de la route</span>
+    </div>
+    <div class="card-body">
+      <div class="d-flex flex-wrap gap-2 mb-3">
+        <span class="badge bg-info text-dark">HTML</span>
+        <span class="badge bg-secondary">isReadable</span>
+        <span class="badge bg-success">lecture seule</span>
+      </div>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Description</h6>
+      <p class="mb-0">Lance un ensemble d’exercices en plein écran.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Qui peut l’utiliser</h6>
+      <p class="mb-0">Toute personne autorisée à voir l’ensemble : son créateur ; les membres de son groupe ; tous les membres s’il
+        n’a pas de groupe ; les visiteurs s’il n’a pas de groupe et n’est pas réservé aux membres. Sinon <em>403</em>. La méthode
+        HTTP est vérifiée en premier (GET uniquement, sinon <em>405</em>).</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Paramètres</h6>
+      <p class="mb-0"><code>id</code> (URL, chiffres) : identifiant de l’ensemble d’exercices.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Résultat / comportement</h6>
+      <p class="mb-0">Après un premier toucher, chaque exercice affiche sa préparation (titre, texte, image, son), puis un décompte.
+        Une durée de préparation à 0 attend un toucher. Les touches Espace et Entrée valent un toucher. Rien n’est écrit.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Cas particuliers et erreurs</h6>
+      <p class="mb-0">Un ensemble inconnu répond <em>400</em>. Un ensemble vide l’indique.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Voir aussi</h6>
+      <ul class="mb-0"><li><a href="/routes/help/ExerciseController::index">GET /exercises</a></li></ul>
+    </div>
+  </div>
+</div>','<div class="mt-4">
+  <div class="card shadow-sm border-0">
+    <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
+      <i class="bi bi-info-circle fs-4"></i>
+      <span class="fw-semibold">Pomoc trasy</span>
+    </div>
+    <div class="card-body">
+      <div class="d-flex flex-wrap gap-2 mb-3">
+        <span class="badge bg-info text-dark">HTML</span>
+        <span class="badge bg-secondary">isReadable</span>
+        <span class="badge bg-success">tylko odczyt</span>
+      </div>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Opis</h6>
+      <p class="mb-0">Uruchamia zestaw ćwiczeń na pełnym ekranie.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Kto może z tego korzystać</h6>
+      <p class="mb-0">Każdy, kto może zobaczyć zestaw: twórca; członkowie jego grupy; wszyscy członkowie, jeśli nie ma grupy;
+        goście, jeśli nie ma grupy i nie jest ograniczony do członków. W przeciwnym razie <em>403</em>. Najpierw sprawdzana jest
+        metoda HTTP (tylko GET, w przeciwnym razie <em>405</em>).</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Parametry</h6>
+      <p class="mb-0"><code>id</code> (URL, cyfry): identyfikator zestawu ćwiczeń.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Wynik i działanie</h6>
+      <p class="mb-0">Po pierwszym dotknięciu każde ćwiczenie pokazuje przygotowanie (tytuł, tekst, obraz, dźwięk), a potem
+        odliczanie. Czas przygotowania 0 oznacza czekanie na dotknięcie. Spacja i Enter działają jak dotknięcie. Nic nie jest
+        zapisywane.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Przypadki szczególne i błędy</h6>
+      <p class="mb-0">Nieznany zestaw zwraca <em>400</em>. Pusty zestaw jest oznaczony.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Zobacz też</h6>
+      <ul class="mb-0"><li><a href="/routes/help/ExerciseController::index">GET /exercises</a></li></ul>
+    </div>
+  </div>
+</div>'),
+ (3178,'designer.routes.help.ExerciseController.index','<div class="mt-4">
+  <div class="card shadow-sm border-0">
+    <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
+      <i class="bi bi-info-circle fs-4"></i>
+      <span class="fw-semibold">Route help</span>
+    </div>
+    <div class="card-body">
+      <div class="d-flex flex-wrap gap-2 mb-3">
+        <span class="badge bg-info text-dark">HTML</span>
+        <span class="badge bg-secondary">isAnybody</span>
+        <span class="badge bg-success">read only</span>
+      </div>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Description</h6>
+      <p class="mb-0">List of the exercise sets, most recently updated first.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Who can use it</h6>
+      <p class="mb-0">Anyone, signed in or not. The rows shown depend on the visitor. The HTTP method is checked first (GET only,
+        otherwise <em>405</em>).</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Parameters</h6>
+      <p class="mb-0">Optional filters in the URL: creator, title, last update, group, content, ID; page number.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Result and behavior</h6>
+      <p class="mb-0">A table with a play button on each row; exercise designers also get edit and create buttons. Nothing is
+        written.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Special cases and errors</h6>
+      <p class="mb-0">The edit button on a set created by someone else answers <em>403</em>.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">See also</h6>
+      <ul class="mb-0"><li><a href="/routes/help/ExerciseController::create">GET /exercise</a></li><li><a
+        href="/routes/help/ExerciseController::indexHelp">GET /exercises/help</a></li></ul>
+    </div>
+  </div>
+</div>','<div class="mt-4">
+  <div class="card shadow-sm border-0">
+    <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
+      <i class="bi bi-info-circle fs-4"></i>
+      <span class="fw-semibold">Aide de la route</span>
+    </div>
+    <div class="card-body">
+      <div class="d-flex flex-wrap gap-2 mb-3">
+        <span class="badge bg-info text-dark">HTML</span>
+        <span class="badge bg-secondary">isAnybody</span>
+        <span class="badge bg-success">lecture seule</span>
+      </div>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Description</h6>
+      <p class="mb-0">Liste des ensembles d’exercices, du plus récemment modifié au plus ancien.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Qui peut l’utiliser</h6>
+      <p class="mb-0">Tout le monde, connecté ou non. Les lignes affichées dépendent du visiteur. La méthode HTTP est vérifiée en
+        premier (GET uniquement, sinon <em>405</em>).</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Paramètres</h6>
+      <p class="mb-0">Filtres facultatifs dans l’URL : créateur, titre, dernière mise à jour, groupe, contenu, ID ; numéro de
+        page.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Résultat / comportement</h6>
+      <p class="mb-0">Un tableau avec un bouton de lancement par ligne ; les concepteurs d’exercices ont aussi les boutons de
+        modification et de création. Rien n’est écrit.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Cas particuliers et erreurs</h6>
+      <p class="mb-0">Le bouton de modification sur l’ensemble d’un autre répond <em>403</em>.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Voir aussi</h6>
+      <ul class="mb-0"><li><a href="/routes/help/ExerciseController::create">GET /exercise</a></li><li><a
+        href="/routes/help/ExerciseController::indexHelp">GET /exercises/help</a></li></ul>
+    </div>
+  </div>
+</div>','<div class="mt-4">
+  <div class="card shadow-sm border-0">
+    <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
+      <i class="bi bi-info-circle fs-4"></i>
+      <span class="fw-semibold">Pomoc trasy</span>
+    </div>
+    <div class="card-body">
+      <div class="d-flex flex-wrap gap-2 mb-3">
+        <span class="badge bg-info text-dark">HTML</span>
+        <span class="badge bg-secondary">isAnybody</span>
+        <span class="badge bg-success">tylko odczyt</span>
+      </div>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Opis</h6>
+      <p class="mb-0">Lista zestawów ćwiczeń, od ostatnio zmienionych.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Kto może z tego korzystać</h6>
+      <p class="mb-0">Każdy, zalogowany lub nie. Wyświetlane wiersze zależą od odwiedzającego. Najpierw sprawdzana jest metoda HTTP
+        (tylko GET, w przeciwnym razie <em>405</em>).</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Parametry</h6>
+      <p class="mb-0">Opcjonalne filtry w adresie URL: twórca, tytuł, ostatnia aktualizacja, grupa, treść, ID; numer strony.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Wynik i działanie</h6>
+      <p class="mb-0">Tabela z przyciskiem uruchomienia w każdym wierszu; projektanci ćwiczeń mają też przyciski edycji i tworzenia.
+        Nic nie jest zapisywane.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Przypadki szczególne i błędy</h6>
+      <p class="mb-0">Przycisk edycji cudzego zestawu zwraca <em>403</em>.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Zobacz też</h6>
+      <ul class="mb-0"><li><a href="/routes/help/ExerciseController::create">GET /exercise</a></li><li><a
+        href="/routes/help/ExerciseController::indexHelp">GET /exercises/help</a></li></ul>
+    </div>
+  </div>
+</div>'),
+ (3179,'designer.routes.help.ExerciseController.indexHelp','<div class="mt-4">
+  <div class="card shadow-sm border-0">
+    <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
+      <i class="bi bi-info-circle fs-4"></i>
+      <span class="fw-semibold">Route help</span>
+    </div>
+    <div class="card-body">
+      <div class="d-flex flex-wrap gap-2 mb-3">
+        <span class="badge bg-info text-dark">HTML</span>
+        <span class="badge bg-secondary">isAnybody</span>
+        <span class="badge bg-success">read only</span>
+      </div>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Description</h6>
+      <p class="mb-0">Contextual help of the exercises page.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Who can use it</h6>
+      <p class="mb-0">Anyone, signed in or not. The rows shown depend on the visitor. The HTTP method is checked first (GET only,
+        otherwise <em>405</em>).</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Parameters</h6>
+      <p class="mb-0">None.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Result and behavior</h6>
+      <p class="mb-0">An information page with the text of <code>Help_/exercises</code> and a back button. Nothing is written.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Special cases and errors</h6>
+      <p class="mb-0">If the article is missing in the current language, a “not found” message is shown.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">See also</h6>
+      <ul class="mb-0"><li><a href="/routes/help/ExerciseController::index">GET /exercises</a></li></ul>
+    </div>
+  </div>
+</div>','<div class="mt-4">
+  <div class="card shadow-sm border-0">
+    <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
+      <i class="bi bi-info-circle fs-4"></i>
+      <span class="fw-semibold">Aide de la route</span>
+    </div>
+    <div class="card-body">
+      <div class="d-flex flex-wrap gap-2 mb-3">
+        <span class="badge bg-info text-dark">HTML</span>
+        <span class="badge bg-secondary">isAnybody</span>
+        <span class="badge bg-success">lecture seule</span>
+      </div>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Description</h6>
+      <p class="mb-0">Aide contextuelle de la page des exercices.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Qui peut l’utiliser</h6>
+      <p class="mb-0">Tout le monde, connecté ou non. Les lignes affichées dépendent du visiteur. La méthode HTTP est vérifiée en
+        premier (GET uniquement, sinon <em>405</em>).</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Paramètres</h6>
+      <p class="mb-0">Aucun.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Résultat / comportement</h6>
+      <p class="mb-0">Une page d’information avec le texte de <code>Help_/exercises</code> et un bouton de retour. Rien n’est
+        écrit.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Cas particuliers et erreurs</h6>
+      <p class="mb-0">Si l’article manque dans la langue courante, un message « introuvable » est affiché.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Voir aussi</h6>
+      <ul class="mb-0"><li><a href="/routes/help/ExerciseController::index">GET /exercises</a></li></ul>
+    </div>
+  </div>
+</div>','<div class="mt-4">
+  <div class="card shadow-sm border-0">
+    <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
+      <i class="bi bi-info-circle fs-4"></i>
+      <span class="fw-semibold">Pomoc trasy</span>
+    </div>
+    <div class="card-body">
+      <div class="d-flex flex-wrap gap-2 mb-3">
+        <span class="badge bg-info text-dark">HTML</span>
+        <span class="badge bg-secondary">isAnybody</span>
+        <span class="badge bg-success">tylko odczyt</span>
+      </div>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Opis</h6>
+      <p class="mb-0">Pomoc kontekstowa strony ćwiczeń.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Kto może z tego korzystać</h6>
+      <p class="mb-0">Każdy, zalogowany lub nie. Wyświetlane wiersze zależą od odwiedzającego. Najpierw sprawdzana jest metoda HTTP
+        (tylko GET, w przeciwnym razie <em>405</em>).</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Parametry</h6>
+      <p class="mb-0">Brak.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Wynik i działanie</h6>
+      <p class="mb-0">Strona informacyjna z tekstem <code>Help_/exercises</code> i przyciskiem powrotu. Nic nie jest zapisywane.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Przypadki szczególne i błędy</h6>
+      <p class="mb-0">Jeśli brakuje artykułu w bieżącym języku, wyświetlany jest komunikat „nie znaleziono”.</p>
+      <h6 class="text-muted text-uppercase small mt-4 mb-2">Zobacz też</h6>
+      <ul class="mb-0"><li><a href="/routes/help/ExerciseController::index">GET /exercises</a></li></ul>
+    </div>
+  </div>
 </div>');
 INSERT INTO "Member" VALUES (1,'e427c26faca947919b18b797bc143a35100e4de48c34b70b26202d3a7d8e51f7',NULL,NULL,'no',NULL,NULL,NULL,0,0,NULL,'2025-01-01',0,NULL,NULL,NULL,NULL,NULL,0,0,'',NULL,NULL,'{}',0);
 INSERT INTO "MemberGroup" VALUES (1,1,1);
-INSERT INTO "Metadata" VALUES (1,'MyClub',157,0,NULL,10,36,6,1000000,NULL,0,NULL,NULL);
+INSERT INTO "Metadata" VALUES (1,'MyClub',158,0,NULL,10,36,6,1000000,NULL,0,NULL,NULL);
 INSERT INTO "Settings" VALUES (1,'Title','title'),
  (2,'LegalNotices','LegalNotices'),
  (3,'SpotlightArticle',''),

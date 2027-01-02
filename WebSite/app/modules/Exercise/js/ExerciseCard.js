@@ -57,7 +57,7 @@ export class ExerciseCard {
         const soundDuration = exercise.prep?.soundDuration ?? 0;
         if (soundDuration) {
             card.querySelector('.ex-sound-duration').textContent =
-                `Duration: ${soundDuration}s`;
+                `${window.t('sound_duration')} ${soundDuration} s`;
         }
     }
     /**

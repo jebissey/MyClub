@@ -82,6 +82,9 @@ document.getElementById('btnSaveAll').addEventListener('click', async () => {
     const json = await api.post(`/api/exercise/save/${window.articleId}`, {
         exercises: state.getAll(),
         title,
+        detail: (document.getElementById('setDetail') as HTMLTextAreaElement).value.trim(),
+        idGroup: (document.getElementById('setGroup') as HTMLSelectElement).value,
+        onlyForMembers: (document.getElementById('setMembersOnly') as HTMLInputElement).checked,
     });
 
     if (json.success) {
